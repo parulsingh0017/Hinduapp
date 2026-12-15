@@ -1,6 +1,12 @@
 import type { Bi } from '@/lib/astro/names';
+import type { TextLang } from '@/lib/translit';
 
-export type TrackKind = 'mantra' | 'aarti' | 'chalisa' | 'stotra';
+import { CONTENT_TRACKS } from './content.generated';
+
+export type TrackKind = 'mantra' | 'aarti' | 'chalisa' | 'stotra' | 'ashtottara' | 'bhajan';
+
+/** A bundled file (require) or a remote URL (CDN). */
+export type AudioRef = number | { uri: string };
 
 export type Track = {
   id: string;
@@ -8,18 +14,31 @@ export type Track = {
   deityId: string;
   kind: TrackKind;
   about: Bi;
-  /** Original text, one verse per entry. */
+  /** Original text, one verse per entry; lines inside a verse split on \n. */
   verses: string[];
+  /** 'sa' = Sanskrit (keep final "a"), 'hi' = Hindi/Awadhi. Drives transliteration. */
+  lang?: TextLang;
   /**
-   * Audio source. Every track points at the bundled placeholder drone until
-   * licensed recordings are added (see README → Content).
+   * Audio source. Built-in tracks point at the placeholder drone; real
+   * recordings come from content/ (see CONTENT.md) and replace them by id.
    */
-  audio: number | null;
+  audio: AudioRef | null;
+  /** True while the audio is the placeholder, not a recitation. */
+  placeholder?: boolean;
+  /** Start time (seconds) of every line, in order, for synced lyrics. */
+  timings?: number[];
+  /** Who recited it, shown in the player. */
+  credit?: string;
+  /** License of the recording; content/ refuses tracks without one. */
+  license?: string;
 };
+
+/** A track as content/ describes it: 'about' is optional. */
+export type ContentTrack = Omit<Track, 'about'> & { about?: Bi };
 
 const PLACEHOLDER_AUDIO = require('../../assets/audio/tanpura.m4a');
 
-export const TRACKS: Track[] = [
+const BUILT_IN: Track[] = [
   {
     id: 'gayatri',
     title: { hi: 'गायत्री मंत्र', en: 'Gayatri Mantra' },
@@ -31,6 +50,7 @@ export const TRACKS: Track[] = [
     },
     verses: ['ॐ भूर्भुवः स्वः\nतत्सवितुर्वरेण्यं\nभर्गो देवस्य धीमहि\nधियो यो नः प्रचोदयात्॥'],
     audio: PLACEHOLDER_AUDIO,
+    placeholder: true,
   },
   {
     id: 'mahamrityunjaya',
@@ -43,6 +63,7 @@ export const TRACKS: Track[] = [
     },
     verses: ['ॐ त्र्यम्बकं यजामहे\nसुगन्धिं पुष्टिवर्धनम्।\nउर्वारुकमिव बन्धनान्\nमृत्योर्मुक्षीय माऽमृतात्॥'],
     audio: PLACEHOLDER_AUDIO,
+    placeholder: true,
   },
   {
     id: 'karpur-gauram',
@@ -55,6 +76,7 @@ export const TRACKS: Track[] = [
     },
     verses: ['कर्पूरगौरं करुणावतारं\nसंसारसारं भुजगेन्द्रहारम्।\nसदा वसन्तं हृदयारविन्दे\nभवं भवानीसहितं नमामि॥'],
     audio: PLACEHOLDER_AUDIO,
+    placeholder: true,
   },
   {
     id: 'vakratunda',
@@ -67,10 +89,12 @@ export const TRACKS: Track[] = [
     },
     verses: ['वक्रतुण्ड महाकाय\nसूर्यकोटि समप्रभ।\nनिर्विघ्नं कुरु मे देव\nसर्वकार्येषु सर्वदा॥'],
     audio: PLACEHOLDER_AUDIO,
+    placeholder: true,
   },
   {
     id: 'hanuman-chalisa',
     title: { hi: 'हनुमान चालीसा', en: 'Hanuman Chalisa' },
+    lang: 'hi',
     deityId: 'hanuman',
     kind: 'chalisa',
     about: {
@@ -102,10 +126,12 @@ export const TRACKS: Track[] = [
       'पवनतनय संकट हरन, मंगल मूरति रूप।\nराम लखन सीता सहित, हृदय बसहु सुर भूप॥',
     ],
     audio: PLACEHOLDER_AUDIO,
+    placeholder: true,
   },
   {
     id: 'om-jai-jagdish',
     title: { hi: 'ॐ जय जगदीश हरे', en: 'Om Jai Jagdish Hare' },
+    lang: 'hi',
     deityId: 'vishnu',
     kind: 'aarti',
     about: {
@@ -123,6 +149,7 @@ export const TRACKS: Track[] = [
       'विषय विकार मिटाओ, पाप हरो देवा।\nश्रद्धा भक्ति बढ़ाओ, सन्तन की सेवा॥',
     ],
     audio: PLACEHOLDER_AUDIO,
+    placeholder: true,
   },
   {
     id: 'ya-kundendu',
@@ -137,6 +164,7 @@ export const TRACKS: Track[] = [
       'या कुन्देन्दुतुषारहारधवला या शुभ्रवस्त्रावृता।\nया वीणावरदण्डमण्डितकरा या श्वेतपद्मासना॥\nया ब्रह्माच्युतशंकरप्रभृतिभिर्देवैः सदा वन्दिता।\nसा मां पातु सरस्वती भगवती निःशेषजाड्यापहा॥',
     ],
     audio: PLACEHOLDER_AUDIO,
+    placeholder: true,
   },
   {
     id: 'mahalakshmi-mantra',
@@ -149,6 +177,7 @@ export const TRACKS: Track[] = [
     },
     verses: ['ॐ श्रीं ह्रीं श्रीं कमले कमलालये प्रसीद प्रसीद।\nश्रीं ह्रीं श्रीं ॐ महालक्ष्म्यै नमः॥'],
     audio: PLACEHOLDER_AUDIO,
+    placeholder: true,
   },
   {
     id: 'sarva-mangala',
@@ -164,6 +193,7 @@ export const TRACKS: Track[] = [
       'या देवी सर्वभूतेषु शक्तिरूपेण संस्थिता।\nनमस्तस्यै नमस्तस्यै नमस्तस्यै नमो नमः॥',
     ],
     audio: PLACEHOLDER_AUDIO,
+    placeholder: true,
   },
   {
     id: 'skanda-gayatri',
@@ -176,6 +206,7 @@ export const TRACKS: Track[] = [
     },
     verses: ['ॐ तत्पुरुषाय विद्महे\nमहासेनाय धीमहि\nतन्नः षण्मुखः प्रचोदयात्॥', 'ॐ शरवणभवाय नमः'],
     audio: PLACEHOLDER_AUDIO,
+    placeholder: true,
   },
   {
     id: 'krishnaya-vasudevaya',
@@ -191,6 +222,7 @@ export const TRACKS: Track[] = [
       'हरे कृष्ण हरे कृष्ण कृष्ण कृष्ण हरे हरे।\nहरे राम हरे राम राम राम हरे हरे॥',
     ],
     audio: PLACEHOLDER_AUDIO,
+    placeholder: true,
   },
   {
     id: 'ramaya-ramabhadraya',
@@ -203,6 +235,7 @@ export const TRACKS: Track[] = [
     },
     verses: ['रामाय रामभद्राय रामचन्द्राय वेधसे।\nरघुनाथाय नाथाय सीतायाः पतये नमः॥', 'श्री राम जय राम जय जय राम॥'],
     audio: PLACEHOLDER_AUDIO,
+    placeholder: true,
   },
   {
     id: 'shani-mantra',
@@ -215,6 +248,7 @@ export const TRACKS: Track[] = [
     },
     verses: ['नीलाञ्जनसमाभासं रविपुत्रं यमाग्रजम्।\nछायामार्तण्डसम्भूतं तं नमामि शनैश्चरम्॥', 'ॐ शं शनैश्चराय नमः'],
     audio: PLACEHOLDER_AUDIO,
+    placeholder: true,
   },
   {
     id: 'surya-stuti',
@@ -227,8 +261,23 @@ export const TRACKS: Track[] = [
     },
     verses: ['जपाकुसुमसंकाशं काश्यपेयं महाद्युतिम्।\nतमोऽरिं सर्वपापघ्नं प्रणतोऽस्मि दिवाकरम्॥'],
     audio: PLACEHOLDER_AUDIO,
+    placeholder: true,
   },
 ];
+
+/**
+ * Built-in catalogue merged with content/ tracks. A content track with the
+ * same id replaces the built-in one (that is how a real recording takes
+ * over from the placeholder); new ids are appended.
+ */
+export const TRACKS: Track[] = (() => {
+  const byId = new Map(BUILT_IN.map((t) => [t.id, t] as const));
+  for (const c of CONTENT_TRACKS) byId.set(c.id, { about: { hi: '', en: '' }, ...byId.get(c.id), ...c, placeholder: false });
+  return [...byId.values()];
+})();
+
+/** Every line of a track, flattened across verses. */
+export const trackLines = (t: Track) => t.verses.flatMap((v) => v.split('\n'));
 
 export const trackById = (id: string) => TRACKS.find((t) => t.id === id);
 

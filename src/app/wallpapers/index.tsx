@@ -46,7 +46,7 @@ export default function Wallpapers() {
         </Pressable>
       )}
 
-      <Section title={t('collections')} />
+      <Section title={t('allCollections')} />
       <View style={styles.grid}>
         {items.map((it) => (
           <Pressable key={it.id} style={styles.cell} onPress={() => router.push(`/wallpapers/${it.id}`)}>

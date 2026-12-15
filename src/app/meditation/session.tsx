@@ -1,0 +1,290 @@
+import { useAudioPlayer } from 'expo-audio';
+import { LinearGradient } from 'expo-linear-gradient';
+import { router, useLocalSearchParams } from 'expo-router';
+import * as Speech from 'expo-speech';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Svg, { Circle, Defs, Ellipse, Path, RadialGradient, Stop } from 'react-native-svg';
+
+import { Button, Icon, IconBtn, Txt } from '@/components/ui';
+import { BACKGROUNDS, BELL, meditationById, schedule, type BreathPhase, type Meditation } from '@/data/meditations';
+import type { Lang } from '@/lib/i18n';
+import { setLoop, setVolume } from '@/lib/audio';
+import { fmtSecs, usePlayer } from '@/lib/player';
+import { useApp } from '@/lib/store';
+
+const RING = 240;
+const STROKE = 6;
+const BG_VOLUME = 0.55;
+const BG_DUCKED = 0.2;
+
+export default function Session() {
+  const params = useLocalSearchParams<{ id: string; mins: string; bg: string; gl: Lang; voice: string }>();
+  const m = meditationById(params.id);
+  if (!m) return null;
+  return <SessionView m={m} minutes={Number(params.mins) || m.defaultMinutes} bg={params.bg} gl={params.gl === 'en' ? 'en' : 'hi'} voice={params.voice || undefined} />;
+}
+
+function SessionView({ m, minutes, bg, gl, voice }: { m: Meditation; minutes: number; bg: string; gl: Lang; voice?: string }) {
+  const insets = useSafeAreaInsets();
+  const { t, lang, update, checkIn, streak } = useApp();
+  const main = usePlayer();
+  const total = minutes * 60;
+  const bgPlayer = useAudioPlayer(BACKGROUNDS.find((b) => b.id === bg)?.source ?? null);
+  const bell = useAudioPlayer(BELL);
+  const cues = useMemo(() => schedule(m, total), [m, total]);
+
+  const [elapsed, setElapsed] = useState(0);
+  const [running, setRunning] = useState(true);
+  const [done, setDone] = useState(false);
+  const [caption, setCaption] = useState<string | null>(null);
+  const clock = useRef({ base: 0, startedAt: 0, nextCue: 0, nextBell: m.intervalBell ? m.intervalBell * 60 : Infinity });
+
+  // Opening bell, and stop the prayer player so sounds don't overlap.
+  useEffect(() => {
+    if (main.playing) main.toggle();
+    bell.seekTo(0);
+    bell.play();
+    return () => {
+      Speech.stop();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    if (!running) return;
+    const c = clock.current;
+    c.startedAt = Date.now();
+    setLoop(bgPlayer, true);
+    setVolume(bgPlayer, BG_VOLUME);
+    bgPlayer.play();
+
+    const ring = () => {
+      bell.seekTo(0);
+      bell.play();
+    };
+    const speak = (text: string) => {
+      setCaption(text);
+      setVolume(bgPlayer, BG_DUCKED);
+      const restore = () => setVolume(bgPlayer, BG_VOLUME);
+      Speech.speak(text, { language: gl === 'hi' ? 'hi-IN' : 'en-IN', voice, rate: 0.85, onDone: restore, onStopped: restore, onError: restore });
+    };
+
+    const id = setInterval(() => {
+      const e = c.base + (Date.now() - c.startedAt) / 1000;
+      if (e >= total) {
+        clearInterval(id);
+        c.base = total;
+        setElapsed(total);
+        setRunning(false);
+        setDone(true);
+        Speech.stop();
+        bgPlayer.pause();
+        ring();
+        update((s) => ({ meditation: { sessions: s.meditation.sessions + 1, minutes: s.meditation.minutes + minutes } }));
+        checkIn();
+        return;
+      }
+      setElapsed(e);
+      while (c.nextCue < cues.length && cues[c.nextCue].at <= e) speak(cues[c.nextCue++].text[gl]);
+      if (e >= c.nextBell) {
+        ring();
+        c.nextBell += (m.intervalBell ?? Infinity) * 60;
+      }
+    }, 250);
+
+    return () => {
+      clearInterval(id);
+      if (c.base < total) c.base += (Date.now() - c.startedAt) / 1000;
+      bgPlayer.pause();
+      Speech.stop();
+    };
+  }, [running, bgPlayer, bell, cues, gl, voice, total, minutes, m.intervalBell, update, checkIn]);
+
+  const progress = Math.min(1, elapsed / total);
+  const circ = Math.PI * (RING - STROKE);
+
+  return (
+    <LinearGradient colors={m.colors} style={{ flex: 1 }}>
+      <Aura />
+      <View style={{ paddingTop: insets.top + 8, paddingHorizontal: 8 }}>
+        <IconBtn name="close" color="#fff" onPress={() => router.back()} label="close" />
+      </View>
+
+      <View style={styles.center}>
+        {m.visual === 'breath' && m.breath ? <BreathGuide phases={m.breath} elapsed={elapsed} running={running} lang={gl} /> : null}
+        {m.visual === 'flame' ? <Flame /> : null}
+
+        <View style={{ width: RING, height: RING, alignItems: 'center', justifyContent: 'center', marginTop: m.visual === 'aura' ? 0 : 28 }}>
+          <Svg width={RING} height={RING} style={[StyleSheet.absoluteFill, { transform: [{ rotate: '-90deg' }] }]}>
+            <Circle cx={RING / 2} cy={RING / 2} r={(RING - STROKE) / 2} stroke="rgba(255,255,255,0.25)" strokeWidth={STROKE} fill="none" />
+            <Circle
+              cx={RING / 2}
+              cy={RING / 2}
+              r={(RING - STROKE) / 2}
+              stroke="#fff"
+              strokeWidth={STROKE}
+              fill="none"
+              strokeDasharray={`${circ} ${circ}`}
+              strokeDashoffset={circ * (1 - progress)}
+              strokeLinecap="round"
+            />
+          </Svg>
+          {done ? (
+            <Icon name="checkmark" size={72} color="#fff" />
+          ) : (
+            <Pressable onPress={() => setRunning(!running)} accessibilityRole="button" accessibilityLabel="play pause" hitSlop={30}>
+              <Icon name={running ? 'pause' : 'play'} size={78} color="#fff" />
+            </Pressable>
+          )}
+        </View>
+        <Txt size={28} color="#fff" style={{ marginTop: 18, letterSpacing: 1 }}>
+          {fmtSecs(total - elapsed)}
+        </Txt>
+      </View>
+
+      <View style={[styles.captionBox, { paddingBottom: insets.bottom + 28 }]}>
+        {done ? (
+          <View style={{ alignItems: 'center', gap: 6, width: '100%' }}>
+            <Txt size={22} weight="bold" color="#fff">
+              {t('sessionDone')}
+            </Txt>
+            <Txt size={14} color="rgba(255,255,255,0.8)">
+              {minutes} {t('minutes')} · 🪔 {streak.count}
+            </Txt>
+            <Button title={t('done')} variant="gold" onPress={() => router.back()} style={{ alignSelf: 'stretch', marginTop: 12 }} />
+          </View>
+        ) : caption ? (
+          <Txt size={16} color="rgba(255,255,255,0.88)" center style={{ paddingHorizontal: 24 }}>
+            {caption}
+          </Txt>
+        ) : (
+          <Txt size={13} color="rgba(255,255,255,0.55)" center>
+            {m.title[lang]}
+          </Txt>
+        )}
+      </View>
+    </LinearGradient>
+  );
+}
+
+/** Slow drifting glow behind everything. */
+function Aura() {
+  const [v] = useState(() => new Animated.Value(0));
+  useEffect(() => {
+    const loop = Animated.loop(
+      Animated.sequence([
+        Animated.timing(v, { toValue: 1, duration: 7000, easing: Easing.inOut(Easing.sin), useNativeDriver: true }),
+        Animated.timing(v, { toValue: 0, duration: 7000, easing: Easing.inOut(Easing.sin), useNativeDriver: true }),
+      ]),
+    );
+    loop.start();
+    return () => loop.stop();
+  }, [v]);
+  const scale = v.interpolate({ inputRange: [0, 1], outputRange: [0.9, 1.25] });
+  const opacity = v.interpolate({ inputRange: [0, 1], outputRange: [0.35, 0.6] });
+  return (
+    <Animated.View pointerEvents="none" style={[styles.aura, { opacity, transform: [{ scale }] }]}>
+      <Svg width={520} height={520}>
+        <Defs>
+          <RadialGradient id="a" cx="50%" cy="50%" r="50%">
+            <Stop offset="0" stopColor="#FFFFFF" stopOpacity="0.35" />
+            <Stop offset="1" stopColor="#FFFFFF" stopOpacity="0" />
+          </RadialGradient>
+        </Defs>
+        <Circle cx={260} cy={260} r={260} fill="url(#a)" />
+      </Svg>
+    </Animated.View>
+  );
+}
+
+/** Which breath phase we are in, from the session clock. */
+function phaseAt(phases: BreathPhase[], elapsed: number) {
+  const cycle = phases.reduce((a, p) => a + p.secs, 0);
+  const n = Math.floor(elapsed / cycle);
+  let tIn = elapsed - n * cycle;
+  for (let i = 0; i < phases.length; i++) {
+    if (tIn < phases[i].secs) return { key: n * phases.length + i, phase: phases[i], left: phases[i].secs - tIn };
+    tIn -= phases[i].secs;
+  }
+  return { key: n * phases.length, phase: phases[0], left: phases[0].secs };
+}
+
+function BreathGuide({ phases, elapsed, running, lang }: { phases: BreathPhase[]; elapsed: number; running: boolean; lang: Lang }) {
+  const [scale] = useState(() => new Animated.Value(0.55));
+  const { key, phase, left } = phaseAt(phases, elapsed);
+  useEffect(() => {
+    if (!running) return;
+    const a = Animated.timing(scale, { toValue: phase.scale, duration: left * 1000, easing: Easing.inOut(Easing.quad), useNativeDriver: true });
+    a.start();
+    return () => a.stop();
+    // Restart only when the phase changes, not on every clock tick.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key, running]);
+  return (
+    <View style={{ alignItems: 'center' }}>
+      <View style={{ width: 150, height: 150, alignItems: 'center', justifyContent: 'center' }}>
+        <Animated.View style={[styles.breath, { transform: [{ scale }] }]} />
+        <Txt size={26} weight="bold" color="#fff">
+          {Math.ceil(left)}
+        </Txt>
+      </View>
+      <Txt size={18} weight="medium" color="#fff" style={{ marginTop: 8 }}>
+        {phase.label[lang]}
+      </Txt>
+    </View>
+  );
+}
+
+/** A diya flame for trataka: a gentle, irregular flicker. */
+function Flame() {
+  const [v] = useState(() => new Animated.Value(0));
+  useEffect(() => {
+    const loop = Animated.loop(
+      Animated.sequence([
+        Animated.timing(v, { toValue: 1, duration: 380, easing: Easing.inOut(Easing.sin), useNativeDriver: true }),
+        Animated.timing(v, { toValue: 0.3, duration: 260, easing: Easing.inOut(Easing.sin), useNativeDriver: true }),
+        Animated.timing(v, { toValue: 0.8, duration: 520, easing: Easing.inOut(Easing.sin), useNativeDriver: true }),
+        Animated.timing(v, { toValue: 0, duration: 420, easing: Easing.inOut(Easing.sin), useNativeDriver: true }),
+      ]),
+    );
+    loop.start();
+    return () => loop.stop();
+  }, [v]);
+  const scaleY = v.interpolate({ inputRange: [0, 1], outputRange: [0.94, 1.06] });
+  const skew = v.interpolate({ inputRange: [0, 1], outputRange: ['-2deg', '2deg'] });
+  return (
+    <View style={{ alignItems: 'center' }}>
+      <Animated.View style={{ transform: [{ scaleY }, { skewX: skew }], transformOrigin: 'bottom' }}>
+        <Svg width={110} height={170}>
+          <Defs>
+            <RadialGradient id="f" cx="50%" cy="70%" r="60%">
+              <Stop offset="0" stopColor="#FFFFFF" />
+              <Stop offset="0.35" stopColor="#FFE9A8" />
+              <Stop offset="0.75" stopColor="#FF9F2E" />
+              <Stop offset="1" stopColor="#E8501E" stopOpacity="0.9" />
+            </RadialGradient>
+            <RadialGradient id="h" cx="50%" cy="60%" r="50%">
+              <Stop offset="0" stopColor="#FFB347" stopOpacity="0.45" />
+              <Stop offset="1" stopColor="#FFB347" stopOpacity="0" />
+            </RadialGradient>
+          </Defs>
+          <Ellipse cx={55} cy={110} rx={55} ry={62} fill="url(#h)" />
+          <Path d="M55 18 C 74 60, 86 88, 80 118 C 75 142, 62 152, 55 152 C 48 152, 35 142, 30 118 C 24 88, 36 60, 55 18 Z" fill="url(#f)" />
+          <Path d="M55 96 C 62 112, 63 128, 55 140 C 47 128, 48 112, 55 96 Z" fill="#7FB3FF" fillOpacity={0.55} />
+        </Svg>
+      </Animated.View>
+      <Svg width={120} height={30}>
+        <Path d="M10 4 Q60 34 110 4 Z" fill="#B5651D" />
+      </Svg>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  aura: { position: 'absolute', alignSelf: 'center', top: '18%' },
+  breath: { position: 'absolute', width: 150, height: 150, borderRadius: 75, backgroundColor: 'rgba(255,255,255,0.22)', borderWidth: 2, borderColor: 'rgba(255,255,255,0.6)' },
+  captionBox: { minHeight: 140, alignItems: 'center', justifyContent: 'flex-end', paddingHorizontal: 16 },
+});

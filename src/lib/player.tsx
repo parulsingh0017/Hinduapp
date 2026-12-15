@@ -5,6 +5,7 @@ import { Platform } from 'react-native';
 import { trackById, type Track } from '@/data/tracks';
 
 import type { Bi } from './astro/names';
+import { setRate } from './audio';
 import { useApp } from './store';
 
 type Queue = { title: Bi | null; trackIds: string[] };
@@ -26,6 +27,9 @@ type PlayerCtx = {
   stop: () => void;
   repeat: boolean;
   setRepeat: (v: boolean) => void;
+  /** Playback speed; pitch is preserved so a slowed mantra keeps its tone. */
+  rate: number;
+  setRate: (r: number) => void;
 };
 
 const Ctx = createContext<PlayerCtx | null>(null);
@@ -37,6 +41,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   const [queue, setQueue] = useState<Queue>({ title: null, trackIds: [] });
   const [index, setIndex] = useState(0);
   const [repeat, setRepeat] = useState(false);
+  const [rate, setRateState] = useState(1);
   const listened = useRef(0);
 
   useEffect(() => {
@@ -49,14 +54,15 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     (t: Track | null) => {
       if (!t?.audio) return;
       player.replace(t.audio);
+      setRate(player, rate);
       player.play();
       if (Platform.OS !== 'web') {
         try {
-          player.setActiveForLockScreen(true, { title: t.title.hi, artist: t.title.en });
+          player.setActiveForLockScreen(true, { title: t.title.hi, artist: t.credit ?? t.title.en });
         } catch {}
       }
     },
-    [player],
+    [player, rate],
   );
 
   const play = useCallback<PlayerCtx['play']>(
@@ -132,8 +138,13 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
       },
       repeat,
       setRepeat,
+      rate,
+      setRate: (r) => {
+        setRateState(r);
+        setRate(player, r);
+      },
     }),
-    [track, queue, index, status.playing, status.currentTime, status.duration, play, player, goTo, repeat],
+    [track, queue, index, status.playing, status.currentTime, status.duration, play, player, goTo, repeat, rate],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

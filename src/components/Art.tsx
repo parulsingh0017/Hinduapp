@@ -7,7 +7,7 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { memo } from 'react';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
-import Svg, { Circle, G, Path } from 'react-native-svg';
+import Svg, { Circle, Defs, Ellipse, G, Path, RadialGradient, Stop } from 'react-native-svg';
 
 import { deityById } from '@/data/deities';
 import { F } from '@/theme';
@@ -95,3 +95,45 @@ export function DeityArt({ deityId, size = 96, width, height, radius = 18, style
     </View>
   );
 }
+
+/** Meditation cover: night gradient, a soft glow and a seated silhouette. */
+export const MeditationArt = memo(function MeditationArt({
+  colors,
+  width,
+  height,
+  radius = 18,
+  style,
+}: {
+  colors: readonly [string, string, string];
+  width: number;
+  height: number;
+  radius?: number;
+  style?: StyleProp<ViewStyle>;
+}) {
+  const s = Math.min(width, height);
+  const cx = width / 2;
+  const base = height * 0.86;
+  const u = s / 100; // silhouette unit
+  return (
+    <View style={[{ width, height, borderRadius: radius, overflow: 'hidden' }, style]}>
+      <LinearGradient colors={colors} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
+      <Svg width={width} height={height} style={StyleSheet.absoluteFill}>
+        <Defs>
+          <RadialGradient id="glow" cx="50%" cy="50%" r="50%">
+            <Stop offset="0" stopColor="#FFD9A0" stopOpacity="0.75" />
+            <Stop offset="0.5" stopColor="#FF9E6B" stopOpacity="0.25" />
+            <Stop offset="1" stopColor="#FF9E6B" stopOpacity="0" />
+          </RadialGradient>
+        </Defs>
+        <Circle cx={cx} cy={base - 40 * u} r={46 * u} fill="url(#glow)" />
+        <G fill="#C9D3FF" fillOpacity={0.55}>
+          <Circle cx={cx} cy={base - 62 * u} r={8 * u} />
+          <Path d={`M ${cx - 9 * u} ${base - 52 * u} Q ${cx} ${base - 56 * u} ${cx + 9 * u} ${base - 52 * u} L ${cx + 14 * u} ${base - 22 * u} L ${cx - 14 * u} ${base - 22 * u} Z`} />
+          <Ellipse cx={cx} cy={base - 14 * u} rx={30 * u} ry={9 * u} />
+          <Path d={`M ${cx - 12 * u} ${base - 44 * u} Q ${cx - 26 * u} ${base - 30 * u} ${cx - 20 * u} ${base - 18 * u}`} stroke="#C9D3FF" strokeOpacity={0.55} strokeWidth={4 * u} fill="none" strokeLinecap="round" />
+          <Path d={`M ${cx + 12 * u} ${base - 44 * u} Q ${cx + 26 * u} ${base - 30 * u} ${cx + 20 * u} ${base - 18 * u}`} stroke="#C9D3FF" strokeOpacity={0.55} strokeWidth={4 * u} fill="none" strokeLinecap="round" />
+        </G>
+      </Svg>
+    </View>
+  );
+});

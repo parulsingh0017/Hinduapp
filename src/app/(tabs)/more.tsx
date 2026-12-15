@@ -18,6 +18,13 @@ const LINKS: { label: StringKey; icon: IconName; to: string }[][] = [
     { label: 'findRashi', icon: 'sparkles-outline', to: '/rashi-finder' },
   ],
   [
+    { label: 'liveDarshan', icon: 'videocam-outline', to: '/darshan' },
+    { label: 'bhajans', icon: 'headset-outline', to: '/bhajans' },
+    { label: 'meditation', icon: 'leaf-outline', to: '/meditation' },
+    { label: 'japa', icon: 'ellipse-outline', to: '/japa' },
+    { label: 'pronounce', icon: 'school-outline', to: '/learn' },
+  ],
+  [
     { label: 'prayers', icon: 'musical-notes-outline', to: '/prayers' },
     { label: 'deities', icon: 'people-outline', to: '/deities' },
     { label: 'wallpapers', icon: 'images-outline', to: '/wallpapers' },
@@ -67,6 +74,18 @@ export default function More() {
           ))}
         </Card>
       ))}
+
+      {__DEV__ ? (
+        <Card style={{ marginTop: 16, paddingVertical: 4 }}>
+          <Pressable onPress={() => router.push('/studio')} style={styles.link}>
+            <Icon name="mic-outline" color={C.primary} />
+            <Txt size={16} style={{ flex: 1 }}>
+              {t('studio')}
+            </Txt>
+            <Icon name="chevron-forward" color={C.inkFaint} size={18} />
+          </Pressable>
+        </Card>
+      ) : null}
 
       <Txt size={12} color={C.inkFaint} center style={{ marginTop: 24 }}>
         {BRAND.name[lang]} · {BRAND.tagline[lang]}

@@ -32,6 +32,8 @@ function RootNavigator() {
       <Stack.Screen name="player" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
       <Stack.Screen name="login" options={{ presentation: 'modal' }} />
       <Stack.Screen name="city" options={{ presentation: 'modal' }} />
+      <Stack.Screen name="meditation/session" options={{ presentation: 'fullScreenModal', animation: 'fade', gestureEnabled: false }} />
+      <Stack.Screen name="japa" options={{ animation: 'fade' }} />
     </Stack>
   );
 }
