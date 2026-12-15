@@ -42,7 +42,14 @@ type Persisted = {
   /** Japa counter: lifetime count, completed malas, last mantra chosen. */
   japa: { total: number; malas: number; mantraId: string };
   meditation: { sessions: number; minutes: number };
+  /** The user's mandir: their gods (built-in art or their own photo) and which one is in front. */
+  mandir: { gods: MandirGod[]; current: number; plus: boolean };
+  /** Daily puja: last day done (city date key), offerings done today, total days. */
+  puja: { last: string | null; today: string[]; days: number };
 };
+
+export type MandirGod = { kind: 'art'; id: string } | { kind: 'photo'; uri: string; name: string };
+
 
 const DEFAULTS: Persisted = {
   onboarded: false,
@@ -57,6 +64,8 @@ const DEFAULTS: Persisted = {
   reminderPromptSeen: false,
   japa: { total: 0, malas: 0, mantraId: 'om-namah-shivaya' },
   meditation: { sessions: 0, minutes: 0 },
+  mandir: { gods: [], current: 0, plus: false },
+  puja: { last: null, today: [], days: 0 },
 };
 
 const KEY = 'app-state-v1';
