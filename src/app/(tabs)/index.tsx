@@ -11,6 +11,7 @@ import Animated, { Easing, FadeIn, FadeOut, useAnimatedStyle, useSharedValue, wi
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Defs, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
 
+import { BhajanLayer } from '@/components/mandir/BhajanLayer';
 import { MoreSheet } from '@/components/mandir/MoreSheet';
 import { Bell, Diya, DiyaMini, Garland, Marigold, Thali } from '@/components/mandir/objects';
 import { makeShower, PetalLayer, type PetalSpec } from '@/components/mandir/Petals';
@@ -37,6 +38,7 @@ export default function Mandir() {
   const [aarti, setAarti] = useState(false);
   const [blessing, setBlessing] = useState(false);
   const [more, setMore] = useState(false);
+  const [bhajan, setBhajan] = useState(false);
   const lit = done.includes('diya');
 
   const trayH = 112 + Math.max(insets.bottom, 10);
@@ -198,12 +200,21 @@ export default function Mandir() {
           </TrayItem>
           <PranamItem label={L(lang, 'प्रणाम', 'Pranam')} hint={L(lang, 'दबाए रखें', 'Hold')} done={done.includes('pranam')} next={m.nextOffering === 'pranam'} onDone={() => doOffering('pranam')} />
         </View>
-        <Pressable accessibilityRole="button" onPress={() => setMore(true)} style={styles.moreHandle} hitSlop={10}>
+        <View style={styles.moreHandle}>
           <View style={styles.grabber} />
-          <Txt size={13} color="#D9C3A3">
-            {L(lang, 'भजन · दर्शन · पंचांग · और', 'Bhajans · Darshan · Panchang · more')}
-          </Txt>
-        </Pressable>
+          <View style={styles.handleRow}>
+            <Pressable accessibilityRole="button" onPress={() => setBhajan(true)} style={styles.handleBtn} hitSlop={6}>
+              <Txt size={15} weight="medium" color="#F3C776">
+                {L(lang, 'भजन सुनें', 'Bhajans')}
+              </Txt>
+            </Pressable>
+            <Pressable accessibilityRole="button" onPress={() => setMore(true)} style={styles.handleBtn} hitSlop={6}>
+              <Txt size={15} color="#D9C3A3">
+                {L(lang, 'दर्शन · पंचांग · और', 'Darshan · Panchang · more')}
+              </Txt>
+            </Pressable>
+          </View>
+        </View>
       </View>
 
       {aarti && (
@@ -218,7 +229,8 @@ export default function Mandir() {
       )}
 
       <BlessingCard visible={blessing} onClose={() => setBlessing(false)} name={shown.name} line={shown.deity.ashirvad.line} meaning={shown.deity.ashirvad.meaning[lang]} days={m.puja.days} lang={lang} />
-      <MoreSheet visible={more} onClose={() => setMore(false)} />
+      {bhajan && <BhajanLayer deityId={shown.deity.id} lang={lang} onClose={() => setBhajan(false)} />}
+      <MoreSheet visible={more} onClose={() => setMore(false)} onBhajan={() => setBhajan(true)} />
     </View>
   );
 }
@@ -452,7 +464,9 @@ const styles = StyleSheet.create({
   itemDone: { borderColor: 'rgba(243,199,118,0.9)', backgroundColor: 'rgba(110,52,14,0.8)' },
   glowRing: { position: 'absolute', width: 66, height: 66, borderRadius: 33, borderWidth: 2, borderColor: '#FFC86B' },
   pranamFill: { position: 'absolute', width: 58, height: 58, borderRadius: 29, backgroundColor: 'rgba(255,200,107,0.35)' },
-  moreHandle: { alignItems: 'center', paddingTop: 10, paddingBottom: 4, minHeight: 44 },
+  moreHandle: { alignItems: 'center', paddingTop: 8, paddingBottom: 2 },
+  handleRow: { flexDirection: 'row', gap: 8 },
+  handleBtn: { minHeight: 40, paddingHorizontal: 12, justifyContent: 'center' },
   grabber: { width: 40, height: 4, borderRadius: 2, backgroundColor: 'rgba(243,199,118,0.45)', marginBottom: 6 },
   aartiFoot: { position: 'absolute', left: 20, right: 20, top: 120, alignItems: 'center' },
   circleCount: { flexDirection: 'row', gap: 10, marginBottom: 10 },
