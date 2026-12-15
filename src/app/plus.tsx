@@ -25,6 +25,7 @@ export default function Plus() {
   const price = abroad ? { year: '$19.99', month: '$2.99', perMonth: '$1.67' } : { year: '₹499', month: '₹99', perMonth: '₹42' };
 
   const perks = [
+    L(lang, 'अखंड ज्योति: 40 दिन आपका दीप जलता रहेगा, जिस दिन आप न आ पाएं तब भी', 'Akhand jyoti: your lamp stays lit for all 40 days, even when you can’t come'),
     L(lang, 'मंदिर में 11 भगवान, अपनी तस्वीरों के साथ', 'Up to 11 Gods in your mandir, your own photos too'),
     L(lang, 'हर भगवान के लिए अलग दीप और आशीर्वाद', 'A lamp and blessing for each of them'),
     L(lang, 'कभी कोई विज्ञापन नहीं', 'Never any ads'),
@@ -84,7 +85,7 @@ export default function Plus() {
             }}
             style={styles.cta}>
             <Txt size={18} weight="bold" color="#2A0F06">
-              {asked ? L(lang, 'धन्यवाद, जल्द ही शुरू होगा', 'Thank you, coming soon') : L(lang, 'प्लस लें', 'Get Plus')}
+              {asked ? L(lang, 'धन्यवाद, जल्द ही शुरू होगा', 'Thank you, coming soon') : L(lang, 'जल्द आ रहा है · रुचि दर्ज करें', 'Coming soon · register interest')}
             </Txt>
           </Pressable>
           <Txt size={13} color="#A48B6C" center style={{ marginTop: 10 }}>

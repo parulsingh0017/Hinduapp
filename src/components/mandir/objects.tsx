@@ -63,25 +63,34 @@ export function Flame({ size = 40, lit = true, style }: { size?: number; lit?: b
   );
 }
 
-/** Brass oil lamp (deepam) with a flame that lights and dims. */
-export const Diya = memo(function Diya({ size = 120, lit, style }: { size?: number; lit: boolean; style?: StyleProp<ViewStyle> }) {
+const METAL: Record<string, [string, string, string, string, string, string]> = {
+  // light, mid, dark, deep, rim highlight, rim mid
+  clay: ['#D9925A', '#A85A2A', '#6E3416', '#3A1A08', '#E8A878', '#9A4E22'],
+  brass: ['#F7D58A', '#D49B3A', '#8E5A17', '#4A2A08', '#FFE7AE', '#C88E2E'],
+  silver: ['#F2F2F0', '#BFC3C6', '#7E8488', '#3E4346', '#FFFFFF', '#A9AEB2'],
+  gold: ['#FFE9A0', '#F2B92E', '#B07A0E', '#5A3A02', '#FFF6C8', '#E2A41C'],
+};
+
+/** Oil lamp (deepam) with a flame that lights and dims. Its metal shows how long it has been lit. */
+export const Diya = memo(function Diya({ size = 120, lit, tone = 'brass', style }: { size?: number; lit: boolean; tone?: 'clay' | 'brass' | 'silver' | 'gold'; style?: StyleProp<ViewStyle> }) {
   const h = size * 0.55;
+  const [c1, c2, c3, c4, r1, r2] = METAL[tone];
   return (
     <View pointerEvents="none" style={[{ width: size, alignItems: 'center' }, style]}>
       <Flame size={size * 0.34} lit={lit} style={{ marginBottom: -size * 0.1 }} />
       <Svg width={size} height={h} viewBox="0 0 200 110">
         <Defs>
-          <LinearGradient id="brass" x1="0" y1="0" x2="0" y2="1">
-            <Stop offset="0" stopColor="#F7D58A" />
-            <Stop offset="0.35" stopColor="#D49B3A" />
-            <Stop offset="0.75" stopColor="#8E5A17" />
-            <Stop offset="1" stopColor="#4A2A08" />
+          <LinearGradient id={`brass-${tone}`} x1="0" y1="0" x2="0" y2="1">
+            <Stop offset="0" stopColor={c1} />
+            <Stop offset="0.35" stopColor={c2} />
+            <Stop offset="0.75" stopColor={c3} />
+            <Stop offset="1" stopColor={c4} />
           </LinearGradient>
-          <LinearGradient id="rim" x1="0" y1="0" x2="1" y2="0">
-            <Stop offset="0" stopColor="#7A4A12" />
-            <Stop offset="0.3" stopColor="#FFE7AE" />
-            <Stop offset="0.6" stopColor="#C88E2E" />
-            <Stop offset="1" stopColor="#6B3E0C" />
+          <LinearGradient id={`rim-${tone}`} x1="0" y1="0" x2="1" y2="0">
+            <Stop offset="0" stopColor={c3} />
+            <Stop offset="0.3" stopColor={r1} />
+            <Stop offset="0.6" stopColor={r2} />
+            <Stop offset="1" stopColor={c3} />
           </LinearGradient>
           <RadialGradient id="ghee" cx="50%" cy="40%" r="60%">
             <Stop offset="0" stopColor="#FFE9A8" />
@@ -89,15 +98,15 @@ export const Diya = memo(function Diya({ size = 120, lit, style }: { size?: numb
           </RadialGradient>
         </Defs>
         {/* bowl with spout to the front-right */}
-        <Path d="M18 30 Q 100 52 182 30 Q 178 70 140 82 Q 100 92 60 82 Q 22 70 18 30 Z" fill="url(#brass)" />
-        <Path d="M150 30 Q 178 22 196 16 Q 186 34 160 44 Z" fill="url(#brass)" />
-        <Ellipse cx="100" cy="30" rx="82" ry="12" fill="url(#rim)" />
+        <Path d="M18 30 Q 100 52 182 30 Q 178 70 140 82 Q 100 92 60 82 Q 22 70 18 30 Z" fill={`url(#brass-${tone})`} />
+        <Path d="M150 30 Q 178 22 196 16 Q 186 34 160 44 Z" fill={`url(#brass-${tone})`} />
+        <Ellipse cx="100" cy="30" rx="82" ry="12" fill={`url(#rim-${tone})`} />
         <Ellipse cx="100" cy="31" rx="72" ry="8" fill="url(#ghee)" />
         {/* wick */}
         <Path d="M96 30 Q 100 18 104 30 Z" fill="#F4E9D2" />
         {/* stem and base */}
-        <Path d="M84 84 L 116 84 L 112 96 L 88 96 Z" fill="url(#brass)" />
-        <Ellipse cx="100" cy="100" rx="40" ry="8" fill="url(#rim)" />
+        <Path d="M84 84 L 116 84 L 112 96 L 88 96 Z" fill={`url(#brass-${tone})`} />
+        <Ellipse cx="100" cy="100" rx="40" ry="8" fill={`url(#rim-${tone})`} />
         <Path d="M30 46 Q 100 66 170 46" stroke="#FFF1C9" strokeOpacity="0.35" strokeWidth="3" fill="none" />
       </Svg>
     </View>

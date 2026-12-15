@@ -72,3 +72,19 @@ Checks at 00:00: `tsc --noEmit` ✅ · `expo lint` ✅ · `npm test` ✅ · web 
 | §11.3 | Restyle secondary screens | ❌ | Not started |
 
 **Next, in order:** (1) fix the worst problem from the 23:45 persona review; (2) bhajan inside the mandir; (3) shareable ashirvad image; (4) live aarti timing; (5) restyle prayers/bhajans list to the dark mandir language.
+
+## 00:30: brief v2 and what was built
+
+Brief rewritten as `docs/brief-v2-mandir.md` from the 23:45 review. Built in this pass:
+
+| Item | State | Where |
+|---|---|---|
+| Review fixes: feet + ledge, gravity petals, tap-to-pranam, aarti strip, honest Plus, city from time zone, bookings removed | ✅ | commit 10be9d5 |
+| Sankalp: 40-day wish taken after first pranam, shown under the God's name, counts days of pranam | ✅ | `index.tsx` BlessingCard, `useMandir.ts` (WISHES, SANKALP_DAYS), store `sankalp` |
+| Lamp grows with days: clay → brass (7) → silver (21) → gold (40), never reset | ✅ | `objects.tsx` Diya `tone`, `useMandir.ts` LAMP_LEVELS |
+| Pranam accessibility action; header pills 48 dp; reduced-motion petals | ✅ | `index.tsx` |
+| Plus leads with akhand jyoti; button says "coming soon · register interest" | ✅ | `plus.tsx` (akhand jyoti itself not built) |
+| Shareable blessing image | ❌ | needs react-native-view-shot + expo-sharing |
+| Restyle / seal secondary screens | ❌ | still old template behind "दर्शन · पंचांग · और" |
+| Live aarti timing, festival mandir | ❌ | |
+| Seva (sankalp puja at a partner temple) | ❌ | operations first: needs a signed temple |
