@@ -68,7 +68,7 @@ export default function Man() {
                 feel.bowl();
               }}
               style={styles.feelRow}>
-              <Image source={mandirDeity(x.deity)!.image} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition={{ top: '15%', left: '50%' }} />
+              <Image source={mandirDeity(x.deity)!.image} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition={{ top: '12%', left: x.deity === 'krishna' ? '0%' : '50%' }} />
               <LinearGradient colors={['rgba(20,8,4,0.92)', 'rgba(20,8,4,0.25)']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={StyleSheet.absoluteFill} />
               <Txt size={22} weight="bold" color="#FFF3DC" style={{ paddingHorizontal: 18 }}>
                 {x.word[lang]}

@@ -13,7 +13,7 @@ import Svg, { Circle, Defs, Path, RadialGradient, Rect, Stop } from 'react-nativ
 
 import { BhajanLayer } from '@/components/mandir/BhajanLayer';
 import { MoreSheet } from '@/components/mandir/MoreSheet';
-import { Bell, Diya, DiyaMini, Garland, Marigold, Thali } from '@/components/mandir/objects';
+import { Bell, Diya, DiyaMini, Marigold, Thali } from '@/components/mandir/objects';
 import { makeShower, PetalLayer, type PetalSpec } from '@/components/mandir/Petals';
 import { useMandir, type Offering } from '@/components/mandir/useMandir';
 import { Txt } from '@/components/ui';
@@ -42,11 +42,10 @@ export default function Mandir() {
   const lit = done.includes('diya');
 
   const trayH = 112 + Math.max(insets.bottom, 10);
-  const floorY = height - trayH - 70;
-
-  // Bell sway.
-  const swing = useSharedValue(0);
-  const bellStyle = useAnimatedStyle(() => ({ transform: [{ translateY: -30 }, { rotate: `${swing.get()}deg` }, { translateY: 30 }] }));
+  // The deity stands on a ledge just above the tray: feet visible, offerings land there.
+  const ledgeH = 64;
+  const imageBottom = trayH - 8;
+  const floorY = height - imageBottom - ledgeH + 6;
 
   // Warm light on the deity when the lamp is lit.
   const warm = useSharedValue(lit ? 1 : 0);
@@ -69,7 +68,6 @@ export default function Mandir() {
       case 'ghanti':
         feel.bell();
         playSfx('ghanti');
-        swing.set(withSequence(withTiming(16, { duration: 160 }), withTiming(-12, { duration: 300 }), withTiming(8, { duration: 320 }), withTiming(-4, { duration: 360 }), withTiming(0, { duration: 420 })));
         break;
       case 'aarti':
         setAarti(true);
@@ -94,7 +92,7 @@ export default function Mandir() {
           if (m.gods.length > 1) {
             feel.tick();
             m.go(g.dx < 0 ? 1 : -1);
-          } else router.push('/gods?mode=add');
+          } else router.push('/gods?mode=change');
         },
       }),
     [m],
@@ -104,7 +102,7 @@ export default function Mandir() {
     <View style={styles.root}>
       {/* Sanctum */}
       <View style={StyleSheet.absoluteFill} {...swipe.panHandlers}>
-        <Image key={shown.key} source={shown.image} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition={{ top: `${Math.round(shown.focusY * 30)}%`, left: '50%' }} transition={500} accessibilityLabel={shown.name} />
+        <Image key={shown.key} source={shown.image} style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: imageBottom }} contentFit="cover" contentPosition="bottom" transition={500} accessibilityLabel={shown.name} />
         <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: '#140703' }, darkStyle]} />
         <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, warmStyle]}>
           <Svg width={width} height={height}>
@@ -129,19 +127,11 @@ export default function Mandir() {
           <Rect width={width} height={height} fill="url(#vig)" />
         </Svg>
         <LinearGradient pointerEvents="none" colors={['rgba(12,4,2,0.85)', 'rgba(12,4,2,0)']} style={[styles.topShade, { height: insets.top + 150 }]} />
-        <LinearGradient pointerEvents="none" colors={['rgba(12,4,2,0)', 'rgba(12,4,2,0.92)']} style={[styles.bottomShade, { height: trayH + 160 }]} />
+        <LinearGradient pointerEvents="none" colors={['rgba(12,4,2,0)', 'rgba(12,4,2,0.75)']} style={[styles.bottomShade, { bottom: imageBottom + ledgeH - 10, height: 140 }]} />
+        {/* Ledge (the mandir's platform) where the lamp sits and petals land. */}
+        <LinearGradient pointerEvents="none" colors={['#5A2E12', '#2A1308', '#120703']} style={[styles.bottomShade, { height: imageBottom + ledgeH }]} />
+        <View pointerEvents="none" style={[styles.ledgeEdge, { bottom: imageBottom + ledgeH }]} />
       </View>
-
-      {/* Garland and hanging bell */}
-      <View pointerEvents="none" style={{ position: 'absolute', top: insets.top + 62, left: -10 }}>
-        <Garland width={width + 20} sag={34} count={Math.round(width / 22)} />
-      </View>
-      <Pressable accessibilityRole="button" accessibilityLabel={L(lang, 'घंटी बजाएं', 'Ring the bell')} onPress={() => doOffering('ghanti')} style={[styles.hangingBell, { top: insets.top + 74 }]}>
-        <View style={styles.chain} />
-        <Animated.View style={bellStyle}>
-          <Bell size={44} />
-        </Animated.View>
-      </Pressable>
 
       {/* Header: name, today, and two quiet doors */}
       <View style={[styles.header, { paddingTop: insets.top + 6 }]}>
@@ -177,12 +167,12 @@ export default function Mandir() {
       <PetalLayer petals={petals} />
 
       {/* The lamp, in front of the deity */}
-      <Pressable accessibilityRole="button" accessibilityLabel={L(lang, 'दीप जलाएं', 'Light the lamp')} onPress={() => !lit && doOffering('diya')} style={[styles.diya, { bottom: trayH + 4, left: width / 2 - 60 }]}>
+      <Pressable accessibilityRole="button" accessibilityLabel={L(lang, 'दीप जलाएं', 'Light the lamp')} onPress={() => !lit && doOffering('diya')} style={[styles.diya, { bottom: imageBottom + 4, left: width / 2 - 60 }]}>
         <Diya size={120} lit={lit} />
       </Pressable>
 
       {/* Ritual tray */}
-      <View style={[styles.tray, { paddingBottom: Math.max(insets.bottom, 10) }]}>
+      <View style={[styles.tray, { paddingBottom: Math.max(insets.bottom, 10) }, aarti && { opacity: 0 }]} pointerEvents={aarti ? 'none' : 'auto'}>
         <View style={styles.trayRow}>
           <TrayItem label={L(lang, 'दीप', 'Diya')} done={lit} next={m.nextOffering === 'diya'} onPress={() => !lit && doOffering('diya')}>
             <DiyaMini size={36} lit={lit} />
@@ -220,6 +210,7 @@ export default function Mandir() {
       {aarti && (
         <AartiLayer
           lang={lang}
+          bottomInset={Math.max(insets.bottom, 10)}
           onClose={(completed) => {
             setAarti(false);
             stopSfx('aarti');
@@ -278,6 +269,7 @@ function PranamItem({ label, hint, onDone, done, next }: { label: string; hint: 
         fill.set(withTiming(0, { duration: 200 }));
       }}
       onLongPress={onDone}
+      onPress={onDone}
       style={styles.item}>
       <View style={[styles.itemDisc, done && styles.itemDone]}>
         <Glow on={next} />
@@ -304,7 +296,7 @@ function PranamItem({ label, hint, onDone, done, next }: { label: string; hint: 
 }
 
 /** Aarti: move the plate in circles in front of the deity. A tap does it for you. */
-function AartiLayer({ lang, onClose }: { lang: string; onClose: (completed: boolean) => void }) {
+function AartiLayer({ lang, onClose, bottomInset }: { lang: string; onClose: (completed: boolean) => void; bottomInset: number }) {
   const { width, height } = useWindowDimensions();
   const cx = width / 2;
   const cy = height * 0.46;
@@ -384,7 +376,7 @@ function AartiLayer({ lang, onClose }: { lang: string; onClose: (completed: bool
       <Animated.View pointerEvents="none" style={[{ position: 'absolute', left: 0, top: 0 }, plate]}>
         <Thali size={120} />
       </Animated.View>
-      <View pointerEvents="box-none" style={styles.aartiFoot}>
+      <View style={[styles.aartiFoot, { paddingBottom: bottomInset + 8 }]}>
         <View style={styles.circleCount}>
           {Array.from({ length: GOAL }, (_, i) => (
             <View key={i} style={[styles.countDot, i < circles && styles.countDotOn]} />
@@ -393,7 +385,7 @@ function AartiLayer({ lang, onClose }: { lang: string; onClose: (completed: bool
         <Txt size={16} color="#F6E6CF" center>
           {L(lang, 'थाली को घुमाइए, या छू दीजिए', 'Circle the plate, or just tap')}
         </Txt>
-        <Pressable onPress={() => onClose(false)} hitSlop={12} style={{ marginTop: 14 }}>
+        <Pressable onPress={() => onClose(false)} hitSlop={12} style={{ marginTop: 8, minHeight: 40, justifyContent: 'center' }}>
           <Txt size={14} color="#BFA88A" center>
             {L(lang, 'बंद करें', 'Close')}
           </Txt>
@@ -408,10 +400,7 @@ function BlessingCard({ visible, onClose, name, line, meaning, days, lang }: { v
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <Pressable style={styles.scrim} onPress={onClose}>
         <View style={styles.card}>
-          <Txt size={14} color="#B08A55" center>
-            {L(lang, `${name} का आशीर्वाद`, `A blessing from ${name}`)}
-          </Txt>
-          <Txt size={24} weight="display" color="#5A1A0C" center style={{ marginTop: 10 }}>
+          <Txt size={24} weight="display" color="#5A1A0C" center>
             {line}
           </Txt>
           <Txt size={17} color="#4A3226" center style={{ marginTop: 12 }}>
@@ -454,8 +443,6 @@ const styles = StyleSheet.create({
   dots: { flexDirection: 'row', gap: 6, marginTop: 8 },
   dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: 'rgba(255,240,210,0.35)' },
   dotOn: { backgroundColor: GOLD, width: 16 },
-  hangingBell: { position: 'absolute', right: 22, alignItems: 'center', padding: 6 },
-  chain: { width: 2, height: 26, backgroundColor: '#9C6B26' },
   diya: { position: 'absolute', width: 120, alignItems: 'center' },
   tray: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingTop: 6 },
   trayRow: { flexDirection: 'row', justifyContent: 'space-evenly', paddingHorizontal: 6 },
@@ -468,7 +455,8 @@ const styles = StyleSheet.create({
   handleRow: { flexDirection: 'row', gap: 8 },
   handleBtn: { minHeight: 40, paddingHorizontal: 12, justifyContent: 'center' },
   grabber: { width: 40, height: 4, borderRadius: 2, backgroundColor: 'rgba(243,199,118,0.45)', marginBottom: 6 },
-  aartiFoot: { position: 'absolute', left: 20, right: 20, top: 120, alignItems: 'center' },
+  aartiFoot: { position: 'absolute', left: 0, right: 0, bottom: 0, alignItems: 'center', paddingTop: 16, backgroundColor: '#1A0B05', borderTopWidth: 1, borderColor: 'rgba(243,199,118,0.3)' },
+  ledgeEdge: { position: 'absolute', left: 0, right: 0, height: 2, backgroundColor: 'rgba(243,199,118,0.45)' },
   circleCount: { flexDirection: 'row', gap: 10, marginBottom: 10 },
   countDot: { width: 12, height: 12, borderRadius: 6, borderWidth: 1.5, borderColor: GOLD },
   countDotOn: { backgroundColor: GOLD },

@@ -22,8 +22,8 @@ const ROWS: Row[] = [
   { hi: 'मंत्र सही बोलना सीखें', en: 'Say mantras right', to: '/learn', art: () => thumb('saraswati') },
   { hi: 'आज का पंचांग', en: "Today's panchang", to: '/panchang', art: () => <Bell size={26} /> },
   { hi: 'त्योहार और व्रत', en: 'Festivals & vrats', to: '/festivals', art: () => thumb('lakshmi') },
-  { hi: 'राशिफल', en: 'Horoscope', to: '/jyotish', art: () => thumb('kartikeya') },
-  { hi: 'सेटिंग', en: 'Settings', to: '/more', art: () => thumb('ganesha') },
+  { hi: 'राशिफल', en: 'Horoscope', to: '/jyotish', art: () => <Marigold size={30} hue="yellow" /> },
+  { hi: 'सेटिंग', en: 'Settings', to: '/more', art: () => <Marigold size={30} /> },
 ];
 
 export function MoreSheet({ visible, onClose, onBhajan }: { visible: boolean; onClose: () => void; onBhajan: () => void }) {
