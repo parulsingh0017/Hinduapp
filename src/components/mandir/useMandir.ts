@@ -37,7 +37,8 @@ export function useMandir() {
         if (list.includes(o)) return {};
         const next = [...list, o];
         const completedNow = o === 'pranam';
-        return { puja: { last: t, today: next, days: s.puja.days + (completedNow && !list.includes('pranam') ? 1 : 0) } };
+        const sankalp = completedNow && s.sankalp && !s.sankalp.days.includes(t) ? { ...s.sankalp, days: [...s.sankalp.days, t] } : s.sankalp;
+        return { puja: { last: t, today: next, days: s.puja.days + (completedNow && !list.includes('pranam') ? 1 : 0) }, sankalp };
       }),
     [update, city.tz],
   );
@@ -51,3 +52,24 @@ export function useMandir() {
 
   return { gods, index, shown, done, offer, go, nextOffering, set, mandir, puja, lang };
 }
+
+export const SANKALP_DAYS = 40;
+
+export const WISHES = [
+  { id: 'health', hi: 'सेहत', en: 'Health' },
+  { id: 'exam', hi: 'परीक्षा', en: 'Exam' },
+  { id: 'job', hi: 'नौकरी', en: 'Job' },
+  { id: 'family', hi: 'परिवार', en: 'Family' },
+  { id: 'peace', hi: 'मन की शांति', en: 'Peace of mind' },
+  { id: 'other', hi: 'मन की बात', en: 'Something private' },
+] as const;
+
+/** The lamp grows with the days of puja; nothing is ever taken away. */
+export const LAMP_LEVELS = [
+  { min: 0, tone: 'clay', hi: 'मिट्टी का दीप', en: 'Clay lamp' },
+  { min: 7, tone: 'brass', hi: 'पीतल का दीप', en: 'Brass lamp' },
+  { min: 21, tone: 'silver', hi: 'चाँदी का दीप', en: 'Silver lamp' },
+  { min: 40, tone: 'gold', hi: 'स्वर्ण दीप', en: 'Gold lamp' },
+] as const;
+export type LampTone = (typeof LAMP_LEVELS)[number]['tone'];
+export const lampLevel = (days: number) => [...LAMP_LEVELS].reverse().find((l) => days >= l.min)!;

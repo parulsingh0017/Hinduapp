@@ -46,6 +46,8 @@ type Persisted = {
   mandir: { gods: MandirGod[]; current: number; plus: boolean };
   /** Daily puja: last day done (city date key), offerings done today, total days. */
   puja: { last: string | null; today: string[]; days: number };
+  /** The wish the user is praying for: 40 days of puja. Days = date keys on which pranam was offered. */
+  sankalp: { wish: string; start: string; days: string[] } | null;
 };
 
 export type MandirGod = { kind: 'art'; id: string } | { kind: 'photo'; uri: string; name: string };
@@ -66,6 +68,7 @@ const DEFAULTS: Persisted = {
   meditation: { sessions: 0, minutes: 0 },
   mandir: { gods: [], current: 0, plus: false },
   puja: { last: null, today: [], days: 0 },
+  sankalp: null,
 };
 
 const KEY = 'app-state-v1';

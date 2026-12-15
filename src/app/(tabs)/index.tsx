@@ -7,7 +7,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { Modal, PanResponder, Pressable, Share, StyleSheet, useWindowDimensions, View } from 'react-native';
-import Animated, { Easing, FadeIn, FadeOut, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
+import Animated, { Easing, FadeIn, FadeOut, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Defs, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
 
@@ -15,7 +15,7 @@ import { BhajanLayer } from '@/components/mandir/BhajanLayer';
 import { MoreSheet } from '@/components/mandir/MoreSheet';
 import { Bell, Diya, DiyaMini, Marigold, Thali } from '@/components/mandir/objects';
 import { makeShower, PetalLayer, type PetalSpec } from '@/components/mandir/Petals';
-import { useMandir, type Offering } from '@/components/mandir/useMandir';
+import { lampLevel, SANKALP_DAYS, useMandir, WISHES, type Offering } from '@/components/mandir/useMandir';
 import { Txt } from '@/components/ui';
 import { tithiName, WEEKDAY } from '@/lib/astro/names';
 import { feel, playSfx, stopSfx } from '@/lib/sfx';
@@ -28,7 +28,8 @@ const GOLD = '#F3C776';
 export default function Mandir() {
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
-  const { city } = useApp();
+  const { city, sankalp, set } = useApp();
+  const reduced = useReducedMotion();
   const m = useMandir();
   const { lang, shown, done } = m;
   const { now, p } = useTodayPanchang(city);
@@ -40,6 +41,8 @@ export default function Mandir() {
   const [more, setMore] = useState(false);
   const [bhajan, setBhajan] = useState(false);
   const lit = done.includes('diya');
+  const lamp = lampLevel(m.puja.days);
+  const wish = sankalp ? WISHES.find((w) => w.id === sankalp.wish) : null;
 
   const trayH = 112 + Math.max(insets.bottom, 10);
   // The deity stands on a ledge just above the tray: feet visible, offerings land there.
@@ -63,7 +66,7 @@ export default function Mandir() {
         break;
       case 'phool':
         feel.petals();
-        setPetals((ps) => [...ps, ...makeShower(width, floorY)].slice(-70));
+        setPetals((ps) => [...ps, ...makeShower(width, floorY, reduced ? 6 : 14)].slice(-70));
         break;
       case 'ghanti':
         feel.bell();
@@ -152,9 +155,14 @@ export default function Mandir() {
         <Txt size={24} weight="display" color="#FFF3DC" center style={styles.titleShadow}>
           {shown.name}
         </Txt>
-        <Txt size={13} color="#EBD6B5" center numberOfLines={1} style={styles.titleShadow}>
+        <Txt size={14} color="#EBD6B5" center numberOfLines={1} style={styles.titleShadow}>
           {WEEKDAY[p.weekday][lang]} · {tithiName(tithi.value)[lang]}
         </Txt>
+        {sankalp && wish && (
+          <Txt size={14} color="#F3C776" center numberOfLines={1} style={styles.titleShadow}>
+            {L(lang, `संकल्प: ${wish.hi} · दिन ${Math.min(sankalp.days.length, SANKALP_DAYS)} / ${SANKALP_DAYS}`, `Sankalp: ${wish.en} · day ${Math.min(sankalp.days.length, SANKALP_DAYS)} / ${SANKALP_DAYS}`)}
+          </Txt>
+        )}
         {m.gods.length > 1 && (
           <View style={styles.dots}>
             {m.gods.map((_, i) => (
@@ -168,8 +176,15 @@ export default function Mandir() {
 
       {/* The lamp, in front of the deity */}
       <Pressable accessibilityRole="button" accessibilityLabel={L(lang, 'दीप जलाएं', 'Light the lamp')} onPress={() => !lit && doOffering('diya')} style={[styles.diya, { bottom: imageBottom + 4, left: width / 2 - 60 }]}>
-        <Diya size={120} lit={lit} />
+        <Diya size={120} lit={lit} tone={lamp.tone} />
       </Pressable>
+      {m.puja.days > 0 && (
+        <View pointerEvents="none" style={[styles.lampLabel, { bottom: imageBottom + ledgeH - 26 }]}>
+          <Txt size={13} color="#E9C98F">
+            {L(lang, `${lamp.hi} · ${m.puja.days} दिन`, `${lamp.en} · ${m.puja.days} days`)}
+          </Txt>
+        </View>
+      )}
 
       {/* Ritual tray */}
       <View style={[styles.tray, { paddingBottom: Math.max(insets.bottom, 10) }, aarti && { opacity: 0 }]} pointerEvents={aarti ? 'none' : 'auto'}>
@@ -219,7 +234,18 @@ export default function Mandir() {
         />
       )}
 
-      <BlessingCard visible={blessing} onClose={() => setBlessing(false)} name={shown.name} line={shown.deity.ashirvad.line} meaning={shown.deity.ashirvad.meaning[lang]} days={m.puja.days} lang={lang} />
+      <BlessingCard
+        visible={blessing}
+        onClose={() => setBlessing(false)}
+        name={shown.name}
+        line={shown.deity.ashirvad.line}
+        meaning={shown.deity.ashirvad.meaning[lang]}
+        days={m.puja.days}
+        lang={lang}
+        askWish={!sankalp}
+        onWish={(id) => set({ sankalp: { wish: id, start: new Date().toISOString().slice(0, 10), days: m.puja.last ? [m.puja.last] : [] } })}
+        sankalpDone={!!sankalp && sankalp.days.length >= SANKALP_DAYS}
+      />
       {bhajan && <BhajanLayer deityId={shown.deity.id} lang={lang} onClose={() => setBhajan(false)} />}
       <MoreSheet visible={more} onClose={() => setMore(false)} onBhajan={() => setBhajan(true)} />
     </View>
@@ -270,6 +296,8 @@ function PranamItem({ label, hint, onDone, done, next }: { label: string; hint: 
       }}
       onLongPress={onDone}
       onPress={onDone}
+      accessibilityActions={[{ name: 'activate' }]}
+      onAccessibilityAction={onDone}
       style={styles.item}>
       <View style={[styles.itemDisc, done && styles.itemDone]}>
         <Glow on={next} />
@@ -395,7 +423,30 @@ function AartiLayer({ lang, onClose, bottomInset }: { lang: string; onClose: (co
   );
 }
 
-function BlessingCard({ visible, onClose, name, line, meaning, days, lang }: { visible: boolean; onClose: () => void; name: string; line: string; meaning: string; days: number; lang: string }) {
+function BlessingCard({
+  visible,
+  onClose,
+  name,
+  line,
+  meaning,
+  days,
+  lang,
+  askWish,
+  onWish,
+  sankalpDone,
+}: {
+  visible: boolean;
+  onClose: () => void;
+  name: string;
+  line: string;
+  meaning: string;
+  days: number;
+  lang: string;
+  askWish: boolean;
+  onWish: (id: string) => void;
+  sankalpDone: boolean;
+}) {
+  const [choosing, setChoosing] = useState(false);
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <Pressable style={styles.scrim} onPress={onClose}>
@@ -406,10 +457,40 @@ function BlessingCard({ visible, onClose, name, line, meaning, days, lang }: { v
           <Txt size={17} color="#4A3226" center style={{ marginTop: 12 }}>
             {meaning}
           </Txt>
-          {days > 1 && (
-            <Txt size={14} color="#8C6A4A" center style={{ marginTop: 16 }}>
-              {L(lang, `${days} दिन से आपका दीप जल रहा है`, `Your lamp has been lit for ${days} days`)}
+          <Txt size={14} color="#8C6A4A" center style={{ marginTop: 14 }}>
+            — {name}
+            {days > 1 ? L(lang, ` · ${days} दिन से आपका दीप जल रहा है`, ` · your lamp, ${days} days`) : L(lang, ' · आज पहला दीप', ' · your first lamp')}
+          </Txt>
+          {sankalpDone && (
+            <Txt size={16} weight="bold" color="#7A1F12" center style={{ marginTop: 10 }}>
+              {L(lang, '40 दिन पूरे हुए। संकल्प पूर्ण।', '40 days complete. Your sankalp is fulfilled.')}
             </Txt>
+          )}
+          {askWish && !choosing && (
+            <Pressable onPress={() => setChoosing(true)} style={styles.wishAsk} accessibilityRole="button">
+              <Txt size={16} color="#7A1F12" center>
+                {L(lang, 'कोई मनोकामना है? 40 दिन का संकल्प लें', 'A wish in your heart? Take a 40-day sankalp')}
+              </Txt>
+            </Pressable>
+          )}
+          {askWish && choosing && (
+            <View style={styles.wishes}>
+              {WISHES.map((w) => (
+                <Pressable
+                  key={w.id}
+                  accessibilityRole="button"
+                  onPress={() => {
+                    feel.blessing();
+                    onWish(w.id);
+                    setChoosing(false);
+                  }}
+                  style={styles.wishChip}>
+                  <Txt size={16} color="#5A1A0C">
+                    {lang === 'hi' ? w.hi : w.en}
+                  </Txt>
+                </Pressable>
+              ))}
+            </View>
           )}
           <View style={styles.cardRow}>
             <Pressable
@@ -437,13 +518,17 @@ const styles = StyleSheet.create({
   topShade: { position: 'absolute', left: 0, right: 0, top: 0 },
   bottomShade: { position: 'absolute', left: 0, right: 0, bottom: 0 },
   header: { position: 'absolute', left: 0, right: 0, top: 0, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 14 },
-  softPill: { minHeight: 40, paddingHorizontal: 14, borderRadius: 20, justifyContent: 'center', backgroundColor: 'rgba(30,12,6,0.55)', borderWidth: 1, borderColor: 'rgba(243,199,118,0.25)' },
+  softPill: { minHeight: 48, paddingHorizontal: 14, borderRadius: 24, justifyContent: 'center', backgroundColor: 'rgba(30,12,6,0.55)', borderWidth: 1, borderColor: 'rgba(243,199,118,0.25)' },
   titleWrap: { position: 'absolute', left: 120, right: 120, alignItems: 'center' },
   titleShadow: { textShadowColor: 'rgba(0,0,0,0.8)', textShadowRadius: 10, textShadowOffset: { width: 0, height: 1 } },
   dots: { flexDirection: 'row', gap: 6, marginTop: 8 },
   dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: 'rgba(255,240,210,0.35)' },
   dotOn: { backgroundColor: GOLD, width: 16 },
   diya: { position: 'absolute', width: 120, alignItems: 'center' },
+  lampLabel: { position: 'absolute', left: 14, maxWidth: 110 },
+  wishAsk: { marginTop: 16, minHeight: 48, borderRadius: 14, borderWidth: 1, borderColor: '#E3C48C', justifyContent: 'center', paddingHorizontal: 12, backgroundColor: '#F7E6C4' },
+  wishes: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, justifyContent: 'center', marginTop: 14 },
+  wishChip: { minHeight: 46, paddingHorizontal: 16, borderRadius: 23, justifyContent: 'center', borderWidth: 1, borderColor: '#C9A160', backgroundColor: '#FFF7E8' },
   tray: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingTop: 6 },
   trayRow: { flexDirection: 'row', justifyContent: 'space-evenly', paddingHorizontal: 6 },
   item: { alignItems: 'center', width: 66, gap: 4 },
