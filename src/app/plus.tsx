@@ -22,12 +22,11 @@ export default function Plus() {
   const abroad = !city.tz.startsWith('Asia/Kolkata') && !city.tz.startsWith('Asia/Calcutta');
   const [plan, setPlan] = useState<'year' | 'month'>('year');
   const [asked, setAsked] = useState(false);
-  const price = abroad ? { year: '$29.99', month: '$4.99', perMonth: '$2.50' } : { year: '₹499', month: '₹99', perMonth: '₹42' };
+  const price = abroad ? { year: '$19.99', month: '$2.99', perMonth: '$1.67' } : { year: '₹499', month: '₹99', perMonth: '₹42' };
 
   const perks = [
     L(lang, 'मंदिर में 11 भगवान, अपनी तस्वीरों के साथ', 'Up to 11 Gods in your mandir, your own photos too'),
-    L(lang, 'पूरा परिवार: 5 फ़ोन, एक मंदिर', 'Whole family: 5 phones, one mandir'),
-    L(lang, 'भजन और आरती बिना इंटरनेट के', 'Bhajans and aarti without internet'),
+    L(lang, 'हर भगवान के लिए अलग दीप और आशीर्वाद', 'A lamp and blessing for each of them'),
     L(lang, 'कभी कोई विज्ञापन नहीं', 'Never any ads'),
   ];
 

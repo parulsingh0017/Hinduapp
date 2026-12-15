@@ -9,7 +9,6 @@ import { BRAND, C, TAB_CLEARANCE } from '@/theme';
 const LINKS: { label: StringKey; icon: IconName; to: string }[][] = [
   [
     { label: 'profile', icon: 'person-outline', to: '/profile' },
-    { label: 'myBookings', icon: 'receipt-outline', to: '/bookings' },
     { label: 'favourites', icon: 'heart-outline', to: '/favorites' },
   ],
   [
@@ -28,7 +27,6 @@ const LINKS: { label: StringKey; icon: IconName; to: string }[][] = [
     { label: 'prayers', icon: 'musical-notes-outline', to: '/prayers' },
     { label: 'deities', icon: 'people-outline', to: '/deities' },
     { label: 'wallpapers', icon: 'images-outline', to: '/wallpapers' },
-    { label: 'bookPuja', icon: 'business-outline', to: '/puja' },
   ],
 ];
 

@@ -12,6 +12,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 
 import { Txt } from '@/components/ui';
+import { CITIES } from '@/data/cities';
 import { MANDIR_DEITIES, WEEKDAY_DEITY } from '@/data/visuals';
 import { feel } from '@/lib/sfx';
 import { useApp, type MandirGod } from '@/lib/store';
@@ -34,7 +35,7 @@ export default function Gods() {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const app = useApp();
-  const { lang, mandir, update, set } = app;
+  const { lang, mandir, update, set, puja } = app;
   const [photo, setPhoto] = useState<string | null>(null);
   const today = WEEKDAY_DEITY[new Date().getDay()];
   const col = (width - 16 * 2 - 12) / 2;
@@ -49,7 +50,14 @@ export default function Gods() {
         next[Math.min(s.mandir.current, gods.length - 1)] = g;
         return { mandir: { ...s.mandir, gods: next } };
       }
-      return { mandir: { ...s.mandir, gods: [g], current: 0 }, onboarded: true };
+      let tz = '';
+      try {
+        tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      } catch {
+        // keep default city
+      }
+      const city = CITIES.find((c) => c.tz === tz);
+      return { mandir: { ...s.mandir, gods: [g], current: 0 }, onboarded: true, ...(city && s.cityId === 'delhi' ? { cityId: city.id } : {}) };
     });
     if (mode === 'first') router.replace('/');
     else router.back();
@@ -62,7 +70,7 @@ export default function Gods() {
   };
 
   const addAnother = () => {
-    if (!mandir.plus) router.push('/plus?reason=gods');
+    if (!mandir.plus && puja.days >= 3) router.push('/plus?reason=gods');
     else router.setParams({ mode: 'add' });
   };
 

@@ -30,7 +30,7 @@ const PetalShape = memo(function PetalShape({ kind }: { kind: 0 | 1 | 2 }) {
 function Petal({ p }: { p: PetalSpec }) {
   const t = useSharedValue(0);
   useEffect(() => {
-    t.set(withDelay(p.delay, withTiming(1, { duration: 1700 + (p.id % 5) * 160, easing: Easing.out(Easing.quad) })));
+    t.set(withDelay(p.delay, withTiming(1, { duration: 1300 + (p.id % 5) * 120, easing: Easing.in(Easing.quad) })));
   }, [p, t]);
   const style = useAnimatedStyle(() => {
     const v = t.get();

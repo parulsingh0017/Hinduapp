@@ -62,7 +62,7 @@ export const MANDIR_DEITIES: MandirDeity[] = [
     image: require('../../assets/deities/krishna.jpg'),
     focusY: 0.2,
     mantra: 'हरे कृष्ण हरे कृष्ण कृष्ण कृष्ण हरे हरे',
-    ashirvad: { line: 'कर्मण्येवाधिकारस्ते मा फलेषु कदाचन', meaning: { hi: 'तुम्हारा अधिकार कर्म पर है, फल की चिंता मुझ पर छोड़ दो।', en: 'Yours is the action; leave the worry of the result to me.' } },
+    ashirvad: { line: 'कर्मण्येवाधिकारस्ते मा फलेषु कदाचन', meaning: { hi: 'तुम्हारा अधिकार केवल कर्म पर है, उसके फल पर कभी नहीं।', en: 'Your right is to the action alone, never to its fruits.' } },
     credit: 'Raja Ravi Varma, Yashoda and Krishna · public domain',
   },
   {
