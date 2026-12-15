@@ -1,0 +1,151 @@
+import { setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Platform } from 'react-native';
+
+import { trackById, type Track } from '@/data/tracks';
+
+import type { Bi } from './astro/names';
+import { useApp } from './store';
+
+type Queue = { title: Bi | null; trackIds: string[] };
+
+type PlayerCtx = {
+  track: Track | null;
+  queue: Queue;
+  index: number;
+  playing: boolean;
+  position: number;
+  duration: number;
+  /** Start a queue. Same queue + index just resumes. */
+  play: (trackIds: string[], startIndex?: number, title?: Bi | null) => void;
+  toggle: () => void;
+  seek: (seconds: number) => void;
+  skip: (delta: number) => void;
+  next: () => void;
+  prev: () => void;
+  stop: () => void;
+  repeat: boolean;
+  setRepeat: (v: boolean) => void;
+};
+
+const Ctx = createContext<PlayerCtx | null>(null);
+
+export function PlayerProvider({ children }: { children: ReactNode }) {
+  const player = useAudioPlayer(null, { updateInterval: 500 });
+  const status = useAudioPlayerStatus(player);
+  const { checkIn } = useApp();
+  const [queue, setQueue] = useState<Queue>({ title: null, trackIds: [] });
+  const [index, setIndex] = useState(0);
+  const [repeat, setRepeat] = useState(false);
+  const listened = useRef(0);
+
+  useEffect(() => {
+    setAudioModeAsync({ playsInSilentMode: true, shouldPlayInBackground: true }).catch(() => {});
+  }, []);
+
+  const track = queue.trackIds[index] ? (trackById(queue.trackIds[index]) ?? null) : null;
+
+  const load = useCallback(
+    (t: Track | null) => {
+      if (!t?.audio) return;
+      player.replace(t.audio);
+      player.play();
+      if (Platform.OS !== 'web') {
+        try {
+          player.setActiveForLockScreen(true, { title: t.title.hi, artist: t.title.en });
+        } catch {}
+      }
+    },
+    [player],
+  );
+
+  const play = useCallback<PlayerCtx['play']>(
+    (trackIds, startIndex = 0, title = null) => {
+      const same = trackIds.join() === queue.trackIds.join() && startIndex === index;
+      if (same && track) {
+        player.play();
+        return;
+      }
+      setQueue({ title, trackIds });
+      setIndex(startIndex);
+      listened.current = 0;
+      load(trackById(trackIds[startIndex]) ?? null);
+    },
+    [queue.trackIds, index, track, player, load],
+  );
+
+  const goTo = useCallback(
+    (i: number) => {
+      if (i < 0 || i >= queue.trackIds.length) return false;
+      setIndex(i);
+      listened.current = 0;
+      load(trackById(queue.trackIds[i]) ?? null);
+      return true;
+    },
+    [queue.trackIds, load],
+  );
+
+  // Track-end and listening-time handling run from the player's own status
+  // events (not render), reading the latest queue state through a ref.
+  const latest = useRef({ goTo, index, repeat, checkIn });
+  useEffect(() => {
+    latest.current = { goTo, index, repeat, checkIn };
+  });
+  useEffect(() => {
+    const sub = player.addListener('playbackStatusUpdate', (st) => {
+      const l = latest.current;
+      if (st.playing) listened.current += 0.5;
+      if (listened.current >= 30) {
+        listened.current = -1e9; // count once per track
+        l.checkIn();
+      }
+      if (st.didJustFinish) {
+        if (l.repeat) {
+          player.seekTo(0);
+          player.play();
+        } else if (!l.goTo(l.index + 1)) {
+          player.pause();
+          player.seekTo(0);
+        }
+      }
+    });
+    return () => sub.remove();
+  }, [player]);
+
+  const value = useMemo<PlayerCtx>(
+    () => ({
+      track,
+      queue,
+      index,
+      playing: status.playing,
+      position: status.currentTime,
+      duration: status.duration,
+      play,
+      toggle: () => (status.playing ? player.pause() : player.play()),
+      seek: (s) => player.seekTo(Math.max(0, s)),
+      skip: (d) => player.seekTo(Math.max(0, Math.min(status.duration || 0, status.currentTime + d))),
+      next: () => goTo(index + 1),
+      prev: () => (status.currentTime > 3 ? player.seekTo(0) : goTo(index - 1) || player.seekTo(0)),
+      stop: () => {
+        player.pause();
+        setQueue({ title: null, trackIds: [] });
+      },
+      repeat,
+      setRepeat,
+    }),
+    [track, queue, index, status.playing, status.currentTime, status.duration, play, player, goTo, repeat],
+  );
+
+  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+}
+
+export function usePlayer() {
+  const c = useContext(Ctx);
+  if (!c) throw new Error('usePlayer outside PlayerProvider');
+  return c;
+}
+
+export const fmtSecs = (s: number) => {
+  const t = Math.max(0, Math.floor(s || 0));
+  return `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
+};
