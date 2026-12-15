@@ -34,3 +34,41 @@ See brief §10. Until real assets arrive the build uses the best stand-ins we ca
 - 8 public-domain Raja Ravi Varma / Ravi Varma Press deity paintings: assets/deities/
 - 4 CC0 Freesound recordings (temple bell, singing bowl, puja ghanta, brass bell): assets/sfx/
 - Licences per file: assets/CREDITS.md. Deities without real art (Vishnu, Durga, Surya, Shani) are not offered in the mandir.
+
+## 00:00 completeness check (brief v1 line by line)
+
+Checks at 00:00: `tsc --noEmit` ✅ · `expo lint` ✅ · `npm test` ✅ · web export ✅ · android export ✅. Verified on web at 390×844 and 360×640 (Playwright, no page errors). Haptics are wired but untested on a device.
+
+| Brief | Item | State | Evidence |
+|---|---|---|---|
+| §3 | Home is the mandir: full-screen deity, lamplit | ✅ | `src/app/(tabs)/index.tsx` (vignette, warm light grows when diya lit) |
+| §3 | Ritual tray, fixed position, next step glows | ✅ | `TrayItem` + `Glow` in index.tsx; `useMandir.nextOffering` |
+| §3 | Swipe sideways to change God; weekday deity suggested | ✅ / 🟡 | PanResponder swipe in index.tsx; weekday shown as "आज का दिन" in `gods.tsx`, but not offered *in* the mandir on its day |
+| §3 | Ashirvad card, shareable | 🟡 | `BlessingCard` shares text; not yet an image card with tithi/diya level |
+| §3 | Everything else one swipe up | 🟡 | `MoreSheet.tsx` opens on tap of the handle; no drag-up gesture |
+| §5.1 | First open ≤20 s, no login, deity row + my photo | ✅ | `gods.tsx`, root redirect in `_layout.tsx`. No voice prompt yet |
+| §5.2 | Diya tap → flame + light haptic | ✅ | `Flame`/`Diya` in `components/mandir/objects.tsx`, `feel.diya` |
+| §5.2 | Phool → petals fall with gravity, settle at feet | ✅ | `Petals.tsx` |
+| §5.2 | Ghanti → real bell + heavy-then-decay haptic | ✅ | `feel.bell`, `assets/sfx/ghanti.m4a` (CC0) |
+| §5.2 | Aarti drag circles, tick per circle, flame offset above thumb; tap = auto | ✅ | `AartiLayer` in index.tsx |
+| §5.2 | Shankh hold to blow | ❌ | No CC0 shankh recording; needs a recording (brief §10.4) |
+| §5.2 | Prasad | ❌ | Not built |
+| §5.2 | Pranam hold → ashirvad | ✅ | `PranamItem` (900 ms hold) |
+| §5.3 | Own photo, crop, kept on device | ✅ | `gods.tsx` (ImagePicker crop 3:4, copied to documents) |
+| §5.3 | Mandir frames (wood/marble/sanctum) | ❌ | Needs frame photographs |
+| §5.3 | More deities (paid) | ✅ | `gods.tsx` add → `/plus` unless `mandir.plus` |
+| §5.3 | Reminder time | ❌ | Old reminder toggle only; no notifications sent |
+| §5.4 | Bad day: feelings by picture → 3-min ritual → blessing | ✅ | `src/app/man.tsx` (bowl, 3 breaths, mantra ×3 with bell, promise, share) |
+| §5.5 | Bhajan inside the mandir (deity stays on screen) | ❌ | Bhajans still open in `/prayers` / `/bhajans` |
+| §5.6 | Live aarti at the right time | ❌ | Darshan list exists (`darshan/`), no aarti schedule |
+| §5.7 | Festival-day mandir | ❌ | Panchang knows dates; no mandir transformation |
+| §5.8 / §7 | Paywall moments; honest pricing; never mid-puja | 🟡 | `plus.tsx` (₹499/yr, ₹99/mo; $29.99/$4.99 abroad by timezone). Payments not wired; akhand jyoti / family / offline not built |
+| §6 | Real devotional art, no letter placeholders on Home | ✅ | 8 Ravi Varma works in `assets/deities`; deities without art hidden. Old screens still use letter placeholders |
+| §6 | Ritual objects photographic | 🟡 | Drawn brass/flame stand-ins; photos requested |
+| §6 | Text budget ≤7 words on primary screen | ✅ | Home: name, day·tithi, 5 one-word labels, 2 pills |
+| §6 | ≥48 dp targets | ✅ | Tray discs 58, pills 40 + hitSlop 6, buttons ≥44 |
+| §6 | Reduced-motion variants | ❌ | Not built |
+| §8 | No dashboard home, no emoji, no gradient+letter, no streak shaming | ✅ on Home / ❌ on secondary screens | Secondary screens (panchang, prayers, deities, wallpapers, e-puja) still the old template |
+| §11.3 | Restyle secondary screens | ❌ | Not started |
+
+**Next, in order:** (1) fix the worst problem from the 23:45 persona review; (2) bhajan inside the mandir; (3) shareable ashirvad image; (4) live aarti timing; (5) restyle prayers/bhajans list to the dark mandir language.
