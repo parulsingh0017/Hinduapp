@@ -1,0 +1,61 @@
+/**
+ * Checks the panchang engine against known reference values.
+ * Run: npm test
+ *
+ * References: the competitor screenshot for Ujjain on 15–16 Dec 2026, and
+ * widely published 2027 festival dates (Delhi).
+ */
+import { festivalsBetween } from '../src/lib/astro/festivals';
+import { MASA, tithiName } from '../src/lib/astro/names';
+import { computePanchang } from '../src/lib/astro/panchang';
+import { dateKey, formatTime } from '../src/lib/astro/time';
+
+let failures = 0;
+function check(label: string, actual: string, expected: string) {
+  const ok = actual === expected;
+  if (!ok) failures++;
+  console.log(`${ok ? 'PASS' : 'FAIL'}  ${label}: ${actual}${ok ? '' : `  (expected ${expected})`}`);
+}
+/** Times within `tol` minutes. */
+function near(label: string, actual: Date | null, expectedHHMM: string, tz: string, tol: number) {
+  const a = actual ? formatTime(actual, tz) : '—';
+  const [h, m] = expectedHHMM.split(':').map(Number);
+  const w = actual ? new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(actual) : '';
+  const [ah, am] = w.split(':').map(Number);
+  const diff = Math.abs(ah * 60 + am - (h * 60 + m));
+  const ok = diff <= tol;
+  if (!ok) failures++;
+  console.log(`${ok ? 'PASS' : 'FAIL'}  ${label}: ${a} (ref ${expectedHHMM}, Δ${diff}m, tol ${tol}m)`);
+}
+
+const ujjain = { lat: 23.1765, lon: 75.7885, tz: 'Asia/Kolkata' };
+const delhi = { lat: 28.6139, lon: 77.209, tz: 'Asia/Kolkata' };
+
+const d16 = computePanchang('2026-12-16', ujjain);
+check('Ujjain 16 Dec 2026 tithi', tithiName(d16.tithi.value).en, 'Saptami');
+near('Saptami ends', d16.tithi.ends, '22:46', ujjain.tz, 1);
+check('Saptami ends on', dateKey(d16.tithi.ends!, ujjain.tz), '2026-12-16');
+check('Month (amanta)', MASA[d16.masaAmanta].en, 'Margashirsha');
+check('Vikram Samvat', String(d16.vikramSamvat), '2083');
+
+const d15 = computePanchang('2026-12-15', ujjain);
+near('Moonrise 15 Dec', d15.moonrise, '11:21', ujjain.tz, 3);
+near('Moonset 15 Dec', d15.moonset, '23:06', ujjain.tz, 3);
+// Reference app uses the disc centre without refraction; we use the civil
+// definition (upper limb + refraction), which is ~4 min earlier/later.
+near('Sunrise 15 Dec (civil)', d15.sunrise, '07:04', ujjain.tz, 6);
+near('Sunset 15 Dec (civil)', d15.sunset, '17:39', ujjain.tz, 6);
+
+const fest = festivalsBetween('2026-12-15', 365, delhi);
+const on = (id: string) => fest.find((f) => f.id.startsWith(id + '-'))?.dateKey ?? '—';
+check('Maha Shivaratri 2027', on('maha-shivaratri'), '2027-03-06');
+check('Holi 2027', on('holi'), '2027-03-22');
+check('Ram Navami 2027', on('ram-navami'), '2027-04-15');
+check('Raksha Bandhan 2027', on('raksha-bandhan'), '2027-08-17');
+check('Ganesh Chaturthi 2027', on('ganesh-chaturthi'), '2027-09-04');
+check('Dussehra 2027', on('dussehra'), '2027-10-10');
+check('Diwali 2027', on('diwali'), '2027-10-29');
+check('Makar Sankranti 2027', fest.find((f) => f.name.en === 'Makar Sankranti')?.dateKey ?? '—', '2027-01-14');
+
+console.log(failures ? `\n${failures} check(s) failed` : '\nAll checks passed');
+process.exit(failures ? 1 : 0);
