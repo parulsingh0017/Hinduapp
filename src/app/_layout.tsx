@@ -22,7 +22,7 @@ function RootNavigator() {
   useEffect(() => {
     if (!hydrated) return;
     SplashScreen.hideAsync().catch(() => {});
-    if (!onboarded && segments[0] !== 'onboarding') router.replace('/onboarding');
+    if (!onboarded && segments[0] !== 'gods' && segments[0] !== 'onboarding') router.replace('/gods');
   }, [hydrated, onboarded, segments]);
 
   return (
@@ -34,6 +34,9 @@ function RootNavigator() {
       <Stack.Screen name="city" options={{ presentation: 'modal' }} />
       <Stack.Screen name="meditation/session" options={{ presentation: 'fullScreenModal', animation: 'fade', gestureEnabled: false }} />
       <Stack.Screen name="japa" options={{ animation: 'fade' }} />
+      <Stack.Screen name="gods" options={{ animation: 'fade', contentStyle: { backgroundColor: '#140804' } }} />
+      <Stack.Screen name="man" options={{ animation: 'fade', contentStyle: { backgroundColor: '#140804' } }} />
+      <Stack.Screen name="plus" options={{ presentation: 'modal' }} />
     </Stack>
   );
 }

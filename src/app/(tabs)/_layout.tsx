@@ -22,6 +22,8 @@ type BarProps = Parameters<NonNullable<ComponentProps<typeof Tabs>['tabBar']>>[0
 function TabBar({ state, navigateToTab }: BarProps) {
   const insets = useSafeAreaInsets();
   const { t } = useApp();
+  // Home is the mandir: nothing but the deity and the ritual tray.
+  if (state.routes[state.index]?.name === 'index') return null;
   return (
     <View style={[styles.container, { paddingBottom: Math.max(insets.bottom, 12) }]} pointerEvents="box-none">
       <MiniPlayer style={{ marginBottom: 10 }} />

@@ -1,234 +1,466 @@
+/**
+ * Home is the mandir (brief v1 §3): the user's God full-screen, lamplit, and a ritual
+ * tray under the thumb. Every offering has its own sound and its own feel in the hand.
+ */
+import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { useEffect, useMemo, useState } from 'react';
+import { Modal, PanResponder, Pressable, Share, StyleSheet, useWindowDimensions, View } from 'react-native';
+import Animated, { Easing, FadeIn, FadeOut, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Svg, { Circle, Defs, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
 
-import { DeityArt, Mandala } from '@/components/Art';
-import { DailyPrayerCard, FestivalRow, formatDateKey, nextWeekdayKey, PujaCard, StreakBadge } from '@/components/blocks';
-import { Button, Card, Chip, Icon, IconBtn, Row, Section, Txt, type IconName } from '@/components/ui';
-import { DAY_DEITY, deityById } from '@/data/deities';
-import { PUJAS } from '@/data/pujas';
-import { DAILY_PRAYER, trackById } from '@/data/tracks';
-import { MASA, PAKSHA, RASHI, tithiName } from '@/lib/astro/names';
-import { formatTime, wallClock } from '@/lib/astro/time';
+import { MoreSheet } from '@/components/mandir/MoreSheet';
+import { Bell, Diya, DiyaMini, Garland, Marigold, Thali } from '@/components/mandir/objects';
+import { makeShower, PetalLayer, type PetalSpec } from '@/components/mandir/Petals';
+import { useMandir, type Offering } from '@/components/mandir/useMandir';
+import { Txt } from '@/components/ui';
+import { tithiName, WEEKDAY } from '@/lib/astro/names';
+import { feel, playSfx, stopSfx } from '@/lib/sfx';
 import { useApp } from '@/lib/store';
-import { currentTithi, useFestivals, useTodayPanchang } from '@/lib/usePanchang';
-import { BRAND, C, R, TAB_CLEARANCE } from '@/theme';
+import { currentTithi, useTodayPanchang } from '@/lib/usePanchang';
 
-export default function Home() {
+const L = (lang: string, hi: string, en: string) => (lang === 'hi' ? hi : en);
+const GOLD = '#F3C776';
+
+export default function Mandir() {
   const insets = useSafeAreaInsets();
-  const app = useApp();
-  const { lang, t, city, profile, recent, favorites } = app;
-  const { now, key, p } = useTodayPanchang(city);
+  const { width, height } = useWindowDimensions();
+  const { city } = useApp();
+  const m = useMandir();
+  const { lang, shown, done } = m;
+  const { now, p } = useTodayPanchang(city);
   const tithi = currentTithi(p, now);
-  const festivals = useFestivals(city, key, 45).slice(0, 4);
-  const hour = wallClock(now, city.tz).hh;
-  const greeting = hour < 12 ? t('greetingMorning') : hour < 17 ? t('greetingDay') : t('greetingEvening');
-  const prayer = DAILY_PRAYER[p.weekday];
-  const deity = deityById(DAY_DEITY[p.weekday])!;
-  const puja = PUJAS.find((x) => x.weekday === p.weekday) ?? PUJAS[0];
-  const masa = MASA[lang === 'hi' ? p.masaPurnimanta : p.masaAmanta][lang];
-  const paksha = (tithi.value <= 15 ? PAKSHA.shukla : PAKSHA.krishna)[lang];
-  const rahuNow = p.rahuKaal && now >= p.rahuKaal.start && now < p.rahuKaal.end;
 
-  const updates: { label: string; caption: string; icon: IconName; colors: [string, string]; to: string }[] = [
-    { label: tithiName(tithi.value)[lang], caption: t('panchang'), icon: 'calendar', colors: [C.gold, C.goldDeep], to: '/panchang' },
-    { label: t('abhijit'), caption: t('muhurat'), icon: 'sunny', colors: ['#3A8F6E', '#14432F'], to: '/panchang?section=muhurat' },
-    { label: t('rahuKaal'), caption: t('kaal'), icon: 'time', colors: ['#3E4A7A', '#1A2142'], to: '/panchang?section=kaal' },
-    { label: profile.rashi !== undefined ? RASHI[profile.rashi][lang].split(' ')[0] : t('rashifal'), caption: t('rashifal'), icon: 'planet', colors: [C.primary, C.primaryDeep], to: '/jyotish' },
-  ];
+  const [petals, setPetals] = useState<PetalSpec[]>([]);
+  const [aarti, setAarti] = useState(false);
+  const [blessing, setBlessing] = useState(false);
+  const [more, setMore] = useState(false);
+  const lit = done.includes('diya');
 
-  const shortcuts = [...new Set([...recent, ...favorites])].slice(0, 8);
+  const trayH = 112 + Math.max(insets.bottom, 10);
+  const floorY = height - trayH - 70;
 
-  return (
-    <View style={{ flex: 1, backgroundColor: C.bg }}>
-      <ScrollView contentContainerStyle={{ paddingBottom: TAB_CLEARANCE }} showsVerticalScrollIndicator={false}>
-        <LinearGradient colors={[C.primaryDeep, C.primary]} style={[styles.hero, { paddingTop: insets.top + 12 }]}>
-          <View style={styles.heroMandala} pointerEvents="none">
-            <Mandala size={320} color="#FFE7B0" opacity={0.12} rings={4} />
-          </View>
-          <Row style={{ justifyContent: 'space-between' }}>
-            <Pressable onPress={() => router.push('/city')} accessibilityLabel="change city">
-              <Txt size={24} weight="bold" color="#fff">
-                🪔 {BRAND.name[lang]}
-              </Txt>
-              <Row gap={4}>
-                <Icon name="location-sharp" size={14} color="#FFE7B0" />
-                <Txt size={14} color="#FFE7B0">
-                  {city.name[lang]}
-                </Txt>
-                <Icon name="chevron-down" size={14} color="#FFE7B0" />
-              </Row>
-            </Pressable>
-            <Row>
-              <StreakBadge onPress={() => router.push('/profile')} />
-              <IconBtn name="person-circle-outline" color="#fff" size={30} onPress={() => router.push('/profile')} label="profile" />
-            </Row>
-          </Row>
+  // Bell sway.
+  const swing = useSharedValue(0);
+  const bellStyle = useAnimatedStyle(() => ({ transform: [{ translateY: -30 }, { rotate: `${swing.get()}deg` }, { translateY: 30 }] }));
 
-          <Txt size={15} color="#FFE7B0" style={{ marginTop: 20 }}>
-            {greeting} · {formatDateKey(key, lang)}
-          </Txt>
-          <Txt size={26} weight="bold" color="#fff" style={{ marginTop: 2 }}>
-            {masa} {paksha} {tithiName(tithi.value)[lang]}
-          </Txt>
-          <Txt size={13} color="rgba(255,255,255,0.8)">
-            {tithi.ends ? `${tithiName(tithi.value)[lang]} ${formatTime(tithi.ends, city.tz)} ${t('until')}` : ''}
-            {'  ·  '}
-            {t('vikramSamvat')} {p.vikramSamvat}
-          </Txt>
-          <Row style={{ marginTop: 14, gap: 16 }}>
-            <MiniStat icon="sunny-outline" label={t('sunrise')} value={formatTime(p.sunrise, city.tz)} />
-            <MiniStat icon="partly-sunny-outline" label={t('sunset')} value={formatTime(p.sunset, city.tz)} />
-            <MiniStat icon="moon-outline" label={t('moonrise')} value={formatTime(p.moonrise, city.tz)} />
-          </Row>
-          {rahuNow ? (
-            <View style={styles.alert}>
-              <Icon name="warning-outline" size={16} color={C.primaryDeep} />
-              <Txt size={13} weight="medium" color={C.primaryDeep}>
-                {t('rahuKaal')} {t('current')}: {formatTime(p.rahuKaal!.start, city.tz)} – {formatTime(p.rahuKaal!.end, city.tz)}
-              </Txt>
-            </View>
-          ) : null}
-        </LinearGradient>
+  // Warm light on the deity when the lamp is lit.
+  const warm = useSharedValue(lit ? 1 : 0);
+  useEffect(() => {
+    warm.set(withTiming(lit ? 1 : 0, { duration: 1400, easing: Easing.out(Easing.cubic) }));
+  }, [lit, warm]);
+  const darkStyle = useAnimatedStyle(() => ({ opacity: 0.55 - warm.get() * 0.4 }));
+  const warmStyle = useAnimatedStyle(() => ({ opacity: warm.get() * 0.9 }));
 
-        <View style={{ paddingHorizontal: 16 }}>
-          <Card style={{ marginTop: -28 }}>
-            <Txt size={17} weight="bold" color={C.primaryDeep}>
-              {t('todaysUpdates')}
-            </Txt>
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 14, paddingTop: 12 }}>
-              {updates.map((u) => (
-                <Pressable key={u.caption} onPress={() => router.push(u.to as never)} style={{ alignItems: 'center', width: 76 }}>
-                  <LinearGradient colors={u.colors} style={styles.bubble}>
-                    <Icon name={u.icon} size={18} color="#FFE7B0" />
-                    <Txt size={11} weight="bold" color="#fff" center numberOfLines={2} style={{ lineHeight: 14, marginTop: 2 }}>
-                      {u.label}
-                    </Txt>
-                  </LinearGradient>
-                  <Txt size={12} color={C.inkSoft} style={{ marginTop: 4 }}>
-                    {u.caption}
-                  </Txt>
-                </Pressable>
-              ))}
-            </ScrollView>
-          </Card>
+  const doOffering = (o: Offering) => {
+    switch (o) {
+      case 'diya':
+        feel.diya();
+        playSfx('chime', 0.5);
+        break;
+      case 'phool':
+        feel.petals();
+        setPetals((ps) => [...ps, ...makeShower(width, floorY)].slice(-70));
+        break;
+      case 'ghanti':
+        feel.bell();
+        playSfx('ghanti');
+        swing.set(withSequence(withTiming(16, { duration: 160 }), withTiming(-12, { duration: 300 }), withTiming(8, { duration: 320 }), withTiming(-4, { duration: 360 }), withTiming(0, { duration: 420 })));
+        break;
+      case 'aarti':
+        setAarti(true);
+        playSfx('aarti', 0.8);
+        return; // marked done when the circles are complete
+      case 'pranam':
+        feel.blessing();
+        playSfx('bowl', 0.9);
+        setBlessing(true);
+        break;
+    }
+    m.offer(o);
+  };
 
-          <Row style={{ marginTop: 16, alignItems: 'stretch' }} gap={12}>
-            <DailyPrayerCard title={prayer.title[lang]} trackIds={prayer.trackIds} />
-            <Pressable style={styles.epuja} onPress={() => router.push(`/epuja/${deity.id}`)}>
-              <DeityArt deityId={deity.id} width={400} height={400} radius={0} style={StyleSheet.absoluteFill} variant={1} />
-              <LinearGradient colors={['rgba(0,0,0,0.0)', 'rgba(0,0,0,0.55)']} style={StyleSheet.absoluteFill} />
-              <View style={styles.tag}>
-                <Txt size={12} color="#fff">
-                  {t('todaysEpuja')}
-                </Txt>
-              </View>
-              <Txt size={17} weight="bold" color="#fff" style={{ marginTop: 8 }}>
-                {t('doEpuja')}
-              </Txt>
-              <Txt size={12} color="rgba(255,255,255,0.85)">
-                {deity.name[lang]}
-              </Txt>
-              <View style={styles.cornerBtn}>
-                <Icon name="arrow-forward" size={16} color={C.primary} />
-              </View>
-            </Pressable>
-          </Row>
-
-          {shortcuts.length > 0 && (
-            <>
-              <Section title={t('recentFav')} />
-              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-                {shortcuts.map((id) => (
-                  <Shortcut key={id} id={id} />
-                ))}
-              </View>
-            </>
-          )}
-
-          {!app.morningReminder && (
-            <Card style={{ marginTop: 16, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-              <View style={styles.bellBox}>
-                <Icon name="notifications-outline" color={C.goldDeep} />
-              </View>
-              <View style={{ flex: 1 }}>
-                <Txt size={16} weight="bold">
-                  {t('stayUpdated')}
-                </Txt>
-                <Txt size={13} color={C.inkSoft}>
-                  {t('stayUpdatedBody')}
-                </Txt>
-              </View>
-              <Button title={t('allow')} variant="gold" style={{ height: 40, paddingHorizontal: 14 }} onPress={() => app.set({ morningReminder: true })} />
-            </Card>
-          )}
-
-          <Section title={t('upcomingFestivals')} action={t('seeAll')} onAction={() => router.push('/festivals')} />
-          <Card style={{ paddingVertical: 4 }}>
-            {festivals.map((f) => (
-              <FestivalRow key={f.id} f={f} todayKey={key} />
-            ))}
-          </Card>
-
-          <Section title={t('bookPuja')} action={t('seeAll')} onAction={() => router.push('/puja')} />
-          <PujaCard puja={puja} nextKey={nextWeekdayKey(key, puja.weekday)} />
-        </View>
-      </ScrollView>
-    </View>
+  // Swipe sideways on the sanctum to change God.
+  const swipe = useMemo(
+    () =>
+      PanResponder.create({
+        onMoveShouldSetPanResponder: (_, g) => Math.abs(g.dx) > 24 && Math.abs(g.dy) < 30,
+        onPanResponderRelease: (_, g) => {
+          if (Math.abs(g.dx) < 60) return;
+          if (m.gods.length > 1) {
+            feel.tick();
+            m.go(g.dx < 0 ? 1 : -1);
+          } else router.push('/gods?mode=add');
+        },
+      }),
+    [m],
   );
-}
 
-function MiniStat({ icon, label, value }: { icon: IconName; label: string; value: string }) {
   return (
-    <View>
-      <Row gap={4}>
-        <Icon name={icon} size={14} color="#FFE7B0" />
-        <Txt size={12} color="rgba(255,255,255,0.75)">
-          {label}
+    <View style={styles.root}>
+      {/* Sanctum */}
+      <View style={StyleSheet.absoluteFill} {...swipe.panHandlers}>
+        <Image key={shown.key} source={shown.image} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition={{ top: `${Math.round(shown.focusY * 30)}%`, left: '50%' }} transition={500} accessibilityLabel={shown.name} />
+        <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: '#140703' }, darkStyle]} />
+        <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, warmStyle]}>
+          <Svg width={width} height={height}>
+            <Defs>
+              <RadialGradient id="warm" cx="50%" cy="78%" r="70%">
+                <Stop offset="0" stopColor="#FF9A2E" stopOpacity="0.38" />
+                <Stop offset="0.6" stopColor="#FF7A00" stopOpacity="0.08" />
+                <Stop offset="1" stopColor="#000" stopOpacity="0" />
+              </RadialGradient>
+            </Defs>
+            <Rect width={width} height={height} fill="url(#warm)" />
+          </Svg>
+        </Animated.View>
+        {/* Carved arch edges + vignette so it reads as a sanctum, not a wallpaper. */}
+        <Svg pointerEvents="none" width={width} height={height} style={StyleSheet.absoluteFill}>
+          <Defs>
+            <RadialGradient id="vig" cx="50%" cy="45%" r="75%">
+              <Stop offset="0.55" stopColor="#000" stopOpacity="0" />
+              <Stop offset="1" stopColor="#0B0402" stopOpacity="0.92" />
+            </RadialGradient>
+          </Defs>
+          <Rect width={width} height={height} fill="url(#vig)" />
+        </Svg>
+        <LinearGradient pointerEvents="none" colors={['rgba(12,4,2,0.85)', 'rgba(12,4,2,0)']} style={[styles.topShade, { height: insets.top + 150 }]} />
+        <LinearGradient pointerEvents="none" colors={['rgba(12,4,2,0)', 'rgba(12,4,2,0.92)']} style={[styles.bottomShade, { height: trayH + 160 }]} />
+      </View>
+
+      {/* Garland and hanging bell */}
+      <View pointerEvents="none" style={{ position: 'absolute', top: insets.top + 62, left: -10 }}>
+        <Garland width={width + 20} sag={34} count={Math.round(width / 22)} />
+      </View>
+      <Pressable accessibilityRole="button" accessibilityLabel={L(lang, 'घंटी बजाएं', 'Ring the bell')} onPress={() => doOffering('ghanti')} style={[styles.hangingBell, { top: insets.top + 74 }]}>
+        <View style={styles.chain} />
+        <Animated.View style={bellStyle}>
+          <Bell size={44} />
+        </Animated.View>
+      </Pressable>
+
+      {/* Header: name, today, and two quiet doors */}
+      <View style={[styles.header, { paddingTop: insets.top + 6 }]}>
+        <Pressable accessibilityRole="button" onPress={() => router.push('/man')} style={styles.softPill} hitSlop={6}>
+          <Txt size={14} color="#F6E6CF" weight="medium">
+            {L(lang, 'मन भारी है?', 'Heavy heart?')}
+          </Txt>
+        </Pressable>
+        <View style={{ flex: 1 }} />
+        <Pressable accessibilityRole="button" accessibilityLabel={L(lang, 'भगवान बदलें', 'Change God')} onPress={() => router.push('/gods?mode=change')} style={styles.softPill} hitSlop={6}>
+          <Txt size={14} color="#F6E6CF" weight="medium">
+            {L(lang, 'भगवान बदलें', 'Change')}
+          </Txt>
+        </Pressable>
+      </View>
+
+      <View pointerEvents="none" style={[styles.titleWrap, { top: insets.top + 2 }]}>
+        <Txt size={24} weight="display" color="#FFF3DC" center style={styles.titleShadow}>
+          {shown.name}
         </Txt>
-      </Row>
-      <Txt size={15} weight="bold" color="#fff">
-        {value}
-      </Txt>
+        <Txt size={13} color="#EBD6B5" center numberOfLines={1} style={styles.titleShadow}>
+          {WEEKDAY[p.weekday][lang]} · {tithiName(tithi.value)[lang]}
+        </Txt>
+        {m.gods.length > 1 && (
+          <View style={styles.dots}>
+            {m.gods.map((_, i) => (
+              <View key={i} style={[styles.dot, i === m.index && styles.dotOn]} />
+            ))}
+          </View>
+        )}
+      </View>
+
+      <PetalLayer petals={petals} />
+
+      {/* The lamp, in front of the deity */}
+      <Pressable accessibilityRole="button" accessibilityLabel={L(lang, 'दीप जलाएं', 'Light the lamp')} onPress={() => !lit && doOffering('diya')} style={[styles.diya, { bottom: trayH + 4, left: width / 2 - 60 }]}>
+        <Diya size={120} lit={lit} />
+      </Pressable>
+
+      {/* Ritual tray */}
+      <View style={[styles.tray, { paddingBottom: Math.max(insets.bottom, 10) }]}>
+        <View style={styles.trayRow}>
+          <TrayItem label={L(lang, 'दीप', 'Diya')} done={lit} next={m.nextOffering === 'diya'} onPress={() => !lit && doOffering('diya')}>
+            <DiyaMini size={36} lit={lit} />
+          </TrayItem>
+          <TrayItem label={L(lang, 'फूल', 'Flowers')} done={done.includes('phool')} next={m.nextOffering === 'phool'} onPress={() => doOffering('phool')}>
+            <Marigold size={36} />
+          </TrayItem>
+          <TrayItem label={L(lang, 'घंटी', 'Bell')} done={done.includes('ghanti')} next={m.nextOffering === 'ghanti'} onPress={() => doOffering('ghanti')}>
+            <Bell size={28} />
+          </TrayItem>
+          <TrayItem label={L(lang, 'आरती', 'Aarti')} done={done.includes('aarti')} next={m.nextOffering === 'aarti'} onPress={() => doOffering('aarti')}>
+            <View style={{ transform: [{ scale: 0.42 }] }}>
+              <Thali size={100} />
+            </View>
+          </TrayItem>
+          <PranamItem label={L(lang, 'प्रणाम', 'Pranam')} hint={L(lang, 'दबाए रखें', 'Hold')} done={done.includes('pranam')} next={m.nextOffering === 'pranam'} onDone={() => doOffering('pranam')} />
+        </View>
+        <Pressable accessibilityRole="button" onPress={() => setMore(true)} style={styles.moreHandle} hitSlop={10}>
+          <View style={styles.grabber} />
+          <Txt size={13} color="#D9C3A3">
+            {L(lang, 'भजन · दर्शन · पंचांग · और', 'Bhajans · Darshan · Panchang · more')}
+          </Txt>
+        </Pressable>
+      </View>
+
+      {aarti && (
+        <AartiLayer
+          lang={lang}
+          onClose={(completed) => {
+            setAarti(false);
+            stopSfx('aarti');
+            if (completed) m.offer('aarti');
+          }}
+        />
+      )}
+
+      <BlessingCard visible={blessing} onClose={() => setBlessing(false)} name={shown.name} line={shown.deity.ashirvad.line} meaning={shown.deity.ashirvad.meaning[lang]} days={m.puja.days} lang={lang} />
+      <MoreSheet visible={more} onClose={() => setMore(false)} />
     </View>
   );
 }
 
-/** A recent/favourite item stored as "kind:id". */
-function Shortcut({ id }: { id: string }) {
-  const { lang, t } = useApp();
-  const [kind, ref] = id.split(':');
-  let label = ref;
-  let to = '/';
-  let deityId = ref;
-  if (kind === 'deity') {
-    label = deityById(ref)?.name[lang] ?? ref;
-    to = `/deities/${ref}`;
-  } else if (kind === 'track') {
-    const tr = trackById(ref);
-    label = tr?.title[lang] ?? ref;
-    deityId = tr?.deityId ?? ref;
-    to = `/prayers?track=${ref}`;
-  } else if (kind === 'wall') {
-    label = `${deityById(ref.split('-')[0])?.name[lang] ?? ''} · ${t('wallpapers')}`;
-    deityId = ref.split('-')[0];
-    to = `/wallpapers/${ref}`;
-  } else if (kind === 'screen') {
-    label = t(ref as never);
-    to = `/${ref}`;
-    deityId = 'surya';
-  }
-  return <Chip label={label} onPress={() => router.push(to as never)} left={<DeityArt deityId={deityId} size={26} radius={8} glyph={false} />} />;
+function Glow({ on }: { on: boolean }) {
+  const pulse = useSharedValue(0);
+  useEffect(() => {
+    pulse.set(on ? withRepeat(withSequence(withTiming(1, { duration: 900 }), withTiming(0.2, { duration: 900 })), -1, false) : withTiming(0));
+  }, [on, pulse]);
+  const s = useAnimatedStyle(() => ({ opacity: pulse.get(), transform: [{ scale: 1 + pulse.get() * 0.12 }] }));
+  return <Animated.View pointerEvents="none" style={[styles.glowRing, s]} />;
+}
+
+function TrayItem({ label, children, onPress, done, next }: { label: string; children: React.ReactNode; onPress: () => void; done: boolean; next: boolean }) {
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress} style={({ pressed }) => [styles.item, pressed && { transform: [{ scale: 0.94 }] }]}>
+      <View style={[styles.itemDisc, done && styles.itemDone]}>
+        <Glow on={next} />
+        {children}
+      </View>
+      <Txt size={14} weight="medium" color={next ? '#FFE3A8' : '#E9D7BC'} center>
+        {label}
+      </Txt>
+    </Pressable>
+  );
+}
+
+/** Hold to offer pranam: a ring fills while the thumb stays down. */
+function PranamItem({ label, hint, onDone, done, next }: { label: string; hint: string; onDone: () => void; done: boolean; next: boolean }) {
+  const fill = useSharedValue(0);
+  const [holding, setHolding] = useState(false);
+  const ring = useAnimatedStyle(() => ({ transform: [{ scale: 0.5 + fill.get() * 0.5 }], opacity: fill.get() }));
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      delayLongPress={900}
+      onPressIn={() => {
+        setHolding(true);
+        feel.tick();
+        fill.set(withTiming(1, { duration: 900 }));
+      }}
+      onPressOut={() => {
+        setHolding(false);
+        fill.set(withTiming(0, { duration: 200 }));
+      }}
+      onLongPress={onDone}
+      style={styles.item}>
+      <View style={[styles.itemDisc, done && styles.itemDone]}>
+        <Glow on={next} />
+        <Animated.View pointerEvents="none" style={[styles.pranamFill, ring]} />
+        <Svg width={34} height={34} viewBox="0 0 40 40">
+          {/* joined palms, drawn as two warm leaf shapes */}
+          <Defs>
+            <RadialGradient id="palm" cx="50%" cy="30%" r="80%">
+              <Stop offset="0" stopColor="#F9D9B5" />
+              <Stop offset="1" stopColor="#C98A55" />
+            </RadialGradient>
+          </Defs>
+          <Path d="M20 4 C 23 8, 26.5 15, 26.5 24 L 27.5 31 Q 28 36, 23 36 L 17 36 Q 12 36, 12.5 31 L 13.5 24 C 13.5 15, 17 8, 20 4 Z" fill="url(#palm)" />
+          <Path d="M20 6 L 20 35" stroke="#9A6338" strokeWidth="1" />
+          <Path d="M14 26 Q 16 22, 18 25 M 26 26 Q 24 22, 22 25" stroke="#9A6338" strokeWidth="1" fill="none" />
+          <Path d="M10 37 L 30 37" stroke="#C98A55" strokeWidth="3" strokeLinecap="round" />
+        </Svg>
+      </View>
+      <Txt size={14} weight="medium" color={next ? '#FFE3A8' : '#E9D7BC'} center>
+        {holding ? hint : label}
+      </Txt>
+    </Pressable>
+  );
+}
+
+/** Aarti: move the plate in circles in front of the deity. A tap does it for you. */
+function AartiLayer({ lang, onClose }: { lang: string; onClose: (completed: boolean) => void }) {
+  const { width, height } = useWindowDimensions();
+  const cx = width / 2;
+  const cy = height * 0.46;
+  const R = Math.min(width * 0.34, 150);
+  const x = useSharedValue(cx);
+  const y = useSharedValue(cy + R);
+  const [circles, setCircles] = useState(0);
+  const GOAL = 3;
+
+  const responder = useMemo(() => {
+    const g = { last: null as number | null, acc: 0, count: 0, moved: false };
+    const finish = () => {
+      feel.blessing();
+      setTimeout(() => onClose(true), 600);
+    };
+    return PanResponder.create({
+      onStartShouldSetPanResponder: () => true,
+      onMoveShouldSetPanResponder: () => true,
+      onPanResponderGrant: (e) => {
+        g.moved = false;
+        g.last = Math.atan2(e.nativeEvent.pageY - cy, e.nativeEvent.pageX - cx);
+      },
+      onPanResponderMove: (e) => {
+        g.moved = true;
+        const px = e.nativeEvent.pageX;
+        const py = e.nativeEvent.pageY;
+        // Thumb sits under the plate; lift the flame a little so the thumb doesn't hide it.
+        x.set(px);
+        y.set(py - 30);
+        const a = Math.atan2(py - cy, px - cx);
+        if (g.last !== null) {
+          let d = a - g.last;
+          if (d > Math.PI) d -= 2 * Math.PI;
+          if (d < -Math.PI) d += 2 * Math.PI;
+          g.acc += d;
+          if (Math.abs(g.acc) >= Math.PI * 2) {
+            g.acc = 0;
+            g.count += 1;
+            feel.circle();
+            setCircles(g.count);
+            if (g.count >= GOAL) finish();
+          }
+        }
+        g.last = a;
+      },
+      onPanResponderRelease: () => {
+        if (!g.moved && g.count < GOAL) {
+          // Tap: the plate goes round by itself.
+          let k = 0;
+          const step = () => {
+            k += 1;
+            const a = Math.PI / 2 + (k / 40) * Math.PI * 2;
+            x.set(withTiming(cx + Math.cos(a) * R, { duration: 60 }));
+            y.set(withTiming(cy + Math.sin(a) * R, { duration: 60 }));
+            if (k % 40 === 0) {
+              g.count += 1;
+              feel.circle();
+              setCircles(g.count);
+            }
+            if (g.count < GOAL) setTimeout(step, 60);
+            else finish();
+          };
+          step();
+        }
+        g.last = null;
+      },
+    });
+  }, [cx, cy, R, x, y, onClose]);
+
+  const plate = useAnimatedStyle(() => ({ transform: [{ translateX: x.get() - 60 }, { translateY: y.get() - 70 }] }));
+
+  return (
+    <Animated.View entering={FadeIn.duration(300)} exiting={FadeOut.duration(300)} style={StyleSheet.absoluteFill} {...responder.panHandlers}>
+      <Svg pointerEvents="none" width={width} height={height} style={StyleSheet.absoluteFill}>
+        <Circle cx={cx} cy={cy} r={R} stroke={GOLD} strokeOpacity={0.35} strokeWidth={2} strokeDasharray="6 10" fill="none" />
+      </Svg>
+      <Animated.View pointerEvents="none" style={[{ position: 'absolute', left: 0, top: 0 }, plate]}>
+        <Thali size={120} />
+      </Animated.View>
+      <View pointerEvents="box-none" style={styles.aartiFoot}>
+        <View style={styles.circleCount}>
+          {Array.from({ length: GOAL }, (_, i) => (
+            <View key={i} style={[styles.countDot, i < circles && styles.countDotOn]} />
+          ))}
+        </View>
+        <Txt size={16} color="#F6E6CF" center>
+          {L(lang, 'थाली को घुमाइए, या छू दीजिए', 'Circle the plate, or just tap')}
+        </Txt>
+        <Pressable onPress={() => onClose(false)} hitSlop={12} style={{ marginTop: 14 }}>
+          <Txt size={14} color="#BFA88A" center>
+            {L(lang, 'बंद करें', 'Close')}
+          </Txt>
+        </Pressable>
+      </View>
+    </Animated.View>
+  );
+}
+
+function BlessingCard({ visible, onClose, name, line, meaning, days, lang }: { visible: boolean; onClose: () => void; name: string; line: string; meaning: string; days: number; lang: string }) {
+  return (
+    <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
+      <Pressable style={styles.scrim} onPress={onClose}>
+        <View style={styles.card}>
+          <Txt size={14} color="#B08A55" center>
+            {L(lang, `${name} का आशीर्वाद`, `A blessing from ${name}`)}
+          </Txt>
+          <Txt size={24} weight="display" color="#5A1A0C" center style={{ marginTop: 10 }}>
+            {line}
+          </Txt>
+          <Txt size={17} color="#4A3226" center style={{ marginTop: 12 }}>
+            {meaning}
+          </Txt>
+          {days > 1 && (
+            <Txt size={14} color="#8C6A4A" center style={{ marginTop: 16 }}>
+              {L(lang, `${days} दिन से आपका दीप जल रहा है`, `Your lamp has been lit for ${days} days`)}
+            </Txt>
+          )}
+          <View style={styles.cardRow}>
+            <Pressable
+              accessibilityRole="button"
+              onPress={() => Share.share({ message: `${line}\n\n${meaning}\n\n— ${name}` }).catch(() => {})}
+              style={[styles.cardBtn, { backgroundColor: '#7A1F12' }]}>
+              <Txt size={16} weight="bold" color="#FFF3DC">
+                {L(lang, 'परिवार को भेजें', 'Send to family')}
+              </Txt>
+            </Pressable>
+            <Pressable accessibilityRole="button" onPress={onClose} style={styles.cardBtn}>
+              <Txt size={16} weight="medium" color="#7A1F12">
+                {L(lang, 'जय हो', 'Jai ho')}
+              </Txt>
+            </Pressable>
+          </View>
+        </View>
+      </Pressable>
+    </Modal>
+  );
 }
 
 const styles = StyleSheet.create({
-  hero: { paddingHorizontal: 16, paddingBottom: 44, borderBottomLeftRadius: 28, borderBottomRightRadius: 28, overflow: 'hidden' },
-  heroMandala: { position: 'absolute', right: -90, top: -40 },
-  alert: { flexDirection: 'row', gap: 6, alignItems: 'center', backgroundColor: '#FFE7B0', borderRadius: R.pill, paddingHorizontal: 12, paddingVertical: 6, marginTop: 14, alignSelf: 'flex-start' },
-  bubble: { width: 70, height: 70, borderRadius: 35, alignItems: 'center', justifyContent: 'center', padding: 6, borderWidth: 3, borderColor: C.goldSoft },
-  epuja: { flex: 1, borderRadius: R.lg, padding: 14, minHeight: 200, overflow: 'hidden' },
-  tag: { alignSelf: 'flex-start', backgroundColor: 'rgba(0,0,0,0.3)', paddingHorizontal: 10, paddingVertical: 3, borderRadius: R.pill },
-  cornerBtn: { position: 'absolute', left: 12, bottom: 12, width: 34, height: 34, borderRadius: 17, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' },
-  bellBox: { width: 44, height: 44, borderRadius: 12, backgroundColor: C.goldSoft, alignItems: 'center', justifyContent: 'center' },
+  root: { flex: 1, backgroundColor: '#0B0402' },
+  topShade: { position: 'absolute', left: 0, right: 0, top: 0 },
+  bottomShade: { position: 'absolute', left: 0, right: 0, bottom: 0 },
+  header: { position: 'absolute', left: 0, right: 0, top: 0, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 14 },
+  softPill: { minHeight: 40, paddingHorizontal: 14, borderRadius: 20, justifyContent: 'center', backgroundColor: 'rgba(30,12,6,0.55)', borderWidth: 1, borderColor: 'rgba(243,199,118,0.25)' },
+  titleWrap: { position: 'absolute', left: 120, right: 120, alignItems: 'center' },
+  titleShadow: { textShadowColor: 'rgba(0,0,0,0.8)', textShadowRadius: 10, textShadowOffset: { width: 0, height: 1 } },
+  dots: { flexDirection: 'row', gap: 6, marginTop: 8 },
+  dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: 'rgba(255,240,210,0.35)' },
+  dotOn: { backgroundColor: GOLD, width: 16 },
+  hangingBell: { position: 'absolute', right: 22, alignItems: 'center', padding: 6 },
+  chain: { width: 2, height: 26, backgroundColor: '#9C6B26' },
+  diya: { position: 'absolute', width: 120, alignItems: 'center' },
+  tray: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingTop: 6 },
+  trayRow: { flexDirection: 'row', justifyContent: 'space-evenly', paddingHorizontal: 6 },
+  item: { alignItems: 'center', width: 66, gap: 4 },
+  itemDisc: { width: 58, height: 58, borderRadius: 29, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(60,26,10,0.75)', borderWidth: 1, borderColor: 'rgba(243,199,118,0.35)', overflow: 'visible' },
+  itemDone: { borderColor: 'rgba(243,199,118,0.9)', backgroundColor: 'rgba(110,52,14,0.8)' },
+  glowRing: { position: 'absolute', width: 66, height: 66, borderRadius: 33, borderWidth: 2, borderColor: '#FFC86B' },
+  pranamFill: { position: 'absolute', width: 58, height: 58, borderRadius: 29, backgroundColor: 'rgba(255,200,107,0.35)' },
+  moreHandle: { alignItems: 'center', paddingTop: 10, paddingBottom: 4, minHeight: 44 },
+  grabber: { width: 40, height: 4, borderRadius: 2, backgroundColor: 'rgba(243,199,118,0.45)', marginBottom: 6 },
+  aartiFoot: { position: 'absolute', left: 20, right: 20, top: 120, alignItems: 'center' },
+  circleCount: { flexDirection: 'row', gap: 10, marginBottom: 10 },
+  countDot: { width: 12, height: 12, borderRadius: 6, borderWidth: 1.5, borderColor: GOLD },
+  countDotOn: { backgroundColor: GOLD },
+  scrim: { flex: 1, backgroundColor: 'rgba(10,4,2,0.7)', justifyContent: 'center', padding: 22 },
+  card: { backgroundColor: '#FBF1DE', borderRadius: 22, padding: 24, borderWidth: 1, borderColor: '#E3C48C' },
+  cardRow: { flexDirection: 'row', gap: 10, marginTop: 22 },
+  cardBtn: { flex: 1, minHeight: 50, borderRadius: 25, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: '#7A1F12' },
 });
+
