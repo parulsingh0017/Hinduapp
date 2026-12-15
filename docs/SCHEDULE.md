@@ -22,7 +22,7 @@ Brief: `docs/brief-v1-mandir.md`. Times IST, 15–16 Dec 2026.
 | 2 | Bad-day flow (मन भारी है) | built | src/app/man.tsx |
 | 3 | Swipe-up drawer; restyle secondary screens | drawer built; secondary screens still old style | src/components/mandir/MoreSheet.tsx |
 | 4 | My mandir (own photos, frames, many deities) + paywall moments | own photo + change + add-gated-by-Plus built; frames not built; payments not wired | src/app/gods.tsx, src/app/plus.tsx |
-| 5 | Bhajan inside mandir; live aarti at the right time | not started | |
+| 5 | Bhajan inside mandir; live aarti at the right time | bhajan panel built (own recordings play with lyrics; famous versions embed when a verified video exists, else open the listener's app); live aarti timing not built | src/components/mandir/BhajanLayer.tsx |
 | 6 | Festival-day mandirs | not started | |
 
 ## Blocked on the founder (visuals and sounds)
@@ -59,7 +59,7 @@ Checks at 00:00: `tsc --noEmit` ✅ · `expo lint` ✅ · `npm test` ✅ · web 
 | §5.3 | More deities (paid) | ✅ | `gods.tsx` add → `/plus` unless `mandir.plus` |
 | §5.3 | Reminder time | ❌ | Old reminder toggle only; no notifications sent |
 | §5.4 | Bad day: feelings by picture → 3-min ritual → blessing | ✅ | `src/app/man.tsx` (bowl, 3 breaths, mantra ×3 with bell, promise, share) |
-| §5.5 | Bhajan inside the mandir (deity stays on screen) | ❌ | Bhajans still open in `/prayers` / `/bhajans` |
+| §5.5 | Bhajan inside the mandir (deity stays on screen) | ✅ (00:15) | `BhajanLayer.tsx`; "भजन सुनें" under the tray |
 | §5.6 | Live aarti at the right time | ❌ | Darshan list exists (`darshan/`), no aarti schedule |
 | §5.7 | Festival-day mandir | ❌ | Panchang knows dates; no mandir transformation |
 | §5.8 / §7 | Paywall moments; honest pricing; never mid-puja | 🟡 | `plus.tsx` (₹499/yr, ₹99/mo; $29.99/$4.99 abroad by timezone). Payments not wired; akhand jyoti / family / offline not built |

@@ -26,7 +26,7 @@ const ROWS: Row[] = [
   { hi: 'सेटिंग', en: 'Settings', to: '/more', art: () => thumb('ganesha') },
 ];
 
-export function MoreSheet({ visible, onClose }: { visible: boolean; onClose: () => void }) {
+export function MoreSheet({ visible, onClose, onBhajan }: { visible: boolean; onClose: () => void; onBhajan: () => void }) {
   const insets = useSafeAreaInsets();
   const { lang } = useApp();
   return (
@@ -41,7 +41,8 @@ export function MoreSheet({ visible, onClose }: { visible: boolean; onClose: () 
               accessibilityRole="button"
               onPress={() => {
                 onClose();
-                router.push(r.to as never);
+                if (r.to === '/prayers') onBhajan();
+                else router.push(r.to as never);
               }}
               style={({ pressed }) => [styles.row, pressed && { backgroundColor: 'rgba(243,199,118,0.08)' }]}>
               <View style={styles.thumb}>{r.art()}</View>
