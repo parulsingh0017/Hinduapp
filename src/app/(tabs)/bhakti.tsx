@@ -3,10 +3,12 @@ import { router } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { DeityArt, Mandala } from '@/components/Art';
+import { DeityArt, Mandala, MeditationArt } from '@/components/Art';
 import { DailyPrayerCard, nextWeekdayKey, PujaCard, TrackCard } from '@/components/blocks';
 import { Card, Icon, Row, Section, Txt, type IconName } from '@/components/ui';
 import { DAY_DEITY, deityById } from '@/data/deities';
+import { TEMPLES } from '@/data/media';
+import { MEDITATIONS } from '@/data/meditations';
 import { PUJAS } from '@/data/pujas';
 import { DAILY_PRAYER, TRACKS } from '@/data/tracks';
 import { dateKey, weekdayOfKey } from '@/lib/astro/time';
@@ -16,12 +18,18 @@ import { useFestivals } from '@/lib/usePanchang';
 import { C, R, TAB_CLEARANCE } from '@/theme';
 
 const GRID: { label: StringKey; icon: IconName; to: string; tint: string }[] = [
+  { label: 'liveDarshan', icon: 'videocam-outline', to: '/darshan', tint: '#FBE1DF' },
+  { label: 'prayers', icon: 'musical-notes-outline', to: '/prayers', tint: '#E4EFE6' },
+  { label: 'bhajans', icon: 'headset-outline', to: '/bhajans', tint: '#F1E4F5' },
+  { label: 'meditation', icon: 'leaf-outline', to: '/meditation', tint: '#DCE8FB' },
+  { label: 'japa', icon: 'ellipse-outline', to: '/japa', tint: '#FDE6D6' },
+  { label: 'pronounce', icon: 'school-outline', to: '/learn', tint: '#E3F1EF' },
   { label: 'bookPuja', icon: 'business-outline', to: '/puja', tint: '#F8E0C8' },
   { label: 'epuja', icon: 'phone-portrait-outline', to: '/epuja/ganesha', tint: '#F6E3E2' },
-  { label: 'prayers', icon: 'musical-notes-outline', to: '/prayers', tint: '#E4EFE6' },
   { label: 'deities', icon: 'people-outline', to: '/deities', tint: '#FBEFD3' },
   { label: 'festivals', icon: 'bonfire-outline', to: '/festivals', tint: '#FDE6D6' },
   { label: 'wallpapers', icon: 'images-outline', to: '/wallpapers', tint: '#E3E8F4' },
+  { label: 'panchang', icon: 'calendar-outline', to: '/panchang', tint: '#FFF0C9' },
 ];
 
 export default function Bhakti() {
@@ -99,6 +107,44 @@ export default function Bhakti() {
             </Pressable>
           ) : null}
 
+          <Section title={t('liveDarshan')} action={t('seeAll')} onAction={() => router.push('/darshan')} />
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 14 }}>
+            {TEMPLES.slice(0, 5).map((tm, i) => (
+              <Pressable key={tm.id} onPress={() => router.push(`/darshan/${tm.id}`)} style={{ width: 200 }}>
+                <View>
+                  <DeityArt deityId={tm.deityId} width={200} height={120} radius={16} glyph={false} variant={i + 2} />
+                  <View style={styles.live}>
+                    <Icon name={tm.sources[0].kind === 'channel' ? 'play' : 'logo-youtube'} size={14} color="#fff" />
+                  </View>
+                </View>
+                <Txt size={14} weight="bold" numberOfLines={1} style={{ marginTop: 6 }}>
+                  {tm.name[lang]}
+                </Txt>
+                <Txt size={12} color={C.inkSoft} numberOfLines={1}>
+                  {tm.place[lang]}
+                </Txt>
+              </Pressable>
+            ))}
+          </ScrollView>
+
+          <Section title={t('meditation')} action={t('seeAll')} onAction={() => router.push('/meditation')} />
+          <Txt size={13} color={C.inkSoft} style={{ marginTop: -6, marginBottom: 12 }}>
+            {t('meditationSub')}
+          </Txt>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 14 }}>
+            {MEDITATIONS.map((m) => (
+              <Pressable key={m.id} onPress={() => router.push(`/meditation/${m.id}`)} style={{ width: 150 }}>
+                <MeditationArt colors={m.colors} width={150} height={150} />
+                <Txt size={14} weight="bold" numberOfLines={1} style={{ marginTop: 6 }}>
+                  {m.title[lang]}
+                </Txt>
+                <Txt size={12} color={C.inkSoft} numberOfLines={1}>
+                  {m.defaultMinutes} {t('minutes')} · {m.tags[0][lang]}
+                </Txt>
+              </Pressable>
+            ))}
+          </ScrollView>
+
           <Section title={t('bookPuja')} action={t('seeAll')} onAction={() => router.push('/puja')} />
           <View style={{ gap: 16 }}>
             {PUJAS.slice(0, 2).map((p) => (
@@ -126,5 +172,6 @@ const styles = StyleSheet.create({
   grid: { marginTop: -36, flexDirection: 'row', flexWrap: 'wrap', paddingHorizontal: 4 },
   gridItem: { width: '33.33%', alignItems: 'center', paddingVertical: 10, gap: 6 },
   gridIcon: { width: 60, height: 60, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
+  live: { position: 'absolute', right: 8, bottom: 8, width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(0,0,0,0.45)' },
   festBanner: { marginTop: 20, borderRadius: R.lg, padding: 18, borderWidth: 1, borderColor: C.line },
 });

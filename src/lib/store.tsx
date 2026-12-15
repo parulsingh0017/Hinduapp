@@ -39,6 +39,9 @@ type Persisted = {
   bookings: Booking[];
   morningReminder: boolean;
   reminderPromptSeen: boolean;
+  /** Japa counter: lifetime count, completed malas, last mantra chosen. */
+  japa: { total: number; malas: number; mantraId: string };
+  meditation: { sessions: number; minutes: number };
 };
 
 const DEFAULTS: Persisted = {
@@ -52,6 +55,8 @@ const DEFAULTS: Persisted = {
   bookings: [],
   morningReminder: false,
   reminderPromptSeen: false,
+  japa: { total: 0, malas: 0, mantraId: 'om-namah-shivaya' },
+  meditation: { sessions: 0, minutes: 0 },
 };
 
 const KEY = 'app-state-v1';
@@ -72,6 +77,8 @@ type Ctx = Persisted & {
   city: City;
   t: (k: StringKey) => string;
   set: (patch: Partial<Persisted>) => void;
+  /** Functional update for counters that change quickly (japa taps). */
+  update: (fn: (s: Persisted) => Partial<Persisted>) => void;
   toggleFavorite: (id: string) => void;
   isFavorite: (id: string) => boolean;
   addRecent: (id: string) => void;
@@ -123,6 +130,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       city,
       t: (k) => translate(state.lang, k),
       set,
+      update: (fn) => setState((s) => ({ ...s, ...fn(s) })),
       toggleFavorite: (id) =>
         setState((s) => ({
           ...s,

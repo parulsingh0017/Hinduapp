@@ -1,14 +1,16 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Modal, Pressable, ScrollView, Share, StyleSheet, Switch, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { DeityArt } from '@/components/Art';
 import { TrackCard } from '@/components/blocks';
 import { FavButton, Icon, IconBtn, Row, Tabs, Txt } from '@/components/ui';
 import { deityById } from '@/data/deities';
-import { TRACKS, trackById } from '@/data/tracks';
+import { BHAJANS, SERVICES, serviceUrl } from '@/data/media';
+import { TRACKS, trackById, trackLines } from '@/data/tracks';
+import { openExternal } from '@/lib/open';
 import { fmtSecs, usePlayer } from '@/lib/player';
 import { useApp } from '@/lib/store';
 import { C, F, R } from '@/theme';
@@ -20,6 +22,8 @@ export default function Player() {
   const [mode, setMode] = useState<'audio' | 'text'>('audio');
   const [tab, setTab] = useState<'details' | 'foryou'>('details');
   const [barW, setBarW] = useState(1);
+  const [showLine, setShowLine] = useState(true);
+  const [sheet, setSheet] = useState(false);
 
   const track = p.track;
   if (!track) {
@@ -38,7 +42,16 @@ export default function Player() {
   const deity = deityById(track.deityId);
   const colors = deity?.colors ?? [C.gold, C.primary];
   const progress = p.duration ? p.position / p.duration : 0;
-  const verseIdx = Math.min(track.verses.length - 1, Math.floor(progress * track.verses.length));
+  const lines = trackLines(track);
+  // Synced lyrics when the recording has timings; otherwise spread evenly.
+  const timings = !track.placeholder ? track.timings : undefined;
+  let lineIdx = Math.min(lines.length - 1, Math.floor(progress * lines.length));
+  if (timings) {
+    lineIdx = 0;
+    while (lineIdx + 1 < timings.length && timings[lineIdx + 1] <= p.position + 0.05) lineIdx++;
+  }
+  const fullVersion = BHAJANS.find((b) => b.trackId === track.id);
+  const RATES = [0.75, 1, 1.25];
   const upNext = p.queue.trackIds.slice(p.index + 1).map((id) => trackById(id)!).filter(Boolean);
   const related = TRACKS.filter((x) => x.id !== track.id && (x.deityId === track.deityId || x.kind === track.kind)).slice(0, 6);
 
@@ -69,14 +82,14 @@ export default function Player() {
             <DeityArt deityId={track.deityId} width={1000} height={320} radius={24} style={{ width: '100%', marginTop: 20 }} variant={track.id.length} />
           ) : (
             <ScrollView style={styles.textBox} contentContainerStyle={{ padding: 18 }} nestedScrollEnabled>
-              {track.verses.map((v, i) => (
+              {lines.map((v, i) => (
                 <Txt
                   key={i}
                   weight="display"
                   size={18}
-                  color={i === verseIdx && p.playing ? '#FFE7B0' : 'rgba(255,255,255,0.85)'}
+                  color={i === lineIdx && p.playing ? '#FFE7B0' : 'rgba(255,255,255,0.8)'}
                   center
-                  style={{ marginBottom: 16, fontFamily: F.display }}>
+                  style={{ marginBottom: 10, fontFamily: F.display }}>
                   {v}
                 </Txt>
               ))}
@@ -88,7 +101,26 @@ export default function Player() {
           </Txt>
           <Txt size={14} color="rgba(255,255,255,0.75)">
             {p.queue.title ? `${p.queue.title[lang]} · ${p.index + 1}/${p.queue.trackIds.length}` : deity?.name[lang]}
+            {track.credit ? ` · ${t('recitedBy')}: ${track.credit}` : ''}
           </Txt>
+
+          <Row gap={10} style={{ marginTop: 14 }}>
+            <RoundBtn icon="school-outline" label={t('pronounce')} onPress={() => router.push(`/learn/${track.id}`)} />
+            <RoundBtn icon="repeat" label={t('loop')} active={p.repeat} onPress={() => p.setRepeat(!p.repeat)} />
+            <RoundBtn icon="chatbox-ellipses-outline" label={t('syncedLyrics')} active={showLine} onPress={() => setShowLine(!showLine)} />
+            <Pressable onPress={() => p.setRate(RATES[(RATES.indexOf(p.rate) + 1) % RATES.length] ?? 1)} style={[styles.round, p.rate !== 1 && styles.roundOn]} accessibilityLabel={t('speed')}>
+              <Txt size={13} weight="bold" color="#fff">
+                {p.rate}×
+              </Txt>
+            </Pressable>
+            <View style={{ flex: 1 }} />
+            <RoundBtn icon="ellipsis-horizontal" label="more" onPress={() => setSheet(true)} />
+          </Row>
+          {showLine && mode === 'audio' ? (
+            <Txt size={16} color="#fff" weight="display" style={{ marginTop: 12, fontFamily: F.display }} numberOfLines={2}>
+              {lines[lineIdx]}
+            </Txt>
+          ) : null}
 
           <Pressable
             onLayout={(e) => setBarW(e.nativeEvent.layout.width)}
@@ -110,7 +142,7 @@ export default function Player() {
           </Row>
 
           <Row style={{ justifyContent: 'space-between', marginTop: 12 }}>
-            <IconBtn name={p.repeat ? 'repeat' : 'repeat-outline'} color={p.repeat ? C.gold : 'rgba(255,255,255,0.7)'} onPress={() => p.setRepeat(!p.repeat)} label="repeat" />
+            <View style={{ width: 40 }} />
             <IconBtn name="play-skip-back" color="#fff" onPress={p.prev} label="previous" />
             <IconBtn name="play-back" color="#fff" onPress={() => p.skip(-10)} label="back 10 seconds" />
             <Pressable onPress={p.toggle} style={styles.playBtn} accessibilityLabel="play pause">
@@ -120,9 +152,11 @@ export default function Player() {
             <IconBtn name="play-skip-forward" color="#fff" onPress={p.next} label="next" />
             <View style={{ width: 40 }} />
           </Row>
-          <Txt size={11} color="rgba(255,255,255,0.55)" center style={{ marginTop: 14 }}>
-            {t('placeholderAudio')}
-          </Txt>
+          {track.placeholder ? (
+            <Txt size={11} color="rgba(255,255,255,0.55)" center style={{ marginTop: 14 }}>
+              {t('placeholderAudio')}
+            </Txt>
+          ) : null}
         </LinearGradient>
 
         <View style={styles.sheet}>
@@ -156,6 +190,24 @@ export default function Player() {
               <Txt size={15} color={C.ink} style={{ marginTop: 12 }}>
                 {track.about[lang]}
               </Txt>
+              {fullVersion ? (
+                <View style={{ marginTop: 16 }}>
+                  <Txt size={13} color={C.inkSoft}>
+                    {fullVersion.title[lang]}
+                    {fullVersion.artist ? ` · ${fullVersion.artist[lang]}` : ''} · {t('listenOn')}
+                  </Txt>
+                  <Row style={{ flexWrap: 'wrap', marginTop: 8 }}>
+                    {SERVICES.map((sv) => (
+                      <Pressable key={sv.id} onPress={() => openExternal(serviceUrl(sv.id, fullVersion.query))} style={styles.service}>
+                        <View style={[styles.dot, { backgroundColor: sv.color }]} />
+                        <Txt size={13} weight="medium">
+                          {sv.name}
+                        </Txt>
+                      </Pressable>
+                    ))}
+                  </Row>
+                </View>
+              ) : null}
               {upNext.length > 0 && (
                 <>
                   <Txt size={20} weight="bold" color={C.primaryDeep} style={{ marginTop: 24, marginBottom: 12 }}>
@@ -178,7 +230,83 @@ export default function Player() {
           )}
         </View>
       </ScrollView>
+
+      <Modal visible={sheet} transparent animationType="slide" onRequestClose={() => setSheet(false)}>
+        <Pressable style={styles.scrim} onPress={() => setSheet(false)} />
+        <View style={[styles.sheetModal, { paddingBottom: insets.bottom + 16 }]}>
+          <Row style={{ paddingBottom: 12, borderBottomWidth: 1, borderBottomColor: C.line }}>
+            <DeityArt deityId={track.deityId} size={52} radius={10} />
+            <View style={{ flex: 1 }}>
+              <Txt size={18} weight="bold" color={C.primaryDeep}>
+                {track.title[lang]}
+              </Txt>
+              <Txt size={13} color={C.inkSoft}>
+                {deity?.name[lang]}
+              </Txt>
+            </View>
+            <IconBtn name="close" onPress={() => setSheet(false)} label="close" bg={C.bg} />
+          </Row>
+          <SheetRow icon="information-circle-outline" label={t('aboutPrayer')} onPress={() => (setSheet(false), setTab('details'))} />
+          <SheetRow icon="school-outline" label={t('pronounce')} onPress={() => (setSheet(false), router.push(`/learn/${track.id}`))} />
+          <SheetRow
+            icon="share-social-outline"
+            label={t('share')}
+            onPress={() => Share.share({ message: `${track.title[lang]}\n\n${track.verses[0]}` }).catch(() => {})}
+          />
+          <SheetRow icon="repeat" label={t('loop')} sub={p.repeat ? t('on') : t('off')} right={<Switch value={p.repeat} onValueChange={p.setRepeat} trackColor={{ true: C.saffron }} />} />
+          <SheetRow icon="chatbox-ellipses-outline" label={t('syncedLyrics')} sub={showLine ? t('on') : t('off')} right={<Switch value={showLine} onValueChange={setShowLine} trackColor={{ true: C.saffron }} />} />
+          <SheetRow
+            icon="close"
+            danger
+            label={t('endPrayer')}
+            onPress={() => {
+              setSheet(false);
+              p.stop();
+              router.back();
+            }}
+          />
+        </View>
+      </Modal>
     </View>
+  );
+}
+
+function RoundBtn({ icon, label, onPress, active }: { icon: React.ComponentProps<typeof Icon>['name']; label: string; onPress: () => void; active?: boolean }) {
+  return (
+    <Pressable onPress={onPress} style={[styles.round, active && styles.roundOn]} accessibilityRole="button" accessibilityLabel={label}>
+      <Icon name={icon} size={20} color="#fff" />
+    </Pressable>
+  );
+}
+
+function SheetRow({
+  icon,
+  label,
+  sub,
+  right,
+  onPress,
+  danger,
+}: {
+  icon: React.ComponentProps<typeof Icon>['name'];
+  label: string;
+  sub?: string;
+  right?: React.ReactNode;
+  onPress?: () => void;
+  danger?: boolean;
+}) {
+  return (
+    <Pressable onPress={onPress} style={styles.sheetRow}>
+      <Icon name={icon} color={danger ? C.bad : C.inkSoft} />
+      <View style={{ flex: 1 }}>
+        <Txt size={16}>{label}</Txt>
+        {sub ? (
+          <Txt size={13} color={C.inkSoft}>
+            {sub}
+          </Txt>
+        ) : null}
+      </View>
+      {right}
+    </Pressable>
   );
 }
 
@@ -194,4 +322,11 @@ const styles = StyleSheet.create({
   knob: { position: 'absolute', top: -5, width: 14, height: 14, marginLeft: -7, borderRadius: 7, backgroundColor: '#fff' },
   playBtn: { width: 72, height: 72, borderRadius: 36, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' },
   sheet: { backgroundColor: C.bg, marginTop: -16, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 16 },
+  round: { width: 44, height: 44, borderRadius: 22, backgroundColor: 'rgba(255,255,255,0.18)', alignItems: 'center', justifyContent: 'center' },
+  roundOn: { backgroundColor: 'rgba(255,255,255,0.4)' },
+  service: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 8, borderRadius: R.pill, borderWidth: 1, borderColor: C.line, backgroundColor: C.card },
+  dot: { width: 10, height: 10, borderRadius: 5 },
+  scrim: { flex: 1, backgroundColor: 'rgba(0,0,0,0.35)' },
+  sheetModal: { backgroundColor: C.card, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 16 },
+  sheetRow: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 14 },
 });
