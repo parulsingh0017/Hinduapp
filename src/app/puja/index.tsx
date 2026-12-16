@@ -9,6 +9,7 @@ import { DeityArt } from '@/components/Art';
 import { formatDateKey, nextWeekdayKey } from '@/components/blocks';
 import { Icon, IconBtn, Row, Txt } from '@/components/ui';
 import { deityById } from '@/data/deities';
+import { GEN_PUJA_CARDS } from '@/data/generated-assets';
 import { HOW_IT_WORKS, PUJAS } from '@/data/pujas';
 import { dateKey } from '@/lib/astro/time';
 import { formatINR } from '@/lib/i18n';
@@ -41,7 +42,16 @@ export default function PujaList() {
         </Pressable>
         <Row style={[styles.top, { paddingTop: insets.top + 6 }]}>
           <IconBtn name="chevron-back" color="#fff" bg="rgba(0,0,0,0.35)" onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} label="back" />
-          <Txt size={18} weight="bold" color="#fff" style={{ flex: 1, marginLeft: 8, textShadowColor: 'rgba(0,0,0,0.7)', textShadowRadius: 6 }}>
+          <Txt
+            size={18}
+            weight="bold"
+            color="#fff"
+            style={{
+              flex: 1,
+              marginLeft: 8,
+              textShadowColor: 'rgba(0,0,0,0.7)',
+              textShadowRadius: 6,
+            }}>
             {hi ? 'मंदिर पूजा बुक करें' : 'Book a temple puja'}
           </Txt>
         </Row>
@@ -74,7 +84,11 @@ export default function PujaList() {
               const next = nextWeekdayKey(key, p.weekday);
               return (
                 <Pressable key={p.id} onPress={() => router.push(`/puja/${p.id}`)} style={[styles.card, shadow]}>
-                  <DeityArt deityId={p.deityId} width={120} height={140} radius={0} variant={i} />
+                  {GEN_PUJA_CARDS[p.id] ? (
+                    <Image source={GEN_PUJA_CARDS[p.id]} style={{ width: 120, height: 140 }} contentFit="cover" />
+                  ) : (
+                    <DeityArt deityId={p.deityId} width={120} height={140} radius={0} variant={i} />
+                  )}
                   <View style={{ flex: 1, padding: 12, gap: 2 }}>
                     <Txt size={12} color={C.inkSoft}>
                       {d?.name[lang]} {hi ? 'के लिए पूजा' : 'puja'}
@@ -88,7 +102,12 @@ export default function PujaList() {
                         {next === key ? (hi ? 'आज' : 'Today') : formatDateKey(next, lang)}
                       </Txt>
                     </Row>
-                    <Row style={{ justifyContent: 'space-between', alignItems: 'center', marginTop: 'auto' }}>
+                    <Row
+                      style={{
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        marginTop: 'auto',
+                      }}>
                       <Txt size={15} weight="bold">
                         {formatINR(p.packages[0].price)}{' '}
                         <Txt size={12} color={C.inkSoft}>
@@ -114,13 +133,77 @@ export default function PujaList() {
 }
 
 const styles = StyleSheet.create({
-  top: { position: 'absolute', left: 12, right: 12, top: 0, alignItems: 'center' },
-  play: { position: 'absolute', top: 115, alignSelf: 'center', width: 64, height: 64, borderRadius: 32, backgroundColor: 'rgba(255,255,255,0.92)', alignItems: 'center', justifyContent: 'center' },
-  heroLine: { position: 'absolute', left: 16, right: 16, bottom: 40, textShadowColor: 'rgba(0,0,0,0.7)', textShadowRadius: 6 },
-  sheet: { marginTop: -24, backgroundColor: C.bg, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 16 },
-  grabber: { alignSelf: 'center', width: 40, height: 4, borderRadius: 2, backgroundColor: C.line, marginBottom: 12 },
-  how: { marginTop: 14, gap: 10, backgroundColor: C.goldSoft, borderRadius: R.md, padding: 14 },
-  num: { width: 24, height: 24, borderRadius: 12, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' },
-  card: { flexDirection: 'row', backgroundColor: C.card, borderRadius: R.md, overflow: 'hidden', borderWidth: 1, borderColor: C.line, minHeight: 140 },
-  go: { width: 32, height: 32, borderRadius: 10, backgroundColor: C.saffron, alignItems: 'center', justifyContent: 'center' },
+  top: {
+    position: 'absolute',
+    left: 12,
+    right: 12,
+    top: 0,
+    alignItems: 'center',
+  },
+  play: {
+    position: 'absolute',
+    top: 115,
+    alignSelf: 'center',
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+    backgroundColor: 'rgba(255,255,255,0.92)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  heroLine: {
+    position: 'absolute',
+    left: 16,
+    right: 16,
+    bottom: 40,
+    textShadowColor: 'rgba(0,0,0,0.7)',
+    textShadowRadius: 6,
+  },
+  sheet: {
+    marginTop: -24,
+    backgroundColor: C.bg,
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+    padding: 16,
+  },
+  grabber: {
+    alignSelf: 'center',
+    width: 40,
+    height: 4,
+    borderRadius: 2,
+    backgroundColor: C.line,
+    marginBottom: 12,
+  },
+  how: {
+    marginTop: 14,
+    gap: 10,
+    backgroundColor: C.goldSoft,
+    borderRadius: R.md,
+    padding: 14,
+  },
+  num: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    backgroundColor: '#fff',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  card: {
+    flexDirection: 'row',
+    backgroundColor: C.card,
+    borderRadius: R.md,
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: C.line,
+    minHeight: 140,
+  },
+  go: {
+    width: 32,
+    height: 32,
+    borderRadius: 10,
+    backgroundColor: C.saffron,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
 });

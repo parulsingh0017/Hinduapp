@@ -11,6 +11,8 @@ export type ShrineHandle = { perform: (act: string) => void };
 type Props = {
   /** Painting to enshrine; leave empty for the shivling. */
   image?: string;
+  /** The image is a transparent murti cut-out: stand it on the altar without a frame. */
+  cutout?: boolean;
   onAction?: (act: string) => Promise<void> | void;
   onReady?: () => Promise<void> | void;
   onFail?: () => Promise<void> | void;
@@ -22,7 +24,7 @@ type Props = {
  * The 3D garbhagriha. Runs as a DOM component: inside a WebView on phones,
  * as a plain canvas on the web, with the same three.js code in both.
  */
-export default function Shrine3D({ image, onAction, onReady, onFail, ref }: Props) {
+export default function Shrine3D({ image, cutout, onAction, onReady, onFail, ref }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const shrine = useRef<{ perform: (a: string) => void; dispose: () => void } | null>(null);
   const [failed, setFailed] = useState(false);
@@ -50,6 +52,7 @@ export default function Shrine3D({ image, onAction, onReady, onFail, ref }: Prop
     try {
       shrine.current = createShrine(canvas.current, {
         image,
+        cutout,
         onAction: (a: string) => handlers.current.onAction?.(a),
         onReady: () => handlers.current.onReady?.(),
       });

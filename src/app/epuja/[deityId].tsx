@@ -9,7 +9,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Shrine3D, { type ShrineAct, type ShrineHandle } from '@/components/shrine3d/Shrine3D';
 import { Icon, IconBtn, Row, Txt } from '@/components/ui';
 import { deityById } from '@/data/deities';
-import { altarImage } from '@/data/visuals';
+import { altarImage, altarIsCutout } from '@/data/visuals';
 import { feel, playSfx } from '@/lib/sfx';
 import { useApp } from '@/lib/store';
 import { C, F, R } from '@/theme';
@@ -129,6 +129,7 @@ export default function EPuja() {
           <Shrine3D
             ref={shrine}
             image={imageUri}
+            cutout={altarIsCutout(d.id)}
             onAction={onAction}
             onReady={() => setReady(true)}
             onFail={() => setReady(true)}

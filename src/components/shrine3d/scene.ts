@@ -356,11 +356,16 @@ export function createShrine(canvas, opts = {}) {
     const frame = new THREE.Group();
     const W = 0.62;
     const H = 0.84;
-    const tex = new THREE.TextureLoader().load(opts.image);
+    const cutout = !!opts.cutout;
+    // a cut-out murti keeps its own proportions and stands on the pedestal
+    const tex = new THREE.TextureLoader().load(opts.image, (t) => {
+      if (cutout && t.image && t.image.height) art.scale.x = (t.image.width / t.image.height) * (H / W);
+    });
     tex.colorSpace = THREE.SRGBColorSpace;
-    const art = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.55, metalness: 0 }));
+    const art = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshStandardMaterial({ map: tex, roughness: cutout ? 0.4 : 0.55, metalness: 0, transparent: cutout, alphaTest: cutout ? 0.08 : 0 }));
     frame.add(art);
     const bar = (w, h, x, y) => {
+      if (cutout) return;
       const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.05), brass);
       m.position.set(x, y, 0.01);
       frame.add(m);
@@ -370,9 +375,11 @@ export function createShrine(canvas, opts = {}) {
     bar(0.05, H + 0.1, -W / 2 - 0.025, 0);
     bar(0.05, H + 0.1, W / 2 + 0.025, 0);
     const crown = new THREE.Mesh(new THREE.TorusGeometry(W / 2 + 0.03, 0.025, 10, 48, Math.PI), brass);
+    crown.visible = !cutout;
     crown.position.set(0, H / 2 + 0.03, 0.01);
     frame.add(crown);
     const top = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.14, 12), brass);
+    top.visible = !cutout;
     top.position.set(0, H / 2 + W / 2 + 0.1, 0.01);
     frame.add(top);
     frame.position.set(0, YONI_TOP + H / 2 + 0.06, -0.12);

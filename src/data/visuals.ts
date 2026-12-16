@@ -5,6 +5,7 @@
  */
 import type { Bi } from '@/lib/astro/names';
 
+import { GEN_MURTIS, GEN_PORTRAITS, GEN_WALLPAPERS } from './generated-assets';
 import { PHOTOS, photosFor } from './photos';
 
 export type MandirDeity = {
@@ -132,6 +133,7 @@ export function deityImages(id: string): { src: number; focus: number }[] {
     ram: [ART.ramVaruna, ART.hanumanRam],
   };
   return [
+    ...(GEN_PORTRAITS[id] ? [{ src: GEN_PORTRAITS[id], focus: 0.2 }] : []),
     ...photosFor(id).map((p) => ({ src: p.src, focus: p.focus })),
     ...(d ? [{ src: d.image, focus: d.focusY }] : []),
     ...(extra[id] ?? []).map((src) => ({ src, focus: 0.25 })),
@@ -153,7 +155,8 @@ const TEMPLE_RENDERS = [
 /** Every picture worth putting on a phone: each deity painting once, then the temple renders. */
 export function wallpaperList(): Wallpaper[] {
   const out: Wallpaper[] = [];
-  const ids = [...new Set([...MANDIR_DEITIES.map((d) => d.id), ...PHOTOS.map((p) => p.deityId)])];
+  for (const [id, list] of Object.entries(GEN_WALLPAPERS)) list.forEach((src, i) => out.push({ id: `${id}-w${i}`, deityId: id, src, focus: 0.5 }));
+  const ids = [...new Set([...MANDIR_DEITIES.map((d) => d.id), ...PHOTOS.map((p) => p.deityId), ...Object.keys(GEN_PORTRAITS)])];
   for (const id of ids) {
     deityImages(id).forEach((img, i) => out.push({ id: `${id}-${i}`, deityId: id, src: img.src, focus: img.focus }));
   }
@@ -163,7 +166,10 @@ export function wallpaperList(): Wallpaper[] {
 
 export const wallpaperById = (id: string) => wallpaperList().find((w) => w.id === id);
 
-/** The picture to stand on the 3D altar: a whole-murti photo when we have one, else the portrait painting. */
+/** The picture to stand on the 3D altar: a commissioned murti cut-out, else a whole-murti photo, else the portrait. */
 export function altarImage(id: string): number | undefined {
-  return photosFor(id).find((p) => p.altar)?.src ?? mandirDeity(id)?.image;
+  return GEN_MURTIS[id] ?? photosFor(id).find((p) => p.altar)?.src ?? GEN_PORTRAITS[id] ?? mandirDeity(id)?.image;
 }
+
+/** True when the altar picture is a transparent murti cut-out (shown without a frame). */
+export const altarIsCutout = (id: string) => !!GEN_MURTIS[id];
