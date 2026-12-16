@@ -6,6 +6,7 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 /**
  * The 3D garbhagriha. Every object is modelled in code (no downloaded models).
@@ -243,8 +244,65 @@ export function createShrine(canvas, opts = {}) {
   // ---------------------------------------------------------------------------
   // Garlands of marigold (instanced flowers along hanging curves)
   // ---------------------------------------------------------------------------
-  const marigoldGeo = new THREE.IcosahedronGeometry(1, 1);
-  const marigoldMat = new THREE.MeshStandardMaterial({ roughness: 0.85 });
+  // a marigold head: a dense pom-pom whose surface ruffles in tight folds; folds are shaded darker
+  function makeMarigoldGeo(detail) {
+    const g = new THREE.IcosahedronGeometry(1, detail);
+    const pos = g.attributes.position;
+    const col = new Float32Array(pos.count * 3);
+    const v = new THREE.Vector3();
+    for (let i = 0; i < pos.count; i++) {
+      v.fromBufferAttribute(pos, i).normalize();
+      const phi = Math.atan2(v.z, v.x);
+      const th = Math.acos(THREE.MathUtils.clamp(v.y, -1, 1));
+      const ruffle = 0.15 * Math.sin(19 * phi + 7 * th) * Math.sin(15 * th) + 0.07 * Math.sin(41 * phi - 3 * th) * Math.cos(27 * th) + 0.03 * Math.sin(73 * phi + 11 * th);
+      const r = 1 + ruffle;
+      pos.setXYZ(i, v.x * r, v.y * r * 0.74 + 0.06, v.z * r);
+      const shade = THREE.MathUtils.clamp(0.72 + ruffle * 2.2 + (v.y > 0 ? 0.08 : -0.12), 0.35, 1);
+      col[i * 3] = shade;
+      col[i * 3 + 1] = shade;
+      col[i * 3 + 2] = shade;
+    }
+    g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    g.computeVertexNormals();
+    return g;
+  }
+  // a rose: three rings of cupped petals opening upward, darker towards the heart
+  function makeRoseGeo() {
+    const parts = [];
+    // [radius, petals, turn, opening (fraction of the sphere the cup keeps), outward tilt, lift]
+    const rings = [
+      [0.3, 3, 0.0, 0.62, 0.0, 0.12],
+      [0.55, 4, 0.7, 0.55, 0.18, 0.06],
+      [0.78, 5, 0.25, 0.5, 0.35, 0.0],
+      [1.0, 5, 0.9, 0.46, 0.55, -0.08],
+    ];
+    for (const [rad, n, turn, start, tilt, lift] of rings) {
+      for (let k = 0; k < n; k++) {
+        // a cupped petal: a slice of the lower half of a sphere, so it opens upward like a bowl
+        const petal = new THREE.SphereGeometry(rad, 10, 8, 0, ((Math.PI * 2) / n) * 1.05, Math.PI * start, Math.PI * (0.97 - start));
+        const mid = (((Math.PI * 2) / n) * 1.05) / 2;
+        petal.rotateY(-mid);
+        petal.rotateZ(tilt); // outer petals lean outward
+        petal.translate(0, lift, 0);
+        petal.rotateY(turn + (k * Math.PI * 2) / n);
+        const pp = petal.attributes.position;
+        const c = new Float32Array(pp.count * 3);
+        for (let i = 0; i < pp.count; i++) {
+          const shade = 0.4 + 0.6 * (rad / 1.0) * (0.55 + 0.45 * Math.min(1, Math.max(0, (pp.getY(i) + rad) / rad)));
+          c[i * 3] = shade;
+          c[i * 3 + 1] = shade;
+          c[i * 3 + 2] = shade;
+        }
+        petal.setAttribute('color', new THREE.BufferAttribute(c, 3));
+        parts.push(petal.toNonIndexed());
+      }
+    }
+    const merged = mergeGeometries(parts);
+    merged.computeVertexNormals();
+    return merged;
+  }
+  const marigoldGeo = makeMarigoldGeo(2);
+  const marigoldMat = new THREE.MeshStandardMaterial({ roughness: 0.8, vertexColors: true });
   const garlandPoints = [];
   function swag(a, b, sag, n) {
     for (let i = 0; i <= n; i++) {
@@ -702,21 +760,21 @@ export function createShrine(canvas, opts = {}) {
   let pouring = 0; // seconds of heavy pouring left (abhishek)
   
   // ---------------------------------------------------------------------------
-  // Petals and bilva leaves that fall and stay
+  // Offered flowers: whole marigolds and roses that fall, tumble and stay
   // ---------------------------------------------------------------------------
-  const petalGeo = new THREE.PlaneGeometry(0.05, 0.035, 2, 1);
-  {
-    const p = petalGeo.attributes.position;
-    for (let i = 0; i < p.count; i++) p.setZ(i, Math.abs(p.getX(i)) * -0.25);
-    petalGeo.computeVertexNormals();
+  const MAX_FLOWERS = 260;
+  const flowerMats = new THREE.MeshStandardMaterial({ roughness: 0.75, vertexColors: true, side: THREE.DoubleSide });
+  const flowerMeshes = [new THREE.InstancedMesh(makeMarigoldGeo(3), marigoldMat, MAX_FLOWERS), new THREE.InstancedMesh(makeRoseGeo(), flowerMats, MAX_FLOWERS)];
+  for (const m of flowerMeshes) {
+    m.count = 0;
+    scene.add(m);
   }
-  const MAX_PETALS = 700;
-  const petals = new THREE.InstancedMesh(petalGeo, new THREE.MeshStandardMaterial({ roughness: 0.7, side: THREE.DoubleSide }), MAX_PETALS);
-  petals.count = 0;
-  const petalColors = ['#d4151d', '#ff7a00', '#ffb300', '#b80f2a', '#ff5a00', '#2f7a2a'].map((c) => new THREE.Color(c));
+  const FLOWER_COLORS = [
+    ['#ff8a00', '#ffa600', '#ff6f00', '#ffc21a', '#ff9500'].map((c) => new THREE.Color(c)),
+    ['#b5121b', '#d1192b', '#9e0d1e', '#e0405a'].map((c) => new THREE.Color(c)),
+  ];
   const petalState = [];
-  scene.add(petals);
-  
+
   function landY(x, z) {
     const r = Math.hypot(x, z);
     if (!usePainting && r < 0.17) return 0.79 - (r / 0.17) ** 2 * 0.09; // on top of the linga
@@ -725,22 +783,30 @@ export function createShrine(canvas, opts = {}) {
     return 0.02;
   }
   function showerPetals(n) {
-    for (let i = 0; i < n && petals.count < MAX_PETALS; i++) {
+    for (let i = 0; i < n; i++) {
+      const type = Math.random() < 0.7 ? 0 : 1; // 0 marigold, 1 rose
+      const mesh = flowerMeshes[type];
+      if (mesh.count >= MAX_FLOWERS) continue;
       const a = rand(0, Math.PI * 2);
       const r = Math.sqrt(Math.random()) * 0.55;
       petalState.push({
+        type,
+        idx: mesh.count,
+        size: type === 0 ? rand(0.03, 0.04) : rand(0.032, 0.04),
         p: new THREE.Vector3(Math.cos(a) * r, rand(2.4, 3.4), Math.sin(a) * r * 0.8 + 0.05),
-        v: new THREE.Vector3(rand(-0.1, 0.1), rand(-0.3, 0), rand(-0.1, 0.1)),
+        v: new THREE.Vector3(rand(-0.1, 0.1), rand(-0.4, -0.1), rand(-0.1, 0.1)),
         rot: new THREE.Euler(rand(0, 6), rand(0, 6), rand(0, 6)),
-        spin: new THREE.Vector3(rand(-4, 4), rand(-4, 4), rand(-4, 4)),
+        spin: new THREE.Vector3(rand(-3, 3), rand(-3, 3), rand(-3, 3)),
         landed: false,
         phase: rand(0, 6),
       });
-      petals.setColorAt(petals.count, petalColors[(Math.random() * (Math.random() < 0.15 ? 6 : 5)) | 0]);
-      petals.count++;
+      const pal = FLOWER_COLORS[type];
+      mesh.setColorAt(mesh.count, pal[(Math.random() * pal.length) | 0]);
+      mesh.count++;
+      mesh.instanceColor.needsUpdate = true;
     }
-    petals.instanceColor.needsUpdate = true;
   }
+
   
   // ---------------------------------------------------------------------------
   // Sound and touch feedback
@@ -777,7 +843,7 @@ export function createShrine(canvas, opts = {}) {
   }
   
   function offerFlowers() {
-    showerPetals(140);
+    showerPetals(48);
     buzz([10, 40, 10, 40, 10]);
     mark('phool');
   }
@@ -964,29 +1030,29 @@ export function createShrine(canvas, opts = {}) {
     drops.instanceMatrix.needsUpdate = true;
     linga.material.roughness = 0.16 - Math.min(1, pouring) * 0.1;
   
-    // petals: tumble down with air drag, settle where they land
+    // flowers: fall with a little drag and sway, settle upright where they land
     for (let i = 0; i < petalState.length; i++) {
       const s = petalState[i];
       if (!s.landed) {
-        s.v.y -= 2.2 * dt;
-        s.v.multiplyScalar(1 - 1.6 * dt);
-        s.v.x += Math.sin(t * 2 + s.phase) * 0.25 * dt;
+        s.v.y -= 3.2 * dt;
+        s.v.multiplyScalar(1 - 1.1 * dt);
+        s.v.x += Math.sin(t * 2 + s.phase) * 0.12 * dt;
         s.p.addScaledVector(s.v, dt);
         s.rot.x += s.spin.x * dt;
         s.rot.y += s.spin.y * dt;
         s.rot.z += s.spin.z * dt;
         const ground = landY(s.p.x, s.p.z);
-        if (s.p.y <= ground) {
-          s.p.y = ground + rand(0, 0.006);
+        if (s.p.y <= ground + s.size * 0.55) {
+          s.p.y = ground + s.size * 0.55 + rand(0, 0.004);
           s.landed = true;
-          s.rot.set(-Math.PI / 2 + rand(-0.3, 0.3), rand(0, 6), rand(-0.3, 0.3));
+          s.rot.set(rand(-0.35, 0.35), rand(0, 6), rand(-0.35, 0.35));
         }
         tmpQ.setFromEuler(s.rot);
-        tmpM.compose(s.p, tmpQ, tmpS.set(1, 1, 1));
-        petals.setMatrixAt(i, tmpM);
+        tmpM.compose(s.p, tmpQ, tmpS.set(s.size, s.size, s.size));
+        flowerMeshes[s.type].setMatrixAt(s.idx, tmpM);
       }
     }
-    petals.instanceMatrix.needsUpdate = true;
+    for (const m of flowerMeshes) m.instanceMatrix.needsUpdate = true;
   
     composer.render();
     raf = requestAnimationFrame(tick);
@@ -997,7 +1063,7 @@ export function createShrine(canvas, opts = {}) {
   }
   
   // A first few petals already offered, so the shrine looks tended.
-  showerPetals(60);
+  showerPetals(22);
   // today's lamp already lit: the sanctum opens with the lamps burning, quietly
   if (opts.lit) {
     lit = true;

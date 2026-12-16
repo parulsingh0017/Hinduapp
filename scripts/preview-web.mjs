@@ -83,6 +83,11 @@ writeFileSync(
   body { display: flex; align-items: center; justify-content: center; }
   iframe { display: block; border: 0; width: 390px; height: min(844px, calc(100vh - 32px));
     border-radius: 28px; box-shadow: 0 0 0 1px #3a2218, 0 24px 80px rgba(0,0,0,.6); background: #120806; }
+  #loading { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    background: #140806; color: #F6E6CF; font: 17px system-ui, sans-serif; transition: opacity .5s; z-index: 5; }
+  #loading .om { font-size: 84px; color: #F3C776; text-shadow: 0 0 28px rgba(255,190,90,.7); animation: glow 1.6s ease-in-out infinite; }
+  #loading.gone { opacity: 0; pointer-events: none; }
+  @keyframes glow { 50% { opacity: .55; transform: scale(.96); } }
   #again { position: fixed; top: 16px; left: 16px; font: 15px system-ui, sans-serif; color: #F3C776;
     background: #2a140b; border: 1px solid #5a3420; border-radius: 999px; padding: 10px 16px; cursor: pointer; }
   @media (max-width: 520px), (max-height: 560px) {
@@ -94,6 +99,16 @@ writeFileSync(
 <body>
 <button id="again" type="button">↺ शुरू से / Start over</button>
 <iframe src="./app.html" title="Sankalp" allow="autoplay; fullscreen"></iframe>
+<div id="loading"><div class="om">ॐ</div><div>संकल्प खुल रहा है…</div><div style="font-size:13px;opacity:.6">Sankalp is opening</div></div>
+<script>
+  // the app is a few MB: show a calm loading screen until its frame has started, never a blank page
+  (function () {
+    var f = document.querySelector('iframe'), l = document.getElementById('loading');
+    function done() { setTimeout(function () { l.classList.add('gone'); }, 600); }
+    f.addEventListener('load', done);
+    setTimeout(done, 20000);
+  })();
+</script>
 <script>
   // Clears what the app remembers and opens it fresh at the God picker.
   document.getElementById('again').onclick = function () {
