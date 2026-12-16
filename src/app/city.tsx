@@ -7,6 +7,36 @@ import { CITIES } from '@/data/cities';
 import { useApp } from '@/lib/store';
 import { C, F, R } from '@/theme';
 
+/** State (India) or country (abroad), in both languages, so the city list never shows raw time-zone names. */
+const REGION: Record<string, { hi: string; en: string }> = {
+  delhi: { hi: 'राष्ट्रीय राजधानी', en: 'National Capital' },
+  mumbai: { hi: 'महाराष्ट्र', en: 'Maharashtra' },
+  bengaluru: { hi: 'कर्नाटक', en: 'Karnataka' },
+  kolkata: { hi: 'पश्चिम बंगाल', en: 'West Bengal' },
+  chennai: { hi: 'तमिलनाडु', en: 'Tamil Nadu' },
+  hyderabad: { hi: 'तेलंगाना', en: 'Telangana' },
+  pune: { hi: 'महाराष्ट्र', en: 'Maharashtra' },
+  ahmedabad: { hi: 'गुजरात', en: 'Gujarat' },
+  jaipur: { hi: 'राजस्थान', en: 'Rajasthan' },
+  lucknow: { hi: 'उत्तर प्रदेश', en: 'Uttar Pradesh' },
+  varanasi: { hi: 'उत्तर प्रदेश', en: 'Uttar Pradesh' },
+  ujjain: { hi: 'मध्य प्रदेश', en: 'Madhya Pradesh' },
+  haridwar: { hi: 'उत्तराखंड', en: 'Uttarakhand' },
+  patna: { hi: 'बिहार', en: 'Bihar' },
+  bhopal: { hi: 'मध्य प्रदेश', en: 'Madhya Pradesh' },
+  indore: { hi: 'मध्य प्रदेश', en: 'Madhya Pradesh' },
+  kochi: { hi: 'केरल', en: 'Kerala' },
+  guwahati: { hi: 'असम', en: 'Assam' },
+  kathmandu: { hi: 'नेपाल', en: 'Nepal' },
+  dubai: { hi: 'संयुक्त अरब अमीरात', en: 'UAE' },
+  singapore: { hi: 'सिंगापुर', en: 'Singapore' },
+  london: { hi: 'ब्रिटेन', en: 'UK' },
+  'new-york': { hi: 'अमेरिका', en: 'USA' },
+  toronto: { hi: 'कनाडा', en: 'Canada' },
+  'san-francisco': { hi: 'अमेरिका', en: 'USA' },
+  sydney: { hi: 'ऑस्ट्रेलिया', en: 'Australia' },
+};
+
 export default function CityPicker() {
   const { lang, t, cityId, set } = useApp();
   const [q, setQ] = useState('');
@@ -27,9 +57,11 @@ export default function CityPicker() {
             <Txt size={16} weight={c.id === cityId ? 'bold' : 'regular'} style={{ flex: 1 }}>
               {c.name[lang]}
             </Txt>
-            <Txt size={12} color={C.inkFaint}>
-              {c.tz.split('/')[1]?.replace('_', ' ')}
-            </Txt>
+            {REGION[c.id] ? (
+              <Txt size={13} color={C.inkSoft}>
+                {REGION[c.id][lang]}
+              </Txt>
+            ) : null}
             {c.id === cityId ? <Icon name="checkmark" color={C.primary} /> : null}
           </Pressable>
         ))}

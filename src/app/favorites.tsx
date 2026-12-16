@@ -1,25 +1,30 @@
+import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { DeityArt } from '@/components/Art';
-import { Card, FavButton, Screen, Txt } from '@/components/ui';
+import { Card, D, FavButton, Screen, Txt } from '@/components/ui';
 import { deityById } from '@/data/deities';
 import { trackById } from '@/data/tracks';
 import { usePlayer } from '@/lib/player';
 import { useApp } from '@/lib/store';
-import { C } from '@/theme';
+
+const THALI = require('../../assets/icons3d/thali.png');
 
 export default function Favorites() {
   const { lang, t, favorites } = useApp();
   const p = usePlayer();
   return (
-    <Screen title={t('favourites')}>
+    <Screen title={t('favourites')} tone="dark">
       {favorites.length === 0 ? (
-        <Txt size={16} color={C.inkSoft} center style={{ marginTop: 40 }}>
-          {t('noFavourites')}
-        </Txt>
+        <View style={{ alignItems: 'center', marginTop: 56, paddingHorizontal: 24 }}>
+          <Image source={THALI} style={{ width: 160, height: 160 }} contentFit="contain" />
+          <Txt size={17} color={D.inkSoft} center style={{ marginTop: 12 }}>
+            {t('noFavourites')}
+          </Txt>
+        </View>
       ) : (
-        <Card style={{ paddingVertical: 4 }}>
+        <Card style={{ paddingVertical: 4, paddingHorizontal: 12 }}>
           {favorites.map((id, i) => {
             const [kind, ref] = id.split(':');
             let title = ref;
@@ -46,13 +51,13 @@ export default function Favorites() {
               onPress = () => router.push(`/wallpapers/${ref}`);
             }
             return (
-              <Pressable key={id} onPress={onPress} style={[styles.row, i < favorites.length - 1 && styles.border]}>
-                <DeityArt deityId={deityId} size={48} radius={10} variant={kind === 'wall' ? Number(ref.split('-')[1]) + 1 : 0} />
+              <Pressable key={id} onPress={onPress} style={[styles.row, i < favorites.length - 1 && styles.border]} accessibilityRole="button">
+                <DeityArt deityId={deityId} size={56} radius={12} variant={kind === 'wall' ? Number(ref.split('-')[1]) + 1 : 0} />
                 <View style={{ flex: 1 }}>
-                  <Txt size={16} weight="bold">
+                  <Txt size={17} weight="bold">
                     {title}
                   </Txt>
-                  <Txt size={13} color={C.inkSoft}>
+                  <Txt size={14} color={D.goldMuted}>
                     {sub}
                   </Txt>
                 </View>
@@ -68,5 +73,5 @@ export default function Favorites() {
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10 },
-  border: { borderBottomWidth: 1, borderBottomColor: C.line },
+  border: { borderBottomWidth: 1, borderBottomColor: D.lineSoft },
 });

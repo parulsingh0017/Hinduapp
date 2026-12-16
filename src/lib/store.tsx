@@ -38,6 +38,8 @@ type Persisted = {
   profile: Profile;
   bookings: Booking[];
   morningReminder: boolean;
+  /** Time of the daily puja reminder notification (phone's local time). */
+  reminderTime: { hour: number; minute: number };
   reminderPromptSeen: boolean;
   /** Japa counter: lifetime count, completed malas, last mantra chosen. */
   japa: { total: number; malas: number; mantraId: string };
@@ -63,6 +65,7 @@ const DEFAULTS: Persisted = {
   profile: {},
   bookings: [],
   morningReminder: false,
+  reminderTime: { hour: 7, minute: 0 },
   reminderPromptSeen: false,
   japa: { total: 0, malas: 0, mantraId: 'om-namah-shivaya' },
   meditation: { sessions: 0, minutes: 0 },

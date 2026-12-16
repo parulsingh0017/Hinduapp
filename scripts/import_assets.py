@@ -69,32 +69,36 @@ def cover(im, w, h, focus_y=0.3):
 
 
 def cut_background(im):
-    """Plain-background cut-out: flood from the border over pixels close to the border colour."""
+    """Plain or softly graded studio background: flood from the border through pixels that are low in colour
+    and change only gradually from their neighbour, so a lighter top or vignette is followed while the murti's
+    edges (sharp changes, or colour) stop the flood."""
     rgb = np.asarray(im.convert('RGB')).astype(np.int16)
     h, w, _ = rgb.shape
-    border = np.concatenate([rgb[0], rgb[-1], rgb[:, 0], rgb[:, -1]])
-    bg = np.median(border, axis=0)
-    dist = np.sqrt(((rgb - bg) ** 2).sum(axis=2))
-    near = dist < 38
+    sat = rgb.max(axis=2) - rgb.min(axis=2)
+    lum = rgb.mean(axis=2)
+    border = np.concatenate([lum[0], lum[-1], lum[:, 0], lum[:, -1]])
+    low = (sat < 34) & (lum > np.percentile(border, 5) - 25)
     seen = np.zeros((h, w), bool)
     q = deque()
     for x in range(w):
         for y in (0, h - 1):
-            if near[y, x] and not seen[y, x]:
+            if low[y, x] and not seen[y, x]:
                 seen[y, x] = True
                 q.append((y, x))
     for y in range(h):
         for x in (0, w - 1):
-            if near[y, x] and not seen[y, x]:
+            if low[y, x] and not seen[y, x]:
                 seen[y, x] = True
                 q.append((y, x))
     while q:
         y, x = q.popleft()
+        c = rgb[y, x]
         for ny, nx in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
-            if 0 <= ny < h and 0 <= nx < w and near[ny, nx] and not seen[ny, nx]:
-                seen[ny, nx] = True
-                q.append((ny, nx))
-    alpha = Image.fromarray(np.where(seen, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.2))
+            if 0 <= ny < h and 0 <= nx < w and not seen[ny, nx] and low[ny, nx]:
+                if np.abs(rgb[ny, nx] - c).max() <= 10:
+                    seen[ny, nx] = True
+                    q.append((ny, nx))
+    alpha = Image.fromarray(np.where(seen, 0, 255).astype(np.uint8)).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1.0))
     out = im.convert('RGBA')
     out.putalpha(alpha)
     return out, float(seen.mean())

@@ -2,7 +2,7 @@ import { Asset } from 'expo-asset';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, useIsFocused } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ComponentProps } from 'react';
 import { Pressable, Share, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -12,7 +12,7 @@ import Shrine3D, { type ShrineAct, type ShrineHandle } from '@/components/shrine
 import { Icon, Row, Txt } from '@/components/ui';
 import { WEEKDAY } from '@/lib/astro/names';
 import { feel, playSfx } from '@/lib/sfx';
-import { altarIsCutout } from '@/data/visuals';
+import { altarIsCutout, deityImages } from '@/data/visuals';
 import { useApp } from '@/lib/store';
 import { C, R } from '@/theme';
 
@@ -36,12 +36,15 @@ export default function Mandir() {
   const insets = useSafeAreaInsets();
   const focused = useIsFocused();
   const { checkIn, sankalp } = useApp();
-  const { shown, done, offer, puja, lang } = useMandir();
+  const { shown, done, offer, puja, lang, mandir } = useMandir();
+  const noGodChosen = mandir.gods.length === 0;
   const hi = lang === 'hi';
   const [resolved, setResolved] = useState<{ key: string; uri?: string } | null>(null);
   const [jal, setJal] = useState(false);
   const [blessing, setBlessing] = useState<number | null>(null);
   const [bhajan, setBhajan] = useState(false);
+  // WebGL could not start: show the picture instead and run offerings without the scene
+  const [failed, setFailed] = useState(false);
   const shrineRef = useRef<ShrineHandle>(null);
 
   // what goes in the sanctum: the shivling for Shiva, else the God's picture as a URL
@@ -93,12 +96,30 @@ export default function Mandir() {
     }
   };
 
+  const perform = (act: ShrineAct) => {
+    if (failed || !shrineRef.current) onAction(act);
+    else shrineRef.current.perform(act);
+  };
+  const openBhajan = () => {
+    setBlessing(null);
+    setBhajan(true);
+  };
+  // the tab bar floats over this screen; the bhajan sheet keeps its content above it
+  const tabBarSpace = Math.max(insets.bottom, 12) + 84;
+
   const lamp = lampLevel(puja.days);
   const sankalpDay = sankalp ? sankalp.days.length : 0;
 
   return (
     <View style={{ flex: 1, backgroundColor: '#0b0302' }}>
-      {focused && ready ? (
+      {failed ? (
+        <Darshan
+          source={shown.own ? shown.image : (deityImages(shown.deity.id)[0]?.src ?? shown.image)}
+          focus={shown.own ? shown.focusY : (deityImages(shown.deity.id)[0]?.focus ?? shown.focusY)}
+          top={insets.top + 130}
+          bottom={tabBarSpace + 130}
+        />
+      ) : focused && ready ? (
         <View style={StyleSheet.absoluteFill}>
           <Shrine3D
             key={shown.key}
@@ -107,6 +128,7 @@ export default function Mandir() {
             cutout={!shown.own && altarIsCutout(shown.deity.id)}
             lit={done.includes('diya')}
             onAction={onAction}
+            onFail={() => setFailed(true)}
             dom={{ style: { flex: 1, backgroundColor: '#0b0302' }, scrollEnabled: false, bounces: false } as never}
           />
         </View>
@@ -138,6 +160,15 @@ export default function Mandir() {
             </Txt>
           </Pressable>
         </Row>
+        {noGodChosen ? (
+          <Pressable onPress={() => router.push('/gods?mode=change' as never)} style={styles.choosePill} accessibilityRole="button">
+            <Icon name="flower" size={20} color="#2A0F06" />
+            <Txt size={17} weight="bold" color="#2A0F06">
+              {hi ? 'अपने भगवान चुनें' : 'Choose your God'}
+            </Txt>
+            <Icon name="chevron-forward" size={18} color="#2A0F06" />
+          </Pressable>
+        ) : null}
       </LinearGradient>
 
       {/* offerings, sitting above the tab bar */}
@@ -146,7 +177,7 @@ export default function Mandir() {
           <Txt size={15} color="#FFE7B0">
             {completedToday ? (hi ? 'आज की पूजा पूरी हुई 🙏' : "Today's puja is done 🙏") : next ? (hi ? `अब ${next.hi} अर्पित करें` : `Now offer: ${next.en}`) : ''}
           </Txt>
-          <Pressable onPress={() => setBhajan(true)} style={styles.smallPill} accessibilityRole="button">
+          <Pressable onPress={openBhajan} style={styles.smallPill} accessibilityRole="button">
             <Icon name="musical-notes" size={14} color="#F3C776" />
             <Txt size={13} color="#F3C776">
               {hi ? 'भजन सुनें' : 'Bhajans'}
@@ -158,7 +189,7 @@ export default function Mandir() {
             const d = isDone(a.key);
             const isNext = next?.key === a.key && !completedToday;
             return (
-              <Pressable key={a.key} onPress={() => shrineRef.current?.perform(a.key)} style={styles.act} accessibilityRole="button" accessibilityLabel={hi ? a.hi : a.en}>
+              <Pressable key={a.key} onPress={() => perform(a.key)} style={styles.act} accessibilityRole="button" accessibilityLabel={hi ? a.hi : a.en}>
                 <View style={[styles.disc, isNext && styles.discNext, d && styles.discDone]}>
                   <Image source={ICON[a.key]} style={{ width: 44, height: 44 }} contentFit="contain" />
                 </View>
@@ -183,9 +214,7 @@ export default function Mandir() {
             {shown.deity.ashirvad.meaning[lang]}
           </Txt>
           <Row gap={10} style={{ marginTop: 14 }}>
-            <Pressable
-              style={[styles.btn, { backgroundColor: C.goldSoft }]}
-              onPress={() => Share.share({ message: `${shown.deity.ashirvad.line}\n— ${godName}` }).catch(() => {})}>
+            <Pressable style={[styles.btn, { backgroundColor: C.goldSoft }]} onPress={() => Share.share({ message: `${shown.deity.ashirvad.line}\n— ${godName}` }).catch(() => {})}>
               <Txt size={15} weight="bold" color={C.primary}>
                 {hi ? 'शेयर करें' : 'Share'}
               </Txt>
@@ -199,7 +228,31 @@ export default function Mandir() {
         </View>
       ) : null}
 
-      {bhajan ? <BhajanLayer deityId={shown.deity.id} lang={lang} onClose={() => setBhajan(false)} /> : null}
+      {bhajan ? <BhajanLayer deityId={shown.deity.id} lang={lang} bottomInset={tabBarSpace + 8} onClose={() => setBhajan(false)} /> : null}
+    </View>
+  );
+}
+
+/** When 3D cannot run: the God's picture. A tall picture fills the screen; a wide one is shown whole over a blurred copy of itself. */
+function Darshan({ source, focus, top, bottom }: { source: ComponentProps<typeof Image>['source']; focus: number; top: number; bottom: number }) {
+  const [wide, setWide] = useState(false);
+  return (
+    <View style={StyleSheet.absoluteFill}>
+      <Image
+        source={source}
+        style={StyleSheet.absoluteFill}
+        contentFit="cover"
+        contentPosition={{ top: `${Math.round(focus * 100)}%`, left: '50%' }}
+        blurRadius={wide ? 24 : 0}
+        onLoad={(e) => setWide(e.source.width / Math.max(1, e.source.height) > 0.8)}
+      />
+      {wide ? (
+        <>
+          <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(11,3,2,0.45)' }]} />
+          <Image source={source} style={{ position: 'absolute', left: 8, right: 8, top, bottom }} contentFit="contain" />
+        </>
+      ) : null}
+      <LinearGradient colors={['rgba(11,3,2,0.35)', 'rgba(11,3,2,0)', 'rgba(11,3,2,0.6)']} style={StyleSheet.absoluteFill} />
     </View>
   );
 }
@@ -208,6 +261,20 @@ const styles = StyleSheet.create({
   top: { position: 'absolute', left: 0, right: 0, top: 0, paddingHorizontal: 12, paddingBottom: 30 },
   shadow: { textShadowColor: 'rgba(0,0,0,0.8)', textShadowRadius: 8 },
   pill: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 12, borderRadius: R.pill, backgroundColor: 'rgba(30,12,6,0.75)', borderWidth: 1, borderColor: 'rgba(243,199,118,0.35)' },
+  choosePill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    alignSelf: 'center',
+    marginTop: 12,
+    minHeight: 52,
+    paddingHorizontal: 22,
+    borderRadius: R.pill,
+    backgroundColor: C.saffron,
+    borderWidth: 1.5,
+    borderColor: '#F3C776',
+  },
   smallPill: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 10, paddingVertical: 6, borderRadius: R.pill, borderWidth: 1, borderColor: 'rgba(243,199,118,0.45)' },
   tray: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingTop: 36, paddingHorizontal: 8 },
   act: { alignItems: 'center', gap: 4, minWidth: 62 },

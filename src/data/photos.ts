@@ -12,10 +12,53 @@ export type Photo = {
   focus: number;
   /** Good as the single centrepiece on the altar (a whole murti, plain background). */
   altar?: boolean;
+  /** A transparent cut-out: used only on the 3D altar, standing without a frame. */
+  cutout?: boolean;
+  /** A real photo of this temple's own deity, usable as that temple's darshan picture. */
+  temple?: string;
   credit: { title: string; creator: string; license: string; url: string };
 };
 
 export const PHOTOS: Photo[] = [
+  {
+    id: 'shiva-shrine',
+    deityId: 'shiva',
+    src: require('../../assets/photos/shiva-shrine.jpg'),
+    focus: 0.35,
+    credit: { title: 'Shivling decoration', creator: 'Kasyap', license: 'CC0 1.0', url: 'https://commons.wikimedia.org/w/index.php?curid=187098005' },
+  },
+  {
+    id: 'mahakal-shringar',
+    deityId: 'shiva',
+    src: require('../../assets/photos/mahakal-shringar.jpg'),
+    focus: 0.3,
+    temple: 'mahakal',
+    credit: { title: 'Mahakaleshwar Temple', creator: 'Ritikgarg2107', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/w/index.php?curid=63292411' },
+  },
+  {
+    id: 'lakshmi-altar',
+    deityId: 'lakshmi',
+    src: require('../../assets/photos/lakshmi-altar.jpg'),
+    focus: 0.3,
+    altar: true,
+    credit: { title: 'Lakshmi on Alpana', creator: 'Arnab Dutta (Jonoikobangali)', license: 'CC BY-SA 3.0', url: 'https://commons.wikimedia.org/w/index.php?curid=4996766' },
+  },
+  {
+    id: 'radha-krishna-iskcon',
+    deityId: 'krishna',
+    src: require('../../assets/photos/radha-krishna-iskcon.jpg'),
+    focus: 0.2,
+    credit: { title: 'New Mayapur Radha Krishna murtis', creator: 'Ilya Mauter', license: 'CC BY-SA 3.0', url: 'https://commons.wikimedia.org/w/index.php?curid=16168376' },
+  },
+  {
+    id: 'krishna-bal',
+    deityId: 'krishna',
+    src: require('../../assets/photos/krishna-bal-cutout.png'),
+    focus: 0.5,
+    altar: true,
+    cutout: true,
+    credit: { title: 'Silver-plated blue Laddu Gopal idol (background removed)', creator: 'HanumanSevak2025', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/w/index.php?curid=172180815' },
+  },
   {
     id: 'durga-pandal',
     deityId: 'durga',
@@ -72,3 +115,5 @@ export const PHOTOS: Photo[] = [
 ];
 
 export const photosFor = (deityId: string) => PHOTOS.filter((p) => p.deityId === deityId);
+/** A real photo of a temple's own deity, by temple id. */
+export const templePhoto = (templeId: string) => PHOTOS.find((p) => p.temple === templeId)?.src;

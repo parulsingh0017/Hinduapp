@@ -45,81 +45,95 @@ export default function Checkout() {
   };
 
   return (
-    <Screen title={t('sankalpDetails')} subtitle={`${puja.title[lang]} · ${pack.title[lang]}`} bottomInset={130}>
-      <Txt size={14} color={C.inkSoft}>
-        {t('sankalpHint')}
-      </Txt>
-      <Card style={{ marginTop: 12, gap: 12 }}>
-        {names.map((n, i) => (
-          <View key={i}>
+    <View style={{ flex: 1 }}>
+      <Screen title={t('sankalpDetails')} subtitle={`${puja.title[lang]} · ${pack.title[lang]}`} bottomInset={150}>
+        <Txt size={14} color={C.inkSoft}>
+          {t('sankalpHint')}
+        </Txt>
+        <Card style={{ marginTop: 12, gap: 12 }}>
+          {names.map((n, i) => (
+            <View key={i}>
+              <Txt size={13} color={C.inkSoft}>
+                {t('personN')} {i + 1} · {t('name')} {i === 0 ? `(${t('required')})` : ''}
+              </Txt>
+              <TextInput
+                value={n}
+                onChangeText={(v) => setNames((arr) => arr.map((x, j) => (j === i ? v : x)))}
+                style={styles.input}
+                placeholder={lang === 'hi' ? 'पूरा नाम' : 'Full name'}
+                placeholderTextColor={C.inkFaint}
+              />
+            </View>
+          ))}
+          <View>
             <Txt size={13} color={C.inkSoft}>
-              {t('personN')} {i + 1} · {t('name')} {i === 0 ? `(${t('required')})` : ''}
+              {t('gotra')} ({t('required')})
             </Txt>
             <TextInput
-              value={n}
-              onChangeText={(v) => setNames((arr) => arr.map((x, j) => (j === i ? v : x)))}
+              value={gotra}
+              onChangeText={setGotra}
               style={styles.input}
-              placeholder={lang === 'hi' ? 'पूरा नाम' : 'Full name'}
+              placeholder={lang === 'hi' ? 'जैसे: कश्यप, भारद्वाज' : 'e.g. Kashyapa, Bharadwaja'}
               placeholderTextColor={C.inkFaint}
             />
+            <Pressable onPress={() => setGotra(lang === 'hi' ? 'कश्यप' : 'Kashyapa')}>
+              <Txt size={12} color={C.saffron} style={{ marginTop: 4 }}>
+                {t('gotraUnknown')}
+              </Txt>
+            </Pressable>
           </View>
-        ))}
-        <View>
-          <Txt size={13} color={C.inkSoft}>
-            {t('gotra')} ({t('required')})
-          </Txt>
-          <TextInput value={gotra} onChangeText={setGotra} style={styles.input} placeholder={lang === 'hi' ? 'जैसे: कश्यप, भारद्वाज' : 'e.g. Kashyapa, Bharadwaja'} placeholderTextColor={C.inkFaint} />
-          <Pressable onPress={() => setGotra(lang === 'hi' ? 'कश्यप' : 'Kashyapa')}>
-            <Txt size={12} color={C.saffron} style={{ marginTop: 4 }}>
-              {t('gotraUnknown')}
-            </Txt>
-          </Pressable>
-        </View>
-        <View>
-          <Txt size={13} color={C.inkSoft}>
-            {t('wish')}
-          </Txt>
-          <TextInput value={wish} onChangeText={setWish} style={[styles.input, { height: 80, textAlignVertical: 'top', paddingTop: 10 }]} multiline />
-        </View>
-        {profile.rashi !== undefined ? (
-          <Row>
-            <Icon name="sparkles-outline" size={16} color={C.goldDeep} />
+          <View>
             <Txt size={13} color={C.inkSoft}>
-              {RASHI[profile.rashi][lang]}
-              {profile.nakshatra !== undefined ? ` · ${NAKSHATRA[profile.nakshatra][lang]}` : ''} {lang === 'hi' ? 'संकल्प में जोड़ा जाएगा' : 'will be included in the sankalp'}
+              {t('wish')}
             </Txt>
+            <TextInput value={wish} onChangeText={setWish} style={[styles.input, { height: 80, textAlignVertical: 'top', paddingTop: 10 }]} multiline />
+          </View>
+          {profile.rashi !== undefined ? (
+            <Row>
+              <Icon name="sparkles-outline" size={16} color={C.goldDeep} />
+              <Txt size={13} color={C.inkSoft}>
+                {RASHI[profile.rashi][lang]}
+                {profile.nakshatra !== undefined ? ` · ${NAKSHATRA[profile.nakshatra][lang]}` : ''} {lang === 'hi' ? 'संकल्प में जोड़ा जाएगा' : 'will be included in the sankalp'}
+              </Txt>
+            </Row>
+          ) : null}
+        </Card>
+
+        <Card style={{ marginTop: 12 }}>
+          <Row style={{ justifyContent: 'space-between' }}>
+            <Txt size={15} style={{ flex: 1 }}>
+              {t('prasad')}
+            </Txt>
+            <Switch value={prasad} onValueChange={setPrasad} trackColor={{ true: C.saffron, false: C.line }} thumbColor="#fff" />
           </Row>
-        ) : null}
-      </Card>
+        </Card>
 
-      <Card style={{ marginTop: 12 }}>
-        <Row style={{ justifyContent: 'space-between' }}>
-          <Txt size={15} style={{ flex: 1 }}>
-            {t('prasad')}
+        <Card style={{ marginTop: 12 }}>
+          <Txt size={17} weight="bold" color={C.primaryDeep}>
+            {t('review')}
           </Txt>
-          <Switch value={prasad} onValueChange={setPrasad} trackColor={{ true: C.saffron, false: C.line }} thumbColor="#fff" />
-        </Row>
-      </Card>
+          <Sum k={formatDateKey(when, lang)} v="" />
+          <Sum k={`${puja.title[lang]} (${pack.title[lang]})`} v={formatINR(pack.price)} />
+          {prasad ? <Sum k={t('prasad').replace(/\s*\(.*\)/, '')} v={formatINR(PRASAD_FEE)} /> : null}
+          <Sum k="GST 18%" v={formatINR(tax)} />
+          <View style={{ height: 1, backgroundColor: C.line, marginVertical: 8 }} />
+          <Sum k={t('total')} v={formatINR(total)} bold />
+        </Card>
+      </Screen>
 
-      <Card style={{ marginTop: 12 }}>
-        <Txt size={17} weight="bold" color={C.primaryDeep}>
-          {t('review')}
-        </Txt>
-        <Sum k={formatDateKey(when, lang)} v="" />
-        <Sum k={`${puja.title[lang]} (${pack.title[lang]})`} v={formatINR(pack.price)} />
-        {prasad ? <Sum k={t('prasad').replace(/\s*\(.*\)/, '')} v={formatINR(PRASAD_FEE)} /> : null}
-        <Sum k="GST 18%" v={formatINR(tax)} />
-        <View style={{ height: 1, backgroundColor: C.line, marginVertical: 8 }} />
-        <Sum k={t('total')} v={formatINR(total)} bold />
-      </Card>
-      <Txt size={12} color={C.inkFaint} center style={{ marginTop: 12 }}>
-        {t('paymentDemo')}
-      </Txt>
-
+      {/* Pinned footer: always visible above the home indicator, never inside the scroll. */}
       <View style={[styles.bottom, { paddingBottom: insets.bottom + 12 }]}>
-        <Button title={paying ? '…' : `${t('pay')} ${formatINR(total)}`} disabled={!valid || paying} onPress={pay} style={{ flex: 1 }} />
+        {!valid ? (
+          <Txt size={13} color={C.inkSoft} center style={{ marginBottom: 8 }}>
+            {lang === 'hi' ? 'आगे बढ़ने के लिए नाम और गोत्र भरें' : 'Fill in name and gotra to continue'}
+          </Txt>
+        ) : null}
+        <Button title={paying ? '…' : `${t('pay')} ${formatINR(total)}`} disabled={!valid || paying} onPress={pay} />
+        <Txt size={12} color={C.inkSoft} center style={{ marginTop: 6 }}>
+          {t('paymentDemo')}
+        </Txt>
       </View>
-    </Screen>
+    </View>
   );
 }
 

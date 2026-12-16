@@ -19,7 +19,8 @@ import { usePlayer } from '@/lib/player';
 const L = (lang: string, hi: string, en: string) => (lang === 'hi' ? hi : en);
 const GOLD = '#F3C776';
 
-export function BhajanLayer({ deityId, lang, onClose }: { deityId: string; lang: 'hi' | 'en'; onClose: () => void }) {
+/** `bottomInset`: space to keep clear at the bottom (e.g. a floating tab bar); defaults to the safe area. */
+export function BhajanLayer({ deityId, lang, onClose, bottomInset }: { deityId: string; lang: 'hi' | 'en'; onClose: () => void; bottomInset?: number }) {
   const insets = useSafeAreaInsets();
   const pl = usePlayer();
   const ours = [...TRACKS.filter((t) => t.deityId === deityId), ...(deityId === 'vishnu' ? [] : [trackById('om-jai-jagdish')!])];
@@ -28,12 +29,17 @@ export function BhajanLayer({ deityId, lang, onClose }: { deityId: string; lang:
 
   const playing = pl.track && ours.some((t) => t.id === pl.track!.id) ? pl.track : null;
   const lines = playing ? trackLines(playing) : [];
-  const cur = playing?.timings ? Math.max(0, playing.timings.findLastIndex((s) => s <= pl.position)) : -1;
+  const cur = playing?.timings
+    ? Math.max(
+        0,
+        playing.timings.findLastIndex((s) => s <= pl.position),
+      )
+    : -1;
 
   return (
     <Animated.View entering={FadeIn.duration(250)} exiting={FadeOut.duration(250)} style={StyleSheet.absoluteFill}>
       <Pressable style={{ flex: 1 }} onPress={onClose} accessibilityLabel={L(lang, 'बंद करें', 'Close')} />
-      <Animated.View entering={SlideInDown.duration(320)} exiting={SlideOutDown.duration(250)} style={[styles.panel, { paddingBottom: insets.bottom + 12 }]}>
+      <Animated.View entering={SlideInDown.duration(320)} exiting={SlideOutDown.duration(250)} style={[styles.panel, { paddingBottom: bottomInset ?? insets.bottom + 12 }]}>
         <View style={styles.grabber} />
         {playing ? (
           <View style={{ paddingHorizontal: 20 }}>

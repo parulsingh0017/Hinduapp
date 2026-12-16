@@ -17,23 +17,34 @@ const TABS: { name: string; label: StringKey; icon: IconName; iconActive: IconNa
   { name: 'more', label: 'more', icon: 'grid-outline', iconActive: 'grid' },
 ];
 
+/** Tabs whose screen is dark-warm get the dark pill so the bar does not glare over them. */
+const DARK_TABS = new Set(['mandir', 'jyotish']);
+
 type BarProps = Parameters<NonNullable<ComponentProps<typeof Tabs>['tabBar']>>[0];
 
 function TabBar({ state, navigateToTab }: BarProps) {
   const insets = useSafeAreaInsets();
   const { t } = useApp();
+  const dark = DARK_TABS.has(state.routes[state.index]?.name ?? '');
+  const on = dark ? '#F3C776' : C.primary;
+  const off = dark ? 'rgba(246,230,207,0.7)' : C.inkSoft;
   return (
     <View style={[styles.container, { paddingBottom: Math.max(insets.bottom, 12) }]} pointerEvents="box-none">
       {state.routes[state.index]?.name === 'mandir' ? null : <MiniPlayer style={{ marginBottom: 10 }} />}
-      <View style={[styles.bar, shadow]}>
+      <View style={[styles.bar, dark ? styles.barDark : shadow]}>
         {state.routes.map((route, i) => {
           const cfg = TABS.find((x) => x.name === route.name);
           if (!cfg) return null;
           const active = state.index === i;
           return (
-            <Pressable key={route.key} accessibilityRole="tab" accessibilityState={{ selected: active }} onPress={() => navigateToTab(route.key)} style={[styles.item, active && styles.itemActive]}>
-              <Ionicons name={active ? cfg.iconActive : cfg.icon} size={22} color={active ? C.primary : C.inkSoft} />
-              <Txt size={12} weight={active ? 'bold' : 'medium'} color={active ? C.primary : C.inkSoft}>
+            <Pressable
+              key={route.key}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: active }}
+              onPress={() => navigateToTab(route.key)}
+              style={[styles.item, active && (dark ? styles.itemActiveDark : styles.itemActive)]}>
+              <Ionicons name={active ? cfg.iconActive : cfg.icon} size={22} color={active ? on : off} />
+              <Txt size={12} weight={active ? 'bold' : 'medium'} color={active ? on : off}>
                 {t(cfg.label)}
               </Txt>
             </Pressable>
@@ -68,6 +79,8 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: C.line,
   },
+  barDark: { backgroundColor: 'rgba(30,12,6,0.96)', borderColor: 'rgba(243,199,118,0.3)' },
   item: { flex: 1, alignItems: 'center', paddingVertical: 6, borderRadius: R.pill },
   itemActive: { backgroundColor: C.primarySoft },
+  itemActiveDark: { backgroundColor: 'rgba(243,199,118,0.16)' },
 });

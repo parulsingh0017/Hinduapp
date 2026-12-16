@@ -12,8 +12,8 @@ import { Pressable, Share, StyleSheet, useWindowDimensions, View } from 'react-n
 import Animated, { Easing, FadeIn, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Txt } from '@/components/ui';
-import { mandirDeity } from '@/data/visuals';
+import { Icon, Txt } from '@/components/ui';
+import { deityImages, mandirDeity } from '@/data/visuals';
 import type { Bi } from '@/lib/astro/names';
 import { feel, playSfx, stopSfx } from '@/lib/sfx';
 import { useApp } from '@/lib/store';
@@ -23,11 +23,41 @@ const L = (lang: string, hi: string, en: string) => (lang === 'hi' ? hi : en);
 type Feeling = { id: string; word: Bi; deity: string; mantra: string; promise: Bi };
 
 const FEELINGS: Feeling[] = [
-  { id: 'dar', word: { hi: 'डर लग रहा है', en: 'Afraid' }, deity: 'hanuman', mantra: 'ॐ हं हनुमते नमः', promise: { hi: 'हनुमान जी साथ हैं। डर को उनके हवाले कीजिए।', en: 'Hanuman ji is with you. Hand the fear to him.' } },
-  { id: 'chinta', word: { hi: 'चिंता है', en: 'Worried' }, deity: 'shiva', mantra: 'ॐ नमः शिवाय', promise: { hi: 'जो होना है, वह महादेव के हाथ में है। आप अपना काम कीजिए।', en: 'What will be is in Mahadev’s hands. You do your part.' } },
-  { id: 'dukh', word: { hi: 'दुःख है', en: 'Sad' }, deity: 'krishna', mantra: 'हरे कृष्ण हरे कृष्ण', promise: { hi: 'कान्हा कहते हैं: मैं हर हाल में तुम्हारे साथ हूँ।', en: 'Kanha says: whatever comes, I am with you.' } },
-  { id: 'gussa', word: { hi: 'गुस्सा है', en: 'Angry' }, deity: 'ganesha', mantra: 'ॐ गं गणपतये नमः', promise: { hi: 'साँस लंबी कीजिए। गणपति रास्ते की रुकावटें हटाते हैं।', en: 'Breathe long. Ganapati clears what blocks the way.' } },
-  { id: 'dhanyavad', word: { hi: 'धन्यवाद कहना है', en: 'Grateful' }, deity: 'lakshmi', mantra: 'ॐ श्रीं महालक्ष्म्यै नमः', promise: { hi: 'आभार ही सबसे बड़ा प्रसाद है।', en: 'Gratitude is the greatest prasad.' } },
+  {
+    id: 'dar',
+    word: { hi: 'डर लग रहा है', en: 'Afraid' },
+    deity: 'hanuman',
+    mantra: 'ॐ हं हनुमते नमः',
+    promise: { hi: 'हनुमान जी साथ हैं। डर को उनके हवाले कीजिए।', en: 'Hanuman ji is with you. Hand the fear to him.' },
+  },
+  {
+    id: 'chinta',
+    word: { hi: 'चिंता है', en: 'Worried' },
+    deity: 'shiva',
+    mantra: 'ॐ नमः शिवाय',
+    promise: { hi: 'जो होना है, वह महादेव के हाथ में है। आप अपना काम कीजिए।', en: 'What will be is in Mahadev’s hands. You do your part.' },
+  },
+  {
+    id: 'dukh',
+    word: { hi: 'दुःख है', en: 'Sad' },
+    deity: 'krishna',
+    mantra: 'हरे कृष्ण हरे कृष्ण',
+    promise: { hi: 'कान्हा कहते हैं: मैं हर हाल में तुम्हारे साथ हूँ।', en: 'Kanha says: whatever comes, I am with you.' },
+  },
+  {
+    id: 'gussa',
+    word: { hi: 'गुस्सा है', en: 'Angry' },
+    deity: 'ganesha',
+    mantra: 'ॐ गं गणपतये नमः',
+    promise: { hi: 'साँस लंबी कीजिए। गणपति रास्ते की रुकावटें हटाते हैं।', en: 'Breathe long. Ganapati clears what blocks the way.' },
+  },
+  {
+    id: 'dhanyavad',
+    word: { hi: 'धन्यवाद कहना है', en: 'Grateful' },
+    deity: 'lakshmi',
+    mantra: 'ॐ श्रीं महालक्ष्म्यै नमः',
+    promise: { hi: 'आभार ही सबसे बड़ा प्रसाद है।', en: 'Gratitude is the greatest prasad.' },
+  },
 ];
 
 type Step = 'choose' | 'breathe' | 'chant' | 'bless';
@@ -41,19 +71,21 @@ export default function Man() {
 
   useEffect(() => () => stopSfx('bowl'), []);
 
+  const close = () => {
+    stopSfx('bowl');
+    if (router.canGoBack()) router.back();
+    else router.replace('/');
+  };
+
   if (!f || step === 'choose') {
     return (
       <View style={[styles.root, { paddingTop: insets.top + 12 }]}>
         <StatusBar style="light" />
         <View style={styles.headRow}>
-          <Txt size={26} weight="display" color="#FFF3DC" style={{ flex: 1 }}>
+          <CloseBtn lang={lang} onPress={close} />
+          <Txt size={26} weight="display" color="#FFF3DC" style={{ flex: 1, marginLeft: 12 }}>
             {L(lang, 'मन कैसा है?', 'How is your heart?')}
           </Txt>
-          <Pressable onPress={() => router.back()} hitSlop={10} style={styles.back}>
-            <Txt size={15} color="#F3C776">
-              {L(lang, 'वापस', 'Back')}
-            </Txt>
-          </Pressable>
         </View>
         <View style={{ flex: 1, gap: 10, paddingHorizontal: 16, paddingBottom: insets.bottom + 16 }}>
           {FEELINGS.map((x) => (
@@ -68,7 +100,7 @@ export default function Man() {
                 feel.bowl();
               }}
               style={styles.feelRow}>
-              <Image source={mandirDeity(x.deity)!.image} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition={{ top: '12%', left: x.deity === 'krishna' ? '0%' : '50%' }} />
+              <Image source={deityImages(x.deity)[0]?.src ?? mandirDeity(x.deity)!.image} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition={{ top: `${Math.round((deityImages(x.deity)[0]?.focus ?? 0.12) * 100)}%`, left: '50%' }} />
               <LinearGradient colors={['rgba(20,8,4,0.92)', 'rgba(20,8,4,0.25)']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={StyleSheet.absoluteFill} />
               <Txt size={22} weight="bold" color="#FFF3DC" style={{ paddingHorizontal: 18 }}>
                 {x.word[lang]}
@@ -84,8 +116,11 @@ export default function Man() {
   return (
     <View style={styles.root}>
       <StatusBar style="light" />
-      <Image source={d.image} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition={{ top: '15%', left: '50%' }} />
+      <Image source={deityImages(d.id)[0]?.src ?? d.image} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition={{ top: `${Math.round((deityImages(d.id)[0]?.focus ?? 0.15) * 100)}%`, left: '50%' }} />
       <LinearGradient colors={['rgba(12,4,2,0.55)', 'rgba(12,4,2,0.2)', 'rgba(12,4,2,0.95)']} style={StyleSheet.absoluteFill} />
+      <View style={[styles.topBar, { top: insets.top + 8 }]}>
+        <CloseBtn lang={lang} onPress={close} />
+      </View>
       <View style={[styles.stage, { paddingBottom: insets.bottom + 30 }]}>
         {step === 'breathe' && <Breathe lang={lang} size={width * 0.5} onDone={() => setStep('chant')} />}
         {step === 'chant' && <Chant lang={lang} mantra={f.mantra} onDone={() => setStep('bless')} />}
@@ -110,6 +145,18 @@ export default function Man() {
         )}
       </View>
     </View>
+  );
+}
+
+/** Big, always-there way out: top-left X with a word under it. */
+function CloseBtn({ lang, onPress }: { lang: string; onPress: () => void }) {
+  return (
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={L(lang, 'बंद करें', 'Close')} hitSlop={8} style={styles.close}>
+      <Icon name="close" size={28} color="#FFF3DC" />
+      <Txt size={12} color="#FFF3DC">
+        {L(lang, 'बंद करें', 'Close')}
+      </Txt>
+    </Pressable>
   );
 }
 
@@ -168,8 +215,8 @@ function Chant({ lang, mantra, onDone }: { lang: string; mantra: string; onDone:
   };
   return (
     <Pressable onPress={next} style={{ alignItems: 'center', alignSelf: 'stretch' }} accessibilityRole="button">
-      <Txt size={15} color="#E9D7BC" center>
-        {L(lang, 'साथ में बोलिए, फिर छुइए', 'Say it with me, then tap')}
+      <Txt size={17} color="#E9D7BC" center>
+        {L(lang, 'मंत्र मेरे साथ बोलिए। हर बार बोलने के बाद नीचे का बटन छुइए।', 'Say the mantra with me. After each time, touch the button below.')}
       </Txt>
       <Txt size={32} weight="display" color="#FFF3DC" center style={{ marginTop: 14 }}>
         {mantra}
@@ -179,6 +226,11 @@ function Chant({ lang, mantra, onDone }: { lang: string; mantra: string; onDone:
           <View key={i} style={[styles.dot, i < k && styles.dotOn]} />
         ))}
       </View>
+      <Pressable onPress={next} accessibilityRole="button" style={[styles.btn, { marginTop: 22, minWidth: 220, alignItems: 'center' }]}>
+        <Txt size={18} weight="bold" color="#2A0F06">
+          {L(lang, `बोल लिया (${Math.min(k + 1, 3)}/3)`, `I said it (${Math.min(k + 1, 3)}/3)`)}
+        </Txt>
+      </Pressable>
     </Pressable>
   );
 }
@@ -186,7 +238,8 @@ function Chant({ lang, mantra, onDone }: { lang: string; mantra: string; onDone:
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: '#140804' },
   headRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, marginBottom: 12 },
-  back: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 6 },
+  topBar: { position: 'absolute', left: 16, zIndex: 5 },
+  close: { width: 64, height: 64, borderRadius: 32, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(20,8,4,0.6)', borderWidth: 1, borderColor: 'rgba(243,199,118,0.35)' },
   feelRow: { flex: 1, minHeight: 84, borderRadius: 18, overflow: 'hidden', justifyContent: 'center', backgroundColor: '#2A130A' },
   stage: { flex: 1, justifyContent: 'flex-end', alignItems: 'center', paddingHorizontal: 24 },
   row: { flexDirection: 'row', gap: 10, marginTop: 26 },

@@ -26,9 +26,13 @@ execSync(`npx expo export -p web --output-dir ${JSON.stringify(build)}`, {
 
 const jsDir = join(build, '_expo/static/js/web');
 const bundles = readdirSync(jsDir).filter((f) => f.endsWith('.js'));
-if (bundles.length !== 1) throw new Error(`expected one bundle, found ${bundles.join(', ')}`);
+const entry = bundles.find((f) => f.startsWith('entry-'));
+if (!entry) throw new Error(`no entry bundle among ${bundles.join(', ')}`);
+// lazily loaded chunks (dynamic imports) move to the top level too; their paths are rewritten below
+const chunks = bundles.filter((f) => f !== entry);
+const relocate = (code) => chunks.reduce((c, f) => c.replaceAll(`/_expo/static/js/web/${f}`, `/${f}`), code);
 
-let js = readFileSync(join(jsDir, bundles[0]), 'utf8');
+let js = relocate(readFileSync(join(jsDir, entry), 'utf8'));
 const runtimeBase = '(window.__SKB||"")';
 // Inside the embedded manifest the placeholder sits in a double-quoted JSON string.
 js = js.replaceAll(`\\"${BASE}\\"`, `\\""+${runtimeBase}+"\\"`);
@@ -40,6 +44,11 @@ rmSync(out, { recursive: true, force: true });
 cpSync(join(build, 'assets'), join(out, 'assets'), { recursive: true });
 if (existsSync(join(build, 'favicon.ico'))) cpSync(join(build, 'favicon.ico'), join(out, 'favicon.ico'));
 writeFileSync(join(out, 'app.js'), js);
+for (const f of chunks) {
+  let c = relocate(readFileSync(join(jsDir, f), 'utf8'));
+  c = c.replaceAll(`\\"${BASE}\\"`, `\\""+${runtimeBase}+"\\"`).replaceAll(`"${BASE}`, `${runtimeBase}+"`);
+  writeFileSync(join(out, f), c);
+}
 
 const html = readFileSync(join(build, 'index.html'), 'utf8')
   .replace(

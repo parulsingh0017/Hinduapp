@@ -9,6 +9,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { PlayerProvider } from '@/lib/player';
+import { useReminderTaps } from '@/lib/reminders';
 import { AppProvider, useApp } from '@/lib/store';
 import { C } from '@/theme';
 
@@ -16,6 +17,7 @@ SplashScreen.preventAutoHideAsync().catch(() => {});
 
 function RootNavigator() {
   const { hydrated } = useApp();
+  useReminderTaps();
 
   useEffect(() => {
     if (!hydrated) return;

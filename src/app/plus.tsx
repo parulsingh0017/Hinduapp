@@ -10,7 +10,7 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Txt } from '@/components/ui';
-import { MANDIR_DEITIES } from '@/data/visuals';
+import { deityImages, MANDIR_DEITIES } from '@/data/visuals';
 import { useApp } from '@/lib/store';
 
 const L = (lang: string, hi: string, en: string) => (lang === 'hi' ? hi : en);
@@ -36,7 +36,7 @@ export default function Plus() {
       <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}>
         <View style={styles.hero}>
           {MANDIR_DEITIES.slice(0, 5).map((d, i) => (
-            <Image key={d.id} source={d.image} style={[styles.heroImg, { left: i * 62, zIndex: 5 - Math.abs(2 - i), transform: [{ scale: i === 2 ? 1.1 : 0.92 }] }]} contentFit="cover" contentPosition="top" />
+            <Image key={d.id} source={deityImages(d.id)[0]?.src ?? d.image} style={[styles.heroImg, { left: i * 62, zIndex: 5 - Math.abs(2 - i), transform: [{ scale: i === 2 ? 1.1 : 0.92 }] }]} contentFit="cover" contentPosition="top" />
           ))}
         </View>
         <View style={{ paddingHorizontal: 22 }}>
