@@ -11,7 +11,7 @@ import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import Svg, { Circle, Defs, Ellipse, G, Path, RadialGradient, Stop } from 'react-native-svg';
 
 import { deityById } from '@/data/deities';
-import { deityPaintings, mandirDeity } from '@/data/visuals';
+import { deityImages } from '@/data/visuals';
 import { F } from '@/theme';
 
 import { Txt } from './ui';
@@ -72,10 +72,9 @@ export function DeityArt({ deityId, size = 96, width, height, radius = 18, style
   const w = width ?? size;
   const h = height ?? size;
   const colors = d?.colors ?? ['#E3A72F', '#8C1D2F'];
-  const paintings = deityPaintings(deityId);
-  if (paintings.length) {
-    const src = paintings[variant % paintings.length];
-    const focusY = src === paintings[0] ? (mandirDeity(deityId)?.focusY ?? 0.2) : 0.25;
+  const images = deityImages(deityId);
+  if (images.length) {
+    const { src, focus: focusY } = images[variant % images.length];
     return (
       <View style={[{ width: w, height: h, borderRadius: radius, overflow: 'hidden', backgroundColor: colors[1] }, style]}>
         <Image source={src} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition={{ top: `${Math.round(focusY * 100)}%`, left: '50%' }} transition={200} />

@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 
-import { mandirDeity, MANDIR_DEITIES, WEEKDAY_DEITY, type MandirDeity } from '@/data/visuals';
+import { altarImage, mandirDeity, MANDIR_DEITIES, WEEKDAY_DEITY, type MandirDeity } from '@/data/visuals';
 import { dateKey } from '@/lib/astro/time';
 import { useApp, type MandirGod } from '@/lib/store';
 
@@ -13,7 +13,7 @@ export type ShownGod = { key: string; name: string; image: number | { uri: strin
 export function resolveGod(g: MandirGod, lang: 'hi' | 'en'): ShownGod {
   if (g.kind === 'art') {
     const d = mandirDeity(g.id) ?? MANDIR_DEITIES[0];
-    return { key: `art:${d.id}`, name: d.name[lang], image: d.image, focusY: d.focusY, deity: d, own: false };
+    return { key: `art:${d.id}`, name: d.name[lang], image: altarImage(d.id) ?? d.image, focusY: d.focusY, deity: d, own: false };
   }
   // Own photo: blessing comes from the closest built-in deity by name, else Hanuman ji (most chosen).
   const match = MANDIR_DEITIES.find((d) => g.name && (d.name.hi.includes(g.name) || d.name.en.toLowerCase().includes(g.name.toLowerCase()))) ?? MANDIR_DEITIES[0];

@@ -1,7 +1,7 @@
 import { Asset } from 'expo-asset';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
-import { router, useLocalSearchParams } from 'expo-router';
+import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -9,7 +9,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Shrine3D, { type ShrineAct, type ShrineHandle } from '@/components/shrine3d/Shrine3D';
 import { Icon, IconBtn, Row, Txt } from '@/components/ui';
 import { deityById } from '@/data/deities';
-import { mandirDeity } from '@/data/visuals';
+import { altarImage } from '@/data/visuals';
 import { feel, playSfx } from '@/lib/sfx';
 import { useApp } from '@/lib/store';
 import { C, F, R } from '@/theme';
@@ -37,7 +37,8 @@ export default function EPuja() {
   const { lang, profile, setProfile, checkIn, streak, reminderPromptSeen, set } = useApp();
   const hi = lang === 'hi';
   const d = deityById(deityId) ?? deityById('shiva')!;
-  const painting = mandirDeity(d.id)?.image;
+  const painting = altarImage(d.id);
+  const noPicture = d.id !== 'shiva' && !painting;
   const [imageUri, setImageUri] = useState<string | undefined>(d.id === 'shiva' || !painting ? undefined : '');
   const [phase, setPhase] = useState<Phase>('loading');
   const [progress, setProgress] = useState(0);
@@ -117,6 +118,9 @@ export default function EPuja() {
     else setPhase('puja');
   };
   const nextAct = ACTS.find((a) => !done.includes(a.key));
+
+  // a God we hold no picture for must never be shown as a shivling: let the person choose another
+  if (noPicture) return <Redirect href="/epuja" />;
 
   return (
     <View style={{ flex: 1, backgroundColor: '#0b0302' }}>

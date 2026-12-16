@@ -5,6 +5,8 @@
  */
 import type { Bi } from '@/lib/astro/names';
 
+import { PHOTOS, photosFor } from './photos';
+
 export type MandirDeity = {
   id: string;
   name: Bi;
@@ -120,16 +122,25 @@ export const ART = {
   ganeshaRiddhiSiddhi: require('../../assets/art/ganesha-riddhi-siddhi.jpg') as number,
 };
 
-/** Every painting we hold for a deity: the portrait first, then the others. */
-export function deityPaintings(id: string): number[] {
-  const main = mandirDeity(id)?.image;
+/** Every picture we hold for a deity, modern murti photos first, then the old paintings, each with its crop anchor. */
+export function deityImages(id: string): { src: number; focus: number }[] {
+  const d = mandirDeity(id);
   const extra: Record<string, number[]> = {
     shiva: [ART.shivaGanga],
     hanuman: [ART.hanumanRam],
     krishna: [ART.radhaKrishna, ART.krishnaYashoda, ART.krishnaEnvoy, ART.krishnaGovardhan],
     ram: [ART.ramVaruna, ART.hanumanRam],
   };
-  return [...(main ? [main] : []), ...(extra[id] ?? [])];
+  return [
+    ...photosFor(id).map((p) => ({ src: p.src, focus: p.focus })),
+    ...(d ? [{ src: d.image, focus: d.focusY }] : []),
+    ...(extra[id] ?? []).map((src) => ({ src, focus: 0.25 })),
+  ];
+}
+
+/** The same pictures, sources only. */
+export function deityPaintings(id: string): number[] {
+  return deityImages(id).map((x) => x.src);
 }
 
 export type Wallpaper = { id: string; deityId: string | null; src: number; focus: number };
@@ -142,11 +153,17 @@ const TEMPLE_RENDERS = [
 /** Every picture worth putting on a phone: each deity painting once, then the temple renders. */
 export function wallpaperList(): Wallpaper[] {
   const out: Wallpaper[] = [];
-  for (const d of MANDIR_DEITIES) {
-    deityPaintings(d.id).forEach((src, i) => out.push({ id: `${d.id}-${i}`, deityId: d.id, src, focus: i === 0 ? d.focusY : 0.25 }));
+  const ids = [...new Set([...MANDIR_DEITIES.map((d) => d.id), ...PHOTOS.map((p) => p.deityId)])];
+  for (const id of ids) {
+    deityImages(id).forEach((img, i) => out.push({ id: `${id}-${i}`, deityId: id, src: img.src, focus: img.focus }));
   }
   TEMPLE_RENDERS.forEach((src, i) => out.push({ id: `mandir-${i}`, deityId: null, src, focus: 0.5 }));
   return out;
 }
 
 export const wallpaperById = (id: string) => wallpaperList().find((w) => w.id === id);
+
+/** The picture to stand on the 3D altar: a whole-murti photo when we have one, else the portrait painting. */
+export function altarImage(id: string): number | undefined {
+  return photosFor(id).find((p) => p.altar)?.src ?? mandirDeity(id)?.image;
+}

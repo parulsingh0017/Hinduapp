@@ -226,6 +226,7 @@ const S = {
   malaComplete: ['एक माला पूर्ण', 'One mala complete'],
   reset: ['रीसेट', 'Reset'],
   meditation: ['ध्यान', 'Meditation'],
+  imageCredits: ['चित्र सौजन्य', 'Image credits'],
   meditationSub: ['निर्देशित या स्वतंत्र, 5 मिनट से शुरू', 'Guided or silent, from 5 minutes'],
   startMeditation: ['ध्यान शुरू करें', 'Begin meditation'],
   duration: ['अवधि', 'Duration'],
