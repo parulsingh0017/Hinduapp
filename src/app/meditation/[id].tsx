@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { MeditationArt } from '@/components/Art';
+import { Image } from 'expo-image';
 import { Button, Chip, Icon, IconBtn, Row, Txt } from '@/components/ui';
 import { BACKGROUNDS, meditationById, type BackgroundId } from '@/data/meditations';
 import type { Lang } from '@/lib/i18n';
@@ -51,7 +51,7 @@ export default function MeditationDetail() {
     <View style={{ flex: 1, backgroundColor: C.bg }}>
       <ScrollView contentContainerStyle={{ paddingBottom: 120 + insets.bottom }}>
         <View>
-          <MeditationArt colors={m.colors} width={width} height={Math.min(320, width * 0.75)} radius={0} />
+          <Image source={m.art} style={{ width, height: Math.min(320, width * 0.75) }} contentFit="cover" contentPosition="top" />
           <Row style={[styles.topBar, { top: insets.top + 8 }]}>
             <IconBtn name="chevron-back" bg="rgba(255,255,255,0.85)" onPress={() => router.back()} label="back" />
           </Row>

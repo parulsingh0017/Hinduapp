@@ -1,4 +1,5 @@
 import { useAudioPlayer } from 'expo-audio';
+import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, useLocalSearchParams } from 'expo-router';
 import * as Speech from 'expo-speech';
@@ -34,6 +35,7 @@ function SessionView({ m, minutes, bg, gl, voice }: { m: Meditation; minutes: nu
   const bgPlayer = useAudioPlayer(BACKGROUNDS.find((b) => b.id === bg)?.source ?? null);
   const bell = useAudioPlayer(BELL);
   const cues = useMemo(() => schedule(m, total), [m, total]);
+  const sleep = m.tags.some((tg) => tg.en === 'Sleep');
 
   const [elapsed, setElapsed] = useState(0);
   const [running, setRunning] = useState(true);
@@ -68,7 +70,7 @@ function SessionView({ m, minutes, bg, gl, voice }: { m: Meditation; minutes: nu
       setCaption(text);
       setVolume(bgPlayer, BG_DUCKED);
       const restore = () => setVolume(bgPlayer, BG_VOLUME);
-      Speech.speak(text, { language: gl === 'hi' ? 'hi-IN' : 'en-IN', voice, rate: 0.85, onDone: restore, onStopped: restore, onError: restore });
+      Speech.speak(text, { language: gl === 'hi' ? 'hi-IN' : 'en-IN', voice, rate: m.kind === 'journey' ? 0.78 : 0.85, onDone: restore, onStopped: restore, onError: restore });
     };
 
     const id = setInterval(() => {
@@ -81,7 +83,7 @@ function SessionView({ m, minutes, bg, gl, voice }: { m: Meditation; minutes: nu
         setDone(true);
         Speech.stop();
         bgPlayer.pause();
-        ring();
+        if (!sleep) ring();
         update((s) => ({ meditation: { sessions: s.meditation.sessions + 1, minutes: s.meditation.minutes + minutes } }));
         checkIn();
         return;
@@ -100,10 +102,53 @@ function SessionView({ m, minutes, bg, gl, voice }: { m: Meditation; minutes: nu
       bgPlayer.pause();
       Speech.stop();
     };
-  }, [running, bgPlayer, bell, cues, gl, voice, total, minutes, m.intervalBell, update, checkIn]);
+  }, [running, bgPlayer, bell, cues, gl, voice, total, minutes, m.intervalBell, m.kind, sleep, update, checkIn]);
 
   const progress = Math.min(1, elapsed / total);
   const circ = Math.PI * (RING - STROKE);
+
+  if (m.visual === 'journey') {
+    return (
+      <View style={{ flex: 1, backgroundColor: '#0b0503' }}>
+        <SlowZoom source={m.art} focus={m.artFocus ?? 0} total={total} running={running} />
+        <LinearGradient colors={['rgba(11,5,3,0.6)', 'rgba(11,5,3,0.1)', 'rgba(11,5,3,0.75)', 'rgba(11,5,3,0.96)']} locations={[0, 0.3, 0.65, 1]} style={StyleSheet.absoluteFill} />
+        {sleep ? <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: '#000', opacity: Math.min(0.75, progress * 1.2) }]} /> : null}
+        <View style={{ paddingTop: insets.top + 8, paddingHorizontal: 8, flexDirection: 'row', alignItems: 'center' }}>
+          <IconBtn name="close" color="#fff" onPress={() => router.back()} label="close" />
+          <Txt size={15} color="rgba(255,255,255,0.8)" style={{ marginLeft: 4 }}>
+            {m.title[lang]}
+          </Txt>
+        </View>
+        <View style={{ position: 'absolute', left: 24, right: 24, bottom: insets.bottom + 120 }}>
+          {done ? (
+            <View style={{ alignItems: 'center', gap: 6 }}>
+              <Txt size={24} weight="display" color="#F3C776" center>
+                {lang === 'hi' ? 'ॐ शान्तिः' : 'Om shanti'}
+              </Txt>
+              <Txt size={15} color="rgba(255,255,255,0.8)" center>
+                {minutes} {t('minutes')} · 🪔 {streak.count}
+              </Txt>
+              <Button title={t('done')} variant="gold" onPress={() => router.back()} style={{ alignSelf: 'stretch', marginTop: 12 }} />
+            </View>
+          ) : (
+            <Txt size={22} color="#FFF6E6" center style={{ lineHeight: 34, textShadowColor: 'rgba(0,0,0,0.8)', textShadowRadius: 10 }}>
+              {caption ?? (lang === 'hi' ? 'आँखें बंद कर सकते हैं। आवाज़ साथ रहेगी।' : 'You can close your eyes. The voice will stay with you.')}
+            </Txt>
+          )}
+        </View>
+        {!done ? (
+          <View style={{ position: 'absolute', left: 0, right: 0, bottom: insets.bottom + 28, alignItems: 'center', gap: 6 }}>
+            <Pressable onPress={() => setRunning(!running)} accessibilityRole="button" accessibilityLabel="play pause" style={styles.jBtn}>
+              <Icon name={running ? 'pause' : 'play'} size={30} color="#140806" />
+            </Pressable>
+            <Txt size={13} color="rgba(255,255,255,0.6)">
+              {fmtSecs(total - elapsed)}
+            </Txt>
+          </View>
+        ) : null}
+      </View>
+    );
+  }
 
   return (
     <LinearGradient colors={m.colors} style={{ flex: 1 }}>
@@ -166,6 +211,23 @@ function SessionView({ m, minutes, bg, gl, voice }: { m: Meditation; minutes: nu
         )}
       </View>
     </LinearGradient>
+  );
+}
+
+/** The journey's painting, drawing ever so slowly closer over the whole session. */
+function SlowZoom({ source, focus, total, running }: { source: number; focus: number; total: number; running: boolean }) {
+  const [v] = useState(() => new Animated.Value(0));
+  useEffect(() => {
+    if (!running) return;
+    const anim = Animated.timing(v, { toValue: 1, duration: total * 1000, easing: Easing.linear, useNativeDriver: true });
+    anim.start();
+    return () => anim.stop();
+  }, [v, total, running]);
+  const scale = v.interpolate({ inputRange: [0, 1], outputRange: [1.02, 1.18] });
+  return (
+    <Animated.View style={[StyleSheet.absoluteFill, { transform: [{ scale }] }]}>
+      <Image source={source} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition={{ top: `${Math.round(focus * 100)}%`, left: '50%' }} />
+    </Animated.View>
   );
 }
 
@@ -283,6 +345,7 @@ function Flame() {
 }
 
 const styles = StyleSheet.create({
+  jBtn: { width: 64, height: 64, borderRadius: 32, backgroundColor: '#F3C776', alignItems: 'center', justifyContent: 'center' },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   aura: { position: 'absolute', alignSelf: 'center', top: '18%' },
   breath: { position: 'absolute', width: 150, height: 150, borderRadius: 75, backgroundColor: 'rgba(255,255,255,0.22)', borderWidth: 2, borderColor: 'rgba(255,255,255,0.6)' },
