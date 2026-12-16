@@ -998,6 +998,11 @@ export function createShrine(canvas, opts = {}) {
   
   // A first few petals already offered, so the shrine looks tended.
   showerPetals(60);
+  // today's lamp already lit: the sanctum opens with the lamps burning, quietly
+  if (opts.lit) {
+    lit = true;
+    lampGroups.forEach((lg) => lg.flames.forEach((f) => { f.target = 1; f.on = 1; }));
+  }
   for (const s of petalState) s.p.y = landY(s.p.x, s.p.z) + 0.3;
   tick();
   
