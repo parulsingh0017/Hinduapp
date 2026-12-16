@@ -123,3 +123,19 @@ Note: this file is the freesound 128 kbps MP3 preview, not the original WAV. For
 ```
 
 Mapping: assets/deities/{ganesha,hanuman,kartikeya,lakshmi,saraswati,shiva,krishna,ram}.jpg; assets/sfx/ghanti.mp3 (ganiket bell), bowl.mp3 (mttvn), aarti-ghanta.mp3 (Horst ghanta), chime.mp3 (craigsmith).
+
+## assets/art/ (wallpapers, puja cards, story art)
+
+All are 19th–early-20th-century works in the public domain (Raja Ravi Varma, d. 1906, and the Ravi Varma Press; Miskin, Mughal, c. 1590, Metropolitan Museum open access; Malwa school). Resized copies; sources recorded in the asset research doc.
+
+| File | Work |
+|---|---|
+| shiva-ganga.jpg | Ravi Varma, *Descent of Ganga* |
+| hanuman-sanjeevani.jpg | Ravi Varma Press, Hanuman carrying the Sanjeevani mountain |
+| krishna-yashoda.jpg | Ravi Varma, *Yashoda and Krishna* |
+| radha-krishna.jpg | Ravi Varma, *Radha and Krishna* |
+| krishna-envoy.jpg | Ravi Varma, *Krishna as envoy* |
+| ram-varuna.jpg | Ravi Varma, *Rama conquers Varuna* |
+| krishna-govardhan.jpg | Miskin, *Krishna lifting Mount Govardhan* (Met) |
+| hanuman-ram.jpg | Malwa school, Hanuman carrying Rama and Lakshmana |
+| ganesha-riddhi-siddhi.jpg | Ravi Varma Press, Ganesha with Riddhi and Siddhi |

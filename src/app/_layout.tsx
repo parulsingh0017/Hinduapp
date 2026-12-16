@@ -1,7 +1,6 @@
 import { Mukta_400Regular, Mukta_500Medium, Mukta_700Bold } from '@expo-google-fonts/mukta';
 import { TiroDevanagariHindi_400Regular } from '@expo-google-fonts/tiro-devanagari-hindi';
 import { useFonts } from 'expo-font';
-import { router, useSegments } from 'expo-router';
 import { Stack } from 'expo-router/stack';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
@@ -16,14 +15,12 @@ import { C } from '@/theme';
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
 function RootNavigator() {
-  const { hydrated, onboarded } = useApp();
-  const segments = useSegments();
+  const { hydrated } = useApp();
 
   useEffect(() => {
     if (!hydrated) return;
     SplashScreen.hideAsync().catch(() => {});
-    if (!onboarded && segments[0] !== 'gods' && segments[0] !== 'onboarding') router.replace('/gods');
-  }, [hydrated, onboarded, segments]);
+  }, [hydrated]);
 
   return (
     <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: C.bg } }}>

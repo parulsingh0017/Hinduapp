@@ -59,7 +59,7 @@ export default function Gods() {
       const city = CITIES.find((c) => c.tz === tz);
       return { mandir: { ...s.mandir, gods: [g], current: 0 }, onboarded: true, ...(city && s.cityId === 'delhi' ? { cityId: city.id } : {}) };
     });
-    if (mode === 'first') router.replace('/');
+    if (mode === 'first') router.replace('/mandir');
     else router.back();
   };
 
