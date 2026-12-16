@@ -99,6 +99,8 @@ type Ctx = Persisted & {
   addBooking: (b: Omit<Booking, 'id' | 'createdAt'>) => Booking;
   setProfile: (p: Partial<Profile>) => void;
   logout: () => void;
+  /** Forgets everything except the language, so the app opens at the God picker again. */
+  startOver: () => void;
 };
 
 const AppContext = createContext<Ctx | null>(null);
@@ -158,6 +160,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       },
       setProfile: (p) => setState((s) => ({ ...s, profile: { ...s.profile, ...p } })),
       logout: () => setState((s) => ({ ...s, profile: { rashi: s.profile.rashi, nakshatra: s.profile.nakshatra } })),
+      startOver: () => setState((s) => ({ ...DEFAULTS, lang: s.lang })),
     }),
     [state, hydrated, city, set, checkIn],
   );

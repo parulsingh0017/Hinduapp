@@ -74,13 +74,24 @@ writeFileSync(
   body { display: flex; align-items: center; justify-content: center; }
   iframe { display: block; border: 0; width: 390px; height: min(844px, calc(100vh - 32px));
     border-radius: 28px; box-shadow: 0 0 0 1px #3a2218, 0 24px 80px rgba(0,0,0,.6); background: #120806; }
+  #again { position: fixed; top: 16px; left: 16px; font: 15px system-ui, sans-serif; color: #F3C776;
+    background: #2a140b; border: 1px solid #5a3420; border-radius: 999px; padding: 10px 16px; cursor: pointer; }
   @media (max-width: 520px), (max-height: 560px) {
     iframe { width: 100vw; height: 100vh; border-radius: 0; box-shadow: none; }
+    #again { display: none; }
   }
 </style>
 </head>
 <body>
+<button id="again" type="button">↺ शुरू से / Start over</button>
 <iframe src="./app.html" title="Sankalp" allow="autoplay; fullscreen"></iframe>
+<script>
+  // Clears what the app remembers and opens it fresh at the God picker.
+  document.getElementById('again').onclick = function () {
+    try { localStorage.clear(); } catch (e) {}
+    document.querySelector('iframe').src = './app.html?' + Date.now();
+  };
+</script>
 </body>
 </html>
 `,
