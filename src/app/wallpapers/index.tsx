@@ -1,72 +1,111 @@
+import { Image } from 'expo-image';
+import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { DeityArt } from '@/components/Art';
-import { FavButton, Icon, Screen, Section, Txt } from '@/components/ui';
-import { DAY_DEITY, DEITIES, deityById } from '@/data/deities';
+import { FavButton, IconBtn, Row, Txt } from '@/components/ui';
+import { DAY_DEITY, deityById } from '@/data/deities';
+import { MANDIR_DEITIES, wallpaperList, type Wallpaper } from '@/data/visuals';
 import { dateKey, weekdayOfKey } from '@/lib/astro/time';
 import { useApp } from '@/lib/store';
-import { C, F, R } from '@/theme';
+import { R } from '@/theme';
 
+const pos = (w: Wallpaper) => ({ top: `${Math.round(w.focus * 100)}%` as const, left: '50%' as const });
+
+/** Wallpapers: today's deity, a row of deities to filter by, then a two-column wall of tall pictures. */
 export default function Wallpapers() {
-  const { lang, t, city } = useApp();
-  const [q, setQ] = useState('');
-  const today = deityById(DAY_DEITY[weekdayOfKey(dateKey(new Date(), city.tz))])!;
-  const query = q.trim().toLowerCase();
-  const matches = DEITIES.filter((d) => !query || `${d.name.hi} ${d.name.en} ${d.altNames.hi} ${d.altNames.en}`.toLowerCase().includes(query));
-  const items = matches.flatMap((d) => [0, 1, 2].map((v) => ({ id: `${d.id}-${v}`, deityId: d.id, v })));
+  const insets = useSafeAreaInsets();
+  const { lang, city } = useApp();
+  const hi = lang === 'hi';
+  const [filter, setFilter] = useState<string | 'all' | 'mandir'>('all');
+  const all = wallpaperList();
+  const todayId = DAY_DEITY[weekdayOfKey(dateKey(new Date(), city.tz))];
+  const hero = all.find((w) => w.deityId === todayId) ?? all[0];
+  const heroName = hero.deityId ? deityById(hero.deityId)?.name[lang] : hi ? 'मंदिर' : 'Mandir';
+  const shown = all.filter((w) => filter === 'all' || (filter === 'mandir' ? w.deityId === null : w.deityId === filter));
+  // two columns with staggered heights, like a wall of framed pictures
+  const cols: Wallpaper[][] = [[], []];
+  shown.forEach((w, i) => cols[i % 2].push(w));
+
+  const chips = [
+    { key: 'all', label: hi ? 'सभी' : 'All' },
+    ...MANDIR_DEITIES.map((d) => ({ key: d.id, label: d.name[lang] })),
+    { key: 'mandir', label: hi ? 'मंदिर' : 'Mandir' },
+  ];
 
   return (
-    <Screen title={t('wallpapers')} right={<Icon name="heart-outline" color={C.primary} />}>
-      <View style={styles.search}>
-        <TextInput
-          value={q}
-          onChangeText={setQ}
-          placeholder={`${t('search')}: ${lang === 'hi' ? 'शिव, कृष्ण…' : 'Shiva, Krishna…'}`}
-          placeholderTextColor={C.inkFaint}
-          style={styles.input}
-        />
-        <Icon name="search" color={C.saffron} />
-      </View>
-
-      {!query && (
-        <Pressable onPress={() => router.push(`/wallpapers/${today.id}-1`)} style={{ marginTop: 16 }}>
-          <DeityArt deityId={today.id} width={1000} height={220} radius={24} style={{ width: '100%' }} variant={1} />
-          <View style={styles.badge}>
-            <Txt size={13} color="#fff">
-              {t('todaysDeity')}
-            </Txt>
-          </View>
-          <View style={styles.caption}>
-            <Txt size={22} weight="bold" color="#fff">
-              {today.name[lang]}
+    <View style={{ flex: 1, backgroundColor: '#140806' }}>
+      <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + 40 }} showsVerticalScrollIndicator={false}>
+        <Pressable onPress={() => router.push(`/wallpapers/${hero.id}`)}>
+          <Image source={hero.src} style={{ width: '100%', height: 360 }} contentFit="cover" contentPosition={pos(hero)} />
+          <LinearGradient colors={['rgba(20,8,6,0.6)', 'rgba(20,8,6,0)', 'rgba(20,8,6,1)']} locations={[0, 0.35, 1]} style={StyleSheet.absoluteFill} />
+          <View style={styles.heroText}>
+            <View style={styles.tag}>
+              <Txt size={12} color="#140806" weight="bold">
+                {hi ? 'आज के देवता' : "Today's deity"}
+              </Txt>
+            </View>
+            <Txt size={28} weight="bold" color="#fff" style={{ marginTop: 6 }}>
+              {heroName}
             </Txt>
           </View>
         </Pressable>
-      )}
+        <Row style={[styles.top, { paddingTop: insets.top + 6 }]}>
+          <IconBtn name="chevron-back" color="#fff" bg="rgba(0,0,0,0.35)" onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} label="back" />
+          <Txt size={18} weight="bold" color="#fff" style={styles.title}>
+            {hi ? 'वॉलपेपर' : 'Wallpapers'}
+          </Txt>
+        </Row>
 
-      <Section title={t('allCollections')} />
-      <View style={styles.grid}>
-        {items.map((it) => (
-          <Pressable key={it.id} style={styles.cell} onPress={() => router.push(`/wallpapers/${it.id}`)}>
-            <DeityArt deityId={it.deityId} width={300} height={460} radius={18} style={{ width: '100%', height: undefined, aspectRatio: 0.65 }} variant={it.v + 1} />
-            <View style={styles.fav}>
-              <FavButton id={`wall:${it.id}`} color="#fff" bg="rgba(0,0,0,0.3)" />
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingHorizontal: 16, paddingVertical: 12 }}>
+          {chips.map((c) => (
+            <Pressable key={c.key} onPress={() => setFilter(c.key)} style={[styles.chip, filter === c.key && styles.chipOn]} accessibilityRole="button">
+              <Txt size={14} color={filter === c.key ? '#140806' : '#F6E6CF'} weight={filter === c.key ? 'bold' : 'medium'}>
+                {c.label}
+              </Txt>
+            </Pressable>
+          ))}
+        </ScrollView>
+
+        <Row gap={10} style={{ paddingHorizontal: 12, alignItems: 'flex-start' }}>
+          {cols.map((col, ci) => (
+            <View key={ci} style={{ flex: 1, gap: 10 }}>
+              {col.map((w, i) => (
+                <Pressable key={w.id} onPress={() => router.push(`/wallpapers/${w.id}`)} style={styles.cell}>
+                  <Image source={w.src} style={{ width: '100%', aspectRatio: (i + ci) % 3 === 0 ? 0.56 : 0.72 }} contentFit="cover" contentPosition={pos(w)} />
+                  <View style={styles.fav}>
+                    <FavButton id={`wall:${w.id}`} color="#fff" bg="rgba(0,0,0,0.35)" />
+                  </View>
+                  {w.deityId ? (
+                    <LinearGradient colors={['rgba(0,0,0,0)', 'rgba(0,0,0,0.6)']} style={styles.cellFoot}>
+                      <Txt size={13} color="#fff" weight="medium">
+                        {deityById(w.deityId)?.name[lang]}
+                      </Txt>
+                    </LinearGradient>
+                  ) : null}
+                </Pressable>
+              ))}
             </View>
-          </Pressable>
-        ))}
-      </View>
-    </Screen>
+          ))}
+        </Row>
+        <Txt size={12} color="rgba(246,230,207,0.5)" center style={{ marginTop: 20, paddingHorizontal: 24 }}>
+          {hi ? 'चित्र: राजा रवि वर्मा और समकालीन चित्रकार (पब्लिक डोमेन)।' : 'Paintings: Raja Ravi Varma and contemporaries (public domain).'}
+        </Txt>
+      </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  search: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.card, borderRadius: R.pill, borderWidth: 1, borderColor: C.line, paddingHorizontal: 16 },
-  input: { flex: 1, height: 48, fontFamily: F.ui, fontSize: 16, color: C.ink },
-  badge: { position: 'absolute', top: 14, left: 14, backgroundColor: 'rgba(0,0,0,0.45)', paddingHorizontal: 12, paddingVertical: 4, borderRadius: R.pill },
-  caption: { position: 'absolute', left: 16, bottom: 14 },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -6 },
-  cell: { width: '50%', padding: 6 },
-  fav: { position: 'absolute', top: 12, right: 12 },
+  top: { position: 'absolute', left: 12, right: 12, top: 0, alignItems: 'center' },
+  title: { marginLeft: 8, textShadowColor: 'rgba(0,0,0,0.7)', textShadowRadius: 6 },
+  heroText: { position: 'absolute', left: 16, bottom: 14 },
+  tag: { alignSelf: 'flex-start', backgroundColor: '#F3C776', paddingHorizontal: 10, paddingVertical: 3, borderRadius: R.pill },
+  chip: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: R.pill, borderWidth: 1, borderColor: 'rgba(243,199,118,0.4)' },
+  chipOn: { backgroundColor: '#F3C776', borderColor: '#F3C776' },
+  cell: { borderRadius: 16, overflow: 'hidden', backgroundColor: '#2a120a' },
+  fav: { position: 'absolute', top: 8, right: 8 },
+  cellFoot: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 10, paddingVertical: 8 },
 });
