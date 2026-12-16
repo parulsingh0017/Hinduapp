@@ -106,3 +106,28 @@ export const SFX = {
   chime: require('../../assets/sfx/chime.mp3'),
 } as const;
 export type SfxName = keyof typeof SFX;
+
+/** Public-domain paintings beyond the main portrait, for variety on cards and wallpapers. */
+export const ART = {
+  shivaGanga: require('../../assets/art/shiva-ganga.jpg') as number,
+  hanumanSanjeevani: require('../../assets/art/hanuman-sanjeevani.jpg') as number,
+  hanumanRam: require('../../assets/art/hanuman-ram.jpg') as number,
+  krishnaYashoda: require('../../assets/art/krishna-yashoda.jpg') as number,
+  radhaKrishna: require('../../assets/art/radha-krishna.jpg') as number,
+  krishnaEnvoy: require('../../assets/art/krishna-envoy.jpg') as number,
+  krishnaGovardhan: require('../../assets/art/krishna-govardhan.jpg') as number,
+  ramVaruna: require('../../assets/art/ram-varuna.jpg') as number,
+  ganeshaRiddhiSiddhi: require('../../assets/art/ganesha-riddhi-siddhi.jpg') as number,
+};
+
+/** Every painting we hold for a deity: the portrait first, then the others. */
+export function deityPaintings(id: string): number[] {
+  const main = mandirDeity(id)?.image;
+  const extra: Record<string, number[]> = {
+    shiva: [ART.shivaGanga],
+    hanuman: [ART.hanumanSanjeevani, ART.hanumanRam],
+    krishna: [ART.radhaKrishna, ART.krishnaYashoda, ART.krishnaEnvoy, ART.krishnaGovardhan],
+    ram: [ART.ramVaruna, ART.hanumanRam],
+  };
+  return [...(main ? [main] : []), ...(extra[id] ?? [])];
+}

@@ -100,7 +100,7 @@ export default function Man() {
                   {L(lang, 'किसी अपने को भेजें', 'Send to someone')}
                 </Txt>
               </Pressable>
-              <Pressable onPress={() => router.replace('/')} style={styles.btn}>
+              <Pressable onPress={() => router.replace('/mandir')} style={styles.btn}>
                 <Txt size={16} weight="bold" color="#2A0F06">
                   {L(lang, 'मंदिर में दीप जलाएं', 'Light a diya')}
                 </Txt>

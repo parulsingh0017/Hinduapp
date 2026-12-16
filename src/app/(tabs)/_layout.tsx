@@ -11,8 +11,8 @@ import type { StringKey } from '@/lib/i18n';
 import { C, R, shadow } from '@/theme';
 
 const TABS: { name: string; label: StringKey; icon: IconName; iconActive: IconName }[] = [
-  { name: 'index', label: 'home', icon: 'home-outline', iconActive: 'home' },
-  { name: 'bhakti', label: 'bhakti', icon: 'flower-outline', iconActive: 'flower' },
+  { name: 'mandir', label: 'home', icon: 'home-outline', iconActive: 'home' },
+  { name: 'index', label: 'bhakti', icon: 'flower-outline', iconActive: 'flower' },
   { name: 'jyotish', label: 'jyotish', icon: 'planet-outline', iconActive: 'planet' },
   { name: 'more', label: 'more', icon: 'grid-outline', iconActive: 'grid' },
 ];
@@ -23,7 +23,7 @@ function TabBar({ state, navigateToTab }: BarProps) {
   const insets = useSafeAreaInsets();
   const { t } = useApp();
   // Home is the mandir: nothing but the deity and the ritual tray.
-  if (state.routes[state.index]?.name === 'index') return null;
+  if (state.routes[state.index]?.name === 'mandir') return null;
   return (
     <View style={[styles.container, { paddingBottom: Math.max(insets.bottom, 12) }]} pointerEvents="box-none">
       <MiniPlayer style={{ marginBottom: 10 }} />
@@ -45,6 +45,9 @@ function TabBar({ state, navigateToTab }: BarProps) {
     </View>
   );
 }
+
+/** The app opens on Bhakti, the second tab, as in the reference. */
+export const unstable_settings = { initialRouteName: 'index' };
 
 export default function TabsLayout() {
   return (

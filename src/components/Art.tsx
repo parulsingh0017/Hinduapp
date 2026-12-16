@@ -4,12 +4,14 @@
  * Every image in the app goes through <DeityArt>, so swapping in real artwork
  * is a one-file change (add `image` to the deity and render it here).
  */
+import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { memo } from 'react';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import Svg, { Circle, Defs, Ellipse, G, Path, RadialGradient, Stop } from 'react-native-svg';
 
 import { deityById } from '@/data/deities';
+import { deityPaintings, mandirDeity } from '@/data/visuals';
 import { F } from '@/theme';
 
 import { Txt } from './ui';
@@ -51,6 +53,8 @@ export const Mandala = memo(function Mandala({ size, color = '#fff', opacity = 0
   );
 });
 
+const FALLBACK = [require('../../assets/icons3d/card-aarti.png'), require('../../assets/icons3d/card-epuja-shiv.png')];
+
 type ArtProps = {
   deityId: string;
   size?: number;
@@ -68,32 +72,34 @@ export function DeityArt({ deityId, size = 96, width, height, radius = 18, style
   const w = width ?? size;
   const h = height ?? size;
   const colors = d?.colors ?? ['#E3A72F', '#8C1D2F'];
-  const m = Math.max(w, h) * (1.1 + (variant % 3) * 0.25);
-  const angle = (variant * 47) % 360;
-  const dark = colors[0] === '#E9E4D4';
-  return (
-    <View style={[{ width: w, height: h, borderRadius: radius, overflow: 'hidden' }, style]}>
-      <LinearGradient
-        colors={variant % 2 ? [colors[1], colors[0]] : colors}
-        start={{ x: Math.cos((angle * Math.PI) / 180) * 0.5 + 0.5, y: 0 }}
-        end={{ x: 0.5, y: 1 }}
-        style={StyleSheet.absoluteFill}
-      />
-      <View style={[StyleSheet.absoluteFill, { alignItems: 'center', justifyContent: 'center' }]}>
-        <Mandala size={m} color={dark ? '#6B5B3E' : '#FFF6DA'} rings={variant % 2 ? 4 : 3} />
+  const paintings = deityPaintings(deityId);
+  if (paintings.length) {
+    const src = paintings[variant % paintings.length];
+    const focusY = src === paintings[0] ? (mandirDeity(deityId)?.focusY ?? 0.2) : 0.25;
+    return (
+      <View style={[{ width: w, height: h, borderRadius: radius, overflow: 'hidden', backgroundColor: colors[1] }, style]}>
+        <Image source={src} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition={{ top: `${Math.round(focusY * 100)}%`, left: '50%' }} transition={200} />
       </View>
-      {glyph && d ? (
-        <View style={[StyleSheet.absoluteFill, { alignItems: 'center', justifyContent: 'center' }]}>
-          <Txt
-            weight="display"
-            color={dark ? '#4A3B22' : '#FFF6DA'}
-            style={{ fontFamily: F.display, fontSize: Math.min(w, h) * 0.34, lineHeight: Math.min(w, h) * 0.5, textShadowColor: 'rgba(0,0,0,0.25)', textShadowRadius: 8 }}>
-            {d.glyph}
-          </Txt>
+    );
+  }
+  // no painting yet: a 3D shrine render with the deity's initial in gold
+  {
+    return (
+      <View style={[{ width: w, height: h, borderRadius: radius, overflow: 'hidden', backgroundColor: '#1a0a05' }, style]}>
+        <Image source={FALLBACK[variant % FALLBACK.length]} style={StyleSheet.absoluteFill} contentFit="cover" />
+        <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(20,6,2,0.45)', alignItems: 'center', justifyContent: 'center' }]}>
+          {glyph && d ? (
+            <Txt
+              weight="display"
+              color="#F3C776"
+              style={{ fontFamily: F.display, fontSize: Math.min(w, h) * 0.34, lineHeight: Math.min(w, h) * 0.5, textShadowColor: 'rgba(0,0,0,0.6)', textShadowRadius: 10 }}>
+              {d.glyph}
+            </Txt>
+          ) : null}
         </View>
-      ) : null}
-    </View>
-  );
+      </View>
+    );
+  }
 }
 
 /** Meditation cover: night gradient, a soft glow and a seated silhouette. */
