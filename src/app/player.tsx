@@ -1,3 +1,4 @@
+import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useState } from 'react';
@@ -10,10 +11,13 @@ import { FavButton, Icon, IconBtn, Row, Tabs, Txt } from '@/components/ui';
 import { deityById } from '@/data/deities';
 import { BHAJANS, SERVICES, serviceUrl } from '@/data/media';
 import { TRACKS, trackById, trackLines } from '@/data/tracks';
+import { deityPaintings } from '@/data/visuals';
 import { openExternal } from '@/lib/open';
 import { fmtSecs, usePlayer } from '@/lib/player';
 import { useApp } from '@/lib/store';
 import { C, F, R } from '@/theme';
+
+const FALLBACK_ART = require('../../assets/icons3d/card-aarti.png');
 
 export default function Player() {
   const insets = useSafeAreaInsets();
@@ -29,7 +33,8 @@ export default function Player() {
   if (!track) {
     return (
       <View style={[styles.empty, { paddingTop: insets.top + 40 }]}>
-        <Txt size={16} color={C.inkSoft}>
+        <Image source={require('../../assets/icons3d/prarthana.png')} style={{ width: 120, height: 120, marginBottom: 8 }} />
+        <Txt size={16} color="#F6E6CF">
           {lang === 'hi' ? 'कुछ नहीं चल रहा' : 'Nothing playing'}
         </Txt>
         <Txt size={16} color={C.saffron} onPress={() => router.replace('/prayers')} style={{ marginTop: 12 }}>
@@ -40,7 +45,7 @@ export default function Player() {
   }
 
   const deity = deityById(track.deityId);
-  const colors = deity?.colors ?? [C.gold, C.primary];
+  const backdrop = deityPaintings(track.deityId)[0] ?? FALLBACK_ART;
   const progress = p.duration ? p.position / p.duration : 0;
   const lines = trackLines(track);
   // Synced lyrics when the recording has timings; otherwise spread evenly.
@@ -58,7 +63,10 @@ export default function Player() {
   return (
     <View style={{ flex: 1, backgroundColor: C.bg }}>
       <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + 40 }} showsVerticalScrollIndicator={false}>
-        <LinearGradient colors={[colors[0], colors[1], C.night]} style={{ paddingTop: insets.top + 8, paddingHorizontal: 20, paddingBottom: 24 }}>
+        <View style={{ paddingTop: insets.top + 8, paddingHorizontal: 20, paddingBottom: 40, overflow: 'hidden' }}>
+          {/* the God's own painting, softly blurred, behind everything */}
+          <Image source={backdrop} style={StyleSheet.absoluteFill} contentFit="cover" blurRadius={28} />
+          <LinearGradient colors={['rgba(20,8,6,0.55)', 'rgba(20,8,6,0.7)', 'rgba(20,8,6,0.95)']} style={StyleSheet.absoluteFill} />
           <Row style={{ justifyContent: 'space-between' }}>
             <IconBtn name="chevron-down" color="#fff" size={28} onPress={() => router.back()} label="close" />
             <View style={styles.toggle}>
@@ -79,7 +87,9 @@ export default function Player() {
           </Row>
 
           {mode === 'audio' ? (
-            <DeityArt deityId={track.deityId} width={1000} height={320} radius={24} style={{ width: '100%', marginTop: 20 }} variant={track.id.length} />
+            <View style={styles.frame}>
+              <DeityArt deityId={track.deityId} width={1000} height={340} radius={20} style={{ width: '100%' }} variant={track.id.length} />
+            </View>
           ) : (
             <ScrollView style={styles.textBox} contentContainerStyle={{ padding: 18 }} nestedScrollEnabled>
               {lines.map((v, i) => (
@@ -146,7 +156,7 @@ export default function Player() {
             <IconBtn name="play-skip-back" color="#fff" onPress={p.prev} label="previous" />
             <IconBtn name="play-back" color="#fff" onPress={() => p.skip(-10)} label="back 10 seconds" />
             <Pressable onPress={p.toggle} style={styles.playBtn} accessibilityLabel="play pause">
-              <Icon name={p.playing ? 'pause' : 'play'} size={34} color={C.primaryDeep} />
+              <Icon name={p.playing ? 'pause' : 'play'} size={34} color="#2A1206" />
             </Pressable>
             <IconBtn name="play-forward" color="#fff" onPress={() => p.skip(10)} label="forward 10 seconds" />
             <IconBtn name="play-skip-forward" color="#fff" onPress={p.next} label="next" />
@@ -157,7 +167,7 @@ export default function Player() {
               {t('placeholderAudio')}
             </Txt>
           ) : null}
-        </LinearGradient>
+        </View>
 
         <View style={styles.sheet}>
           <Tabs
@@ -311,19 +321,20 @@ function SheetRow({
 }
 
 const styles = StyleSheet.create({
-  empty: { flex: 1, alignItems: 'center', backgroundColor: C.bg },
-  toggle: { flexDirection: 'row', backgroundColor: 'rgba(0,0,0,0.2)', borderRadius: R.pill, padding: 3 },
+  empty: { flex: 1, alignItems: 'center', backgroundColor: '#140806' },
+  frame: { marginTop: 20, borderRadius: 24, padding: 3, backgroundColor: 'rgba(243,199,118,0.55)', shadowColor: '#000', shadowOpacity: 0.5, shadowRadius: 20, shadowOffset: { width: 0, height: 10 }, elevation: 10 },
+  toggle: { flexDirection: 'row', backgroundColor: 'rgba(0,0,0,0.35)', borderRadius: R.pill, padding: 3, borderWidth: 1, borderColor: 'rgba(243,199,118,0.3)' },
   toggleBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 12, paddingVertical: 6, borderRadius: R.pill },
-  toggleOn: { backgroundColor: 'rgba(255,255,255,0.25)' },
-  textBox: { marginTop: 20, height: 320, borderRadius: 24, backgroundColor: 'rgba(0,0,0,0.28)' },
+  toggleOn: { backgroundColor: 'rgba(243,199,118,0.35)' },
+  textBox: { marginTop: 20, height: 346, borderRadius: 24, backgroundColor: 'rgba(20,8,6,0.55)', borderWidth: 1, borderColor: 'rgba(243,199,118,0.35)' },
   barHit: { paddingVertical: 14, marginTop: 10 },
   bar: { height: 4, backgroundColor: 'rgba(255,255,255,0.3)', borderRadius: 2 },
-  barFill: { height: 4, backgroundColor: '#fff', borderRadius: 2 },
-  knob: { position: 'absolute', top: -5, width: 14, height: 14, marginLeft: -7, borderRadius: 7, backgroundColor: '#fff' },
-  playBtn: { width: 72, height: 72, borderRadius: 36, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' },
-  sheet: { backgroundColor: C.bg, marginTop: -16, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 16 },
+  barFill: { height: 4, backgroundColor: '#F3C776', borderRadius: 2 },
+  knob: { position: 'absolute', top: -5, width: 14, height: 14, marginLeft: -7, borderRadius: 7, backgroundColor: '#F3C776' },
+  playBtn: { width: 74, height: 74, borderRadius: 37, backgroundColor: '#F3C776', alignItems: 'center', justifyContent: 'center' },
+  sheet: { backgroundColor: C.bg, marginTop: -24, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 16 },
   round: { width: 44, height: 44, borderRadius: 22, backgroundColor: 'rgba(255,255,255,0.18)', alignItems: 'center', justifyContent: 'center' },
-  roundOn: { backgroundColor: 'rgba(255,255,255,0.4)' },
+  roundOn: { backgroundColor: 'rgba(243,199,118,0.45)' },
   service: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 8, borderRadius: R.pill, borderWidth: 1, borderColor: C.line, backgroundColor: C.card },
   dot: { width: 10, height: 10, borderRadius: 5 },
   scrim: { flex: 1, backgroundColor: 'rgba(0,0,0,0.35)' },

@@ -125,9 +125,28 @@ export function deityPaintings(id: string): number[] {
   const main = mandirDeity(id)?.image;
   const extra: Record<string, number[]> = {
     shiva: [ART.shivaGanga],
-    hanuman: [ART.hanumanSanjeevani, ART.hanumanRam],
+    hanuman: [ART.hanumanRam],
     krishna: [ART.radhaKrishna, ART.krishnaYashoda, ART.krishnaEnvoy, ART.krishnaGovardhan],
     ram: [ART.ramVaruna, ART.hanumanRam],
   };
   return [...(main ? [main] : []), ...(extra[id] ?? [])];
 }
+
+export type Wallpaper = { id: string; deityId: string | null; src: number; focus: number };
+
+const TEMPLE_RENDERS = [
+  require('../../assets/icons3d/card-epuja-shiv.png') as number,
+  require('../../assets/icons3d/card-aarti.png') as number,
+];
+
+/** Every picture worth putting on a phone: each deity painting once, then the temple renders. */
+export function wallpaperList(): Wallpaper[] {
+  const out: Wallpaper[] = [];
+  for (const d of MANDIR_DEITIES) {
+    deityPaintings(d.id).forEach((src, i) => out.push({ id: `${d.id}-${i}`, deityId: d.id, src, focus: i === 0 ? d.focusY : 0.25 }));
+  }
+  TEMPLE_RENDERS.forEach((src, i) => out.push({ id: `mandir-${i}`, deityId: null, src, focus: 0.5 }));
+  return out;
+}
+
+export const wallpaperById = (id: string) => wallpaperList().find((w) => w.id === id);
