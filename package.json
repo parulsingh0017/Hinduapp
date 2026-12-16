@@ -57,7 +57,8 @@
     "test": "tsx scripts/verify-panchang.ts",
     "content": "tsx scripts/build-content.ts",
     "content:check": "tsx scripts/build-content.ts --check",
-    "verify:media": "tsx scripts/verify-media.ts"
+    "verify:media": "tsx scripts/verify-media.ts",
+    "preview:web": "node scripts/preview-web.mjs"
   },
   "private": true
 }

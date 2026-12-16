@@ -122,4 +122,4 @@ Licence: CC0-1.0 (as recorded in citta/ASSETS_LICENSES.md of harsha-kadekar/citt
 Note: this file is the freesound 128 kbps MP3 preview, not the original WAV. For production download the original from the Freesound URL.
 ```
 
-Mapping: assets/deities/{ganesha,hanuman,kartikeya,lakshmi,saraswati,shiva,krishna,ram}.jpg; assets/sfx/ghanti.m4a (ganiket bell), bowl.m4a (mttvn), aarti-ghanta.m4a (Horst ghanta), chime.m4a (craigsmith).
+Mapping: assets/deities/{ganesha,hanuman,kartikeya,lakshmi,saraswati,shiva,krishna,ram}.jpg; assets/sfx/ghanti.mp3 (ganiket bell), bowl.mp3 (mttvn), aarti-ghanta.mp3 (Horst ghanta), chime.mp3 (craigsmith).

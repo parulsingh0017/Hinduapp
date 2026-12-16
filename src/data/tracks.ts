@@ -36,7 +36,7 @@ export type Track = {
 /** A track as content/ describes it: 'about' is optional. */
 export type ContentTrack = Omit<Track, 'about'> & { about?: Bi };
 
-const PLACEHOLDER_AUDIO = require('../../assets/audio/tanpura.m4a');
+const PLACEHOLDER_AUDIO = require('../../assets/audio/tanpura.mp3');
 
 const BUILT_IN: Track[] = [
   {
