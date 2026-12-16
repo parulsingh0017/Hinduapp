@@ -1,6 +1,6 @@
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -28,10 +28,15 @@ const ROWS: Row[] = [
 
 export function MoreSheet({ visible, onClose, onBhajan }: { visible: boolean; onClose: () => void; onBhajan: () => void }) {
   const insets = useSafeAreaInsets();
-  const { lang } = useApp();
+  const { lang, startOver } = useApp();
+  const [confirming, setConfirming] = useState(false);
+  const close = () => {
+    setConfirming(false);
+    onClose();
+  };
   return (
-    <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
-      <Pressable style={styles.scrim} onPress={onClose} />
+    <Modal visible={visible} transparent animationType="slide" onRequestClose={close}>
+      <Pressable style={styles.scrim} onPress={close} />
       <View style={[styles.sheet, { paddingBottom: insets.bottom + 12 }]}>
         <View style={styles.grabber} />
         <ScrollView contentContainerStyle={{ paddingHorizontal: 16 }}>
@@ -40,7 +45,7 @@ export function MoreSheet({ visible, onClose, onBhajan }: { visible: boolean; on
               key={r.to}
               accessibilityRole="button"
               onPress={() => {
-                onClose();
+                close();
                 if (r.to === '/prayers') onBhajan();
                 else router.push(r.to as never);
               }}
@@ -51,6 +56,36 @@ export function MoreSheet({ visible, onClose, onBhajan }: { visible: boolean; on
               </Txt>
             </Pressable>
           ))}
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => {
+              if (!confirming) return setConfirming(true);
+              close();
+              startOver();
+            }}
+            style={({ pressed }) => [styles.row, pressed && { backgroundColor: 'rgba(243,199,118,0.08)' }]}>
+            <View style={styles.thumb}>
+              <Txt size={24} color="#F3C776">
+                ↺
+              </Txt>
+            </View>
+            <View style={{ flex: 1 }}>
+              <Txt size={18} color={confirming ? '#F3C776' : '#F6E6CF'}>
+                {confirming
+                  ? lang === 'hi'
+                    ? 'पक्का? फिर से दबाएँ'
+                    : 'Sure? Tap again'
+                  : lang === 'hi'
+                    ? 'शुरू से शुरू करें'
+                    : 'Start over'}
+              </Txt>
+              {confirming ? (
+                <Txt size={13} color="rgba(246,230,207,0.7)">
+                  {lang === 'hi' ? 'आपके भगवान, दीप और संकल्प के दिन मिट जाएंगे' : 'Your Gods, lamp and sankalp days will be cleared'}
+                </Txt>
+              ) : null}
+            </View>
+          </Pressable>
         </ScrollView>
       </View>
     </Modal>
