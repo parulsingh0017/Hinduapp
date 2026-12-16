@@ -100,9 +100,9 @@ export const mandirDeity = (id: string) => MANDIR_DEITIES.find((d) => d.id === i
 export const WEEKDAY_DEITY: Record<number, string> = { 0: 'ram', 1: 'shiva', 2: 'hanuman', 3: 'ganesha', 4: 'saraswati', 5: 'lakshmi', 6: 'hanuman' };
 
 export const SFX = {
-  ghanti: require('../../assets/sfx/ghanti.m4a'),
-  bowl: require('../../assets/sfx/bowl.m4a'),
-  aarti: require('../../assets/sfx/aarti-ghanta.m4a'),
-  chime: require('../../assets/sfx/chime.m4a'),
+  ghanti: require('../../assets/sfx/ghanti.mp3'),
+  bowl: require('../../assets/sfx/bowl.mp3'),
+  aarti: require('../../assets/sfx/aarti-ghanta.mp3'),
+  chime: require('../../assets/sfx/chime.mp3'),
 } as const;
 export type SfxName = keyof typeof SFX;

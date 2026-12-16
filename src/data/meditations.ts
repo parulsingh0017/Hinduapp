@@ -205,14 +205,14 @@ export const meditationById = (id: string) => MEDITATIONS.find((m) => m.id === i
 
 export const BACKGROUNDS = [
   { id: 'none', name: { hi: 'कोई नहीं', en: 'None' }, source: null },
-  { id: 'ocean', name: { hi: 'समुद्र', en: 'Ocean' }, source: require('../../assets/audio/ocean.m4a') },
-  { id: 'rain', name: { hi: 'वर्षा', en: 'Rain' }, source: require('../../assets/audio/rain.m4a') },
-  { id: 'tanpura', name: { hi: 'तानपुरा', en: 'Tanpura' }, source: require('../../assets/audio/tanpura.m4a') },
+  { id: 'ocean', name: { hi: 'समुद्र', en: 'Ocean' }, source: require('../../assets/audio/ocean.mp3') },
+  { id: 'rain', name: { hi: 'वर्षा', en: 'Rain' }, source: require('../../assets/audio/rain.mp3') },
+  { id: 'tanpura', name: { hi: 'तानपुरा', en: 'Tanpura' }, source: require('../../assets/audio/tanpura.mp3') },
 ] as const;
 
 export type BackgroundId = (typeof BACKGROUNDS)[number]['id'];
 
-export const BELL = require('../../assets/audio/bell.m4a');
+export const BELL = require('../../assets/audio/bell.mp3');
 
 /** Resolve the cue timeline for a session length (seconds), reminders included. */
 export function schedule(m: Meditation, total: number): Cue[] {
