@@ -176,7 +176,7 @@ export default function Bhakti() {
           </View>
 
           {/* weekday vrat banner */}
-          <Pressable onPress={() => router.push('/festivals')} style={[styles.vrat, shadow]}>
+          <Pressable onPress={() => router.push(`/deities/${deity.id}`)} style={[styles.vrat, shadow]} accessibilityRole="button">
             <LinearGradient colors={['#FFE6A8', '#FFF4D6']} style={styles.vratTop}>
               <Image source={ICONS.diya} style={{ width: 44, height: 44 }} />
               <View style={{ alignItems: 'center' }}>
@@ -192,7 +192,7 @@ export default function Bhakti() {
             <Image source={GEN_VRAT_BANNERS[String(weekday)] ?? CARD_AARTI} style={{ width: '100%', height: 150 }} contentFit="cover" />
             <View style={styles.vratFoot}>
               <Txt size={14} color={C.ink} style={{ flex: 1 }}>
-                {hi ? `${deity.name.hi} की कथा, विधि, आरती और नियम` : `${deity.name.en}: katha, vidhi, aarti and rules`}
+                {hi ? `${deity.name.hi} की आरती, मंत्र और पूजा` : `${deity.name.en}: aarti, mantra and puja`}
               </Txt>
               <View style={styles.orangeBtn}>
                 <Icon name="arrow-forward" size={16} color="#fff" />

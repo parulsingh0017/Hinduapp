@@ -3,6 +3,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { GEN_DARSHAN } from '@/data/generated-assets';
+import { templePhoto } from '@/data/photos';
 
 /** Temple ids in the app -> names of the licensed darshan photos in the asset pack. */
 const PHOTO_SLUG: Record<string, string> = {
@@ -22,7 +23,7 @@ const TEMPLE = require('../../assets/icons3d/temple.png');
  * a neutral 3D temple, never another deity's murti, which a devotee would take for the temple's own.
  */
 export function TempleArt({ templeId, style, iconSize = 0.55 }: { templeId: string; style?: StyleProp<ViewStyle>; iconSize?: number }) {
-  const photo = GEN_DARSHAN[PHOTO_SLUG[templeId] ?? templeId];
+  const photo = GEN_DARSHAN[PHOTO_SLUG[templeId] ?? templeId] ?? templePhoto(templeId);
   if (photo) {
     return (
       <View style={[styles.box, style]}>

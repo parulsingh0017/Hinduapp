@@ -2,7 +2,8 @@ import { useLocalSearchParams } from 'expo-router';
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { Card, Chip, Icon, Row, Screen, Section, Txt } from '@/components/ui';
+import { DeityArt } from '@/components/Art';
+import { Card, Chip, D, Icon, Row, Screen, Section, Txt } from '@/components/ui';
 import { trackById, trackLines } from '@/data/tracks';
 import { usePlayer } from '@/lib/player';
 import { useApp } from '@/lib/store';
@@ -35,7 +36,12 @@ export default function Learn() {
     if (p.position >= lineEnd(loopLine) - 0.15) p.seek(timings[loopLine]);
   });
 
-  if (!track) return <Screen title={t('pronounce')}>{null}</Screen>;
+  if (!track)
+    return (
+      <Screen title={t('pronounce')} tone="dark">
+        {null}
+      </Screen>
+    );
 
   const current = isThis && timings ? lastStarted(timings, p.position) : -1;
 
@@ -45,36 +51,41 @@ export default function Learn() {
   };
 
   return (
-    <Screen title={track.title[lang]} subtitle={t('pronounce')}>
-      <Row style={{ flexWrap: 'wrap' }}>
-        {(['deva', 'roman', 'both'] as const).map((m) => (
-          <Chip key={m} label={t(m === 'deva' ? 'devanagari' : m)} active={mode === m} onPress={() => setMode(m)} />
-        ))}
-      </Row>
-
-      <Card style={{ marginTop: 14, padding: 12 }}>
-        <Row style={{ justifyContent: 'space-between' }}>
-          <Pressable onPress={() => (isThis ? p.toggle() : p.play([track.id]))} style={styles.play} accessibilityLabel="play pause">
-            <Icon name={isThis && p.playing ? 'pause' : 'play'} size={22} color="#fff" />
+    <Screen title={track.title[lang]} subtitle={t('pronounce')} tone="dark">
+      <Card style={{ padding: 12 }}>
+        <Row gap={14}>
+          <Pressable onPress={() => (isThis ? p.toggle() : p.play([track.id]))} accessibilityRole="button" accessibilityLabel="play pause">
+            <DeityArt deityId={track.deityId} size={88} radius={14} variant={track.id.length} />
+            <View style={styles.play}>
+              <Icon name={isThis && p.playing ? 'pause' : 'play'} size={24} color="#fff" />
+            </View>
           </Pressable>
-          <Row gap={6}>
-            <Txt size={13} color={C.inkSoft}>
+          <View style={{ flex: 1, gap: 8 }}>
+            <Txt size={15} color={D.inkSoft}>
               {t('speed')}
             </Txt>
-            {SPEEDS.map((s) => (
-              <Chip key={s} label={`${s}×`} active={p.rate === s} onPress={() => p.setRate(s)} />
-            ))}
-          </Row>
+            <Row gap={6}>
+              {SPEEDS.map((s) => (
+                <Chip key={s} label={`${s}×`} active={p.rate === s} onPress={() => p.setRate(s)} />
+              ))}
+            </Row>
+          </View>
         </Row>
         {track.placeholder ? (
-          <Txt size={12} color={C.inkFaint} style={{ marginTop: 8 }}>
+          <Txt size={13} color={D.inkFaint} style={{ marginTop: 10 }}>
             {t('placeholderAudio')}
           </Txt>
         ) : null}
       </Card>
 
+      <Row style={{ flexWrap: 'wrap', marginTop: 14 }}>
+        {(['deva', 'roman', 'both'] as const).map((m) => (
+          <Chip key={m} label={t(m === 'deva' ? 'devanagari' : m)} active={mode === m} onPress={() => setMode(m)} />
+        ))}
+      </Row>
+
       {textLang === 'sa' ? (
-        <Txt size={12} color={C.inkSoft} center style={{ marginTop: 16 }}>
+        <Txt size={13} color={D.inkSoft} center style={{ marginTop: 16 }}>
           {t('laghuGuru')}
         </Txt>
       ) : null}
@@ -85,14 +96,14 @@ export default function Learn() {
           const active = i === current;
           const expanded = openLine === i;
           return (
-            <Pressable key={i} onPress={() => setOpenLine(expanded ? null : i)} style={[styles.line, active && styles.lineActive]}>
+            <Pressable key={i} onPress={() => setOpenLine(expanded ? null : i)} style={[styles.line, expanded && styles.lineOpen, active && styles.lineActive]}>
               {mode !== 'roman' ? (
-                <Txt size={20} weight="display" color={C.primaryDeep}>
+                <Txt size={22} weight="display" color={active ? D.gold : D.ink}>
                   {deva}
                 </Txt>
               ) : null}
               {mode !== 'deva' ? (
-                <Txt size={mode === 'roman' ? 18 : 14} color={mode === 'roman' ? C.primaryDeep : C.inkSoft} style={{ fontStyle: mode === 'roman' ? 'normal' : 'italic' }}>
+                <Txt size={mode === 'roman' ? 19 : 15} color={mode === 'roman' ? (active ? D.gold : D.ink) : D.inkSoft} style={{ fontStyle: mode === 'roman' ? 'normal' : 'italic' }}>
                   {ln.roman}
                 </Txt>
               ) : null}
@@ -126,21 +137,21 @@ export default function Learn() {
       <View style={{ gap: 10 }}>
         {hints.map((h) => (
           <Card key={h.id} style={{ padding: 14 }}>
-            <Txt size={15} weight="bold" color={C.primaryDeep}>
+            <Txt size={16} weight="bold" color={D.gold}>
               {h.title[lang]}
             </Txt>
-            <Txt size={14} style={{ marginTop: 4 }}>
+            <Txt size={15} color={D.ink} style={{ marginTop: 4 }}>
               {h.body[lang]}
             </Txt>
             {h.example ? (
-              <Txt size={13} color={C.saffron} style={{ marginTop: 6 }}>
+              <Txt size={14} color={D.goldMuted} style={{ marginTop: 6 }}>
                 {h.example} · {analyse(h.example, textLang).roman}
               </Txt>
             ) : null}
           </Card>
         ))}
       </View>
-      <Txt size={12} color={C.inkFaint} center style={{ marginTop: 18 }}>
+      <Txt size={12} color={D.inkFaint} center style={{ marginTop: 18 }}>
         {t('learnNote')}
       </Txt>
     </Screen>
@@ -162,14 +173,14 @@ function Syllable({ a, weights }: { a: Akshara; weights: boolean }) {
   const weightless = !a.vowel;
   return (
     <View style={[styles.syl, weights && a.guru && styles.sylGuru, weightless && { opacity: 0.6 }]}>
-      <Txt size={20} style={{ fontFamily: F.display, lineHeight: 30 }} color={C.ink}>
+      <Txt size={21} style={{ fontFamily: F.display, lineHeight: 31 }} color={D.ink}>
         {a.deva}
       </Txt>
-      <Txt size={12} color={C.inkSoft}>
+      <Txt size={13} color={D.inkSoft}>
         {a.roman}
       </Txt>
       {weights ? (
-        <Txt size={13} weight="bold" color={a.guru ? C.goldDeep : C.inkFaint}>
+        <Txt size={13} weight="bold" color={a.guru ? D.gold : D.inkFaint}>
           {weightless ? ' ' : a.guru ? '—' : '◡'}
         </Txt>
       ) : null}
@@ -178,11 +189,24 @@ function Syllable({ a, weights }: { a: Akshara; weights: boolean }) {
 }
 
 const styles = StyleSheet.create({
-  play: { width: 44, height: 44, borderRadius: 22, backgroundColor: C.primary, alignItems: 'center', justifyContent: 'center' },
-  line: { backgroundColor: C.card, borderRadius: R.md, padding: 14, borderWidth: 1, borderColor: C.line },
-  lineActive: { borderColor: C.saffron, backgroundColor: '#FFF3E4' },
+  play: {
+    position: 'absolute',
+    left: 20,
+    top: 20,
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    backgroundColor: C.saffron,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 2,
+    borderColor: 'rgba(255,255,255,0.85)',
+  },
+  line: { backgroundColor: D.card, borderRadius: R.md, padding: 14, borderWidth: 1, borderColor: D.line },
+  lineOpen: { borderColor: 'rgba(243,199,118,0.4)' },
+  lineActive: { borderColor: D.gold, backgroundColor: 'rgba(120,60,20,0.55)' },
   syllables: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 12 },
   word: { flexDirection: 'row', gap: 2 },
-  syl: { alignItems: 'center', minWidth: 34, paddingVertical: 4, paddingHorizontal: 3, borderRadius: 8, backgroundColor: C.bg },
-  sylGuru: { backgroundColor: C.goldSoft },
+  syl: { alignItems: 'center', minWidth: 34, paddingVertical: 4, paddingHorizontal: 3, borderRadius: 8, backgroundColor: 'rgba(246,230,207,0.06)' },
+  sylGuru: { backgroundColor: 'rgba(243,199,118,0.18)' },
 });

@@ -5,13 +5,13 @@ import type { ScrollViewInstance } from 'react-native';
 
 import { formatDateKey } from '@/components/blocks';
 import { MoonPhase } from '@/components/MoonPhase';
-import { Card, Chip, IconBtn, Row, Screen, Section, Txt } from '@/components/ui';
+import { Card, Chip, D, IconBtn, Row, Screen, Section, Txt } from '@/components/ui';
 import { karanaName, MASA, NAKSHATRA, PAKSHA, RASHI, RITU, tithiName, YOGA } from '@/lib/astro/names';
 import { elongation, type TimeWindow } from '@/lib/astro/panchang';
 import { addDaysToKey, dateKey, formatTime } from '@/lib/astro/time';
 import { useApp } from '@/lib/store';
 import { currentTithi, panchangFor, useNow } from '@/lib/usePanchang';
-import { C, R } from '@/theme';
+import { R } from '@/theme';
 
 const CHOG: Record<string, { hi: string; en: string; good: boolean }> = {
   amrit: { hi: 'अमृत', en: 'Amrit', good: true },
@@ -42,30 +42,30 @@ export default function PanchangScreen() {
   const body = (
     <>
       <Row style={{ justifyContent: 'space-between' }}>
-        <IconBtn name="chevron-back-circle-outline" color={C.primary} size={30} onPress={() => setKey(addDaysToKey(key, -1))} label="previous day" />
+        <IconBtn name="chevron-back-circle-outline" color={D.gold} size={34} onPress={() => setKey(addDaysToKey(key, -1))} label="previous day" />
         <View style={{ alignItems: 'center' }}>
-          <Txt size={18} weight="bold" color={C.primaryDeep}>
+          <Txt size={19} weight="bold" color={D.ink}>
             {formatDateKey(key, lang)}
           </Txt>
           {!isToday ? (
-            <Txt size={13} color={C.saffron} onPress={() => setKey(todayKey)}>
+            <Txt size={14} weight="bold" color={D.gold} onPress={() => setKey(todayKey)}>
               {t('today')} →
             </Txt>
           ) : (
-            <Txt size={13} color={C.inkSoft}>
+            <Txt size={14} color={D.inkSoft}>
               {city.name[lang]}
             </Txt>
           )}
         </View>
-        <IconBtn name="chevron-forward-circle-outline" color={C.primary} size={30} onPress={() => setKey(addDaysToKey(key, 1))} label="next day" />
+        <IconBtn name="chevron-forward-circle-outline" color={D.gold} size={34} onPress={() => setKey(addDaysToKey(key, 1))} label="next day" />
       </Row>
 
       <Card style={{ marginTop: 12 }}>
         <Row style={{ justifyContent: 'space-between' }}>
-          <Txt size={22} weight="bold">
+          <Txt size={24} weight="bold" color={D.gold}>
             {tithiName(tithi.value)[lang]}
           </Txt>
-          <Txt size={13} color={C.inkSoft}>
+          <Txt size={13} color={D.inkSoft} style={{ flexShrink: 1, textAlign: 'right', marginLeft: 8 }}>
             {tithi.ends ? `${tm(tithi.ends)} ${formatDateKey(dateKey(tithi.ends, city.tz), lang, false)} ${t('until')}` : ''}
           </Txt>
         </Row>
@@ -74,8 +74,8 @@ export default function PanchangScreen() {
         </View>
       </Card>
 
-      <Card style={{ marginTop: 12, backgroundColor: C.goldSoft, flexDirection: 'row', alignItems: 'center', gap: 16 }}>
-        <MoonPhase elongation={e} size={72} />
+      <Card style={{ marginTop: 12, flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+        <MoonPhase elongation={e} size={76} lit="#F3D9A0" dark="#3A2314" />
         <View style={{ flex: 1, gap: 8 }}>
           <Row style={{ justifyContent: 'space-between' }}>
             <Kv k={t('paksha')} v={(tithi.value <= 15 ? PAKSHA.shukla : PAKSHA.krishna)[lang]} />
@@ -137,13 +137,13 @@ export default function PanchangScreen() {
             {p.choghadiya[chogTab].map((c, i) => {
               const active = isToday && now >= c.start && now < c.end;
               return (
-                <Row key={i} style={[styles.chogRow, i < 7 && styles.border, active && { backgroundColor: C.goldSoft }]}>
-                  <View style={[styles.dot, { backgroundColor: CHOG[c.kind].good ? C.good : C.bad }]} />
-                  <Txt size={15} weight={active ? 'bold' : 'medium'} style={{ flex: 1 }}>
+                <Row key={i} style={[styles.chogRow, i < 7 && styles.border, active && styles.chogActive]}>
+                  <View style={[styles.dot, { backgroundColor: CHOG[c.kind].good ? D.good : D.bad }]} />
+                  <Txt size={16} weight={active ? 'bold' : 'medium'} color={active ? D.gold : D.ink} style={{ flex: 1 }}>
                     {CHOG[c.kind][lang]}
                     {active ? `  · ${t('current')}` : ''}
                   </Txt>
-                  <Txt size={14} color={C.inkSoft}>
+                  <Txt size={15} color={active ? D.ink : D.inkSoft}>
                     {tm(c.start)} – {tm(c.end)}
                   </Txt>
                 </Row>
@@ -152,16 +152,16 @@ export default function PanchangScreen() {
           </Card>
         </>
       ) : null}
-      <Txt size={12} color={C.inkFaint} style={{ marginTop: 16 }}>
+      <Txt size={12} color={D.inkFaint} style={{ marginTop: 16 }}>
         {lang === 'hi'
-          ? 'गणना: लाहिड़ी अयनांश, दृक् गणित (astronomy-engine)। सूर्योदय मानक (ऊपरी किनारा, अपवर्तन सहित)।'
-          : 'Computed with the Lahiri ayanamsa and drik (observational) astronomy. Sunrise uses the standard upper-limb definition with refraction.'}
+          ? 'आपके शहर के सूर्योदय के अनुसार गणना (लाहिड़ी अयनांश, दृक् पंचांग)।'
+          : 'Calculated for sunrise in your city (Lahiri ayanamsa, drik panchang).'}
       </Txt>
     </>
   );
 
   return (
-    <Screen title={t('todaysPanchang')} scroll={false}>
+    <Screen title={t('todaysPanchang')} scroll={false} tone="dark">
       <ScrollView ref={scroll} contentContainerStyle={{ padding: 16, paddingBottom: 48 }}>
         {body}
       </ScrollView>
@@ -172,10 +172,10 @@ export default function PanchangScreen() {
 function Kv({ k, v }: { k: string; v: string }) {
   return (
     <View style={{ flex: 1 }}>
-      <Txt size={16} weight="bold" color={C.primaryDeep}>
+      <Txt size={17} weight="bold" color={D.ink}>
         {v}
       </Txt>
-      <Txt size={12} color={C.inkSoft}>
+      <Txt size={13} color={D.goldMuted}>
         {k}
       </Txt>
     </View>
@@ -187,10 +187,10 @@ function Time({ label, v, icon }: { label: string; v: string; icon: string }) {
     <View style={{ width: '46%', flexDirection: 'row', alignItems: 'center', gap: 8 }}>
       <Txt size={20}>{icon}</Txt>
       <View>
-        <Txt size={12} color={C.inkSoft}>
+        <Txt size={13} color={D.goldMuted}>
           {label}
         </Txt>
-        <Txt size={17} weight="bold">
+        <Txt size={18} weight="bold">
           {v}
         </Txt>
       </View>
@@ -202,15 +202,15 @@ function Line({ k, v, until, then, tz, last, good, bad }: { k: string; v: string
   const { t } = useApp();
   return (
     <View style={[styles.line, !last && styles.border]}>
-      <Txt size={14} color={C.inkSoft} style={{ width: 120 }}>
+      <Txt size={15} color={D.inkSoft} style={{ width: 124 }}>
         {k}
       </Txt>
       <View style={{ flex: 1 }}>
-        <Txt size={15} weight="bold" color={good ? C.good : bad ? C.bad : C.ink}>
+        <Txt size={16} weight="bold" color={good ? D.good : bad ? D.bad : D.ink}>
           {v}
         </Txt>
         {until ? (
-          <Txt size={12} color={C.inkSoft}>
+          <Txt size={13} color={D.inkSoft}>
             {formatTime(until, tz)} {t('until')}
             {then ? `, ${t('then')} ${then}` : ''}
           </Txt>
@@ -221,10 +221,11 @@ function Line({ k, v, until, then, tz, last, good, bad }: { k: string; v: string
 }
 
 const styles = StyleSheet.create({
-  track: { height: 6, backgroundColor: C.line, borderRadius: 3, marginTop: 10, overflow: 'hidden' },
-  fill: { height: 6, backgroundColor: C.gold, borderRadius: 3 },
+  track: { height: 6, backgroundColor: 'rgba(243,199,118,0.15)', borderRadius: 3, marginTop: 12, overflow: 'hidden' },
+  fill: { height: 6, backgroundColor: D.gold, borderRadius: 3 },
   line: { flexDirection: 'row', paddingVertical: 12 },
-  border: { borderBottomWidth: 1, borderBottomColor: C.line },
-  chogRow: { paddingVertical: 12, paddingHorizontal: 4, borderRadius: R.sm },
+  border: { borderBottomWidth: 1, borderBottomColor: D.lineSoft },
+  chogRow: { paddingVertical: 12, paddingHorizontal: 8 },
+  chogActive: { backgroundColor: D.goldWash, borderRadius: R.sm, borderBottomColor: 'transparent' },
   dot: { width: 10, height: 10, borderRadius: 5 },
 });

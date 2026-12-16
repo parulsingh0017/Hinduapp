@@ -2,13 +2,13 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Switch, TextInput, View } from 'react-native';
 
-import { Button, Card, Chip, Row, Screen, Txt } from '@/components/ui';
+import { Button, Card, Chip, D, Row, Screen, Txt } from '@/components/ui';
 import { CITIES } from '@/data/cities';
 import { NAKSHATRA, RASHI } from '@/lib/astro/names';
 import { birthChart } from '@/lib/astro/panchang';
 import { zonedToUtc } from '@/lib/astro/time';
 import { useApp } from '@/lib/store';
-import { C, F, R } from '@/theme';
+import { F, R } from '@/theme';
 
 type Result = { moonRashi: number; nakshatra: number; pada: number; sunRashi: number; ambiguous: boolean };
 
@@ -44,10 +44,10 @@ export default function RashiFinder() {
   };
 
   return (
-    <Screen title={t('findRashi')} subtitle={t('dontKnowRashiBody')}>
+    <Screen title={t('findRashi')} subtitle={t('dontKnowRashiBody')} tone="dark">
       <Card style={{ gap: 14 }}>
         <View>
-          <Txt size={13} color={C.inkSoft}>
+          <Txt size={15} color={D.gold}>
             {t('birthDate')}
           </Txt>
           <Row style={{ marginTop: 4 }}>
@@ -58,14 +58,14 @@ export default function RashiFinder() {
         </View>
         <View>
           <Row style={{ justifyContent: 'space-between' }}>
-            <Txt size={13} color={C.inkSoft}>
+            <Txt size={15} color={D.gold}>
               {t('birthTime')}
             </Txt>
             <Row gap={6}>
-              <Txt size={13} color={C.inkSoft}>
+              <Txt size={14} color={D.inkSoft}>
                 {lang === 'hi' ? 'समय नहीं पता' : "Don't know"}
               </Txt>
-              <Switch value={timeUnknown} onValueChange={setTimeUnknown} trackColor={{ true: C.saffron, false: C.line }} thumbColor="#fff" />
+              <Switch value={timeUnknown} onValueChange={setTimeUnknown} trackColor={{ true: D.gold, false: 'rgba(246,230,207,0.25)' }} thumbColor="#fff" />
             </Row>
           </Row>
           {!timeUnknown && (
@@ -78,7 +78,7 @@ export default function RashiFinder() {
           )}
         </View>
         <View>
-          <Txt size={13} color={C.inkSoft}>
+          <Txt size={15} color={D.gold}>
             {t('birthPlace')}
           </Txt>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingTop: 6 }}>
@@ -92,23 +92,25 @@ export default function RashiFinder() {
 
       {result && (
         <Card style={{ marginTop: 16, alignItems: 'center' }}>
-          <Txt size={13} color={C.inkSoft}>
+          <Txt size={14} color={D.inkSoft}>
             {t('yourRashi')}
           </Txt>
-          <Txt size={52} color={C.primary}>
-            {RASHI[result.moonRashi].symbol}
-          </Txt>
-          <Txt size={26} weight="bold" color={C.primaryDeep}>
+          <View style={styles.sign}>
+            <Txt size={50} color={D.gold} style={{ lineHeight: 64 }}>
+              {`${RASHI[result.moonRashi].symbol}\uFE0E`}
+            </Txt>
+          </View>
+          <Txt size={28} weight="bold" color={D.gold}>
             {RASHI[result.moonRashi][lang]}
           </Txt>
-          <Txt size={15} color={C.inkSoft}>
+          <Txt size={16} color={D.ink} center>
             {t('nakshatra')}: {NAKSHATRA[result.nakshatra][lang]} ({lang === 'hi' ? 'चरण' : 'pada'} {result.pada})
           </Txt>
-          <Txt size={13} color={C.inkSoft}>
+          <Txt size={14} color={D.inkSoft} center>
             {t('sunSign')}: {RASHI[result.sunRashi][lang]} · {lang === 'hi' ? 'स्वामी' : 'Lord'}: {RASHI[result.moonRashi].lord[lang]}
           </Txt>
           {result.ambiguous ? (
-            <Txt size={13} color={C.bad} center style={{ marginTop: 8 }}>
+            <Txt size={14} color={D.bad} center style={{ marginTop: 8 }}>
               {lang === 'hi' ? 'उस दिन चंद्रमा ने राशि बदली थी; सटीक राशि के लिए जन्म समय आवश्यक है।' : 'The Moon changed sign that day; the exact rashi needs your birth time.'}
             </Txt>
           ) : null}
@@ -123,22 +125,25 @@ export default function RashiFinder() {
         </Card>
       )}
 
-      <Txt size={14} weight="bold" color={C.primaryDeep} style={{ marginTop: 24, marginBottom: 8 }}>
+      <Txt size={18} weight="bold" color={D.gold} style={{ marginTop: 26, marginBottom: 10 }}>
         {t('pickRashi')}
       </Txt>
       <View style={styles.grid}>
         {RASHI.map((r, i) => (
           <Pressable
             key={r.en}
-            style={styles.cell}
+            style={({ pressed }) => [styles.cell, pressed && { backgroundColor: D.goldWash }]}
+            accessibilityRole="button"
             onPress={() => {
               setProfile({ rashi: i });
               router.back();
             }}>
-            <Txt size={22} color={C.primary}>
-              {r.symbol}
+            <Txt size={26} color={D.gold}>
+              {`${r.symbol}\uFE0E`}
             </Txt>
-            <Txt size={13}>{r.hi}</Txt>
+            <Txt size={14} weight="medium">
+              {r.hi}
+            </Txt>
           </Pressable>
         ))}
       </View>
@@ -152,7 +157,7 @@ function Field({ value, onChange, placeholder, max, flex = 1 }: { value: string;
       value={value}
       onChangeText={(v) => onChange(v.replace(/\D/g, '').slice(0, max))}
       placeholder={placeholder}
-      placeholderTextColor={C.inkFaint}
+      placeholderTextColor="rgba(246,230,207,0.4)"
       keyboardType="number-pad"
       style={[styles.input, { flexGrow: flex, flexBasis: 0, minWidth: 0 }]}
     />
@@ -160,7 +165,28 @@ function Field({ value, onChange, placeholder, max, flex = 1 }: { value: string;
 }
 
 const styles = StyleSheet.create({
-  input: { height: 48, borderRadius: R.sm, borderWidth: 1, borderColor: C.line, textAlign: 'center', fontFamily: F.ui, fontSize: 17, color: C.ink, backgroundColor: '#FFFDF9' },
+  input: {
+    height: 52,
+    borderRadius: R.sm,
+    borderWidth: 1,
+    borderColor: 'rgba(243,199,118,0.35)',
+    textAlign: 'center',
+    fontFamily: F.ui,
+    fontSize: 18,
+    color: D.ink,
+    backgroundColor: 'rgba(20,8,6,0.6)',
+  },
+  sign: {
+    width: 88,
+    height: 88,
+    borderRadius: 44,
+    marginVertical: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: D.goldWash,
+    borderWidth: 1,
+    borderColor: 'rgba(243,199,118,0.4)',
+  },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  cell: { width: '23%', flexGrow: 1, alignItems: 'center', paddingVertical: 10, borderRadius: R.md, backgroundColor: C.card, borderWidth: 1, borderColor: C.line },
+  cell: { width: '23%', flexGrow: 1, alignItems: 'center', paddingVertical: 10, borderRadius: R.md, backgroundColor: D.card, borderWidth: 1, borderColor: D.line },
 });

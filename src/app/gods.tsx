@@ -13,7 +13,7 @@ import Svg, { Circle, Path, Rect } from 'react-native-svg';
 
 import { Txt } from '@/components/ui';
 import { CITIES } from '@/data/cities';
-import { MANDIR_DEITIES, WEEKDAY_DEITY } from '@/data/visuals';
+import { deityImages, MANDIR_DEITIES, WEEKDAY_DEITY } from '@/data/visuals';
 import { feel } from '@/lib/sfx';
 import { useApp, type MandirGod } from '@/lib/store';
 
@@ -139,7 +139,7 @@ export default function Gods() {
 
           {MANDIR_DEITIES.map((d) => (
             <Pressable key={d.id} accessibilityRole="button" accessibilityLabel={d.name[lang]} onPress={() => commit({ kind: 'art', id: d.id })} style={[styles.tile, { width: col, height: col * 1.3 }]}>
-              <Image source={d.image} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition={{ top: `${Math.round(d.focusY * 40)}%`, left: '50%' }} />
+              <Image source={deityImages(d.id)[0]?.src ?? d.image} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition={{ top: `${Math.round((deityImages(d.id)[0]?.focus ?? d.focusY) * 60)}%`, left: '50%' }} />
               <View style={styles.nameStrip}>
                 <Txt size={18} weight="bold" color="#FFF3DC" center>
                   {d.name[lang]}

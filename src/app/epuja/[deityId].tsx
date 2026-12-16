@@ -2,14 +2,15 @@ import { Asset } from 'expo-asset';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ComponentProps } from 'react';
 import { Animated, Easing, Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Shrine3D, { type ShrineAct, type ShrineHandle } from '@/components/shrine3d/Shrine3D';
 import { Icon, IconBtn, Row, Txt } from '@/components/ui';
 import { deityById } from '@/data/deities';
-import { altarImage, altarIsCutout } from '@/data/visuals';
+import { altarImage, altarIsCutout, deityImages } from '@/data/visuals';
+import { enableDailyReminder } from '@/lib/reminders';
 import { feel, playSfx } from '@/lib/sfx';
 import { useApp } from '@/lib/store';
 import { C, F, R } from '@/theme';
@@ -34,7 +35,7 @@ type Phase = 'loading' | 'shrine' | 'login' | 'puja' | 'done';
 export default function EPuja() {
   const { deityId } = useLocalSearchParams<{ deityId: string }>();
   const insets = useSafeAreaInsets();
-  const { lang, profile, setProfile, checkIn, streak, reminderPromptSeen, set } = useApp();
+  const { lang, profile, setProfile, checkIn, streak, reminderPromptSeen, reminderTime, set } = useApp();
   const hi = lang === 'hi';
   const d = deityById(deityId) ?? deityById('shiva')!;
   const painting = altarImage(d.id);
@@ -46,6 +47,8 @@ export default function EPuja() {
   const [done, setDone] = useState<ShrineAct[]>([]);
   const [toast, setToast] = useState<number | null>(null);
   const [reminder, setReminder] = useState(false);
+  // WebGL could not start: show the painting and run the offerings without the scene
+  const [failed, setFailed] = useState(false);
   const shrine = useRef<ShrineHandle>(null);
 
   // the painting is handed to the 3D view as a URL
@@ -118,13 +121,20 @@ export default function EPuja() {
     else setPhase('puja');
   };
   const nextAct = ACTS.find((a) => !done.includes(a.key));
+  const perform = (act: ShrineAct) => {
+    if (failed || !shrine.current) onAction(act);
+    else shrine.current.perform(act);
+  };
+  const close = () => (router.canGoBack() ? router.back() : router.replace('/'));
 
   // a God we hold no picture for must never be shown as a shivling: let the person choose another
   if (noPicture) return <Redirect href="/epuja" />;
 
   return (
     <View style={{ flex: 1, backgroundColor: '#0b0302' }}>
-      {imageUri !== '' ? (
+      {failed ? (
+        <Darshan source={deityImages(d.id)[0]?.src ?? painting} focus={deityImages(d.id)[0]?.focus ?? 0.2} top={insets.top + 70} bottom={insets.bottom + 150} />
+      ) : imageUri !== '' ? (
         <View style={StyleSheet.absoluteFill}>
           <Shrine3D
             ref={shrine}
@@ -132,7 +142,10 @@ export default function EPuja() {
             cutout={altarIsCutout(d.id)}
             onAction={onAction}
             onReady={() => setReady(true)}
-            onFail={() => setReady(true)}
+            onFail={() => {
+              setFailed(true);
+              setReady(true);
+            }}
             dom={{ style: { flex: 1, backgroundColor: '#0b0302' }, scrollEnabled: false, bounces: false } as never}
           />
         </View>
@@ -141,7 +154,7 @@ export default function EPuja() {
       {/* top bar */}
       {phase !== 'loading' ? (
         <View style={[styles.top, { paddingTop: insets.top + 6 }]}>
-          <IconBtn name="close" color="#fff" bg="rgba(0,0,0,0.35)" onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} label="close" />
+          <IconBtn name="close" color="#fff" bg="rgba(0,0,0,0.35)" onPress={close} label="close" />
           <Txt size={20} weight="bold" color="#fff" style={styles.shadowText}>
             {d.name[lang]}
           </Txt>
@@ -177,7 +190,7 @@ export default function EPuja() {
               const isDone = done.includes(a.key);
               const isNext = nextAct?.key === a.key && phase === 'puja';
               return (
-                <Pressable key={a.key} onPress={() => shrine.current?.perform(a.key)} style={styles.act} accessibilityRole="button" accessibilityLabel={hi ? a.hi : a.en}>
+                <Pressable key={a.key} onPress={() => perform(a.key)} style={styles.act} accessibilityRole="button" accessibilityLabel={hi ? a.hi : a.en}>
                   <View style={[styles.actDisc, isNext && styles.actNext, isDone && styles.actDone]}>
                     <Image source={ICON[a.key]} style={{ width: 46, height: 46 }} contentFit="contain" />
                   </View>
@@ -191,7 +204,7 @@ export default function EPuja() {
         </LinearGradient>
       ) : null}
 
-      {phase === 'loading' ? <OmLoader stage={stage} progress={progress} hi={hi} /> : null}
+      {phase === 'loading' ? <OmLoader stage={stage} progress={progress} hi={hi} top={insets.top} onClose={close} /> : null}
       {phase === 'login' ? (
         <LoginSheet
           hi={hi}
@@ -199,7 +212,7 @@ export default function EPuja() {
             setProfile({ phone });
             setPhase('puja');
           }}
-          onLeave={() => (router.canGoBack() ? router.back() : router.replace('/'))}
+          onLeave={close}
         />
       ) : null}
 
@@ -232,9 +245,10 @@ export default function EPuja() {
             setReminder(false);
             set({ reminderPromptSeen: true });
           }}
-          onSet={() => {
-            setReminder(false);
-            set({ reminderPromptSeen: true, morningReminder: true });
+          onSet={async () => {
+            const result = await enableDailyReminder({ hour: reminderTime.hour, minute: reminderTime.minute, lang });
+            set({ reminderPromptSeen: true, morningReminder: result === 'scheduled' });
+            return result;
           }}
         />
       ) : null}
@@ -243,7 +257,7 @@ export default function EPuja() {
 }
 
 /** Gold Om over deep red, a line of scripture, and staged progress. */
-function OmLoader({ stage, progress, hi }: { stage: string; progress: number; hi: boolean }) {
+function OmLoader({ stage, progress, hi, top, onClose }: { stage: string; progress: number; hi: boolean; top: number; onClose: () => void }) {
   const [pulse] = useState(() => new Animated.Value(0));
   useEffect(() => {
     const loop = Animated.loop(
@@ -257,12 +271,19 @@ function OmLoader({ stage, progress, hi }: { stage: string; progress: number; hi
   }, [pulse]);
   return (
     <LinearGradient colors={['#2A0606', '#6E0E10', '#2A0606']} style={[StyleSheet.absoluteFill, { alignItems: 'center', justifyContent: 'center' }]}>
-      <Txt size={15} color="rgba(255,240,220,0.85)" center style={{ position: 'absolute', top: 90, left: 32, right: 32, fontStyle: 'italic' }}>
+      <Txt size={15} color="rgba(255,240,220,0.85)" center style={{ position: 'absolute', top: top + 90, left: 32, right: 32, fontStyle: 'italic' }}>
         {hi
           ? '“ईशावास्यमिदं सर्वं” — यह सब कुछ ईश्वर से व्याप्त है। उसी एक स्रोत से हम सब जुड़े हैं।'
           : '“Ishavasyam idam sarvam”: all this is pervaded by the Divine. We are all joined to that one source.'}
       </Txt>
-      <Animated.View style={{ opacity: pulse.interpolate({ inputRange: [0, 1], outputRange: [0.75, 1] }), transform: [{ scale: pulse.interpolate({ inputRange: [0, 1], outputRange: [0.96, 1.04] }) }] }}>
+      <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel={hi ? 'बंद करें' : 'Close'} hitSlop={8} style={[styles.omClose, { top: top + 8 }]}>
+        <Icon name="close" size={26} color="#FFF3DC" />
+        <Txt size={12} color="#FFF3DC">
+          {hi ? 'बंद करें' : 'Close'}
+        </Txt>
+      </Pressable>
+      <Animated.View
+        style={{ opacity: pulse.interpolate({ inputRange: [0, 1], outputRange: [0.75, 1] }), transform: [{ scale: pulse.interpolate({ inputRange: [0, 1], outputRange: [0.96, 1.04] }) }] }}>
         <Txt style={styles.om}>ॐ</Txt>
       </Animated.View>
       <View style={{ position: 'absolute', bottom: 90, alignItems: 'center', gap: 10 }}>
@@ -325,7 +346,14 @@ function LoginSheet({ hi, onDone, onLeave }: { hi: boolean; onDone: (phone: stri
             <Txt size={17} weight="bold">
               {hi ? `+91 ${phone} पर भेजा गया कोड डालें` : `Enter the code sent to +91 ${phone}`}
             </Txt>
-            <TextInput value={code} onChangeText={(v) => setCode(v.replace(/\D/g, '').slice(0, 4))} keyboardType="number-pad" placeholder="• • • •" style={[styles.input, { marginTop: 14, textAlign: 'center', letterSpacing: 12, fontSize: 24 }]} maxLength={4} />
+            <TextInput
+              value={code}
+              onChangeText={(v) => setCode(v.replace(/\D/g, '').slice(0, 4))}
+              keyboardType="number-pad"
+              placeholder="• • • •"
+              style={[styles.input, { marginTop: 14, textAlign: 'center', letterSpacing: 12, fontSize: 24 }]}
+              maxLength={4}
+            />
             <Txt size={12} color={C.inkFaint} style={{ marginTop: 6 }}>
               {hi ? 'डेमो: कोई भी 4 अंक' : 'Demo: any 4 digits'}
             </Txt>
@@ -364,7 +392,36 @@ function LoginSheet({ hi, onDone, onLeave }: { hi: boolean; onDone: (phone: stri
   );
 }
 
-function ReminderSheet({ hi, streak, onClose, onSet }: { hi: boolean; streak: { count: number; best: number }; onClose: () => void; onSet: () => void }) {
+type ReminderResult = Awaited<ReturnType<typeof enableDailyReminder>>;
+
+function ReminderSheet({ hi, streak, onClose, onSet }: { hi: boolean; streak: { count: number; best: number }; onClose: () => void; onSet: () => Promise<ReminderResult> }) {
+  const [busy, setBusy] = useState(false);
+  const [result, setResult] = useState<ReminderResult | null>(null);
+  const message =
+    result === 'scheduled'
+      ? hi
+        ? 'हर सुबह 7 बजे याद दिलाएँगे'
+        : 'We will remind you every morning at 7'
+      : result === 'unsupported'
+        ? hi
+          ? 'यह सुविधा फ़ोन ऐप में काम करेगी'
+          : 'This works in the phone app'
+        : result === 'denied'
+          ? hi
+            ? 'सूचनाएँ बंद हैं। फ़ोन की सेटिंग्स → ऐप्स → यह ऐप → सूचनाएँ चालू करें।'
+            : 'Notifications are off. Turn them on in phone Settings → Apps → this app → Notifications.'
+          : null;
+  const press = async () => {
+    if (result !== null) return onClose();
+    setBusy(true);
+    try {
+      setResult(await onSet());
+    } catch {
+      setResult('unsupported' as ReminderResult);
+    } finally {
+      setBusy(false);
+    }
+  };
   return (
     <View style={StyleSheet.absoluteFill}>
       <Pressable style={styles.scrim} onPress={onClose} />
@@ -391,15 +448,51 @@ function ReminderSheet({ hi, streak, onClose, onSet }: { hi: boolean; streak: { 
             </View>
           ))}
         </Row>
-        <Pressable onPress={onSet} style={[styles.cta, { marginTop: 16 }]}>
+        {message ? (
+          <Txt size={15} weight="medium" color={result === 'scheduled' ? C.primary : C.ink} center style={{ marginTop: 14 }}>
+            {message}
+          </Txt>
+        ) : null}
+        <Pressable onPress={press} disabled={busy} style={[styles.cta, { marginTop: 16 }, busy && { opacity: 0.6 }]}>
           <Row gap={6} style={{ alignItems: 'center' }}>
             <Txt size={16} weight="bold" color="#fff">
-              {hi ? 'रिमाइंडर सेट करें' : 'Set reminder'}
+              {result !== null ? (hi ? 'ठीक है' : 'OK') : busy ? '…' : hi ? 'रिमाइंडर सेट करें' : 'Set reminder'}
             </Txt>
-            <Icon name="arrow-forward" size={16} color="#fff" />
+            {result === null ? <Icon name="arrow-forward" size={16} color="#fff" /> : null}
           </Row>
         </Pressable>
+        {result === null ? (
+          <Pressable onPress={onClose} style={{ alignItems: 'center', justifyContent: 'center', minHeight: 44 }}>
+            <Txt size={15} color={C.inkSoft}>
+              {hi ? 'अभी नहीं' : 'Not now'}
+            </Txt>
+          </Pressable>
+        ) : null}
       </View>
+    </View>
+  );
+}
+
+/** When 3D cannot run: the God's picture. A tall picture fills the screen; a wide one is shown whole over a blurred copy of itself. */
+function Darshan({ source, focus, top, bottom }: { source: ComponentProps<typeof Image>['source']; focus: number; top: number; bottom: number }) {
+  const [wide, setWide] = useState(false);
+  return (
+    <View style={StyleSheet.absoluteFill}>
+      <Image
+        source={source}
+        style={StyleSheet.absoluteFill}
+        contentFit="cover"
+        contentPosition={{ top: `${Math.round(focus * 100)}%`, left: '50%' }}
+        blurRadius={wide ? 24 : 0}
+        onLoad={(e) => setWide(e.source.width / Math.max(1, e.source.height) > 0.8)}
+      />
+      {wide ? (
+        <>
+          <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(11,3,2,0.45)' }]} />
+          <Image source={source} style={{ position: 'absolute', left: 8, right: 8, top, bottom }} contentFit="contain" />
+        </>
+      ) : null}
+      <LinearGradient colors={['rgba(11,3,2,0.35)', 'rgba(11,3,2,0)', 'rgba(11,3,2,0.6)']} style={StyleSheet.absoluteFill} />
     </View>
   );
 }
@@ -415,6 +508,19 @@ const styles = StyleSheet.create({
   actNext: { borderColor: '#F3C776', borderWidth: 2.5 },
   actDone: { backgroundColor: 'rgba(120,70,20,0.9)' },
   om: { fontFamily: F.display, fontSize: 170, lineHeight: 220, color: '#F3C776', textShadowColor: 'rgba(255,190,90,0.8)', textShadowRadius: 30 },
+  omClose: {
+    position: 'absolute',
+    left: 16,
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'rgba(20,8,4,0.5)',
+    borderWidth: 1,
+    borderColor: 'rgba(243,199,118,0.35)',
+    zIndex: 5,
+  },
   barTrack: { width: 160, height: 4, borderRadius: 2, backgroundColor: 'rgba(255,255,255,0.2)', overflow: 'hidden' },
   barFill: { height: 4, backgroundColor: '#F3C776' },
   scrim: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.55)' },

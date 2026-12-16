@@ -150,8 +150,11 @@ function SessionView({ m, minutes, bg, gl, voice }: { m: Meditation; minutes: nu
     );
   }
 
+  // practices: the practice's own picture, blurred and darkened, so the guide and captions stay readable
   return (
-    <LinearGradient colors={m.colors} style={{ flex: 1 }}>
+    <View style={{ flex: 1, backgroundColor: '#140806' }}>
+      <Image source={m.art} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition={{ top: `${Math.round((m.artFocus ?? 0.3) * 100)}%`, left: '50%' }} blurRadius={24} />
+      <LinearGradient colors={['rgba(20,8,6,0.72)', 'rgba(20,8,6,0.6)', 'rgba(20,8,6,0.88)']} style={StyleSheet.absoluteFill} />
       <Aura />
       <View style={{ paddingTop: insets.top + 8, paddingHorizontal: 8 }}>
         <IconBtn name="close" color="#fff" onPress={() => router.back()} label="close" />
@@ -163,12 +166,12 @@ function SessionView({ m, minutes, bg, gl, voice }: { m: Meditation; minutes: nu
 
         <View style={{ width: RING, height: RING, alignItems: 'center', justifyContent: 'center', marginTop: m.visual === 'aura' ? 0 : 28 }}>
           <Svg width={RING} height={RING} style={[StyleSheet.absoluteFill, { transform: [{ rotate: '-90deg' }] }]}>
-            <Circle cx={RING / 2} cy={RING / 2} r={(RING - STROKE) / 2} stroke="rgba(255,255,255,0.25)" strokeWidth={STROKE} fill="none" />
+            <Circle cx={RING / 2} cy={RING / 2} r={(RING - STROKE) / 2} stroke="rgba(243,199,118,0.25)" strokeWidth={STROKE} fill="none" />
             <Circle
               cx={RING / 2}
               cy={RING / 2}
               r={(RING - STROKE) / 2}
-              stroke="#fff"
+              stroke="#F3C776"
               strokeWidth={STROKE}
               fill="none"
               strokeDasharray={`${circ} ${circ}`}
@@ -205,12 +208,12 @@ function SessionView({ m, minutes, bg, gl, voice }: { m: Meditation; minutes: nu
             {caption}
           </Txt>
         ) : (
-          <Txt size={13} color="rgba(255,255,255,0.55)" center>
+          <Txt size={14} color="rgba(246,230,207,0.7)" center>
             {m.title[lang]}
           </Txt>
         )}
       </View>
-    </LinearGradient>
+    </View>
   );
 }
 
@@ -251,8 +254,8 @@ function Aura() {
       <Svg width={520} height={520}>
         <Defs>
           <RadialGradient id="a" cx="50%" cy="50%" r="50%">
-            <Stop offset="0" stopColor="#FFFFFF" stopOpacity="0.35" />
-            <Stop offset="1" stopColor="#FFFFFF" stopOpacity="0" />
+            <Stop offset="0" stopColor="#FFC873" stopOpacity="0.3" />
+            <Stop offset="1" stopColor="#FFC873" stopOpacity="0" />
           </RadialGradient>
         </Defs>
         <Circle cx={260} cy={260} r={260} fill="url(#a)" />
@@ -348,6 +351,6 @@ const styles = StyleSheet.create({
   jBtn: { width: 64, height: 64, borderRadius: 32, backgroundColor: '#F3C776', alignItems: 'center', justifyContent: 'center' },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   aura: { position: 'absolute', alignSelf: 'center', top: '18%' },
-  breath: { position: 'absolute', width: 150, height: 150, borderRadius: 75, backgroundColor: 'rgba(255,255,255,0.22)', borderWidth: 2, borderColor: 'rgba(255,255,255,0.6)' },
+  breath: { position: 'absolute', width: 150, height: 150, borderRadius: 75, backgroundColor: 'rgba(243,199,118,0.2)', borderWidth: 2, borderColor: 'rgba(243,199,118,0.75)' },
   captionBox: { minHeight: 140, alignItems: 'center', justifyContent: 'flex-end', paddingHorizontal: 16 },
 });

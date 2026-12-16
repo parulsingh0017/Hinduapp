@@ -18,6 +18,8 @@ import { useApp } from '@/lib/store';
 import { C, F, R } from '@/theme';
 
 const FALLBACK_ART = require('../../assets/icons3d/card-aarti.png');
+/** Most-played prayers, offered when nothing related exists. */
+const POPULAR = ['hanuman-chalisa', 'om-jai-jagdish', 'gayatri', 'mahamrityunjaya'];
 
 export default function Player() {
   const insets = useSafeAreaInsets();
@@ -57,8 +59,19 @@ export default function Player() {
   }
   const fullVersion = BHAJANS.find((b) => b.trackId === track.id);
   const RATES = [0.75, 1, 1.25];
-  const upNext = p.queue.trackIds.slice(p.index + 1).map((id) => trackById(id)!).filter(Boolean);
-  const related = TRACKS.filter((x) => x.id !== track.id && (x.deityId === track.deityId || x.kind === track.kind)).slice(0, 6);
+  const upNext = p.queue.trackIds
+    .slice(p.index + 1)
+    .map((id) => trackById(id)!)
+    .filter(Boolean);
+  const L = (hi: string, en: string) => (lang === 'hi' ? hi : en);
+  // For you: same God first, then the same kind of prayer; never the one playing
+  const sameDeity = TRACKS.filter((x) => x.id !== track.id && x.deityId === track.deityId);
+  const sameKind = TRACKS.filter((x) => x.id !== track.id && x.deityId !== track.deityId && x.kind === track.kind);
+  let related = [...sameDeity, ...sameKind].slice(0, 6);
+  if (!related.length)
+    related = POPULAR.map((id) => trackById(id))
+      .filter((x): x is NonNullable<typeof x> => !!x && x.id !== track.id)
+      .slice(0, 3);
 
   return (
     <View style={{ flex: 1, backgroundColor: C.bg }}>
@@ -93,13 +106,7 @@ export default function Player() {
           ) : (
             <ScrollView style={styles.textBox} contentContainerStyle={{ padding: 18 }} nestedScrollEnabled>
               {lines.map((v, i) => (
-                <Txt
-                  key={i}
-                  weight="display"
-                  size={18}
-                  color={i === lineIdx && p.playing ? '#FFE7B0' : 'rgba(255,255,255,0.8)'}
-                  center
-                  style={{ marginBottom: 10, fontFamily: F.display }}>
+                <Txt key={i} weight="display" size={18} color={i === lineIdx && p.playing ? '#FFE7B0' : 'rgba(255,255,255,0.8)'} center style={{ marginBottom: 10, fontFamily: F.display }}>
                   {v}
                 </Txt>
               ))}
@@ -114,17 +121,12 @@ export default function Player() {
             {track.credit ? ` · ${t('recitedBy')}: ${track.credit}` : ''}
           </Txt>
 
-          <Row gap={10} style={{ marginTop: 14 }}>
-            <RoundBtn icon="school-outline" label={t('pronounce')} onPress={() => router.push(`/learn/${track.id}`)} />
-            <RoundBtn icon="repeat" label={t('loop')} active={p.repeat} onPress={() => p.setRepeat(!p.repeat)} />
-            <RoundBtn icon="chatbox-ellipses-outline" label={t('syncedLyrics')} active={showLine} onPress={() => setShowLine(!showLine)} />
-            <Pressable onPress={() => p.setRate(RATES[(RATES.indexOf(p.rate) + 1) % RATES.length] ?? 1)} style={[styles.round, p.rate !== 1 && styles.roundOn]} accessibilityLabel={t('speed')}>
-              <Txt size={13} weight="bold" color="#fff">
-                {p.rate}×
-              </Txt>
-            </Pressable>
-            <View style={{ flex: 1 }} />
-            <RoundBtn icon="ellipsis-horizontal" label="more" onPress={() => setSheet(true)} />
+          <Row style={{ marginTop: 14, justifyContent: 'space-between', alignItems: 'flex-start' }}>
+            <RoundBtn icon="school-outline" label={L('उच्चारण', 'Pronounce')} onPress={() => router.push(`/learn/${track.id}`)} />
+            <RoundBtn icon="chatbox-ellipses-outline" label={L('बोल', 'Lyrics')} active={showLine} onPress={() => setShowLine(!showLine)} />
+            <RoundBtn icon="repeat" label={L('दोहराएँ', 'Repeat')} active={p.repeat} onPress={() => p.setRepeat(!p.repeat)} />
+            <RoundBtn label={L('गति', 'Speed')} text={`${p.rate}×`} active={p.rate !== 1} onPress={() => p.setRate(RATES[(RATES.indexOf(p.rate) + 1) % RATES.length] ?? 1)} />
+            <RoundBtn icon="ellipsis-horizontal" label={L('और', 'More')} onPress={() => setSheet(true)} />
           </Row>
           {showLine && mode === 'audio' ? (
             <Txt size={16} color="#fff" weight="display" style={{ marginTop: 12, fontFamily: F.display }} numberOfLines={2}>
@@ -258,13 +260,14 @@ export default function Player() {
           </Row>
           <SheetRow icon="information-circle-outline" label={t('aboutPrayer')} onPress={() => (setSheet(false), setTab('details'))} />
           <SheetRow icon="school-outline" label={t('pronounce')} onPress={() => (setSheet(false), router.push(`/learn/${track.id}`))} />
-          <SheetRow
-            icon="share-social-outline"
-            label={t('share')}
-            onPress={() => Share.share({ message: `${track.title[lang]}\n\n${track.verses[0]}` }).catch(() => {})}
-          />
+          <SheetRow icon="share-social-outline" label={t('share')} onPress={() => Share.share({ message: `${track.title[lang]}\n\n${track.verses[0]}` }).catch(() => {})} />
           <SheetRow icon="repeat" label={t('loop')} sub={p.repeat ? t('on') : t('off')} right={<Switch value={p.repeat} onValueChange={p.setRepeat} trackColor={{ true: C.saffron }} />} />
-          <SheetRow icon="chatbox-ellipses-outline" label={t('syncedLyrics')} sub={showLine ? t('on') : t('off')} right={<Switch value={showLine} onValueChange={setShowLine} trackColor={{ true: C.saffron }} />} />
+          <SheetRow
+            icon="chatbox-ellipses-outline"
+            label={t('syncedLyrics')}
+            sub={showLine ? t('on') : t('off')}
+            right={<Switch value={showLine} onValueChange={setShowLine} trackColor={{ true: C.saffron }} />}
+          />
           <SheetRow
             icon="close"
             danger
@@ -281,10 +284,22 @@ export default function Player() {
   );
 }
 
-function RoundBtn({ icon, label, onPress, active }: { icon: React.ComponentProps<typeof Icon>['name']; label: string; onPress: () => void; active?: boolean }) {
+/** Round control with its name written underneath, so nobody has to guess an icon. */
+function RoundBtn({ icon, text, label, onPress, active }: { icon?: React.ComponentProps<typeof Icon>['name']; text?: string; label: string; onPress: () => void; active?: boolean }) {
   return (
-    <Pressable onPress={onPress} style={[styles.round, active && styles.roundOn]} accessibilityRole="button" accessibilityLabel={label}>
-      <Icon name={icon} size={20} color="#fff" />
+    <Pressable onPress={onPress} style={styles.roundWrap} accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ selected: !!active }}>
+      <View style={[styles.round, active && styles.roundOn]}>
+        {icon ? (
+          <Icon name={icon} size={22} color="#fff" />
+        ) : (
+          <Txt size={15} weight="bold" color="#fff">
+            {text}
+          </Txt>
+        )}
+      </View>
+      <Txt size={12} color={active ? '#FFE7B0' : 'rgba(255,255,255,0.85)'} center numberOfLines={1}>
+        {label}
+      </Txt>
     </Pressable>
   );
 }
@@ -322,7 +337,17 @@ function SheetRow({
 
 const styles = StyleSheet.create({
   empty: { flex: 1, alignItems: 'center', backgroundColor: '#140806' },
-  frame: { marginTop: 20, borderRadius: 24, padding: 3, backgroundColor: 'rgba(243,199,118,0.55)', shadowColor: '#000', shadowOpacity: 0.5, shadowRadius: 20, shadowOffset: { width: 0, height: 10 }, elevation: 10 },
+  frame: {
+    marginTop: 20,
+    borderRadius: 24,
+    padding: 3,
+    backgroundColor: 'rgba(243,199,118,0.55)',
+    shadowColor: '#000',
+    shadowOpacity: 0.5,
+    shadowRadius: 20,
+    shadowOffset: { width: 0, height: 10 },
+    elevation: 10,
+  },
   toggle: { flexDirection: 'row', backgroundColor: 'rgba(0,0,0,0.35)', borderRadius: R.pill, padding: 3, borderWidth: 1, borderColor: 'rgba(243,199,118,0.3)' },
   toggleBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 12, paddingVertical: 6, borderRadius: R.pill },
   toggleOn: { backgroundColor: 'rgba(243,199,118,0.35)' },
@@ -333,7 +358,8 @@ const styles = StyleSheet.create({
   knob: { position: 'absolute', top: -5, width: 14, height: 14, marginLeft: -7, borderRadius: 7, backgroundColor: '#F3C776' },
   playBtn: { width: 74, height: 74, borderRadius: 37, backgroundColor: '#F3C776', alignItems: 'center', justifyContent: 'center' },
   sheet: { backgroundColor: C.bg, marginTop: -24, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 16 },
-  round: { width: 44, height: 44, borderRadius: 22, backgroundColor: 'rgba(255,255,255,0.18)', alignItems: 'center', justifyContent: 'center' },
+  roundWrap: { alignItems: 'center', gap: 4, minWidth: 60 },
+  round: { width: 48, height: 48, borderRadius: 24, backgroundColor: 'rgba(255,255,255,0.18)', alignItems: 'center', justifyContent: 'center' },
   roundOn: { backgroundColor: 'rgba(243,199,118,0.45)' },
   service: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 8, borderRadius: R.pill, borderWidth: 1, borderColor: C.line, backgroundColor: C.card },
   dot: { width: 10, height: 10, borderRadius: 5 },

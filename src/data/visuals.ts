@@ -34,7 +34,7 @@ export const MANDIR_DEITIES: MandirDeity[] = [
   },
   {
     id: 'shiva',
-    name: { hi: 'शिव-पार्वती', en: 'Shiva–Parvati' },
+    name: { hi: 'शिव जी', en: 'Shiva' },
     image: require('../../assets/deities/shiva.jpg'),
     focusY: 0.2,
     mantra: 'ॐ नमः शिवाय',
@@ -132,12 +132,15 @@ export function deityImages(id: string): { src: number; focus: number }[] {
     krishna: [ART.radhaKrishna, ART.krishnaYashoda, ART.krishnaEnvoy, ART.krishnaGovardhan],
     ram: [ART.ramVaruna, ART.hanumanRam],
   };
-  return [
+  const modern = [
     ...(GEN_PORTRAITS[id] ? [{ src: GEN_PORTRAITS[id], focus: 0.2 }] : []),
-    ...photosFor(id).map((p) => ({ src: p.src, focus: p.focus })),
-    ...(d ? [{ src: d.image, focus: d.focusY }] : []),
-    ...(extra[id] ?? []).map((src) => ({ src, focus: 0.25 })),
+    ...photosFor(id)
+      .filter((p) => !p.cutout)
+      .map((p) => ({ src: p.src, focus: p.focus })),
   ];
+  // the old paintings only stand in until a God has a modern picture
+  if (modern.length) return modern;
+  return [...(d ? [{ src: d.image, focus: d.focusY }] : []), ...(extra[id] ?? []).map((src) => ({ src, focus: 0.25 }))];
 }
 
 /** The same pictures, sources only. */
@@ -172,4 +175,4 @@ export function altarImage(id: string): number | undefined {
 }
 
 /** True when the altar picture is a transparent murti cut-out (shown without a frame). */
-export const altarIsCutout = (id: string) => !!GEN_MURTIS[id];
+export const altarIsCutout = (id: string) => !!GEN_MURTIS[id] || !!photosFor(id).find((p) => p.altar)?.cutout;

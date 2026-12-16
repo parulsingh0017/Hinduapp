@@ -35,7 +35,23 @@
           "imageWidth": 76
         }
       ],
-      "expo-audio"
+      "expo-audio",
+      [
+        "expo-notifications",
+        {
+          "enableRemoteNotifications": false
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "संकल्प आपकी फ़ोटो देखना चाहता है, ताकि आप अपनी फ़ोटो से मंदिर सजा सकें। (Sankalp uses your photos for your mandir.)",
+          "savePhotosPermission": "संकल्प भगवान के वॉलपेपर आपकी फ़ोटो गैलरी में सेव करेगा। (Sankalp saves wallpapers to your Photos.)",
+          "granularPermissions": [
+            "photo"
+          ]
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,
