@@ -46,6 +46,8 @@ export default function Mandir() {
 
   // what goes in the sanctum: the shivling for Shiva, else the God's picture as a URL
   const isShiva = shown.key === 'art:shiva';
+  // the altar shows a shivling, so call him by that name rather than the painting's "Shiva-Parvati"
+  const godName = isShiva ? (hi ? 'महादेव' : 'Mahadev') : shown.name;
   const directUri = typeof shown.image === 'object' ? shown.image.uri : undefined;
   useEffect(() => {
     if (isShiva || directUri || typeof shown.image !== 'number') return;
@@ -103,6 +105,7 @@ export default function Mandir() {
             ref={shrineRef}
             image={imageUri}
             cutout={!shown.own && altarIsCutout(shown.deity.id)}
+            lit={done.includes('diya')}
             onAction={onAction}
             dom={{ style: { flex: 1, backgroundColor: '#0b0302' }, scrollEnabled: false, bounces: false } as never}
           />
@@ -118,7 +121,7 @@ export default function Mandir() {
           </Pressable>
           <View style={{ alignItems: 'center', flex: 1 }}>
             <Txt size={22} weight="bold" color="#fff" style={styles.shadow}>
-              {shown.name}
+              {godName}
             </Txt>
             <Txt size={13} color="#FFE7B0">
               {WEEKDAY[new Date().getDay()][lang]} · {hi ? lamp.hi : lamp.en} · {puja.days} {hi ? 'दिन' : 'days'}
@@ -182,7 +185,7 @@ export default function Mandir() {
           <Row gap={10} style={{ marginTop: 14 }}>
             <Pressable
               style={[styles.btn, { backgroundColor: C.goldSoft }]}
-              onPress={() => Share.share({ message: `${shown.deity.ashirvad.line}\n— ${shown.name}` }).catch(() => {})}>
+              onPress={() => Share.share({ message: `${shown.deity.ashirvad.line}\n— ${godName}` }).catch(() => {})}>
               <Txt size={15} weight="bold" color={C.primary}>
                 {hi ? 'शेयर करें' : 'Share'}
               </Txt>

@@ -5,6 +5,7 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { DeityArt } from '@/components/Art';
+import { TempleArt } from '@/components/TempleArt';
 import { formatDateKey, nextWeekdayKey, StreakBadge } from '@/components/blocks';
 import { Icon, Row, Txt } from '@/components/ui';
 import { DAY_DEITY, deityById } from '@/data/deities';
@@ -12,7 +13,6 @@ import { TEMPLES } from '@/data/media';
 import { PUJAS } from '@/data/pujas';
 import { DAILY_PRAYER } from '@/data/tracks';
 import { GEN_FESTIVAL_BANNERS, GEN_PUJA_CARDS, GEN_VRAT_BANNERS } from '@/data/generated-assets';
-import { ART } from '@/data/visuals';
 import { WEEKDAY } from '@/lib/astro/names';
 import { dateKey, weekdayOfKey } from '@/lib/astro/time';
 import { formatINR } from '@/lib/i18n';
@@ -333,28 +333,33 @@ export default function Bhakti() {
           </View>
 
           {/* live darshan (ours, beyond the reference) */}
-          <Ornament title={hi ? 'लाइव दर्शन' : 'Live darshan'} sub={hi ? 'मंदिरों से सीधा प्रसारण' : 'Streams from temples'} />
+          <Ornament title={hi ? 'दर्शन' : 'Darshan'} sub={hi ? 'मंदिरों के अपने चैनल से' : "From the temples' own channels"} />
         </View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 14, paddingHorizontal: 16 }}>
-          {TEMPLES.slice(0, 6).map((tm, i) => (
-            <Pressable key={tm.id} onPress={() => router.push(`/darshan/${tm.id}`)} style={{ width: 200 }}>
-              <View>
-                <DeityArt deityId={tm.deityId} width={200} height={130} radius={16} glyph={false} variant={i} />
-                <View style={styles.live}>
-                  <View style={styles.liveDot} />
-                  <Txt size={11} weight="bold" color="#fff">
-                    LIVE
-                  </Txt>
+          {[...TEMPLES]
+            .sort((a, b) => Number(b.sources[0].kind === 'channel') - Number(a.sources[0].kind === 'channel'))
+            .slice(0, 6)
+            .map((tm) => (
+              <Pressable key={tm.id} onPress={() => router.push(`/darshan/${tm.id}`)} style={{ width: 200 }}>
+                <View>
+                  <TempleArt templeId={tm.id} style={{ width: 200, height: 130, borderRadius: 16 }} />
+                  {tm.sources[0].kind === 'channel' ? (
+                    <View style={styles.live}>
+                      <View style={styles.liveDot} />
+                      <Txt size={11} weight="bold" color="#fff">
+                        {hi ? '24 घंटे' : '24×7'}
+                      </Txt>
+                    </View>
+                  ) : null}
                 </View>
-              </View>
-              <Txt size={14} weight="bold" numberOfLines={1} style={{ marginTop: 6 }}>
-                {tm.name[lang]}
-              </Txt>
-              <Txt size={12} color={C.inkSoft} numberOfLines={1}>
-                {tm.place[lang]}
-              </Txt>
-            </Pressable>
-          ))}
+                <Txt size={14} weight="bold" numberOfLines={1} style={{ marginTop: 6 }}>
+                  {tm.name[lang]}
+                </Txt>
+                <Txt size={12} color={C.inkSoft} numberOfLines={1}>
+                  {tm.place[lang]}
+                </Txt>
+              </Pressable>
+            ))}
         </ScrollView>
 
         <View style={{ paddingHorizontal: 16 }}>
@@ -365,23 +370,25 @@ export default function Bhakti() {
                 hi: 'ध्यान',
                 en: 'Meditation',
                 to: '/meditation',
-                art: ART.krishnaYashoda,
+                art: require('../../../assets/icons3d/diya-lit.png'),
               },
               {
                 hi: 'जाप माला',
                 en: 'Japa mala',
                 to: '/japa',
-                art: ART.ganeshaRiddhiSiddhi,
+                art: require('../../../assets/icons3d/thali.png'),
               },
               {
                 hi: 'मंत्र सीखें',
                 en: 'Learn mantras',
                 to: '/learn',
-                art: ART.shivaGanga,
+                art: require('../../../assets/icons3d/prarthana.png'),
               },
             ].map((x) => (
               <Pressable key={x.to} onPress={() => router.push(x.to as never)} style={{ flex: 1 }}>
-                <Image source={x.art} style={styles.calmImg} contentFit="cover" contentPosition="top" />
+                <View style={styles.calmTile}>
+                  <Image source={x.art} style={{ width: '78%', aspectRatio: 1 }} contentFit="contain" />
+                </View>
                 <Txt size={14} weight="bold" center style={{ marginTop: 6 }}>
                   {hi ? x.hi : x.en}
                 </Txt>
@@ -560,5 +567,5 @@ const styles = StyleSheet.create({
     borderRadius: 6,
   },
   liveDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: '#FF3B30' },
-  calmImg: { width: '100%', aspectRatio: 0.8, borderRadius: R.md },
+  calmTile: { width: '100%', aspectRatio: 0.9, borderRadius: R.md, backgroundColor: '#2A120A', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: 'rgba(243,199,118,0.25)' },
 });
