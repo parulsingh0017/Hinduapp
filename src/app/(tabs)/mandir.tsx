@@ -12,6 +12,7 @@ import Shrine3D, { type ShrineAct, type ShrineHandle } from '@/components/shrine
 import { Icon, Row, Txt } from '@/components/ui';
 import { WEEKDAY } from '@/lib/astro/names';
 import { feel, playSfx } from '@/lib/sfx';
+import { altarIsCutout } from '@/data/visuals';
 import { useApp } from '@/lib/store';
 import { C, R } from '@/theme';
 
@@ -101,6 +102,7 @@ export default function Mandir() {
             key={shown.key}
             ref={shrineRef}
             image={imageUri}
+            cutout={!shown.own && altarIsCutout(shown.deity.id)}
             onAction={onAction}
             dom={{ style: { flex: 1, backgroundColor: '#0b0302' }, scrollEnabled: false, bounces: false } as never}
           />

@@ -1,5 +1,6 @@
 import type { Bi } from '@/lib/astro/names';
 
+import { GEN_JOURNEYS } from './generated-assets';
 import { ART, mandirDeity } from './visuals';
 
 const painting = (id: string) => mandirDeity(id)!.image;
@@ -421,7 +422,7 @@ const PRACTICES: Meditation[] = [
   },
 ];
 
-export const MEDITATIONS: Meditation[] = [...JOURNEYS, ...PRACTICES];
+export const MEDITATIONS: Meditation[] = [...JOURNEYS, ...PRACTICES].map((m) => (GEN_JOURNEYS[m.id] ? { ...m, art: GEN_JOURNEYS[m.id], artFocus: 0.2 } : m));
 export const meditationById = (id: string) => MEDITATIONS.find((m) => m.id === id);
 
 export const BACKGROUNDS = [
