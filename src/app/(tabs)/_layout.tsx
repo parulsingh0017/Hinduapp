@@ -24,7 +24,7 @@ function TabBar({ state, navigateToTab }: BarProps) {
   const { t } = useApp();
   return (
     <View style={[styles.container, { paddingBottom: Math.max(insets.bottom, 12) }]} pointerEvents="box-none">
-      <MiniPlayer style={{ marginBottom: 10 }} />
+      {state.routes[state.index]?.name === 'mandir' ? null : <MiniPlayer style={{ marginBottom: 10 }} />}
       <View style={[styles.bar, shadow]}>
         {state.routes.map((route, i) => {
           const cfg = TABS.find((x) => x.name === route.name);

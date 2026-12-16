@@ -7,7 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { FavButton, IconBtn, Row, Txt } from '@/components/ui';
 import { DAY_DEITY, deityById } from '@/data/deities';
-import { MANDIR_DEITIES, wallpaperList, type Wallpaper } from '@/data/visuals';
+import { wallpaperList, type Wallpaper } from '@/data/visuals';
 import { dateKey, weekdayOfKey } from '@/lib/astro/time';
 import { useApp } from '@/lib/store';
 import { R } from '@/theme';
@@ -31,7 +31,7 @@ export default function Wallpapers() {
 
   const chips = [
     { key: 'all', label: hi ? 'सभी' : 'All' },
-    ...MANDIR_DEITIES.map((d) => ({ key: d.id, label: d.name[lang] })),
+    ...[...new Set(all.map((w) => w.deityId).filter((x): x is string => !!x))].map((id) => ({ key: id, label: deityById(id)?.name[lang] ?? id })),
     { key: 'mandir', label: hi ? 'मंदिर' : 'Mandir' },
   ];
 
