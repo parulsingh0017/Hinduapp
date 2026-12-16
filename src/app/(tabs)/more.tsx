@@ -1,4 +1,5 @@
 import { router } from 'expo-router';
+import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Card, Chip, Icon, Row, Screen, Section, Txt, type IconName } from '@/components/ui';
@@ -31,7 +32,8 @@ const LINKS: { label: StringKey; icon: IconName; to: string }[][] = [
 ];
 
 export default function More() {
-  const { t, lang, set, city } = useApp();
+  const { t, lang, set, city, startOver } = useApp();
+  const [confirming, setConfirming] = useState(false);
   return (
     <Screen title={t('more')} back={false} bottomInset={TAB_CLEARANCE}>
       <Section title={t('settings')} style={{ marginTop: 4 }} />
@@ -84,6 +86,29 @@ export default function More() {
           </Pressable>
         </Card>
       ) : null}
+
+      <Card style={{ marginTop: 16, paddingVertical: 4 }}>
+        <Pressable
+          onPress={() => {
+            if (!confirming) return setConfirming(true);
+            setConfirming(false);
+            startOver();
+            router.replace('/');
+          }}
+          style={styles.link}>
+          <Icon name="refresh" color={C.bad} />
+          <View style={{ flex: 1 }}>
+            <Txt size={16} color={confirming ? C.bad : C.ink}>
+              {confirming ? (lang === 'hi' ? 'पक्का? फिर से दबाएँ' : 'Sure? Tap again') : lang === 'hi' ? 'शुरू से शुरू करें' : 'Start over'}
+            </Txt>
+            {confirming ? (
+              <Txt size={12} color={C.inkSoft}>
+                {lang === 'hi' ? 'आपके भगवान, दीप, स्ट्रीक और संकल्प मिट जाएंगे' : 'Your Gods, lamp, streak and sankalp will be cleared'}
+              </Txt>
+            ) : null}
+          </View>
+        </Pressable>
+      </Card>
 
       <Txt size={12} color={C.inkFaint} center style={{ marginTop: 24 }}>
         {BRAND.name[lang]} · {BRAND.tagline[lang]}

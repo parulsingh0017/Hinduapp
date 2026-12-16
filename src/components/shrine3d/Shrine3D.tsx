@@ -26,6 +26,11 @@ export default function Shrine3D({ image, onAction, onReady, onFail, ref }: Prop
   const canvas = useRef<HTMLCanvasElement>(null);
   const shrine = useRef<{ perform: (a: string) => void; dispose: () => void } | null>(null);
   const [failed, setFailed] = useState(false);
+  // the scene is built once, so it calls back through refs that always hold the latest handlers
+  const handlers = useRef({ onAction, onReady });
+  useEffect(() => {
+    handlers.current = { onAction, onReady };
+  });
 
   useDOMImperativeHandle(
     ref as unknown as Ref<DOMImperativeFactory>,
@@ -45,8 +50,8 @@ export default function Shrine3D({ image, onAction, onReady, onFail, ref }: Prop
     try {
       shrine.current = createShrine(canvas.current, {
         image,
-        onAction: (a: string) => onAction?.(a),
-        onReady: () => onReady?.(),
+        onAction: (a: string) => handlers.current.onAction?.(a),
+        onReady: () => handlers.current.onReady?.(),
       });
     } catch {
       requestAnimationFrame(() => setFailed(true));
