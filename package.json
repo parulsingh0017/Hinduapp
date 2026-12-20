@@ -63,6 +63,8 @@
     "test": "tsx scripts/verify-panchang.ts",
     "content": "tsx scripts/build-content.ts",
     "content:check": "tsx scripts/build-content.ts --check",
+    "social": "tsx scripts/social/index.ts",
+    "social:hook": "tsx scripts/social/hook.ts",
     "verify:media": "tsx scripts/verify-media.ts",
     "preview:web": "node scripts/preview-web.mjs",
     "import-assets": "python3 scripts/import_assets.py"

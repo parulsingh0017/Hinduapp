@@ -45,3 +45,6 @@ example
 # web preview build
 /preview-web
 /.preview-build
+
+# social posts (npm run social)
+/social-out
