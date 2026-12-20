@@ -80,6 +80,14 @@ const SANKRANTI_NAMES: Record<number, Bi> = {
   9: b('मकर संक्रांति', 'Makar Sankranti'),
 };
 
+/** A festival rule's tithi(s) and the time of day they must prevail, by rule id (a Festival's id without its date). */
+export function ruleOf(ruleId: string): { tithis: number[]; at: At } | undefined {
+  const major = MAJOR.find((r) => r.id === ruleId);
+  if (major) return { tithis: [major.tithi], at: major.at ?? 'sunrise' };
+  const monthly = MONTHLY.find((r) => r.id === ruleId);
+  return monthly && { tithis: monthly.tithis, at: monthly.at ?? 'sunrise' };
+}
+
 const cache = new Map<string, Festival[]>();
 
 type DayInfo = { key: string; masa: number; adhik: boolean; tithi: Record<At, number> };
@@ -90,8 +98,9 @@ export function festivalsBetween(startKey: string, days: number, place: Place): 
   const hit = cache.get(cacheKey);
   if (hit) return hit;
 
+  // One day either side of the range: the day before decides vriddhi, the day after decides kshaya.
   const info: DayInfo[] = [];
-  for (let i = -1; i < days; i++) {
+  for (let i = -1; i <= days; i++) {
     const key = addDaysToKey(startKey, i);
     const s = tithiAtSunrise(key, place);
     info.push({ key, masa: s.masa, adhik: s.adhik, tithi: { sunrise: s.tithi, sunset: s.tithiSunset, midnight: s.tithiMidnight } });
@@ -101,15 +110,25 @@ export function festivalsBetween(startKey: string, days: number, place: Place): 
   const push = (r: { id: string; name: Bi; deityId?: string }, key: string, kind: FestivalKind) =>
     out.push({ id: `${r.id}-${key}`, dateKey: key, name: r.name, kind, deityId: r.deityId });
 
-  for (let i = 1; i < info.length; i++) {
+  for (let i = 1; i < info.length - 1; i++) {
     const day = info[i];
     const prevDay = info[i - 1];
-    // Tithis "owned" by this day for each reference time. Under the sunrise
-    // rule a kshaya tithi (begins and ends between two sunrises) belongs to
-    // the day it falls in; a vriddhi tithi (two sunrises) only to the first.
+    const nextDay = info[i + 1];
+    // Tithis "owned" by this day for each reference time.
     const owned = (at: At): number[] => {
       const t = day.tithi[at];
       const p = prevDay.tithi[at];
+      if (at === 'sunrise') {
+        // The udaya tithi, unless yesterday's sunrise already had it (a vriddhi tithi belongs to
+        // the first of its two days only). A kshaya tithi touches no sunrise: it begins after this
+        // sunrise and ends before the next, so it falls wholly within this day and is kept here.
+        const out = t === p ? [] : [t];
+        const gap = (nextDay.tithi.sunrise - t + 30) % 30;
+        for (let k = 1; k < gap && k < 3; k++) out.push(((t + k - 1) % 30) + 1);
+        return out;
+      }
+      // Sunset and midnight rules: a tithi skipped between two reference times goes to the later
+      // day, the first one on which it has begun by that time.
       if (t === p) return [];
       const covered: number[] = [];
       for (let x = (p % 30) + 1; covered.length < 3; x = (x % 30) + 1) {
@@ -123,12 +142,15 @@ export function festivalsBetween(startKey: string, days: number, place: Place): 
     // Tithis already marked by a named festival today, so the generic monthly
     // entry (e.g. plain "Ekadashi" on Gita Jayanti) is not listed twice.
     const named = new Set<number>();
-    if (!day.adhik) {
-      for (const r of MAJOR) {
-        if (r.masa === day.masa && ownedBy[r.at ?? 'sunrise'].includes(r.tithi)) {
-          push(r, day.key, 'major');
-          named.add(r.tithi);
-        }
+    // A tithi owned by this day can belong to the next lunar month: the amanta month turns at
+    // Shukla Pratipada, so a Shukla tithi held by a day that began in Krishna paksha (a kshaya
+    // Pratipada, say) takes the month of the next sunrise.
+    const monthOf = (x: number) => (day.tithi.sunrise >= 16 && x <= 15 ? nextDay : day);
+    for (const r of MAJOR) {
+      const month = monthOf(r.tithi);
+      if (!month.adhik && r.masa === month.masa && ownedBy[r.at ?? 'sunrise'].includes(r.tithi)) {
+        push(r, day.key, 'major');
+        named.add(r.tithi);
       }
     }
     for (const r of MONTHLY) {

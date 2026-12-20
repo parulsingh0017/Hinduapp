@@ -5,7 +5,7 @@
  */
 import { CITIES, type City } from '../../src/data/cities';
 import { DEITIES } from '../../src/data/deities';
-import { festivalsBetween, type Festival } from '../../src/lib/astro/festivals';
+import { festivalsBetween, ruleOf, type Festival } from '../../src/lib/astro/festivals';
 import { MASA, NAKSHATRA, PAKSHA, RASHI, WEEKDAY, YOGA, tithiName, type Bi } from '../../src/lib/astro/names';
 import { computePanchang, type ChoghadiyaKind, type PanchangDay, type TimeWindow } from '../../src/lib/astro/panchang';
 import { dailyReading } from '../../src/lib/astro/rashifal';
@@ -91,9 +91,9 @@ export type FestivalFacts = {
   /** The time a devotee actually needs on the day, chosen by the festival's rule. */
   keyTimes: { label: Bi; value: Bi }[];
   /**
-   * A tithi began and ended between the previous sunrise and this one (kshaya). The engine
-   * then places the festival on this day, but many calendars observe it the day before.
-   * Any post about it needs a check against a published calendar.
+   * The festival's tithi is kshaya: it begins after this day's sunrise and ends before the next,
+   * so no sunrise sees it. The engine keeps it on the day it falls in, which is the usual rule,
+   * but traditions differ on such days (Vaishnava Ekadashi, for one), so a post needs a check.
    */
   kshaya: boolean;
 };
@@ -148,9 +148,23 @@ function festivalFacts(f: Festival, fromKey: string, city: City): FestivalFacts 
   if (p.rahuKaal) {
     add({ hi: 'राहु काल (टालें)', en: 'Rahu kaal (avoid)' }, { hi: windowHi(p.rahuKaal, tz), en: windowEn(p.rahuKaal, tz) });
   }
-  const prev = computePanchang(addDaysToKey(f.dateKey, -1), city);
-  const kshaya = (p.tithi.value - prev.tithi.value + 30) % 30 >= 2;
-  if (!kshaya) {
+  const next = computePanchang(addDaysToKey(f.dateKey, 1), city);
+  const ruleTithis = ruleOf(rule)?.tithis ?? [];
+  const kshaya =
+    !ruleTithis.includes(p.tithi.value) && ruleTithis.includes(p.nextTithi.value) && next.tithi.value !== p.nextTithi.value;
+  if (kshaya && p.tithi.ends) {
+    // Print the festival's own tithi window: the udaya tithi would name a different tithi.
+    const tn = tithiName(p.nextTithi.value);
+    const w = { start: p.tithi.ends, end: p.nextTithi.ends ?? p.tithi.ends };
+    const endsNext = dateKey(w.end, tz) !== f.dateKey;
+    add(
+      { hi: `${tn.hi} तिथि`, en: `${tn.en} tithi` },
+      {
+        hi: `${timeHi(w.start, tz)} से ${endsNext ? 'कल ' : ''}${timeHi(w.end, tz)} तक`,
+        en: `${timeEn(w.start, tz)} to ${timeEn(w.end, tz)}${endsNext ? ' tomorrow' : ''}`,
+      },
+    );
+  } else {
     const t = untilBi(p.tithi.ends, f.dateKey, tz);
     const tn = tithiName(p.tithi.value);
     add({ hi: 'उदया तिथि', en: 'Tithi at sunrise' }, { hi: `${tn.hi}, ${t.hi}`, en: `${tn.en}, ${t.en}` });
@@ -232,8 +246,8 @@ export function factsRecord(f: Facts) {
     brahmaMuhurta: w(f.p.brahmaMuhurta),
     goodChoghadiya: f.goodChoghadiya.map((c) => `${c.kind.en} ${windowEn(c.window, tz)}`),
     rahuKaalByCity: Object.fromEntries(f.cities.map((c) => [c.city.name.en, c.p.rahuKaal ? windowEn(c.p.rahuKaal, c.city.tz) : null])),
-    festivalsToday: f.today.map((x) => ({ name: x.festival.name.en, ...(x.kshaya ? { checkDate: 'kshaya tithi: verify the date' } : {}), keyTimes: x.keyTimes.map((k) => `${k.label.en}: ${k.value.en}`) })),
-    upcoming: f.upcoming.map((x) => ({ date: x.festival.dateKey, inDays: x.daysAway, name: x.festival.name.en, ...(x.kshaya ? { checkDate: 'kshaya tithi: verify the date' } : {}) })),
+    festivalsToday: f.today.map((x) => ({ name: x.festival.name.en, ...(x.kshaya ? { checkDate: 'kshaya tithi: traditions differ, verify the date' } : {}), keyTimes: x.keyTimes.map((k) => `${k.label.en}: ${k.value.en}`) })),
+    upcoming: f.upcoming.map((x) => ({ date: x.festival.dateKey, inDays: x.daysAway, name: x.festival.name.en, ...(x.kshaya ? { checkDate: 'kshaya tithi: traditions differ, verify the date' } : {}) })),
     moonSignAtNoon: f.moonRashiAtNoon.en,
     rashifal: f.rashifal.map((r) => ({ rashi: r.rashi.en, houseFromMoon: r.house, favourable: r.favourable, headline: r.headline.en })),
   };

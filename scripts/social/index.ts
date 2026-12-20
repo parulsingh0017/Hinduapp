@@ -90,7 +90,7 @@ function postMarkdown(f: Facts): string {
     '',
     `- [ ] Times are for ${f.city.name.en}. The caption says so; keep that line.`,
     fest?.kshaya
-      ? `- [ ] **Check the date first.** ${fest.festival.name.en}'s tithi begins and ends between two sunrises (kshaya). The engine puts it on ${fest.festival.dateKey}; many calendars observe it the day before. Do not post until one published calendar agrees.`
+      ? `- [ ] **Check the date first.** ${fest.festival.name.en}'s tithi begins and ends between two sunrises (kshaya), so no sunrise sees it. The engine keeps it on ${fest.festival.dateKey}, the day it falls in, but traditions differ on such days (Vaishnava calendars often fast the next day for Ekadashi). Check one published calendar before posting.`
       : '',
     fest && ['diwali', 'janmashtami', 'maha-shivaratri', 'karwa-chauth', 'holika-dahan'].includes(fest.rule)
       ? '- [ ] This festival is one where printed calendars can differ by a day. Check one published calendar before posting.'

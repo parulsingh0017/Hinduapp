@@ -5,10 +5,10 @@
  * References: the competitor screenshot for Ujjain on 15–16 Dec 2026, and
  * widely published 2027 festival dates (Delhi).
  */
-import { festivalsBetween } from '../src/lib/astro/festivals';
+import { festivalsBetween, ruleOf } from '../src/lib/astro/festivals';
 import { MASA, tithiName } from '../src/lib/astro/names';
 import { computePanchang } from '../src/lib/astro/panchang';
-import { dateKey, formatTime } from '../src/lib/astro/time';
+import { addDaysToKey, dateKey, formatTime } from '../src/lib/astro/time';
 
 let failures = 0;
 function check(label: string, actual: string, expected: string) {
@@ -56,6 +56,30 @@ check('Ganesh Chaturthi 2027', on('ganesh-chaturthi'), '2027-09-04');
 check('Dussehra 2027', on('dussehra'), '2027-10-10');
 check('Diwali 2027', on('diwali'), '2027-10-29');
 check('Makar Sankranti 2027', fest.find((f) => f.name.en === 'Makar Sankranti')?.dateKey ?? '—', '2027-01-14');
+
+// Kshaya tithis: one that begins after a sunrise and ends before the next belongs to the day it
+// falls in, not the day after (which by then has a different tithi all day).
+check('Datta Jayanti 2026 (kshaya Purnima)', on('datta-jayanti'), '2026-12-23');
+check('Sharad Navratri 2027 (kshaya Pratipada)', on('navratri-sharad'), '2027-09-30');
+const fest28 = festivalsBetween('2028-10-10', 15, delhi);
+const on28 = (id: string) => fest28.find((f) => f.id.startsWith(id))?.dateKey ?? '—';
+check('Govardhan 2028 is the day after Diwali (kshaya Pratipada)', on28('govardhan'), addDaysToKey(on28('diwali'), 1));
+
+// Invariant: every sunrise-rule festival's tithi is present between its day's sunrise and the next.
+let misplaced = 0;
+for (const f of festivalsBetween('2027-01-01', 730, delhi)) {
+  const rule = ruleOf(f.id.replace(/-\d{4}-\d{2}-\d{2}$/, ''));
+  if (!rule || rule.at !== 'sunrise') continue;
+  const p = computePanchang(f.dateKey, delhi);
+  const next = computePanchang(addDaysToKey(f.dateKey, 1), delhi);
+  const present = [p.tithi.value];
+  if (p.tithi.ends && next.sunrise && p.tithi.ends < next.sunrise) present.push(p.nextTithi.value);
+  if (!rule.tithis.some((t) => present.includes(t))) {
+    misplaced++;
+    console.log(`      ${f.name.en} on ${f.dateKey}: its tithi never prevails that day`);
+  }
+}
+check('Sunrise-rule festivals 2027–28 whose tithi is absent that day', String(misplaced), '0');
 
 console.log(failures ? `\n${failures} check(s) failed` : '\nAll checks passed');
 process.exit(failures ? 1 : 0);
