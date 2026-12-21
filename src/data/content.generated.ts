@@ -25,4 +25,15 @@ export const CONTENT_TRACKS: ContentTrack[] = [
     credit: "गायत्री परिवार संगीत दल, शांतिकुंज हरिद्वार",
     license: "awgp.org free download (All World Gayatri Pariwar); written permission for app use pending",
   },
+  {
+    id: "vakratunda",
+    title: {"hi":"वक्रतुण्ड महाकाय","en":"Vakratunda Mahakaya"},
+    deityId: "ganesha",
+    kind: "mantra",
+    lang: "sa",
+    verses: ["वक्रतुण्ड महाकाय\nसूर्यकोटि समप्रभ।\nनिर्विघ्नं कुरु मे देव\nसर्वकार्येषु सर्वदा॥"],
+    audio: require("../../content/audio/vakratunda.mp3"),
+    credit: "संकल्प परिवार",
+    license: "owned: recorded for Sankalp by its founder",
+  },
 ];
