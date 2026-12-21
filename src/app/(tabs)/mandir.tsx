@@ -15,6 +15,7 @@ import { feel, playSfx } from '@/lib/sfx';
 import { altarIsCutout, deityImages } from '@/data/visuals';
 import { useApp } from '@/lib/store';
 import { C, R } from '@/theme';
+import { todayWeekday } from '@/lib/astro/time';
 
 const ICON: Record<ShrineAct, number> = {
   diya: require('../../../assets/icons3d/diya-lit.png'),
@@ -35,7 +36,7 @@ const ACTS: { key: ShrineAct; hi: string; en: string }[] = [
 export default function Mandir() {
   const insets = useSafeAreaInsets();
   const focused = useIsFocused();
-  const { checkIn, sankalp } = useApp();
+  const { checkIn, sankalp, city } = useApp();
   const { shown, done, offer, puja, lang, mandir } = useMandir();
   const noGodChosen = mandir.gods.length === 0;
   const hi = lang === 'hi';
@@ -146,7 +147,7 @@ export default function Mandir() {
               {godName}
             </Txt>
             <Txt size={13} color="#FFE7B0">
-              {WEEKDAY[new Date().getDay()][lang]} · {hi ? lamp.hi : lamp.en} · {puja.days} {hi ? 'दिन' : 'days'}
+              {WEEKDAY[todayWeekday(city.tz)][lang]} · {hi ? lamp.hi : lamp.en} · {puja.days} {hi ? 'दिन' : 'days'}
             </Txt>
             {sankalp ? (
               <Txt size={13} color="#F3C776">

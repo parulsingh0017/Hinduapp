@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
 
 import { altarImage, mandirDeity, MANDIR_DEITIES, WEEKDAY_DEITY, type MandirDeity } from '@/data/visuals';
-import { dateKey } from '@/lib/astro/time';
+import { dateKey, todayWeekday } from '@/lib/astro/time';
 import { useApp, type MandirGod } from '@/lib/store';
 import { track } from '@/lib/backend';
 
@@ -26,7 +26,7 @@ export function useMandir() {
   const { mandir, puja, city, lang, set, update } = app;
   const today = dateKey(new Date(), city.tz);
   const done: string[] = puja.last === today ? puja.today : [];
-  const gods = mandir.gods.length ? mandir.gods : [{ kind: 'art', id: WEEKDAY_DEITY[new Date().getDay()] } as MandirGod];
+  const gods = mandir.gods.length ? mandir.gods : [{ kind: 'art', id: WEEKDAY_DEITY[todayWeekday(app.city.tz)] } as MandirGod];
   const index = Math.min(mandir.current, gods.length - 1);
   const shown = resolveGod(gods[index], lang);
 
