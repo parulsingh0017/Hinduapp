@@ -4,7 +4,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { ActivityIndicator, Linking, Pressable, Share, StyleSheet, Switch, View } from 'react-native';
 
-import { Button, Card, Icon, Row, Screen, Txt, type IconName } from '@/components/ui';
+import { Button, Card, Icon, Row, Screen, Txt, type IconName, D } from '@/components/ui';
 import { NAKSHATRA, RASHI } from '@/lib/astro/names';
 import { disableDailyReminder, enableDailyReminder, reminderSupported } from '@/lib/reminders';
 import { DIYA_LEVELS, diyaLevel, useApp } from '@/lib/store';
@@ -18,17 +18,17 @@ export default function Profile() {
   const nextLevel = DIYA_LEVELS.find((l) => l.min > streak.count);
 
   return (
-    <Screen title={t('profile')}>
+    <Screen tone="dark" title={t('profile')}>
       <View style={{ alignItems: 'center' }}>
-        <LinearGradient colors={[C.gold, C.saffron]} style={styles.avatar}>
+        <LinearGradient colors={[D.gold, C.saffron]} style={styles.avatar}>
           <Image source={DIYA} style={{ width: 64, height: 64 }} contentFit="contain" />
         </LinearGradient>
-        <Txt size={22} weight="bold" color={C.primaryDeep} style={{ marginTop: 10 }}>
+        <Txt size={22} weight="bold" color={D.gold} style={{ marginTop: 10 }}>
           {t('namaste')}
           {profile.name ? `, ${profile.name}` : ''}
         </Txt>
         {profile.rashi !== undefined ? (
-          <Txt size={14} color={C.inkSoft}>
+          <Txt size={14} color={D.inkSoft}>
             {RASHI[profile.rashi][lang]}
             {profile.nakshatra !== undefined ? ` · ${NAKSHATRA[profile.nakshatra][lang]}` : ''}
             {profile.gotra ? ` · ${t('gotra')} ${profile.gotra}` : ''}
@@ -36,23 +36,23 @@ export default function Profile() {
         ) : null}
       </View>
 
-      <Card style={{ marginTop: 20, borderColor: C.gold, borderWidth: 1.5 }}>
+      <Card style={{ marginTop: 20, borderColor: D.gold, borderWidth: 1.5 }}>
         <Row style={{ justifyContent: 'space-between' }}>
           <View>
-            <Txt size={13} color={C.goldDeep} weight="bold">
+            <Txt size={13} color={D.gold} weight="bold">
               {t('streak')}
             </Txt>
             <Txt size={30} weight="bold">
               {streak.count}{' '}
-              <Txt size={15} color={C.inkSoft}>
+              <Txt size={15} color={D.inkSoft}>
                 {t('streakDays')}
               </Txt>
             </Txt>
-            <Txt size={13} color={C.inkSoft}>
+            <Txt size={13} color={D.inkSoft}>
               {t('best')}: {streak.best} · {level ? level.name[lang] : '—'}
             </Txt>
           </View>
-          <View style={[styles.diya, { borderColor: level?.color ?? C.line }]}>
+          <View style={[styles.diya, { borderColor: level?.color ?? D.line }]}>
             <Image source={DIYA} style={{ width: 52, height: 52 }} contentFit="contain" />
           </View>
         </Row>
@@ -60,13 +60,13 @@ export default function Profile() {
           {DIYA_LEVELS.map((l) => (
             <View key={l.min} style={{ alignItems: 'center', opacity: streak.count >= l.min ? 1 : 0.35 }}>
               <View style={[styles.dot, { backgroundColor: l.color }]} />
-              <Txt size={11} color={C.inkSoft}>
+              <Txt size={11} color={D.inkSoft}>
                 {l.min}
               </Txt>
             </View>
           ))}
         </Row>
-        <Txt size={13} color={C.inkSoft} style={{ marginTop: 10 }}>
+        <Txt size={13} color={D.inkSoft} style={{ marginTop: 10 }}>
           {nextLevel ? `${nextLevel.min - streak.count} ${lang === 'hi' ? 'दिन और: ' : 'more days to '}${nextLevel.name[lang]}. ` : ''}
           {t('streakHow')}
         </Txt>
@@ -78,11 +78,11 @@ export default function Profile() {
         <ReminderSetting />
       </Card>
 
-      <Card style={{ marginTop: 16, backgroundColor: C.goldSoft }}>
+      <Card style={{ marginTop: 16, backgroundColor: D.goldWash }}>
         <Txt size={17} weight="bold">
           {t('share')}
         </Txt>
-        <Txt size={14} color={C.inkSoft}>
+        <Txt size={14} color={D.inkSoft}>
           {t('shareBody')}
         </Txt>
         <Button
@@ -172,23 +172,23 @@ function ReminderSetting() {
     turnOn(at);
   };
 
-  const noticeColor = notice?.kind === 'ok' ? C.good : notice?.kind === 'web' ? C.inkSoft : C.bad;
+  const noticeColor = notice?.kind === 'ok' ? D.good : notice?.kind === 'web' ? D.inkSoft : D.bad;
 
   return (
     <View style={{ paddingVertical: 6 }}>
       <Pressable onPress={toggle} style={styles.item} accessibilityRole="switch" accessibilityState={{ checked: morningReminder, busy }}>
-        <Icon name="notifications-outline" color={C.primary} />
+        <Icon name="notifications-outline" color={D.gold} />
         <View style={{ flex: 1 }}>
           <Txt size={16}>{hi ? 'रोज़ पूजा की याद' : 'Daily puja reminder'}</Txt>
-          <Txt size={13} color={morningReminder ? C.good : C.inkFaint}>
+          <Txt size={13} color={morningReminder ? D.good : D.inkFaint}>
             {morningReminder ? (hi ? `चालू · हर दिन ${timeLabel(time, true)}` : `On · every day at ${timeLabel(time, false)}`) : hi ? 'बंद' : 'Off'}
           </Txt>
         </View>
-        {busy ? <ActivityIndicator color={C.primary} /> : null}
-        <Switch value={morningReminder} onValueChange={toggle} disabled={busy} trackColor={{ true: C.saffron, false: C.line }} thumbColor="#fff" />
+        {busy ? <ActivityIndicator color={D.gold} /> : null}
+        <Switch value={morningReminder} onValueChange={toggle} disabled={busy} trackColor={{ true: C.saffron, false: D.line }} thumbColor="#fff" />
       </Pressable>
 
-      <Txt size={13} color={C.inkSoft} style={{ marginBottom: 8 }}>
+      <Txt size={13} color={D.inkSoft} style={{ marginBottom: 8 }}>
         {hi ? 'समय चुनें:' : 'Pick a time:'}
       </Txt>
       <View style={styles.times}>
@@ -202,7 +202,7 @@ function ReminderSetting() {
               accessibilityRole="button"
               accessibilityState={{ selected: active }}
               style={({ pressed }) => [styles.time, active && styles.timeOn, pressed && { opacity: 0.7 }]}>
-              <Txt size={16} weight="bold" color={active ? '#fff' : C.ink}>
+              <Txt size={16} weight="bold" color={active ? '#fff' : D.ink}>
                 {timeLabel(at, hi)}
               </Txt>
             </Pressable>
@@ -233,7 +233,7 @@ function ReminderSetting() {
 function Item({ icon, label, to, badge }: { icon: IconName; label: string; to: string; badge?: number }) {
   return (
     <Pressable onPress={() => router.push(to as never)} style={[styles.item, styles.border]}>
-      <Icon name={icon} color={C.primary} />
+      <Icon name={icon} color={D.gold} />
       <Txt size={16} style={{ flex: 1 }}>
         {label}
       </Txt>
@@ -244,20 +244,20 @@ function Item({ icon, label, to, badge }: { icon: IconName; label: string; to: s
           </Txt>
         </View>
       ) : null}
-      <Icon name="chevron-forward" size={18} color={C.inkFaint} />
+      <Icon name="chevron-forward" size={18} color={D.inkFaint} />
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   avatar: { width: 96, height: 96, borderRadius: 28, alignItems: 'center', justifyContent: 'center' },
-  diya: { width: 70, height: 70, borderRadius: 35, borderWidth: 3, alignItems: 'center', justifyContent: 'center', backgroundColor: C.goldSoft },
+  diya: { width: 70, height: 70, borderRadius: 35, borderWidth: 3, alignItems: 'center', justifyContent: 'center', backgroundColor: D.goldWash },
   dot: { width: 14, height: 14, borderRadius: 7, marginBottom: 2 },
   item: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 14 },
-  border: { borderBottomWidth: 1, borderBottomColor: C.line },
+  border: { borderBottomWidth: 1, borderBottomColor: D.line },
   times: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginBottom: 10 },
-  time: { minWidth: 96, minHeight: 48, paddingHorizontal: 14, borderRadius: R.md, borderWidth: 1.5, borderColor: C.line, backgroundColor: C.bg, alignItems: 'center', justifyContent: 'center' },
+  time: { minWidth: 96, minHeight: 48, paddingHorizontal: 14, borderRadius: R.md, borderWidth: 1.5, borderColor: D.line, backgroundColor: D.card, alignItems: 'center', justifyContent: 'center' },
   timeOn: { backgroundColor: C.saffron, borderColor: C.saffron },
-  notice: { borderWidth: 1, borderRadius: R.md, padding: 12, marginBottom: 10, backgroundColor: C.bg },
+  notice: { borderWidth: 1, borderRadius: R.md, padding: 12, marginBottom: 10, backgroundColor: D.card },
   badge: { backgroundColor: C.saffron, borderRadius: R.pill, minWidth: 22, height: 22, paddingHorizontal: 6, alignItems: 'center', justifyContent: 'center' },
 });

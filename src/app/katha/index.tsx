@@ -33,7 +33,7 @@ export default function KathaList() {
           </Pressable>
         ))}
         <Txt size={13} color={D.inkFaint} center style={{ marginTop: 6 }}>
-          {hi ? 'हर हफ़्ते नई कथा। ऋषि दादा की आवाज़ AI से बनाई गई है।' : "A new story every week. The rishi's voice is made with AI."}
+          {hi ? 'और कथाएँ जल्द आएँगी। ऋषि दादा की आवाज़ AI से बनाई गई है।' : "Stories are told in Hindi, with more on the way. The rishi's voice is made with AI."}
         </Txt>
       </View>
     </Screen>

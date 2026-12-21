@@ -158,8 +158,6 @@ export default function Bhakti() {
         </LinearGradient>
 
         <View style={{ paddingHorizontal: 16 }}>
-          {/* tonight's bedtime story: the hook */}
-          <KathaTonight />
           {/* icon grid */}
           <View style={[styles.grid, shadow]}>
             {GRID.map((g) => (
@@ -171,6 +169,8 @@ export default function Bhakti() {
               </Pressable>
             ))}
           </View>
+          {/* tonight's bedtime story: the hook */}
+          <KathaTonight />
 
           {/* weekday vrat banner */}
           <Pressable onPress={() => router.push(`/deities/${deity.id}`)} style={[styles.vrat, shadow]} accessibilityRole="button">
