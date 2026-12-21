@@ -154,3 +154,18 @@ export function bigStyle(b) {
   if (b.world === "real" || b.world === "switch") return { font: "Tiro", weight: 400, color: R.chalk, stroke: "rgba(11,16,32,0.9)", glow: "rgba(255,183,3,0.45)" };
   return {};
 }
+
+export function parrot(ctx, x, y, s, t, { talk = 0 } = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.fillStyle = "#2BB673"; ctx.beginPath(); ctx.ellipse(0, 0, 110, 160, 0.2, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#1E8F59"; ctx.beginPath(); ctx.ellipse(40, 40, 60, 120, 0.5, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#2BB673"; ctx.beginPath(); ctx.arc(-20, -150, 80, 0, Math.PI * 2); ctx.fill();
+  const open = talk * Math.abs(Math.sin(t * 14)) * 0.5;
+  ctx.fillStyle = "#FFB020"; ctx.beginPath(); ctx.moveTo(-90, -150); ctx.quadraticCurveTo(-150, -120 - open * 30, -100, -90 - open * 10); ctx.lineTo(-80, -130); ctx.fill();
+  ctx.fillStyle = "#E8900A"; ctx.beginPath(); ctx.moveTo(-92, -125 + open * 30); ctx.quadraticCurveTo(-120, -105 + open * 40, -96, -95 + open * 30); ctx.lineTo(-84, -118); ctx.fill();
+  ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(-40, -170, 18, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = "#000"; ctx.beginPath(); ctx.arc(-44, -170, 9, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+export function wave(ctx, x0, y, n, t, { color = "#FF5770", amp = 90, gap = 20, w = 12, seed = 0 } = {}) {
+  for (let i = 0; i < n; i++) { const h = 20 + Math.abs(Math.sin(i * 0.7 + seed + t * 6) * Math.sin(i * 0.23 + seed)) * amp; ctx.fillStyle = color; rr(ctx, x0 + i * gap, y - h / 2, w, h, w / 2); ctx.fill(); }
+}

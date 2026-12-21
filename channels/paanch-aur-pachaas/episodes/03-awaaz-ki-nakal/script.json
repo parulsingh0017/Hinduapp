@@ -1,0 +1,32 @@
+{
+ "id": "paanch-aur-pachaas-03-awaaz-ki-nakal",
+ "title": "AI आपकी आवाज़ की नकल कैसे करता है?",
+ "voice": { "exaggeration": 0.55, "cfg_weight": 0.4, "temperature": 0.7, "tempo": 1.1 },
+ "founder_ok_needed": "Beats 15–16 reveal that this narration is the founder's own voice, cloned with her consent. Keep them only if the founder agrees; otherwise delete both beats and the episode still ends on the code word.",
+ "sources": [
+  "A few seconds of audio is enough for modern voice cloning: Wang et al. 2023, VALL-E (3-second prompt); OpenAI, Navigating the challenges and opportunities of synthetic voices, March 2024 (15-second sample).",
+  "Speaker embeddings (a fixed list of numbers that describes a voice) and speech generated as discrete audio tokens: Jia et al. 2018 (SV2TTS); Défossez et al. 2022 (EnCodec); Wang et al. 2023 (VALL-E).",
+  "India survey: 47% of Indian adults said they had experienced, or knew someone who had experienced, an AI voice scam: McAfee, The Artificial Imposter, May 2023.",
+  "Family code word and calling back on a saved number: US FTC consumer alert, March 2023; also advised by Indian police cyber cells."
+ ],
+ "beats": [
+  { "world": "hook", "scene": "call", "text": "फ़ोन बजता है। आवाज़ बिल्कुल आपके बेटे की।", "sfx": "chime", "sfxGain": 0.35 },
+  { "world": "hook", "scene": "call", "text": "पापा, मुसीबत में हूँ, जल्दी पैसे भेजो।", "big": "जल्दी पैसे भेजो" },
+  { "world": "hook", "scene": "call", "text": "पर वो आपका बेटा नहीं था।", "big": "बेटा नहीं", "sfx": "sub_drop", "sfxGain": 0.5, "pause": 0.6 },
+  { "world": "kid", "scene": "five", "text": "ये होता कैसे है? पहले, पाँच साल वालों के लिए।", "say": "ये होता कैसे है? सबसे पहले, पाँच साल वालों के लिए।", "big": "5" },
+  { "world": "kid", "scene": "parrot", "text": "एक जादुई तोता सोचिए। वो आपको बस दस सेकंड बोलते सुनता है,", "big": "10 सेकंड" },
+  { "world": "kid", "scene": "parrot", "text": "और फिर, आपकी आवाज़ में कुछ भी बोल सकता है।" },
+  { "world": "kid", "scene": "recipe", "text": "क्योंकि हर आवाज़ की एक रेसिपी होती है। कितनी मोटी, कितनी तेज़, कैसा सुर।", "big": "आवाज़ की रेसिपी" },
+  { "world": "switch", "scene": "fifty", "text": "अब वही बात, पचास साल वालों के लिए।", "big": "50", "cut": true, "sfx": "sub_drop", "sfxGain": 0.6, "pause": 0.6 },
+  { "world": "real", "scene": "embed", "text": "AI आपकी कुछ सेकंड की आवाज़ को, नंबरों की एक लिस्ट में बदल देता है।", "say": "ए आई आपकी कुछ सेकंड की आवाज़ को, नंबरों की एक लिस्ट में बदल देता है।", "big": "आवाज़ → नंबर" },
+  { "world": "real", "scene": "embed", "text": "ये लिस्ट, आपकी आवाज़ का फ़िंगरप्रिंट है।" },
+  { "world": "real", "scene": "chunks", "text": "फिर याद है, अगला शब्द वाला खेल? यहाँ वो अगला आवाज़ का टुकड़ा चुनता है।", "big": "अगला टुकड़ा" },
+  { "world": "real", "scene": "chunks", "text": "उस फ़िंगरप्रिंट के हिसाब से। टुकड़े पर टुकड़ा, और बन गई आपकी आवाज़।" },
+  { "world": "real", "scene": "survey", "text": "एक सर्वे में, भारत के लगभग आधे लोगों ने कहा, उन्होंने या उनके किसी जानने वाले ने, ऐसी ठगी देखी है।", "big": "लगभग आधे" },
+  { "world": "real", "scene": "code", "text": "तो घर में एक कोड वर्ड रखिए। और पैसे माँगने वाला फ़ोन काटकर, ख़ुद सेव किए नंबर पर कॉल कीजिए।", "big": "कोड वर्ड" },
+  { "world": "real", "scene": "code", "text": "आवाज़ की नकल हो सकती है। आपके कोड वर्ड की नहीं।" },
+  { "world": "kid", "scene": "reveal", "text": "और एक आख़िरी बात।", "pause": 0.5 },
+  { "world": "kid", "scene": "reveal", "text": "इस पूरे वीडियो की आवाज़ भी, AI ने बनाई है। हमारी फ़ाउंडर की आवाज़ से, उनकी इजाज़त से।", "say": "इस पूरे वीडियो की आवाज़ भी, ए आई ने बनाई है। हमारी फ़ाउंडर की आवाज़ से, उनकी इजाज़त से।", "big": "ये आवाज़ भी AI" }
+ ],
+ "tail": 3.0
+}

@@ -1,0 +1,33 @@
+{
+ "id": "nau-mahine-03-dimaag",
+ "title": "दिमाग़, एक काग़ज़ की तरह मुड़कर बनता है",
+ "week": "5–6",
+ "reviewed_by": null,
+ "voice": { "exaggeration": 0.5, "cfg_weight": 0.4, "temperature": 0.7, "tempo": 1.1 },
+ "sources": [
+  "Moore, Persaud & Torchia, The Developing Human, 11th ed., ch. 4 and 17: neural plate about day 18 after fertilisation; neural folds fuse from about day 22; the cranial end closes about day 25 and the caudal end about day 27–28 (= by about week 6 of pregnancy). Embryo about 2–3 mm at week 5 of pregnancy.",
+  "Folic acid 400 micrograms a day from before conception to 12 weeks: WHO 2016 antenatal care recommendations; ACOG; NHS. Higher doses for some women on medical advice. MRC Vitamin Study, Lancet 1991: about 72% fewer neural tube defects with folic acid.",
+  "About 250,000 neurons a minute on average across pregnancy: Cowan, Scientific American 1979; a widely used average, not a constant rate.",
+  "Cortical folding begins around 24–26 weeks of pregnancy: Chi, Dooling & Gilles, Annals of Neurology 1977."
+ ],
+ "beats": [
+  { "scene": "hook", "text": "आपके बच्चे का दिमाग़, एक चपटे काग़ज़ से शुरू होता है।", "big": "चपटा काग़ज़" },
+  { "scene": "size5", "text": "पाँचवाँ हफ़्ता। बच्चा अभी, तिल के एक दाने जितना है।", "big": "5वाँ हफ़्ता" },
+  { "scene": "plate", "text": "उसकी पीठ पर, कोशिकाओं की एक पतली परत है।" },
+  { "scene": "plate", "text": "इस परत के किनारे, धीरे धीरे ऊपर उठते हैं,", "big": "किनारे उठते हैं" },
+  { "scene": "zip", "text": "मुड़ते हैं, और बीच में आकर, ज़िप की तरह बंद हो जाते हैं।", "big": "ज़िप" },
+  { "scene": "tube", "text": "ये बन जाती है एक नली। न्यूरल ट्यूब।", "big": "न्यूरल ट्यूब" },
+  { "scene": "tube", "text": "इसका ऊपर वाला हिस्सा बनेगा दिमाग़, और बाक़ी, रीढ़ की नस।" },
+  { "scene": "calendar", "text": "और ये सब, छठे हफ़्ते तक हो जाता है।", "big": "6 हफ़्ते" },
+  { "scene": "calendar", "text": "अक्सर, इससे पहले कि आपको पता भी चले, कि आप प्रेग्नेंट हैं।", "pause": 0.7 },
+  { "scene": "folic", "text": "इसीलिए डॉक्टर कहती हैं, फ़ॉलिक एसिड, प्रेग्नेंसी से पहले से ही।", "big": "फ़ॉलिक एसिड" },
+  { "scene": "folic", "text": "ये इस ज़िप को ठीक से बंद होने में, मदद करता है। कितना लेना है, आपकी डॉक्टर बताएँगी।" },
+  { "scene": "factory", "text": "फिर शुरू होती है, सबसे तेज़ फ़ैक्ट्री।" },
+  { "scene": "factory", "text": "पूरी प्रेग्नेंसी में, औसतन, हर मिनट ढाई लाख नई दिमाग़ी कोशिकाएँ।", "big": "2.5 लाख / मिनट" },
+  { "scene": "walnut", "text": "और छठे महीने के आसपास, ये चिकना दिमाग़, अख़रोट की तरह मुड़ने लगता है।", "big": "अख़रोट" },
+  { "scene": "close", "text": "तो जो दिमाग़ एक दिन, आपको माँ बुलाएगा,", "pause": 0.3 },
+  { "scene": "close", "text": "वो एक काग़ज़ के मोड़ से शुरू हुआ था।", "big": "एक मोड़", "pause": 0.8 },
+  { "scene": "next", "text": "अगले वीडियो में, शुरुआत से: प्रेग्नेंसी होती कैसे है?", "big": "शुरुआत" }
+ ],
+ "tail": 3.0
+}

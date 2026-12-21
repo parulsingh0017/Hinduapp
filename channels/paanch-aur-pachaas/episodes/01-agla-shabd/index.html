@@ -110,8 +110,8 @@ const scenes = { ...shared,
     const pieces = [["चं", R.teal], ["दा", R.gold], [" मा", R.coral], ["मा", R.violet], [" दूर", R.teal], [" के", R.gold], ["ing", R.coral], [" the", R.violet]];
     pieces.forEach(([p, c], i) => { const a = ramp(lt, 0.4 + i * 0.18, 0.7 + i * 0.18); tile(ctx, 200 + (i % 4) * 228, 940 + Math.floor(i / 4) * 160, p, c, { a, size: 60, w: 190 }); });
     const n = Math.floor(lerp(0, 100000, ease.easeOutCubic(ramp(lt, 0.3, dur * 0.75))));
-    label(ctx, n.toLocaleString("en-IN") + (n >= 100000 ? "+" : ""), W / 2, 1270, { size: 92, font: "Tiro", weight: 400, color: R.gold });
-    label(ctx, "टुकड़े (tokens)", W / 2, 1360, { size: 44, color: R.dim });
+    label(ctx, n.toLocaleString("en-IN") + (n >= 100000 ? "+" : ""), W / 2, 1190, { size: 92, font: "Tiro", weight: 400, color: R.gold });
+    label(ctx, "टुकड़े (tokens)", W / 2, 1275, { size: 44, color: R.dim });
   },
   probs(ctx, s) {
     const { W, H, t, lt } = s;

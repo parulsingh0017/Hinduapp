@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><title>नौ महीने · दिमाग़</title></head>
+<body>
+<script type="module">
+import { setupReel, ramp, lerp, hash, backOut, cl, rr, glow, label, ease } from "/channels/tools/reel-lib.js";
+import { C, womb, cellBg, camera, embryo7, card, sparkles, endCard, channelMark } from "/channels/nau-mahine/lib.js";
+
+const PINK = "#FF8FA3", PINK2 = "#FFB3C1", NERVE = "#FFD6E0";
+
+// Cross-section of the neural plate: k 0 = flat sheet, 1 = closed tube.
+function plateSection(ctx, x, y, s, k) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  const kap = Math.max(1e-4, k * Math.PI * 1.9 / 800);
+  for (let i = 0; i < 56; i++) {
+    const sl = (i / 55 - 0.5) * 800;
+    const xx = Math.sin(kap * sl) / kap, yy = -(1 - Math.cos(kap * sl)) / kap;
+    ctx.fillStyle = i % 2 ? PINK : PINK2; ctx.beginPath(); ctx.ellipse(xx, yy + 120 * k, 20, 70, kap * sl, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+}
+// Top view of the folds zipping shut from the middle outward.
+function zipper(ctx, x, y, s, c, t) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  const half = 420;
+  for (let yy = -half; yy <= half; yy += 6) {
+    const closed = Math.abs(yy) < c * half;
+    const gap = closed ? 0 : 70 + 20 * Math.cos(yy / half * Math.PI / 2);
+    ctx.fillStyle = PINK;
+    if (closed) { ctx.beginPath(); ctx.ellipse(0, yy, 62, 8, 0, 0, Math.PI * 2); ctx.fill(); }
+    else { ctx.beginPath(); ctx.ellipse(-gap - 30, yy, 34, 8, 0, 0, Math.PI * 2); ctx.fill(); ctx.beginPath(); ctx.ellipse(gap + 30, yy, 34, 8, 0, 0, Math.PI * 2); ctx.fill(); }
+  }
+  // zipper pulls at both closing fronts
+  for (const dir of [-1, 1]) {
+    if (c >= 0.999) continue;
+    const yy = dir * c * half;
+    glow(ctx, 0, yy, 60, "rgba(255,240,200,0.9)");
+    ctx.fillStyle = C.gold; rr(ctx, -22, yy - 14, 44, 28, 8); ctx.fill();
+  }
+  ctx.restore();
+}
+function brainPath(ctx) {
+  ctx.beginPath(); ctx.moveTo(-250, 40);
+  ctx.bezierCurveTo(-280, -120, -150, -230, 0, -220); ctx.bezierCurveTo(170, -220, 280, -120, 260, 10);
+  ctx.bezierCurveTo(250, 90, 190, 130, 110, 120); ctx.bezierCurveTo(80, 170, 20, 190, -20, 150);
+  ctx.bezierCurveTo(-120, 160, -240, 140, -250, 40); ctx.closePath();
+}
+function brain(ctx, x, y, s, folds, t) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  brainPath(ctx); ctx.fillStyle = "#F7A5B5"; ctx.fill();
+  ctx.save(); brainPath(ctx); ctx.clip();
+  if (folds > 0) {
+    ctx.strokeStyle = "#C9637A"; ctx.lineWidth = 9; ctx.lineCap = "round"; ctx.globalAlpha = folds;
+    for (let i = 0; i < 14; i++) {
+      ctx.beginPath();
+      const y0 = -210 + i * 30;
+      for (let xx = -280; xx <= 280; xx += 8) { const yy = y0 + Math.sin(xx / 28 + i * 1.7) * 22 * folds + Math.sin(xx / 70 + i) * 14; xx === -280 ? ctx.moveTo(xx, yy) : ctx.lineTo(xx, yy); }
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+  ctx.fillStyle = "rgba(255,255,255,0.35)"; ctx.beginPath(); ctx.ellipse(-90, -150, 80, 30, -0.3, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+function sesame(ctx, x, y, r) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(0.4);
+  ctx.fillStyle = "#F3E3BE"; ctx.beginPath(); ctx.ellipse(0, 0, r * 0.6, r, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "rgba(160,120,60,0.4)"; ctx.beginPath(); ctx.ellipse(0, r * 0.3, r * 0.2, r * 0.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+}
+
+const scenes = {
+  hook(ctx, s) {
+    const { W, H, t, lt } = s;
+    womb(ctx, W, H, t);
+    camera(ctx, W, H, 1 + lt * 0.01);
+    // a flat pink sheet that, by the end of the line, has curled into a brain
+    const k = ramp(lt, 1.9, 3.8);
+    glow(ctx, W / 2, 900, 420, "rgba(255,230,235,0.5)");
+    ctx.globalAlpha = 1 - ramp(k, 0.75, 1, (q) => q); plateSection(ctx, W / 2, 900, 1.0, k);
+    ctx.globalAlpha = ramp(k, 0.75, 1, (q) => q); brain(ctx, W / 2, 900, 1.5, 0.6, t); ctx.globalAlpha = 1;
+  },
+  size5(ctx, s) {
+    const { W, H, t, lt } = s;
+    womb(ctx, W, H, t);
+    embryo7(ctx, W / 2, 760, 1.2, t);
+    const a = ramp(lt, 1.0, 1.6);
+    ctx.globalAlpha = a; card(ctx, 160, 1060, 760, 250);
+    embryo7(ctx, 360, 1170, 0.3, t); sesame(ctx, 720, 1170, 44);
+    label(ctx, "आपका बच्चा", 360, 1270, { size: 38, color: C.rose }); label(ctx, "तिल का दाना", 720, 1270, { size: 38, color: "#8A6A2A" });
+    label(ctx, "≈", 540, 1175, { size: 70, color: C.rose }); ctx.globalAlpha = 1;
+  },
+  plate(ctx, s) {
+    const { W, H, t, lt, dur } = s;
+    cellBg(ctx, W, H);
+    const k = ease.easeInOutCubic(ramp(lt, s.beatAt(1), dur + 0.3)) * 0.55;
+    plateSection(ctx, W / 2, 960, 1.1, k);
+    label(ctx, "कोशिकाओं की परत", W / 2, 1180, { size: 42, color: PINK2, alpha: 1 - ramp(lt, s.beatAt(1), s.beatAt(1) + 0.6) });
+  },
+  zip(ctx, s) {
+    const { W, H, t, lt, dur } = s;
+    cellBg(ctx, W, H);
+    const c = ease.easeInOutCubic(ramp(lt, 0.4, dur - 0.2));
+    zipper(ctx, W / 2, 900, 1.0, c, t);
+  },
+  tube(ctx, s) {
+    const { W, H, t, lt } = s;
+    womb(ctx, W, H, t, 1);
+    // the closed tube; its head end swells into three bulges
+    const sw = ramp(lt, 0.3, 1.8);
+    ctx.fillStyle = PINK; rr(ctx, W / 2 - 40, 700, 80, 560, 40); ctx.fill();
+    [[620, 1.0], [520, 0.85], [430, 1.15]].forEach(([y, r], i) => { ctx.beginPath(); ctx.ellipse(W / 2, y + 90, lerp(42, 95 * r, sw), lerp(42, 70, sw), 0, 0, Math.PI * 2); ctx.fillStyle = i % 2 ? PINK2 : PINK; ctx.fill(); });
+    if (s.k >= 1) {
+      const a = ramp(s.bt, 0.2, 0.6);
+      label(ctx, "दिमाग़", W / 2 + 220, 610, { size: 48, color: C.cream, alpha: a, stroke: "rgba(70,20,40,0.5)" });
+      label(ctx, "रीढ़ की नस", W / 2 + 230, 1050, { size: 44, color: C.cream, alpha: ramp(s.bt, 1.2, 1.6), stroke: "rgba(70,20,40,0.5)" });
+    }
+  },
+  calendar(ctx, s) {
+    const { W, H, t, lt, k, bt } = s;
+    const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#FFE9DC"); g.addColorStop(1, "#F3C3B5"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    // six weeks; the tube closes in week 6; the test turns positive around then or later
+    for (let w = 0; w < 6; w++) {
+      const x = 170 + (w % 3) * 250, y = 620 + Math.floor(w / 3) * 260, on = w === 5;
+      ctx.fillStyle = on ? C.coral : "#fff"; rr(ctx, x - 100, y - 100, 200, 200, 30); ctx.fill();
+      label(ctx, "हफ़्ता " + (w + 1), x, y - 40, { size: 36, color: on ? "#fff" : C.rose, weight: 600 });
+      if (on) label(ctx, "नली बंद", x, y + 30, { size: 40, color: "#fff" });
+    }
+    if (k >= 1) { // pregnancy test still undecided
+      const a = ramp(bt, 0.2, 0.6);
+      ctx.save(); ctx.globalAlpha = a; ctx.translate(W / 2, 1220); ctx.rotate(-0.15);
+      ctx.fillStyle = "#fff"; rr(ctx, -230, -45, 460, 90, 45); ctx.fill(); ctx.fillStyle = "#7FB7E8"; rr(ctx, -230, -45, 150, 90, 45); ctx.fill();
+      ctx.fillStyle = "#EEE"; rr(ctx, 20, -22, 120, 44, 10); ctx.fill(); label(ctx, "?", 80, 2, { size: 40, color: C.rose });
+      ctx.restore();
+    }
+  },
+  folic(ctx, s) {
+    const { W, H, t, lt } = s;
+    womb(ctx, W, H, t, 1);
+    // a bottle and three tablets, with the zip closing beside them
+    ctx.fillStyle = "#FFF4E6"; rr(ctx, 230, 760, 260, 360, 40); ctx.fill(); ctx.fillStyle = C.coral; rr(ctx, 260, 700, 200, 80, 20); ctx.fill();
+    ctx.fillStyle = C.rose; rr(ctx, 255, 870, 210, 120, 14); ctx.fill();
+    label(ctx, "फ़ॉलिक", 360, 905, { size: 40, color: "#fff" }); label(ctx, "एसिड", 360, 955, { size: 40, color: "#fff" });
+    for (let i = 0; i < 3; i++) { const a = backOut(ramp(lt, 0.4 + i * 0.2, 0.8 + i * 0.2, (x) => x)); ctx.save(); ctx.translate(320 + i * 90, 1190); ctx.scale(a, a); ctx.fillStyle = "#FFE08A"; ctx.beginPath(); ctx.ellipse(0, 0, 36, 24, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+    zipper(ctx, 760, 940, 0.55, ease.easeInOutCubic(ramp(lt, 0.5, s.dur - 0.5)), t);
+  },
+  factory(ctx, s) {
+    const { W, H, t, lt, dur } = s;
+    cellBg(ctx, W, H);
+    brain(ctx, W / 2, 900, 1.45, 0, t);
+    const n = Math.floor(lerp(0, 600, ramp(lt, 0.3, dur, (x) => x)));
+    for (let i = 0; i < n; i++) {
+      const a = hash(i) * Math.PI * 2, r = Math.sqrt(hash(i + 1)) * 300;
+      const x = W / 2 + Math.cos(a) * r * 1.05, y = 900 + Math.sin(a) * r * 0.62 - 40;
+      ctx.fillStyle = i % 3 ? "#FFF0F4" : C.gold; ctx.globalAlpha = 0.9; ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  },
+  walnut(ctx, s) {
+    const { W, H, t, lt, dur } = s;
+    womb(ctx, W, H, t, 1);
+    brain(ctx, W / 2, 900, 1.45, ease.easeInOutCubic(ramp(lt, 0.6, dur - 0.4)), t);
+  },
+  close(ctx, s) {
+    const { W, H, t, lt } = s;
+    womb(ctx, W, H, t, 1);
+    glow(ctx, W / 2, 900, 360, "rgba(255,240,220,0.6)");
+    embryo7(ctx, W / 2, 900, 1.2, t);
+    glow(ctx, W / 2 - 46, 806, 90, "rgba(255,214,224,0.9)", 0.6 + 0.4 * Math.sin(t * 3));
+  },
+  next(ctx, s) {
+    const { W, H, t, lt } = s;
+    cellBg(ctx, W, H);
+    glow(ctx, W / 2, 900, 360, "rgba(255,220,180,0.5)");
+    ctx.fillStyle = "#FFE3C2"; ctx.beginPath(); ctx.arc(W / 2, 900, 220, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "rgba(255,200,150,0.6)"; ctx.lineWidth = 18; ctx.beginPath(); ctx.arc(W / 2, 900, 250, 0, Math.PI * 2); ctx.stroke();
+    for (let i = 0; i < 7; i++) { // a few sperm cells drifting in, diagram style
+      const a = i * 0.9 + 2.2, d = lerp(620, 300, ramp(lt, 0, 2.5)) + hash(i) * 60;
+      const x = W / 2 + Math.cos(a) * d, y = 900 + Math.sin(a) * d;
+      ctx.save(); ctx.translate(x, y); ctx.rotate(a + Math.PI);
+      ctx.fillStyle = "#F2F2F2"; ctx.beginPath(); ctx.ellipse(0, 0, 18, 12, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#F2F2F2"; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-18, 0);
+      for (let q = 1; q <= 10; q++) ctx.lineTo(-18 - q * 9, Math.sin(q * 0.9 + t * 12 + i) * 8);
+      ctx.stroke(); ctx.restore();
+    }
+  },
+};
+
+await setupReel({
+  scenes, bgm: "minimal_pad", bgmGain: 0.16, bg: C.deep,
+  theme: { bigColor: C.cream, subHi: C.gold, bigStroke: "rgba(74,23,48,0.65)" },
+  overlay(ctx, { t, W, H, script: sc }) {
+    channelMark(ctx, W, sc);
+    endCard(ctx, W, H, t, sc, "स्रोत: Moore, The Developing Human, अध्याय 4, 17 · WHO 2016");
+  },
+});
+</script>
+</body></html>
