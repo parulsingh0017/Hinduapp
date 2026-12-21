@@ -27,7 +27,10 @@ import wave
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from narrate import LEAD, SENTENCE_END, assemble, polish, split_at_pauses, trim, write_wav  # noqa: E402
+from narrate import LEAD, assemble, polish, split_at_pauses, trim, write_wav  # noqa: E402
+
+# A trailing "…" carries on into the next sentence: this model can't say one word on its own.
+SENTENCE_END = ("।", "!", "?")
 
 SR = 24000
 
@@ -38,7 +41,7 @@ def spoken(text):
 
 def norm(text):
     """Compare words, not spelling details Whisper itself gets wrong (nasal marks, nukta, vowel length)."""
-    t = re.sub(r"[^\u0900-\u097F ]", " ", text)
+    t = re.sub(r"[^\u0900-\u0963\u0966-\u097F ]", " ", text)  # Devanagari letters only: drop । and ॥
     for a, b in [("ँ", "ं"), ("़", ""), ("ी", "ि"), ("ू", "ु"), ("ं", ""), ("ॉ", "ा")]:
         t = t.replace(a, b)
     return re.sub(r"\s+", " ", t).strip()
@@ -82,10 +85,15 @@ def synth(voice_dir, lines_path, out_dir):
             heard = asr({"raw": np.asarray(wav, dtype=np.float32), "sampling_rate": sr},
                         generate_kwargs={"language": "hindi", "task": "transcribe"})["text"]
             score = difflib.SequenceMatcher(None, norm(text), norm(heard)).ratio()
+            # The model sometimes swallows the first word ("तभी"): the first and last words must be heard.
+            want, got = norm(text).split(), norm(heard).split()
+            near = lambda w, ws: any(difflib.SequenceMatcher(None, w, g).ratio() >= 0.6 for g in ws)  # Whisper misspells (सूरच, और for ओर)
+            if want and got and (not near(want[0], got[:2]) or not near(want[-1], got[-2:])):
+                score = min(score, 0.8)
             print(f"   try {attempt + 1}: {score:.2f} heard «{heard.strip()}»")
             if score > best_score:
                 best, best_score = np.asarray(wav, dtype=np.float32), score
-            if score >= 0.85:
+            if score >= 0.88:
                 break
         return best, best_score
 
@@ -139,7 +147,7 @@ def synth(voice_dir, lines_path, out_dir):
         durations.append(round(leads[i] + len(x) / SR, 3) if len(x) > 1 else 0)
     json.dump({"durations": durations, "leads": leads, "sample_rate": SR, "voice": "clone"}, open(f"{out_dir}/durations.json", "w"))
     json.dump([{"text": t, "match": round(s, 2)} for t, s in report], open(f"{out_dir}/check.json", "w"), ensure_ascii=False, indent=1)
-    weak = [t for t, s in report if s < 0.85]
+    weak = [t for t, s in report if s < 0.88]
     print(f"Whisper check: {len(report) - len(weak)}/{len(report)} sentences heard as written" + (f"; listen to: {weak}" if weak else ""))
 
 
