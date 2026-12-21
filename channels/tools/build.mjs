@@ -63,7 +63,7 @@ page.on("pageerror", (e) => errors.push(e.message));
 page.on("console", (m) => m.type() === "error" && !/favicon|404/.test(m.text()) && errors.push(m.text()));
 page.on("response", (r) => r.status() >= 400 && !r.url().endsWith("favicon.ico") && errors.push(`${r.status()} ${r.url()}`));
 await page.goto(`${base}/ep/index.html?aspect=9:16&capture=1`, { waitUntil: "networkidle" });
-await page.waitForFunction(() => window.READY === true, null, { timeout: 30000 });
+await page.waitForFunction(() => window.READY === true, null, { timeout: 30000 }).catch((e) => { console.error(errors.join("\n") || e.message); process.exit(1); });
 if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
 const meta = await page.evaluate(() => ({ duration: window.DUR, events: window.EVENTS || [], bgm: window.BGM || "minimal_pad", bgmGain: window.BGM_GAIN || 0.2 }));
 fs.mkdirSync(out, { recursive: true });
