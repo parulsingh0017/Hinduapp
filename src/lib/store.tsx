@@ -41,6 +41,8 @@ type Persisted = {
   /** Time of the daily puja reminder notification (phone's local time). */
   reminderTime: { hour: number; minute: number };
   reminderPromptSeen: boolean;
+  /** Evening-before reminders for vrats and festivals. */
+  vratReminders: boolean;
   /** Japa counter: lifetime count, completed malas, last mantra chosen. */
   japa: { total: number; malas: number; mantraId: string };
   meditation: { sessions: number; minutes: number };
@@ -67,6 +69,7 @@ const DEFAULTS: Persisted = {
   morningReminder: false,
   reminderTime: { hour: 7, minute: 0 },
   reminderPromptSeen: false,
+  vratReminders: false,
   japa: { total: 0, malas: 0, mantraId: 'om-namah-shivaya' },
   meditation: { sessions: 0, minutes: 0 },
   mandir: { gods: [], current: 0, plus: false },

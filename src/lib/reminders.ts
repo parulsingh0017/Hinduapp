@@ -24,7 +24,7 @@ type Api = typeof NotificationsApi;
 let api: Promise<Api> | null = null;
 
 /** expo-notifications is loaded lazily and only on phones, so the web build never imports it (it warns there). */
-function notifications(): Promise<Api> {
+export function notifications(): Promise<Api> {
   if (!api) {
     api = import('expo-notifications').then((N) => {
       // Show the reminder even when the app happens to be open at that moment.
@@ -37,7 +37,7 @@ function notifications(): Promise<Api> {
   return api;
 }
 
-async function hasPermission(N: Api): Promise<boolean> {
+export async function hasPermission(N: Api): Promise<boolean> {
   const ok = (p: NotificationsApi.NotificationPermissionsStatus) => p.granted || p.ios?.status === N.IosAuthorizationStatus.PROVISIONAL;
   const current = await N.getPermissionsAsync();
   if (ok(current)) return true;

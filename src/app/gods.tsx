@@ -35,7 +35,7 @@ export default function Gods() {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const app = useApp();
-  const { lang, mandir, update, set, puja } = app;
+  const { lang, update, set } = app;
   const [photo, setPhoto] = useState<string | null>(null);
   const today = WEEKDAY_DEITY[new Date().getDay()];
   const col = (width - 16 * 2 - 12) / 2;
@@ -70,8 +70,7 @@ export default function Gods() {
   };
 
   const addAnother = () => {
-    if (!mandir.plus && puja.days >= 3) router.push('/plus?reason=gods');
-    else router.setParams({ mode: 'add' });
+    router.setParams({ mode: 'add' });
   };
 
   // After choosing a photo: whose picture is it? (tap a name; nothing to type)

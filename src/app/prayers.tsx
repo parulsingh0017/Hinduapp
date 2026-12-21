@@ -115,7 +115,7 @@ export default function Prayers() {
                   {tr.title[lang]}
                 </Txt>
                 <Txt size={14} color={D.inkSoft}>
-                  {deityById(tr.deityId)?.name[lang]} · {tr.verses.length} {t('verses')}
+                  {deityById(tr.deityId)?.name[lang]} · {tr.placeholder ? (lang === 'hi' ? 'स्वयं पाठ, तानपुरा संग' : 'chant along, with tanpura') : lang === 'hi' ? 'रिकॉर्डिंग' : 'recording'}
                 </Txt>
               </View>
               {playing ? <Icon name="volume-high" color={D.gold} /> : null}
