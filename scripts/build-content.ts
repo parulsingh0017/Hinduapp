@@ -66,6 +66,7 @@ for (const f of files) {
   if (!Array.isArray(t.verses) || t.verses.length === 0) err('verses must be a non-empty list');
   if (!t.license?.trim()) err('license is required (e.g. "owned", "CC-BY-4.0 by …"). Do not ship audio you have no rights to.');
   if (/\bNC\b|non-?commercial/i.test(t.license ?? '')) err(`license "${t.license}" forbids commercial use`);
+  if (/pending/i.test(t.license ?? '')) warnings.push(`${where}: licence is still pending ("${t.license}"). Get written permission before a public release.`);
 
   let audioExpr = 'null';
   if (/^https:\/\//.test(t.audio ?? '')) {

@@ -53,7 +53,8 @@ export const Mandala = memo(function Mandala({ size, color = '#fff', opacity = 0
   );
 });
 
-const FALLBACK = [require('../../assets/icons3d/card-aarti.png'), require('../../assets/icons3d/card-epuja-shiv.png')];
+// Neutral only: never the Shiva card, which would show a shivling for Surya, Shani or Durga.
+const FALLBACK = [require('../../assets/icons3d/card-aarti.png')];
 
 type ArtProps = {
   deityId: string;
