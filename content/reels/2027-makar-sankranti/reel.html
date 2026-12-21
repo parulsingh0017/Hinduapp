@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>गंगा धरती पर कैसे आईं · फिर क्या हुआ?</title>
+<!--
+  A 9:16 story reel, drawn in code. No deity is depicted: a rishi tells the story, King
+  Bhagiratha is human, the Ganga is a river of light, and Shiva is suggested by a Himalayan
+  peak under a crescent moon. Render with: npm run social:reel -- content/reels/2027-makar-sankranti
+  window.render(t) draws the frame at t seconds; window.REEL describes the timeline.
+-->
+<style>
+@font-face { font-family: Tiro; src: url(../../../node_modules/@expo-google-fonts/tiro-devanagari-hindi/400Regular/TiroDevanagariHindi_400Regular.ttf); }
+@font-face { font-family: Mukta; font-weight: 500; src: url(../../../node_modules/@expo-google-fonts/mukta/500Medium/Mukta_500Medium.ttf); }
+@font-face { font-family: Mukta; font-weight: 700; src: url(../../../node_modules/@expo-google-fonts/mukta/700Bold/Mukta_700Bold.ttf); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1080px; height: 1920px; overflow: hidden; background: #1b1030; }
+svg { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+.layer { position: absolute; inset: 0; pointer-events: none; }
+#cap { position: absolute; left: 64px; right: 64px; bottom: 392px; display: flex; justify-content: center; }
+#cap span { background: rgba(24, 12, 30, .74); color: #FFF7E6; font-family: Mukta, sans-serif; font-weight: 700; font-size: 54px;
+  line-height: 1.32; padding: 18px 36px 16px; border-radius: 30px; text-align: center; box-shadow: 0 10px 34px rgba(0,0,0,.35); }
+#hook { position: absolute; top: 300px; left: 60px; right: 60px; text-align: center; color: #fff; text-shadow: 0 4px 24px rgba(60,20,0,.55); }
+#hook .a { font-family: Tiro, serif; font-size: 86px; line-height: 1.15; }
+#hook .b { font-family: Mukta, sans-serif; font-weight: 700; font-size: 40px; margin-top: 10px; display: inline-block;
+  background: #FFC94A; color: #5A2A00; padding: 4px 26px; border-radius: 999px; text-shadow: none; }
+#mark { position: absolute; top: 252px; left: 58px; font-family: Tiro, serif; font-size: 38px; color: rgba(255,255,255,.88);
+  text-shadow: 0 2px 10px rgba(0,0,0,.45); }
+#endcard { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 260px 90px 420px; }
+#endcard .t1 { font-family: Tiro, serif; color: #7A1E14; font-size: 92px; line-height: 1.15; }
+#endcard .t2 { font-family: Mukta, sans-serif; font-weight: 500; color: #6B3A1E; font-size: 40px; margin-top: 34px; }
+#endcard .q { font-family: Mukta, sans-serif; font-weight: 700; color: #B4521A; font-size: 44px; margin-top: 46px; }
+#endcard .brand { font-family: Tiro, serif; color: #C2410C; font-size: 76px; margin-top: 70px; }
+#endcard .src { font-family: Mukta, sans-serif; font-weight: 500; color: #8A6A55; font-size: 28px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<svg id="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="layer" id="endcard" style="opacity:0">
+  <div class="t1">आज रात ये कहानी<br>अपने बच्चे को सुनाइए</div>
+  <div class="t2">मकर संक्रांति · शुक्रवार, 15 जनवरी 2027</div>
+  <div class="q">पूछिए: तुम्हारा भगीरथ प्रयास क्या होगा?</div>
+  <div class="brand">फिर क्या हुआ?</div>
+  <div class="src">कहानी: वाल्मीकि रामायण, बालकाण्ड</div>
+</div>
+<div class="layer"><div id="mark">फिर क्या हुआ?</div></div>
+<div class="layer" id="hook"><div class="a">गंगा धरती पर<br>कैसे आईं?</div><div class="b">मकर संक्रांति की कहानी · बच्चों के लिए</div></div>
+<div class="layer"><div id="cap"><span></span></div></div>
+
+<script>
+// ---------------- story ----------------
+const LINES = [
+  { scene: 'rishi', text: 'आओ बच्चों, आज तुम्हें मकर संक्रांति की एक कहानी सुनाता हूँ।' },
+  { scene: 'heaven', text: 'बहुत पुरानी बात है। तब गंगा धरती पर नहीं, स्वर्ग में बहती थीं।' },
+  { scene: 'king', text: 'राजा भगीरथ चाहते थे कि गंगा धरती पर आएँ, और सबका भला करें।' },
+  { scene: 'king', beat: 'seasons', text: 'उन्होंने बरसों तपस्या की — धूप में, बारिश में, बर्फ़ में।' },
+  { scene: 'descent', text: 'गंगा मान गईं! पर वो इतनी तेज़ थीं कि धरती डगमगा जाती।' },
+  { scene: 'mountain', text: 'तब भगवान शिव ने गंगा को अपनी जटाओं में थाम लिया, और धीरे-धीरे धरती पर उतारा।' },
+  { scene: 'journey', text: 'आगे-आगे भगीरथ का रथ, पीछे-पीछे गंगा — पहाड़ों से, जंगलों से, गाँवों से होकर…' },
+  { scene: 'sea', text: '…आखिर में गंगा सागर से जा मिलीं। उस जगह को आज गंगासागर कहते हैं।' },
+  { scene: 'sea', beat: 'mela', text: 'और हर मकर संक्रांति पर वहाँ बड़ा मेला लगता है।' },
+  { scene: 'rishi', text: 'भगीरथ ने हार नहीं मानी। इसीलिए बहुत मेहनत वाले काम को कहते हैं — भगीरथ प्रयास!' },
+  { scene: 'rishi', text: 'बताओ, तुम्हारा भगीरथ प्रयास क्या होगा?' },
+];
+const FPS = 30, LEAD = 0.9, END_LEN = 5;
+// Calm storytelling pace for small children: about 2.3 words a second, plus a breath.
+let cursor = LEAD;
+const TL = LINES.map((l) => {
+  const words = l.text.split(/\s+/).filter((w) => /[\u0900-\u097F]/.test(w)).length;
+  const d = Math.max(3, words / 2.3 + 0.9);
+  const item = { ...l, words, start: +cursor.toFixed(2), end: +(cursor + d).toFixed(2) };
+  cursor += d;
+  return item;
+});
+const END_START = cursor;
+const DURATION = +(cursor + END_LEN).toFixed(2);
+// Scene runs: consecutive lines that share a scene.
+const RUNS = [];
+for (const l of TL) {
+  const last = RUNS[RUNS.length - 1];
+  if (last && last.scene === l.scene) last.end = l.end;
+  else RUNS.push({ scene: l.scene, start: l.start, end: l.end });
+}
+RUNS[0].start = 0;
+RUNS.push({ scene: 'end', start: END_START, end: DURATION + 1 });
+window.REEL = { fps: FPS, duration: DURATION, lines: TL, runs: RUNS };
+
+// ---------------- helpers ----------------
+const NS = 'http://www.w3.org/2000/svg';
+const svg = document.getElementById('art');
+function el(tag, attrs = {}, parent = svg) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  parent.appendChild(e);
+  return e;
+}
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+let seed = 7;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const defs = el('defs');
+function grad(id, stops, x2 = 0, y2 = 1, type = 'linearGradient', extra = {}) {
+  const g = el(type, type === 'linearGradient' ? { id, x1: 0, y1: 0, x2, y2, ...extra } : { id, ...extra }, defs);
+  stops.forEach(([o, c, op = 1]) => el('stop', { offset: o, 'stop-color': c, 'stop-opacity': op }, g));
+  return `url(#${id})`;
+}
+const glow = el('filter', { id: 'glow', x: '-50%', y: '-50%', width: '200%', height: '200%' }, defs);
+el('feGaussianBlur', { stdDeviation: 14, result: 'b' }, glow);
+const gm = el('feMerge', {}, glow); el('feMergeNode', { in: 'b' }, gm); el('feMergeNode', { in: 'SourceGraphic' }, gm);
+const soft = el('filter', { id: 'soft', x: '-50%', y: '-50%', width: '200%', height: '200%' }, defs);
+el('feGaussianBlur', { stdDeviation: 30 }, soft);
+const SKIN = '#C68A5C', SKIN_D = '#A86F45';
+
+const scenes = {};
+function scene(name) { scenes[name] = el('g', { id: name, opacity: 0 }); return scenes[name]; }
+
+// ---------------- scene: rishi under the banyan ----------------
+const R = {};
+{
+  const g = scene('rishi');
+  el('rect', { width: 1080, height: 1920, fill: grad('dawn', [[0, '#7DB7E0'], [0.45, '#F8D3A6'], [0.62, '#F6A76E'], [1, '#F6A76E']]) }, g);
+  R.sun = el('circle', { cx: 820, cy: 980, r: 120, fill: '#FFE7A8', filter: 'url(#glow)' }, g);
+  el('path', { d: 'M0,1060 Q180,960 360,1030 T720,1000 T1080,1040 V1200 H0Z', fill: '#B59BB8', opacity: 0.7 }, g);
+  el('path', { d: 'M0,1100 Q240,1040 520,1090 T1080,1080 V1920 H0Z', fill: grad('grass', [[0, '#9CBF6E'], [1, '#4F7E3E']]) }, g);
+  R.birds = el('g', {}, g);
+  for (let i = 0; i < 4; i++) el('path', { d: 'M-18,0 Q-9,-10 0,0 Q9,-10 18,0', fill: 'none', stroke: '#5B4A5E', 'stroke-width': 4, 'stroke-linecap': 'round', transform: `translate(${640 + i * 60},${620 + (i % 2) * 40})` }, R.birds);
+  // banyan
+  el('path', { d: 'M150,1180 C190,1000 170,820 230,700 L330,700 C360,830 330,1000 380,1180 Z', fill: '#6B4A2F' }, g);
+  for (let i = 0; i < 14; i++) { const x = -40 + i * 52; el('path', { d: `M${x},760 C${x + 8},900 ${x - 6},1020 ${x + 4},${1080 + (i % 3) * 30}`, stroke: '#5A3E27', 'stroke-width': 5, fill: 'none', opacity: 0.8 }, g); }
+  [[120, 560, 230, '#2A5C33'], [330, 470, 250, '#2F6B3A'], [560, 560, 210, '#2A5C33'], [-60, 690, 200, '#3D7F45'], [260, 680, 220, '#3D7F45'], [520, 720, 170, '#357540'], [700, 640, 140, '#2F6B3A']]
+    .forEach(([cx, cy, r, f]) => el('circle', { cx, cy, r, fill: f }, g));
+  for (let i = 0; i < 40; i++) el('circle', { cx: -60 + rnd() * 860, cy: 420 + rnd() * 380, r: 18 + rnd() * 26, fill: ['#4C8E4F', '#3F7F44', '#5AA05A'][i % 3], opacity: 0.9 }, g);
+  // rishi
+  const k = el('g', { transform: 'translate(600,-170)' }, g);
+  el('ellipse', { cx: 0, cy: 1440, rx: 280, ry: 44, fill: '#A0612A' }, k);
+  el('ellipse', { cx: 0, cy: 1400, rx: 232, ry: 86, fill: '#E57E27' }, k);
+  el('path', { d: 'M-190,1395 Q-60,1440 60,1400 M-40,1430 Q60,1455 190,1405', stroke: '#C9651B', 'stroke-width': 6, fill: 'none' }, k);
+  el('path', { d: 'M-150,1395 Q-172,1235 -112,1152 Q0,1112 112,1152 Q172,1235 150,1395 Z', fill: '#EE8B2E' }, k);
+  el('path', { d: 'M-112,1152 Q-20,1250 150,1385 L150,1300 Q40,1200 30,1125 Z', fill: '#F7A84E' }, k);
+  el('rect', { x: -24, y: 1090, width: 48, height: 50, fill: SKIN_D }, k);
+  for (let i = 0; i <= 16; i++) { const a = Math.PI * (0.12 + 0.76 * i / 16); el('circle', { cx: Math.cos(a) * 70, cy: 1150 + Math.sin(a) * 80, r: 7, fill: '#5B3A20' }, k); }
+  R.armR = el('path', { d: 'M108,1172 Q196,1262 168,1188', stroke: SKIN, 'stroke-width': 36, 'stroke-linecap': 'round', fill: 'none' }, k);
+  R.handR = el('circle', { cx: 168, cy: 1184, r: 25, fill: SKIN }, k);
+  el('path', { d: 'M-108,1172 Q-178,1290 -122,1366', stroke: SKIN, 'stroke-width': 36, 'stroke-linecap': 'round', fill: 'none' }, k);
+  el('circle', { cx: -122, cy: 1368, r: 23, fill: SKIN }, k);
+  R.head = el('g', {}, k);
+  el('path', { d: 'M-66,1040 Q-70,960 0,955 Q70,960 66,1040 L74,1080 Q0,1060 -74,1080Z', fill: '#EDEAE2' }, R.head);
+  el('circle', { cx: 0, cy: 1040, r: 63, fill: SKIN }, R.head);
+  el('circle', { cx: 0, cy: 962, r: 36, fill: '#F2F0EA' }, R.head);
+  el('rect', { x: -30, y: 984, width: 60, height: 10, rx: 5, fill: '#D9D4C8' }, R.head);
+  el('path', { d: 'M-40,1016 Q-26,1008 -12,1016 M12,1016 Q26,1008 40,1016', stroke: '#F4F1EA', 'stroke-width': 6, fill: 'none', 'stroke-linecap': 'round' }, R.head);
+  R.eyes = el('path', { d: 'M-38,1036 Q-26,1046 -14,1036 M14,1036 Q26,1046 38,1036', stroke: '#3A2416', 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round' }, R.head);
+  el('rect', { x: -4, y: 990, width: 8, height: 26, rx: 4, fill: '#D8572A' }, R.head);
+  R.beard = el('path', { d: 'M-58,1058 Q-72,1170 0,1238 Q72,1170 58,1058 Q32,1092 0,1090 Q-32,1092 -58,1058Z', fill: '#F6F3EC' }, R.head);
+  el('path', { d: 'M-36,1072 Q-18,1060 0,1070 Q18,1060 36,1072 Q18,1084 0,1078 Q-18,1084 -36,1072Z', fill: '#E6E1D6' }, R.head);
+  el('path', { d: 'M-330,1425 q-40,-6 -44,-50 q-2,-40 44,-48 l0,-22 h22 v22 q46,8 44,48 q-4,44 -44,50Z', fill: '#8B5A2B' }, k);
+  // diya
+  el('circle', { cx: 0, cy: 1290, r: 70, fill: '#FFD27A', opacity: 0.35, filter: 'url(#soft)' }, k);
+  el('path', { d: 'M-46,1300 Q0,1350 46,1300 Q40,1290 -40,1290Z', fill: '#B8642F' }, k);
+  R.flame = el('path', { d: 'M0,1250 Q16,1275 0,1292 Q-16,1275 0,1250Z', fill: '#FFB43A' }, k);
+  // children, seen from behind
+  [[300, '#3B2A40', true], [800, '#4A2F38', false]].forEach(([x, c, tail]) => {
+    el('path', { d: `M${x - 120},1920 Q${x - 110},1720 ${x},1700 Q${x + 110},1720 ${x + 120},1920Z`, fill: c }, g);
+    el('circle', { cx: x, cy: 1640, r: 62, fill: '#2A1A20' }, g);
+    if (tail) el('path', { d: `M${x + 30},1600 q60,10 50,90`, stroke: '#2A1A20', 'stroke-width': 26, fill: 'none', 'stroke-linecap': 'round' }, g);
+  });
+}
+
+// ---------------- scene: heaven ----------------
+const H = {};
+{
+  const g = scene('heaven');
+  el('rect', { width: 1080, height: 1920, fill: grad('night', [[0, '#0E0930'], [0.5, '#2B1B5E'], [1, '#5A2F80']]) }, g);
+  H.stars = [];
+  for (let i = 0; i < 90; i++) H.stars.push(el('circle', { cx: rnd() * 1080, cy: rnd() * 1300, r: 1.5 + rnd() * 3, fill: '#FFF8E0' }, g));
+  H.clouds = [];
+  const cloud = (x, y, s, o) => {
+    const c = el('g', { opacity: o }, g);
+    [[0, 0, 90], [80, -30, 110], [180, 0, 90], [90, 30, 100]].forEach(([dx, dy, r]) => el('circle', { cx: dx * s, cy: dy * s, r: r * s, fill: '#F3EEFF' }, c));
+    H.clouds.push({ c, x, y, s });
+  };
+  cloud(-60, 600, 1.1, 0.9); cloud(700, 520, 0.9, 0.85);
+  const river = 'M-120,760 C220,640 420,980 700,880 S1080,760 1220,900';
+  el('path', { d: river, stroke: '#8FEAFF', 'stroke-width': 170, fill: 'none', filter: 'url(#glow)', opacity: 0.9, 'stroke-linecap': 'round' }, g);
+  el('path', { d: river, stroke: '#E9FDFF', 'stroke-width': 80, fill: 'none', 'stroke-linecap': 'round' }, g);
+  H.spark = el('path', { d: river, stroke: '#FFFFFF', 'stroke-width': 9, fill: 'none', 'stroke-dasharray': '3 46', 'stroke-linecap': 'round' }, g);
+  H.spark2 = el('path', { d: river, stroke: '#BDF6FF', 'stroke-width': 6, fill: 'none', 'stroke-dasharray': '2 70', 'stroke-linecap': 'round', transform: 'translate(0,28)' }, g);
+  cloud(140, 1060, 1.3, 0.95); cloud(760, 1120, 1.2, 0.95); cloud(420, 1240, 1.0, 0.9);
+}
+
+// ---------------- scene: King Bhagiratha's tapasya ----------------
+const K = {};
+{
+  const g = scene('king');
+  K.sky = el('rect', { width: 1080, height: 1920, fill: grad('dry', [[0, '#F7E6BD'], [0.55, '#EDC07A'], [1, '#EDC07A']]) }, g);
+  K.rainSky = el('rect', { width: 1080, height: 1920, fill: '#5E6B7D', opacity: 0 }, g);
+  K.snowSky = el('rect', { width: 1080, height: 1920, fill: '#D9E1EA', opacity: 0 }, g);
+  K.sun = el('circle', { cx: 820, cy: 560, r: 130, fill: '#FFD45C', filter: 'url(#glow)' }, g);
+  el('rect', { y: 1080, width: 1080, height: 840, fill: '#C9955A' }, g);
+  for (let i = 0; i < 14; i++) { const x = rnd() * 1080, y = 1120 + rnd() * 700; el('path', { d: `M${x},${y} l${20 + rnd() * 30},${10 + rnd() * 20} l${-10 + rnd() * 30},${20 + rnd() * 20} m${-20},-30 l${-30},${10}`, stroke: '#946634', 'stroke-width': 4, fill: 'none' }, g); }
+  el('path', { d: 'M900,1100 L905,880 M905,960 L960,900 M905,1000 L850,940 M960,900 L990,890', stroke: '#6B4A2F', 'stroke-width': 12, 'stroke-linecap': 'round', fill: 'none' }, g);
+  el('path', { d: 'M300,1300 Q330,1160 540,1150 Q750,1160 780,1300 Q540,1340 300,1300Z', fill: '#8D827A' }, g);
+  K.heat = el('g', { opacity: 0 }, g);
+  for (let i = 0; i < 6; i++) el('path', { d: `M${120 + i * 160},1050 q20,-30 0,-60 q-20,-30 0,-60`, stroke: '#FFF3D0', 'stroke-width': 5, fill: 'none', opacity: 0.7 }, K.heat);
+  // the king
+  const k = el('g', { transform: 'translate(540,0)' }, g);
+  el('ellipse', { cx: 0, cy: 1150, rx: 175, ry: 62, fill: '#F2EAD8' }, k);
+  el('path', { d: 'M-110,1150 Q-125,1010 -80,950 Q0,920 80,950 Q125,1010 110,1150Z', fill: SKIN }, k);
+  el('path', { d: 'M-80,950 Q0,1050 110,1120 L110,1080 Q30,1010 40,935Z', fill: '#C2352B' }, k);
+  el('path', { d: 'M-40,990 Q0,960 40,990', stroke: '#E8B33C', 'stroke-width': 10, fill: 'none' }, k);
+  el('path', { d: 'M-70,1010 Q-40,1060 -8,1000 M70,1010 Q40,1060 8,1000', stroke: SKIN_D, 'stroke-width': 30, 'stroke-linecap': 'round', fill: 'none' }, k);
+  el('path', { d: 'M-14,1004 L0,940 L14,1004Z', fill: SKIN_D }, k);
+  el('circle', { cx: 0, cy: 860, r: 58, fill: SKIN }, k);
+  el('path', { d: 'M-58,850 Q-60,800 0,796 Q60,800 58,850 Q30,830 0,832 Q-30,830 -58,850Z', fill: '#2A1A12' }, k);
+  el('path', { d: 'M-52,812 L-44,748 L-22,790 L0,728 L22,790 L44,748 L52,812Z', fill: '#E8B33C', stroke: '#B8841C', 'stroke-width': 3 }, k);
+  el('circle', { cx: 0, cy: 770, r: 9, fill: '#D93A3A' }, k);
+  el('path', { d: 'M-30,862 Q-20,870 -10,862 M10,862 Q20,870 30,862', stroke: '#2A1A12', 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round' }, k);
+  el('circle', { cx: -58, cy: 878, r: 8, fill: '#E8B33C' }, k); el('circle', { cx: 58, cy: 878, r: 8, fill: '#E8B33C' }, k);
+  K.snowCap = el('path', { d: 'M-52,812 Q0,770 52,812 L52,800 Q0,760 -52,800Z M-80,950 Q-100,930 -110,960 M80,950 Q100,930 110,960', fill: '#FFFFFF', stroke: '#FFFFFF', 'stroke-width': 10, opacity: 0 }, k);
+  K.rain = el('g', { opacity: 0 }, g);
+  K.drops = [];
+  for (let i = 0; i < 120; i++) K.drops.push({ e: el('line', { stroke: '#DDEBFF', 'stroke-width': 3, opacity: 0.8 }, K.rain), x: rnd() * 1180, y: rnd() * 1920, v: 1400 + rnd() * 600 });
+  K.snow = el('g', { opacity: 0 }, g);
+  K.flakes = [];
+  for (let i = 0; i < 110; i++) K.flakes.push({ e: el('circle', { r: 4 + rnd() * 6, fill: '#FFFFFF' }, K.snow), x: rnd() * 1080, y: rnd() * 1920, v: 90 + rnd() * 90, w: rnd() * 6 });
+  K.ground = el('rect', { y: 1080, width: 1080, height: 840, fill: '#F4F7FB', opacity: 0 }, g);
+  g.insertBefore(K.ground, K.heat);
+}
+
+// ---------------- scene: the descent ----------------
+const D = {};
+{
+  const g = scene('descent');
+  el('rect', { width: 1080, height: 1920, fill: grad('storm', [[0, '#0C1730'], [1, '#22457A']]) }, g);
+  D.clip = el('clipPath', { id: 'beamclip' }, defs);
+  D.clipRect = el('rect', { x: 0, y: 0, width: 1080, height: 0 }, D.clip);
+  const beam = el('g', { 'clip-path': 'url(#beamclip)' }, g);
+  el('path', { d: 'M470,0 L610,0 L860,1260 L220,1260Z', fill: '#9DEBFF', opacity: 0.55, filter: 'url(#glow)' }, beam);
+  el('path', { d: 'M500,0 L580,0 L700,1260 L380,1260Z', fill: '#EFFFFF', opacity: 0.95 }, beam);
+  D.streaks = [];
+  for (let i = 0; i < 26; i++) D.streaks.push({ e: el('line', { stroke: '#FFFFFF', 'stroke-width': 4, opacity: 0.8 }, beam), x: 470 + rnd() * 140, s: 0.25 + rnd() * 0.75, v: 900 + rnd() * 700, y: rnd() * 1260 });
+  D.ground = el('g', {}, g);
+  el('path', { d: 'M0,1250 Q270,1190 540,1240 T1080,1230 V1920 H0Z', fill: '#2E4636' }, D.ground);
+  D.cracks = el('path', { d: 'M540,1260 l-60,90 l40,40 l-90,120 M540,1260 l70,80 l-30,60 l110,100 M540,1260 l0,140 l-30,80', stroke: '#BDF6FF', 'stroke-width': 7, fill: 'none', filter: 'url(#glow)', opacity: 0 }, D.ground);
+  D.splash = el('ellipse', { cx: 540, cy: 1250, rx: 0, ry: 0, fill: '#E9FDFF', opacity: 0.8, filter: 'url(#glow)' }, g);
+}
+
+// ---------------- scene: the mountain and the crescent moon ----------------
+const M = {};
+{
+  const g = scene('mountain');
+  el('rect', { width: 1080, height: 1920, fill: grad('predawn', [[0, '#141C46'], [0.55, '#43518F'], [0.8, '#D99AA0'], [1, '#F2C29A']]) }, g);
+  for (let i = 0; i < 40; i++) el('circle', { cx: rnd() * 1080, cy: rnd() * 700, r: 1.5 + rnd() * 2.5, fill: '#FFF8E0', opacity: 0.8 }, g);
+  const mask = el('mask', { id: 'crescent' }, defs);
+  el('rect', { width: 1080, height: 1920, fill: '#fff' }, mask);
+  el('circle', { cx: 302, cy: 404, r: 66, fill: '#000' }, mask);
+  M.moon = el('circle', { cx: 270, cy: 430, r: 72, fill: '#FFF4CF', mask: 'url(#crescent)', filter: 'url(#glow)' }, g);
+  el('path', { d: 'M-80,1420 L200,1040 L330,1160 L540,760 L760,1150 L880,1020 L1160,1420Z', fill: '#59679F' }, g);
+  el('path', { d: 'M540,760 L470,890 L510,870 L540,910 L575,868 L615,890Z M200,1040 L160,1095 L210,1080 L240,1092Z M880,1020 L845,1070 L890,1060 L915,1068Z', fill: '#F4F6FF' }, g);
+  el('path', { d: 'M-80,1500 Q300,1380 540,1460 T1160,1440 V1920 H-80Z', fill: '#3C466F' }, g);
+  const spiral = 'M540,0 C540,220 700,560 640,660 C560,800 380,700 430,600 C480,510 650,560 620,720 C600,800 560,830 540,850';
+  M.spiralGlow = el('path', { d: spiral, stroke: '#A6F0FF', 'stroke-width': 70, fill: 'none', 'stroke-linecap': 'round', filter: 'url(#glow)', opacity: 0.85 }, g);
+  M.spiral = el('path', { d: spiral, stroke: '#F0FFFF', 'stroke-width': 26, fill: 'none', 'stroke-linecap': 'round' }, g);
+  M.streams = ['M540,850 C470,980 330,1050 210,1250 S120,1450 60,1560', 'M540,850 C560,1000 520,1200 540,1450 S560,1560 540,1640', 'M540,850 C620,980 760,1060 860,1240 S960,1450 1020,1560']
+    .map((d) => [el('path', { d, stroke: '#A6F0FF', 'stroke-width': 30, fill: 'none', 'stroke-linecap': 'round', filter: 'url(#glow)', opacity: 0.8 }, g), el('path', { d, stroke: '#F0FFFF', 'stroke-width': 10, fill: 'none', 'stroke-linecap': 'round' }, g)]);
+  el('rect', { y: 1380, width: 1080, height: 300, fill: '#E8D8F0', opacity: 0.18, filter: 'url(#soft)' }, g);
+  [M.spiral, M.spiralGlow, ...M.streams.flat()].forEach((p) => { const L = p.getTotalLength(); p.dataset.len = L; p.setAttribute('stroke-dasharray', `${L} ${L}`); p.setAttribute('stroke-dashoffset', L); });
+}
+
+// ---------------- scene: the journey ----------------
+const J = {};
+{
+  const g = scene('journey');
+  el('rect', { width: 1080, height: 1920, fill: grad('day', [[0, '#8FCBEE'], [0.7, '#E2F2F8'], [1, '#E2F2F8']]) }, g);
+  el('circle', { cx: 860, cy: 420, r: 80, fill: '#FFF1B0', filter: 'url(#glow)' }, g);
+  const lift = el('g', { transform: 'translate(0,-150)' }, g);
+  J.far = el('g', {}, lift);
+  for (let i = 0; i < 6; i++) el('path', { d: `M${i * 520 - 100},1000 L${i * 520 + 160},640 L${i * 520 + 420},1000Z`, fill: '#9DB3CF' }, J.far);
+  for (let i = 0; i < 6; i++) el('path', { d: `M${i * 520 + 160},640 L${i * 520 + 110},710 L${i * 520 + 210},710Z`, fill: '#F2F6FB' }, J.far);
+  J.mid = el('g', {}, lift);
+  el('rect', { x: -200, y: 980, width: 4400, height: 260, fill: '#8DBF6A' }, J.mid);
+  for (let x = 0; x < 900; x += 150) el('path', { d: `M${x},1000 l60,-120 l80,120Z`, fill: '#8C8A86' }, J.mid);
+  for (let x = 900; x < 2200; x += 70) {
+    const h = 150 + (x % 3) * 40;
+    el('rect', { x: x + 26, y: 1000 - 20, width: 16, height: 40, fill: '#6B4A2F' }, J.mid);
+    el('path', { d: `M${x},${990} l34,${-h} l34,${h}Z`, fill: x % 140 ? '#2F7A43' : '#3C8E4E' }, J.mid);
+  }
+  for (let x = 2250; x < 3600; x += 230) {
+    el('rect', { x, y: 900, width: 150, height: 100, fill: '#E9C99A' }, J.mid);
+    el('path', { d: `M${x - 20},905 L${x + 75},830 L${x + 170},905Z`, fill: '#A0552B' }, J.mid);
+    el('rect', { x: x + 56, y: 940, width: 38, height: 60, fill: '#7A4A2A' }, J.mid);
+    el('circle', { cx: x + 200, cy: 960, r: 30, fill: '#4F9A55' }, J.mid);
+  }
+  el('rect', { y: 1240, width: 1080, height: 840, fill: '#B98A55' }, lift);
+  el('rect', { y: 1230, width: 1080, height: 26, fill: '#A2743F' }, lift);
+  J.river = el('path', { fill: '#7FD8F5' }, lift);
+  J.riverLine = el('path', { stroke: '#F0FFFF', 'stroke-width': 6, fill: 'none', 'stroke-dasharray': '30 50' }, lift);
+  J.riverGlow = el('ellipse', { cx: 540, cy: 1325, rx: 50, ry: 30, fill: '#E9FDFF', filter: 'url(#glow)' }, lift);
+  // chariot
+  J.ch = el('g', {}, lift);
+  el('rect', { x: -140, y: -150, width: 220, height: 110, rx: 14, fill: '#C2352B' }, J.ch);
+  el('rect', { x: -140, y: -150, width: 220, height: 22, fill: '#E8B33C' }, J.ch);
+  el('line', { x1: -120, y1: -150, x2: -120, y2: -380, stroke: '#7A4A2A', 'stroke-width': 8 }, J.ch);
+  J.flag = el('path', { fill: '#F28C28' }, J.ch);
+  el('circle', { cx: -20, cy: -235, r: 38, fill: SKIN }, J.ch);
+  el('path', { d: 'M-54,-246 L-48,-292 L-32,-262 L-20,-305 L-8,-262 L8,-292 L14,-246Z', fill: '#E8B33C' }, J.ch);
+  el('path', { d: 'M-70,-150 Q-70,-200 -20,-200 Q30,-200 30,-150Z', fill: '#F2EAD8' }, J.ch);
+  J.wheel = el('g', {}, J.ch);
+  el('circle', { r: 72, fill: 'none', stroke: '#6B3E1E', 'stroke-width': 14 }, J.wheel);
+  for (let i = 0; i < 8; i++) el('line', { x1: 0, y1: 0, x2: Math.cos(i * Math.PI / 4) * 70, y2: Math.sin(i * Math.PI / 4) * 70, stroke: '#6B3E1E', 'stroke-width': 8 }, J.wheel);
+  el('circle', { r: 14, fill: '#E8B33C' }, J.wheel);
+  el('line', { x1: 80, y1: -80, x2: 200, y2: -110, stroke: '#7A4A2A', 'stroke-width': 8 }, J.ch);
+  J.horse = el('g', { transform: 'translate(300,0)' }, J.ch);
+  J.legs = [];
+  for (let i = 0; i < 4; i++) J.legs.push(el('line', { x1: -70 + i * 45, y1: -70, x2: -70 + i * 45, y2: 0, stroke: '#F4F1EA', 'stroke-width': 18, 'stroke-linecap': 'round' }, J.horse));
+  el('ellipse', { cx: -2, cy: -100, rx: 110, ry: 52, fill: '#FBF8F2' }, J.horse);
+  el('path', { d: 'M70,-120 Q100,-200 140,-215 L170,-190 Q130,-170 110,-100Z', fill: '#FBF8F2' }, J.horse);
+  el('path', { d: 'M86,-170 Q110,-230 140,-222', stroke: '#C9651B', 'stroke-width': 16, fill: 'none', 'stroke-linecap': 'round' }, J.horse);
+  el('path', { d: 'M-110,-110 q-40,10 -50,60', stroke: '#E8E2D4', 'stroke-width': 16, fill: 'none', 'stroke-linecap': 'round' }, J.horse);
+  el('circle', { cx: 150, cy: -205, r: 5, fill: '#2A1A12' }, J.horse);
+}
+
+// ---------------- scene: the sea, and the mela ----------------
+const S = {};
+{
+  const g = scene('sea');
+  el('rect', { width: 1080, height: 1920, fill: grad('sunrise', [[0, '#6C78C8'], [0.35, '#F3A27A'], [0.52, '#FFC98A'], [1, '#FFC98A']]) }, g);
+  S.sunClip = el('clipPath', { id: 'horizon' }, defs);
+  el('rect', { width: 1080, height: 1000 }, S.sunClip);
+  S.sun = el('circle', { cx: 540, cy: 1120, r: 140, fill: '#FFE08A', filter: 'url(#glow)', 'clip-path': 'url(#horizon)' }, g);
+  el('rect', { y: 1000, width: 1080, height: 920, fill: grad('seaG', [[0, '#3A7DB5'], [1, '#173E6B']]) }, g);
+  S.glint = el('g', {}, g);
+  for (let i = 0; i < 16; i++) el('rect', { x: 480 + rnd() * 120 - 40, y: 1010 + i * 24, width: 60 + rnd() * 60, height: 6, rx: 3, fill: '#FFE7A8', opacity: 0.7 }, S.glint);
+  S.waves = el('g', {}, g);
+  for (let i = 0; i < 9; i++) el('path', { d: `M-200,${1060 + i * 70} q50,-14 100,0 t100,0 t100,0 t100,0 t100,0 t100,0 t100,0 t100,0 t100,0 t100,0 t100,0 t100,0 t100,0 t100,0`, stroke: '#CFE9FF', 'stroke-width': 4, fill: 'none', opacity: 0.35 }, S.waves);
+  const shore = el('g', { transform: 'translate(0,-150)' }, g);
+  el('path', { d: 'M0,1380 Q160,1330 330,1400 Q360,1600 300,2080 H0Z', fill: '#D9B27C' }, shore);
+  el('path', { d: 'M1080,1360 Q900,1320 760,1400 Q700,1600 760,2080 H1080Z', fill: '#D9B27C' }, shore);
+  S.river = el('path', { d: 'M330,2080 Q360,1600 420,1430 Q540,1300 700,1430 Q740,1600 760,2080Z', fill: '#8FDDF5', opacity: 0.95 }, shore);
+  S.riverFlow = el('path', { d: 'M545,2080 Q540,1600 545,1360', stroke: '#F0FFFF', 'stroke-width': 8, fill: 'none', 'stroke-dasharray': '24 44' }, shore);
+  S.birds = el('g', {}, g);
+  for (let i = 0; i < 5; i++) el('path', { d: 'M-16,0 Q-8,-9 0,0 Q8,-9 16,0', fill: 'none', stroke: '#4A3550', 'stroke-width': 4, 'stroke-linecap': 'round', transform: `translate(${160 + i * 70},${640 + (i % 2) * 36})` }, S.birds);
+  S.mela = el('g', { opacity: 0 }, g);
+  const melaShore = el('g', { transform: 'translate(0,-150)' }, S.mela);
+  [['#E2452F', 860, 1370], ['#F5B52E', 960, 1390], ['#3E8EDB', 80, 1395], ['#8C4FC9', 190, 1375]].forEach(([c, x, y]) => {
+    el('path', { d: `M${x - 70},${y + 70} L${x},${y - 40} L${x + 70},${y + 70}Z`, fill: c }, melaShore);
+    el('line', { x1: x, y1: y - 40, x2: x, y2: y - 90, stroke: '#5A3E27', 'stroke-width': 5 }, melaShore);
+    el('path', { d: `M${x},${y - 90} l40,12 l-40,12Z`, fill: '#F28C28' }, melaShore);
+  });
+  for (let i = 0; i < 9; i++) { const x = 380 + i * 40; el('circle', { cx: x, cy: 1420 + (i % 2) * 10, r: 12, fill: '#4A2F38' }, melaShore); }
+  S.kites = [];
+  [['#E2452F', 260, 420], ['#2FA3E2', 520, 300], ['#F5B52E', 790, 470], ['#3DBB6A', 380, 640], ['#C94FA8', 900, 260]].forEach(([c, x, y], i) => {
+    const kg = el('g', {}, S.mela);
+    el('path', { d: 'M0,-60 L44,0 L0,70 L-44,0Z', fill: c }, kg);
+    el('path', { d: 'M0,-60 L0,70 M-44,0 L44,0', stroke: 'rgba(255,255,255,.6)', 'stroke-width': 3 }, kg);
+    const tail = el('path', { stroke: c, 'stroke-width': 5, fill: 'none' }, kg);
+    S.kites.push({ kg, tail, x, y, p: i * 1.3 });
+  });
+}
+
+// ---------------- scene: end card ----------------
+{
+  const g = scene('end');
+  el('rect', { width: 1080, height: 1920, fill: grad('paper', [[0, '#FFF7E6'], [1, '#FCE6C2']]) }, g);
+  el('circle', { cx: 540, cy: 960, r: 600, fill: '#FFD9A0', opacity: 0.35, filter: 'url(#soft)' }, g);
+  el('rect', { x: 40, y: 40, width: 1000, height: 1840, rx: 36, fill: 'none', stroke: '#E0A45A', 'stroke-width': 4 }, g);
+  el('rect', { x: 56, y: 56, width: 968, height: 1808, rx: 28, fill: 'none', stroke: '#E0A45A', 'stroke-width': 1.5, opacity: 0.6 }, g);
+  el('path', { d: 'M480,520 Q540,580 600,520 Q596,508 484,508Z', fill: '#B8642F' }, g);
+  el('path', { d: 'M540,430 Q566,470 540,504 Q514,470 540,430Z', fill: '#FFB43A' }, g);
+  el('circle', { cx: 540, cy: 470, r: 70, fill: '#FFD27A', opacity: 0.4, filter: 'url(#soft)' }, g);
+}
+
+// ---------------- render ----------------
+const cap = document.querySelector('#cap span');
+const capBox = document.getElementById('cap');
+const hook = document.getElementById('hook');
+const mark = document.getElementById('mark');
+const endCard = document.getElementById('endcard');
+const runOf = (name, t) => RUNS.filter((r) => r.scene === name).find((r) => t >= r.start - 0.35 && t < r.end + 0.35);
+
+window.render = function (t) {
+  for (const [name, g] of Object.entries(scenes)) {
+    const r = runOf(name, t);
+    const o = r ? Math.min(r.start === 0 ? 1 : clamp((t - r.start + 0.35) / 0.7), clamp((r.end + 0.35 - t) / 0.7)) : 0;
+    g.setAttribute('opacity', o.toFixed(3));
+    g.style.display = o > 0 ? '' : 'none';
+    if (o > 0) draw[name](t - r.start, r.end - r.start, t);
+  }
+  const line = TL.find((l) => t >= l.start && t < l.end);
+  if (line) {
+    if (cap.textContent !== line.text) cap.textContent = line.text;
+    capBox.style.opacity = Math.min(clamp((t - line.start) / 0.2), clamp((line.end - t) / 0.15)).toFixed(3);
+  } else capBox.style.opacity = 0;
+  hook.style.opacity = clamp((3.6 - t) / 0.5).toFixed(3);
+  hook.style.transform = `translateY(${(1 - ease(t / 0.6)) * -30}px)`;
+  const e = clamp((t - END_START + 0.2) / 0.7);
+  endCard.style.opacity = e.toFixed(3);
+  mark.style.opacity = (1 - e).toFixed(3);
+};
+
+const draw = {
+  rishi(lt, len, t) {
+    const speaking = TL.some((l) => l.scene === 'rishi' && t >= l.start && t < l.end);
+    R.head.setAttribute('transform', `rotate(${speaking ? Math.sin(t * 3.1) * 2.2 : 0} 0 1080)`);
+    const wave = speaking ? Math.sin(t * 2.4) * 10 : 0;
+    R.armR.setAttribute('d', `M108,1172 Q${196 + wave},1262 ${168 + wave},${1188 - wave * 0.5}`);
+    R.handR.setAttribute('cx', 168 + wave); R.handR.setAttribute('cy', 1184 - wave * 0.5);
+    const f = 1 + Math.sin(t * 13) * 0.08 + Math.sin(t * 7.3) * 0.05;
+    R.flame.setAttribute('transform', `translate(0,1292) scale(${2 - f},${f}) translate(0,-1292)`);
+    const blink = (t % 4.2) < 0.12;
+    R.eyes.setAttribute('d', blink ? 'M-38,1038 L-14,1038 M14,1038 L38,1038' : 'M-38,1036 Q-26,1046 -14,1036 M14,1036 Q26,1046 38,1036');
+    R.birds.setAttribute('transform', `translate(${-80 + lt * 22},${Math.sin(lt) * 8})`);
+    R.sun.setAttribute('cy', 980 - lt * 4);
+  },
+  heaven(lt) {
+    H.stars.forEach((s, i) => s.setAttribute('opacity', (0.45 + 0.55 * Math.abs(Math.sin(lt * 1.7 + i))).toFixed(2)));
+    H.clouds.forEach((c, i) => c.c.setAttribute('transform', `translate(${c.x + lt * (i % 2 ? -14 : 12)},${c.y})`));
+    H.spark.setAttribute('stroke-dashoffset', -lt * 180);
+    H.spark2.setAttribute('stroke-dashoffset', -lt * 240);
+  },
+  king(lt, len, t) {
+    const line = TL.find((l) => l.scene === 'king' && t >= l.start - 0.4 && t < l.end + 0.4);
+    const seasons = line && line.beat === 'seasons';
+    const p = seasons ? clamp((t - line.start) / (line.end - line.start)) : 0;
+    const sunPhase = seasons ? clamp(1 - (p - 0.28) / 0.06) : 1;
+    const rainPhase = seasons ? Math.min(clamp((p - 0.3) / 0.06), clamp((0.64 - p) / 0.06)) : 0;
+    const snowPhase = seasons ? clamp((p - 0.62) / 0.06) : 0;
+    K.heat.setAttribute('opacity', (sunPhase * (seasons ? 1 : 0.6)).toFixed(2));
+    K.heat.setAttribute('transform', `translate(0,${-(lt * 40) % 60})`);
+    K.sun.setAttribute('opacity', sunPhase.toFixed(2));
+    K.rainSky.setAttribute('opacity', (rainPhase * 0.85).toFixed(2));
+    K.snowSky.setAttribute('opacity', snowPhase.toFixed(2));
+    K.rain.setAttribute('opacity', rainPhase.toFixed(2));
+    K.drops.forEach((d) => { const y = (d.y + lt * d.v) % 2000 - 80; d.e.setAttribute('x1', d.x - y * 0.08); d.e.setAttribute('y1', y); d.e.setAttribute('x2', d.x - y * 0.08 - 6); d.e.setAttribute('y2', y + 46); });
+    K.snow.setAttribute('opacity', snowPhase.toFixed(2));
+    K.flakes.forEach((f) => { const y = (f.y + lt * f.v) % 1960 - 20; f.e.setAttribute('cx', f.x + Math.sin(lt + f.w) * 20); f.e.setAttribute('cy', y); });
+    K.ground.setAttribute('opacity', (snowPhase * 0.85).toFixed(2));
+    K.snowCap.setAttribute('opacity', snowPhase.toFixed(2));
+  },
+  descent(lt) {
+    const fall = ease(lt / 1.6);
+    D.clipRect.setAttribute('height', fall * 1270);
+    D.streaks.forEach((s) => { const y = (s.y + lt * s.v) % 1260; const x = s.x + (y / 1260) * (s.x - 540) * 1.4; s.e.setAttribute('x1', x); s.e.setAttribute('y1', y); s.e.setAttribute('x2', x + (s.x - 540) * 0.08); s.e.setAttribute('y2', y + 60 * s.s); });
+    const hit = clamp((lt - 1.5) / 0.4);
+    const shake = hit * (1 - clamp((lt - 4) / 1.5)) * 9;
+    D.ground.setAttribute('transform', `translate(${Math.sin(lt * 61) * shake},${Math.cos(lt * 53) * shake})`);
+    D.cracks.setAttribute('opacity', (hit * (0.6 + 0.4 * Math.sin(lt * 9))).toFixed(2));
+    D.splash.setAttribute('rx', hit * (260 + Math.sin(lt * 5) * 20)); D.splash.setAttribute('ry', hit * 60);
+  },
+  mountain(lt, len) {
+    const a = ease(lt / (len * 0.45));
+    const b = ease((lt - len * 0.42) / (len * 0.45));
+    [M.spiral, M.spiralGlow].forEach((p) => p.setAttribute('stroke-dashoffset', p.dataset.len * (1 - a)));
+    M.streams.flat().forEach((p) => p.setAttribute('stroke-dashoffset', p.dataset.len * (1 - b)));
+    M.moon.setAttribute('opacity', (0.85 + 0.15 * Math.sin(lt * 1.5)).toFixed(2));
+  },
+  journey(lt, len) {
+    const k = ease(lt / len);
+    J.far.setAttribute('transform', `translate(${-lt * 24},0)`);
+    J.mid.setAttribute('transform', `translate(${-k * 2600},0)`);
+    const bob = Math.abs(Math.sin(lt * 9)) * -6;
+    J.ch.setAttribute('transform', `translate(560,${1300 + bob}) scale(1.15)`);
+    J.wheel.setAttribute('transform', `rotate(${lt * 260})`);
+    J.flag.setAttribute('d', `M-120,-380 q40,${-8 + Math.sin(lt * 8) * 8} 80,${Math.sin(lt * 8 + 1) * 10} l0,40 q-40,${Math.sin(lt * 8) * 10} -80,0Z`);
+    J.legs.forEach((l, i) => { const s = Math.sin(lt * 14 + i * 1.6) * 22; l.setAttribute('x2', -70 + i * 45 + s); });
+    let d = 'M-60,1300';
+    for (let x = -60; x <= 470; x += 30) d += ` L${x},${1300 + Math.sin(x / 40 + lt * 5) * 6}`;
+    d += ' L470,1350';
+    for (let x = 470; x >= -60; x -= 30) d += ` L${x},${1350 + Math.sin(x / 50 + lt * 4) * 6}`;
+    J.river.setAttribute('d', d + 'Z');
+    J.riverLine.setAttribute('d', 'M-60,1325 L470,1325');
+    J.riverLine.setAttribute('stroke-dashoffset', -lt * 160);
+    J.riverGlow.setAttribute('cx', 480 + Math.sin(lt * 6) * 6);
+  },
+  sea(lt, len, t) {
+    S.sun.setAttribute('cy', 1120 - ease(lt / 4) * 190);
+    S.waves.setAttribute('transform', `translate(${-(lt * 40) % 200},0)`);
+    S.glint.setAttribute('opacity', (0.6 + 0.4 * Math.sin(lt * 4)).toFixed(2));
+    S.riverFlow.setAttribute('stroke-dashoffset', lt * 120);
+    S.birds.setAttribute('transform', `translate(${lt * 30},${Math.sin(lt * 1.3) * 10})`);
+    const line = TL.find((l) => l.beat === 'mela');
+    S.mela.setAttribute('opacity', clamp((t - line.start + 0.2) / 0.8).toFixed(2));
+    S.kites.forEach((k) => {
+      const dx = Math.sin(t * 1.1 + k.p) * 26, dy = Math.cos(t * 0.9 + k.p) * 18, rot = Math.sin(t * 1.4 + k.p) * 12;
+      k.kg.setAttribute('transform', `translate(${k.x + dx},${k.y + dy}) rotate(${rot})`);
+      let d = 'M0,70';
+      for (let i = 1; i <= 6; i++) d += ` Q${Math.sin(t * 3 + i + k.p) * 18},${70 + i * 24 - 12} 0,${70 + i * 24}`;
+      k.tail.setAttribute('d', d);
+    });
+  },
+  end() {},
+};
+window.render(0);
+</script>
+</body>
+</html>
