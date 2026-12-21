@@ -1,0 +1,13 @@
+{
+  "id": "P015",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I'd download it for the free diya and aarti, maybe, but ₹151 for a puja done by someone I've never met in a city I'm not in? I go to my own mandir every Tuesday and Panditji there does it for whatever I put in the thali.",
+  "objection": "How do I know the puja is really done in my name and not the same video sent to everyone? No reviews, unknown temple, and ₹151 is a lot when I'm a student.",
+  "would_change_my_mind": "If someone in my family or my local pandit vouched for it, and it was for a big exam or festival day, I might try one ₹151 puja once.",
+  "price_too_cheap": 21,
+  "price_cheap": 51,
+  "price_expensive": 101,
+  "price_too_expensive": 151
+}

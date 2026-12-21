@@ -1,0 +1,222 @@
+[
+ {
+  "id": "P001",
+  "name": "Vinod",
+  "age": 49,
+  "segment": "Devout home-maker or retired elder in India (does daily puja, often the family's puja-keeper)",
+  "income": 1099000,
+  "behaviour": "YouTube bhajan listener",
+  "behaviour_how": "Plays aartis and bhajans free on YouTube or JioSaavn every day.",
+  "objection": "A new app with no reviews: is my payment safe?",
+  "habit": "your parents live in another city"
+ },
+ {
+  "id": "P002",
+  "name": "Harish",
+  "age": 56,
+  "segment": "Devout home-maker or retired elder in India (does daily puja, often the family's puja-keeper)",
+  "income": 1159000,
+  "behaviour": "Festival-only",
+  "behaviour_how": "Devotional mostly on Navratri, Diwali, Shivratri and exam or health worries.",
+  "objection": "A new app with no reviews: is my payment safe?",
+  "habit": "your parents live in another city"
+ },
+ {
+  "id": "P003",
+  "name": "Swati",
+  "age": 34,
+  "segment": "Young urban parent in India (27-40, office job, wants children to know the stories)",
+  "income": 1651000,
+  "behaviour": "YouTube bhajan listener",
+  "behaviour_how": "Plays aartis and bhajans free on YouTube or JioSaavn every day.",
+  "objection": "How do I know the puja is really done in my name?",
+  "habit": "your family WhatsApp group forwards good-morning God images every day"
+ },
+ {
+  "id": "P004",
+  "name": "Rekha",
+  "age": 35,
+  "segment": "Indian family abroad (US, UK or Gulf; misses temples and family rituals back home); income shown in rupee equivalent",
+  "income": 12181000,
+  "behaviour": "Deal hunter",
+  "behaviour_how": "Uses free apps, avoids subscriptions, waits for festival offers.",
+  "objection": "My local pandit does it properly, in person",
+  "habit": "your family WhatsApp group forwards good-morning God images every day"
+ },
+ {
+  "id": "P005",
+  "name": "Pooja",
+  "age": 25,
+  "segment": "Student or young single in India (18-26, devotional on festivals and exam days)",
+  "income": 42000,
+  "behaviour": "Festival-only",
+  "behaviour_how": "Devotional mostly on Navratri, Diwali, Shivratri and exam or health worries.",
+  "objection": "I already use Sri Mandir",
+  "habit": "you fast on Tuesdays or Mondays"
+ },
+ {
+  "id": "P006",
+  "name": "Ramesh",
+  "age": 64,
+  "segment": "Devout home-maker or retired elder in India (does daily puja, often the family's puja-keeper)",
+  "income": 587000,
+  "behaviour": "Daily home puja",
+  "behaviour_how": "Lights a diya every morning at the home mandir; prayer is routine, not an event.",
+  "objection": "Which temple is it? 'Partner temple' is not a name.",
+  "habit": "you watch reels on Instagram in the evening"
+ },
+ {
+  "id": "P007",
+  "name": "Rahul",
+  "age": 37,
+  "segment": "Young urban parent in India (27-40, office job, wants children to know the stories)",
+  "income": 1174000,
+  "behaviour": "Books pujas for family",
+  "behaviour_how": "Arranges pujas for parents' health or a child's exams, often from far away.",
+  "objection": "Paying for a virtual diya feels wrong",
+  "habit": "your parents live in another city"
+ },
+ {
+  "id": "P008",
+  "name": "Neha",
+  "age": 41,
+  "segment": "Indian family abroad (US, UK or Gulf; misses temples and family rituals back home); income shown in rupee equivalent",
+  "income": 12619000,
+  "behaviour": "Weekly temple-goer",
+  "behaviour_how": "Goes to the local temple on their deity's weekday and trusts the local pandit.",
+  "objection": "I don't pay for apps or subscriptions",
+  "habit": "you watch reels on Instagram in the evening"
+ },
+ {
+  "id": "P009",
+  "name": "Deepak",
+  "age": 28,
+  "segment": "Young urban parent in India (27-40, office job, wants children to know the stories)",
+  "income": 1171000,
+  "behaviour": "Daily home puja",
+  "behaviour_how": "Lights a diya every morning at the home mandir; prayer is routine, not an event.",
+  "objection": "Bhajans and aartis are free on YouTube",
+  "habit": "you keep a small mandir shelf in the kitchen or living room"
+ },
+ {
+  "id": "P010",
+  "name": "Usha",
+  "age": 56,
+  "segment": "Devout home-maker or retired elder in India (does daily puja, often the family's puja-keeper)",
+  "income": 444000,
+  "behaviour": "Sceptical of online pujas",
+  "behaviour_how": "Believes a puja must be done in person or by a known pandit; suspects apps of fraud.",
+  "objection": "How do I know the puja is really done in my name?",
+  "habit": "you check the panchang before starting anything important"
+ },
+ {
+  "id": "P011",
+  "name": "Mohan",
+  "age": 35,
+  "segment": "Young urban parent in India (27-40, office job, wants children to know the stories)",
+  "income": 2777000,
+  "behaviour": "Festival-only",
+  "behaviour_how": "Devotional mostly on Navratri, Diwali, Shivratri and exam or health worries.",
+  "objection": "I already use Sri Mandir",
+  "habit": "you keep a small mandir shelf in the kitchen or living room"
+ },
+ {
+  "id": "P012",
+  "name": "Divya",
+  "age": 29,
+  "segment": "Young urban parent in India (27-40, office job, wants children to know the stories)",
+  "income": 2915000,
+  "behaviour": "YouTube bhajan listener",
+  "behaviour_how": "Plays aartis and bhajans free on YouTube or JioSaavn every day.",
+  "objection": "How do I know the puja is really done in my name?",
+  "habit": "your parents live in another city"
+ },
+ {
+  "id": "P013",
+  "name": "Kiran",
+  "age": 34,
+  "segment": "Young urban parent in India (27-40, office job, wants children to know the stories)",
+  "income": 1913000,
+  "behaviour": "Already uses a devotional app",
+  "behaviour_how": "Has Sri Mandir or a similar app; has booked or seen online pujas.",
+  "objection": "I already use Sri Mandir",
+  "habit": "you watch reels on Instagram in the evening"
+ },
+ {
+  "id": "P014",
+  "name": "Manoj",
+  "age": 50,
+  "segment": "Devout home-maker or retired elder in India (does daily puja, often the family's puja-keeper)",
+  "income": 806000,
+  "behaviour": "Already uses a devotional app",
+  "behaviour_how": "Has Sri Mandir or a similar app; has booked or seen online pujas.",
+  "objection": "My local pandit does it properly, in person",
+  "habit": "you keep a small mandir shelf in the kitchen or living room"
+ },
+ {
+  "id": "P015",
+  "name": "Vikas",
+  "age": 25,
+  "segment": "Student or young single in India (18-26, devotional on festivals and exam days)",
+  "income": 34000,
+  "behaviour": "Weekly temple-goer",
+  "behaviour_how": "Goes to the local temple on their deity's weekday and trusts the local pandit.",
+  "objection": "I don't pay for apps or subscriptions",
+  "habit": "your family WhatsApp group forwards good-morning God images every day"
+ },
+ {
+  "id": "P016",
+  "name": "Rajesh",
+  "age": 38,
+  "segment": "Indian family abroad (US, UK or Gulf; misses temples and family rituals back home); income shown in rupee equivalent",
+  "income": 11584000,
+  "behaviour": "Daily home puja",
+  "behaviour_how": "Lights a diya every morning at the home mandir; prayer is routine, not an event.",
+  "objection": "How do I know the puja is really done in my name?",
+  "habit": "you keep a small mandir shelf in the kitchen or living room"
+ },
+ {
+  "id": "P017",
+  "name": "Geeta",
+  "age": 30,
+  "segment": "Young urban parent in India (27-40, office job, wants children to know the stories)",
+  "income": 1175000,
+  "behaviour": "Sceptical of online pujas",
+  "behaviour_how": "Believes a puja must be done in person or by a known pandit; suspects apps of fraud.",
+  "objection": "Which temple is it? 'Partner temple' is not a name.",
+  "habit": "your parents live in another city"
+ },
+ {
+  "id": "P018",
+  "name": "Meena",
+  "age": 20,
+  "segment": "Student or young single in India (18-26, devotional on festivals and exam days)",
+  "income": 590000,
+  "behaviour": "Weekly temple-goer",
+  "behaviour_how": "Goes to the local temple on their deity's weekday and trusts the local pandit.",
+  "objection": "My local pandit does it properly, in person",
+  "habit": "your family WhatsApp group forwards good-morning God images every day"
+ },
+ {
+  "id": "P019",
+  "name": "Arvind",
+  "age": 38,
+  "segment": "Indian family abroad (US, UK or Gulf; misses temples and family rituals back home); income shown in rupee equivalent",
+  "income": 6396000,
+  "behaviour": "Daily home puja",
+  "behaviour_how": "Lights a diya every morning at the home mandir; prayer is routine, not an event.",
+  "objection": "My local pandit does it properly, in person",
+  "habit": "your family WhatsApp group forwards good-morning God images every day"
+ },
+ {
+  "id": "P020",
+  "name": "Priya",
+  "age": 51,
+  "segment": "Devout home-maker or retired elder in India (does daily puja, often the family's puja-keeper)",
+  "income": 1109000,
+  "behaviour": "Daily home puja",
+  "behaviour_how": "Lights a diya every morning at the home mandir; prayer is routine, not an event.",
+  "objection": "Paying for a virtual diya feels wrong",
+  "habit": "you watch reels on Instagram in the evening"
+ }
+]

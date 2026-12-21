@@ -1,0 +1,84 @@
+{
+  "business": "Sankalp: personal puja for Indian families abroad at ₹1,100 (~$13), same temple (ALL COSTS ARE ESTIMATES)",
+  "unit": "one-person puja with a personal video",
+  "price": 1100,
+  "variable": [
+    {
+      "label": "Temple/pandit dakshina per individual sankalp (estimate)",
+      "cost": 60
+    },
+    {
+      "label": "Samagri: flowers, diya, prasad share (estimate)",
+      "cost": 20
+    },
+    {
+      "label": "Recording and editing a personal video, per puja (estimate)",
+      "cost": 20
+    },
+    {
+      "label": "International card payment ~3% plus GST on fee (Razorpay international rate)",
+      "cost": 39
+    },
+    {
+      "label": "WhatsApp delivery and support per order (estimate)",
+      "cost": 6
+    },
+    {
+      "label": "GST: export of services, assumed zero-rated (check with an accountant)",
+      "cost": 0
+    }
+  ],
+  "fixed_monthly": [
+    {
+      "label": "Temple coordinator at the partner temple (estimate)",
+      "cost": 25000
+    },
+    {
+      "label": "Video and order operations, one person (estimate)",
+      "cost": 22000
+    },
+    {
+      "label": "Servers, storage, SMS/OTP, app stores (estimate)",
+      "cost": 8000
+    },
+    {
+      "label": "Performance marketing, minimum test budget (estimate)",
+      "cost": 30000
+    }
+  ],
+  "startup": [
+    {
+      "label": "Company, GST and payment gateway setup (estimate)",
+      "cost": 25000
+    },
+    {
+      "label": "Temple partnership: travel, agreement, first visits (estimate)",
+      "cost": 40000
+    },
+    {
+      "label": "Apple developer account and store setup",
+      "cost": 9000
+    },
+    {
+      "label": "Launch content and first designer assets (estimate)",
+      "cost": 40000
+    }
+  ],
+  "days_per_month": 30,
+  "capacity_per_day": 60,
+  "plan_per_day": 10,
+  "ramp_per_day": [
+    1,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    10
+  ]
+}

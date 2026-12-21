@@ -1,0 +1,13 @@
+{
+  "id": "P011",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "I already have Sri Mandir on my phone and I only book a puja around Navratri, Diwali or when someone at home is unwell. In a normal week there is no reason for me to download yet another app and pay for a puja.",
+  "objection": "Sri Mandir already does the same mandir, aarti and puja-in-your-name thing, and this one has no reviews. 'Partner Shiva temple, Ujjain' without the temple's actual name makes me wonder whether the puja really happens there.",
+  "would_change_my_mind": "If it named the actual temple and pandit, and a friend or family member showed me their puja video from it, I might try it for one puja around Shivratri or my child's exams.",
+  "price_too_cheap": 51,
+  "price_cheap": 101,
+  "price_expensive": 501,
+  "price_too_expensive": 1100
+}

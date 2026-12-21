@@ -1,0 +1,13 @@
+{
+  "id": "P010",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "A puja in my name has to be done by a pandit I know, or I go to the mandir myself. A new app with no reviews and a 'partner temple' I can't name won't get money from me. And I can light a diya at my own mandir and listen to aartis on YouTube for free.",
+  "objection": "How do I know the pandit really took my name and gotra, and the video isn't the same clip they send to everyone? 'Partner Shiva temple, Ujjain' could mean anything, and I suspect these apps are a racket.",
+  "would_change_my_mind": "The real name of the temple and pandit, so I can call or visit, plus a live video where my name and my parents' names are said aloud during the sankalp. Even better if a relative or our family pandit vouches for it.",
+  "price_too_cheap": 51,
+  "price_cheap": 101,
+  "price_expensive": 501,
+  "price_too_expensive": 1100
+}

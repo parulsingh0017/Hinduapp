@@ -1,0 +1,142 @@
+{
+ "business": "Sankalp (संकल्प), a Hindi-first Hindu devotional app: free daily phone mandir, panchang, bhajans, meditations; paid personal pujas at partner temples and a Mandir Plus subscription",
+ "seed": 21,
+ "dealt": 20,
+ "answered": 20,
+ "skipped": [],
+ "buys": 0,
+ "passes": 20,
+ "buy_rate": 0.0,
+ "by_segment": [
+  [
+   "Devout home-maker or retired elder in India (does daily puja, often the family's puja-keeper)",
+   6,
+   0.0
+  ],
+  [
+   "Young urban parent in India (27-40, office job, wants children to know the stories)",
+   7,
+   0.0
+  ],
+  [
+   "Indian family abroad (US, UK or Gulf; misses temples and family rituals back home); income shown in rupee equivalent",
+   4,
+   0.0
+  ],
+  [
+   "Student or young single in India (18-26, devotional on festivals and exam days)",
+   3,
+   0.0
+  ]
+ ],
+ "by_behaviour": [
+  [
+   "YouTube bhajan listener",
+   3,
+   0.0
+  ],
+  [
+   "Festival-only",
+   3,
+   0.0
+  ],
+  [
+   "Deal hunter",
+   1,
+   0.0
+  ],
+  [
+   "Daily home puja",
+   5,
+   0.0
+  ],
+  [
+   "Books pujas for family",
+   1,
+   0.0
+  ],
+  [
+   "Weekly temple-goer",
+   3,
+   0.0
+  ],
+  [
+   "Sceptical of online pujas",
+   2,
+   0.0
+  ],
+  [
+   "Already uses a devotional app",
+   2,
+   0.0
+  ]
+ ],
+ "by_income": [
+  [
+   "₹1,099,000 to ₹1,913,000",
+   7,
+   0.0
+  ],
+  [
+   "₹1,913,000 and up",
+   7,
+   0.0
+  ],
+  [
+   "under ₹1,099,000",
+   6,
+   0.0
+  ]
+ ],
+ "why_not": [
+  [
+   "trust",
+   17,
+   [
+    "I do my own puja at home every morning and get my bhajans free on YouTube, so I don't need a phone mandir. A puja in my name or my parents' name would be nice, but I won't give my UPI to a new app with no reviews when it doesn't even name the temple or the pandit.",
+    "I do puja at home every day myself, and when I want a puja at a temple I go or ask our family pandit. A new app with no reviews asking me to pay for a puja at some 'partner temple' whose name it does not even give, I will not pay that in a normal week. The free diya and panchang I may try."
+   ],
+   [
+    "P001",
+    "P002"
+   ]
+  ],
+  [
+   "habit",
+   3,
+   [
+    "I already have Sri Mandir on my phone for diya and aarti on festival days, so I don't need another app doing the same thing. And in a normal week with no exam or Navratri coming, I'm not paying ₹151 for a puja when I barely have that much spare money.",
+    "I already have Sri Mandir on my phone and I only book a puja around Navratri, Diwali or when someone at home is unwell. In a normal week there is no reason for me to download yet another app and pay for a puja."
+   ],
+   [
+    "P005",
+    "P011"
+   ]
+  ]
+ ],
+ "why_yes": [],
+ "flip": [
+  "The real temple name and the pandit's name, with the video showing him saying my name and gotra, plus a relative or someone from my mandir committee who has already used it and got the video.",
+  "The real temple's name with its trust or pujari confirming the tie-up, and a relative or someone from my satsang saying they got a proper puja done through it, especially close to Navratri or Shivratri or when someone in the family is unwell.",
+  "The temple named properly and the video showing the pandit saying my family's names and gotra in the sankalp, plus someone I know in the family WhatsApp group saying they tried it and it was genuine.",
+  "Seeing the actual named temple and pandit, with the video saying my family's names and gotra, ideally recommended by someone in my family WhatsApp group who already tried it.",
+  "If my exam or a family health worry came up and a friend I trust told me they got a real puja video with their name said aloud, I might try one ₹151 puja once.",
+  "The real temple's name and the pandit's name, and the video showing him saying my name and gotra, ideally recommended by someone I know who has used it.",
+  "Name the exact temple and the pandit, and have the video clearly show my parents' names and gotra being said in the sankalp, plus a relative or friend I trust telling me they've used it.",
+  "If it named the actual temple and pandit, showed my family's name and gotra being taken live or in the video, and someone I know back home had used it, I might book one for a big occasion like a parent's birthday or Mahashivratri when I can't go to India.",
+  "The temple named outright, with the pandit saying my name and gotra on a live or timestamped video, plus a few relatives or friends saying it worked for them. Then I'd book one for a birthday or my child's naming day.",
+  "If the app named the actual temple and pandit, and the video showed the pandit saying my name, gotra and sankalp out loud on that day's tithi, and someone I know, like my sister or our panditji, had already used it and vouched for it.",
+  "If it named the actual temple and pandit, and a friend or family member showed me their puja video from it, I might try it for one puja around Shivratri or my child's exams.",
+  "The real temple name and pandit named, and a video where my name, gotra and my parents' names are clearly spoken in the sankalp, ideally with a friend or relative vouching that they used it.",
+  "The actual temple and pandit named, plus a few real reviews or a reel from someone I trust showing a puja done in their family's name, and some kids' story content I could show my children.",
+  "If the actual temple name and the pandit were shown, the video clearly showed my name and gotra being spoken, and someone I know (a relative or our satsang group) had used it and was satisfied.",
+  "If someone in my family or my local pandit vouched for it, and it was for a big exam or festival day, I might try one ₹151 puja once.",
+  "Name the actual temple, and let me watch the puja live where the pandit says my name, my wife's and children's names and our gotra on camera. Or a relative or friend I trust tells me they used it and it was real.",
+  "The temple named properly, the pandit's name, and a live or recorded video where he says my family's names and gotra at that temple, plus someone I know who has used it.",
+  "If the named temple was a famous one I know, like Kashi Vishwanath or Mahakal, and a friend or someone in my family had used it and seen their own name and gotra being said in the video, maybe before exams I'd try it once.",
+  "If my parents or someone in the family WhatsApp group had used it and the video clearly showed the named temple and the pandit saying our names and gotra, I would book one for a birthday or a parent's health.",
+  "The real temple named openly, with the pandit saying my name and gotra in the video, and my sister or someone from my mandir circle telling me they did it and it was genuine."
+ ],
+ "purchases_first_month_per_buyer": null,
+ "price_answers": 20
+}

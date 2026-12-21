@@ -1,0 +1,108 @@
+{
+ "n": 20,
+ "seed": 21,
+ "customer": {
+  "business": "Sankalp (संकल्प), a Hindi-first Hindu devotional app: free daily phone mandir, panchang, bhajans, meditations; paid personal pujas at partner temples and a Mandir Plus subscription",
+  "target": "Hindi-speaking Hindu families who pray at home most days and use a smartphone, in India and abroad",
+  "where": "India (Hindi belt cities and towns) and Indian families in the US, UK and Gulf",
+  "age": [
+   20,
+   68
+  ],
+  "segments": [
+   {
+    "name": "Devout home-maker or retired elder in India (does daily puja, often the family's puja-keeper)",
+    "share": 0.3,
+    "income": [
+     300000,
+     1200000
+    ]
+   },
+   {
+    "name": "Young urban parent in India (27-40, office job, wants children to know the stories)",
+    "share": 0.35,
+    "income": [
+     800000,
+     3000000
+    ]
+   },
+   {
+    "name": "Indian family abroad (US, UK or Gulf; misses temples and family rituals back home), income shown in rupee equivalent",
+    "share": 0.2,
+    "income": [
+     5000000,
+     15000000
+    ]
+   },
+   {
+    "name": "Student or young single in India (18-26, devotional on festivals and exam days)",
+    "share": 0.15,
+    "income": [
+     0,
+     600000
+    ]
+   }
+  ],
+  "behaviours": [
+   {
+    "name": "Daily home puja",
+    "share": 0.22,
+    "how": "Lights a diya every morning at the home mandir; prayer is routine, not an event."
+   },
+   {
+    "name": "Weekly temple-goer",
+    "share": 0.15,
+    "how": "Goes to the local temple on their deity's weekday and trusts the local pandit."
+   },
+   {
+    "name": "Festival-only",
+    "share": 0.15,
+    "how": "Devotional mostly on Navratri, Diwali, Shivratri and exam or health worries."
+   },
+   {
+    "name": "Already uses a devotional app",
+    "share": 0.12,
+    "how": "Has Sri Mandir or a similar app; has booked or seen online pujas."
+   },
+   {
+    "name": "YouTube bhajan listener",
+    "share": 0.14,
+    "how": "Plays aartis and bhajans free on YouTube or JioSaavn every day."
+   },
+   {
+    "name": "Sceptical of online pujas",
+    "share": 0.1,
+    "how": "Believes a puja must be done in person or by a known pandit; suspects apps of fraud."
+   },
+   {
+    "name": "Books pujas for family",
+    "share": 0.07,
+    "how": "Arranges pujas for parents' health or a child's exams, often from far away."
+   },
+   {
+    "name": "Deal hunter",
+    "share": 0.05,
+    "how": "Uses free apps, avoids subscriptions, waits for festival offers."
+   }
+  ],
+  "objections": [
+   "How do I know the puja is really done in my name?",
+   "Which temple is it? 'Partner temple' is not a name.",
+   "Bhajans and aartis are free on YouTube",
+   "I already use Sri Mandir",
+   "I don't pay for apps or subscriptions",
+   "Paying for a virtual diya feels wrong",
+   "A new app with no reviews: is my payment safe?",
+   "My local pandit does it properly, in person"
+  ],
+  "habits": [
+   "your family WhatsApp group forwards good-morning God images every day",
+   "you watch reels on Instagram in the evening",
+   "your parents live in another city",
+   "you keep a small mandir shelf in the kitchen or living room",
+   "you fast on Tuesdays or Mondays",
+   "you check the panchang before starting anything important"
+  ]
+ },
+ "pitch": "Sankalp (संकल्प): a new Hindu devotional app in Hindi (English optional), on Android and iPhone. No reviews yet.\nFree, always: your God's mandir on your phone (light the diya, offer flowers, ring the bell, do aarti), daily panchang, bhajans and mantras, guided meditations, and links to live temple darshan.\nPersonal puja in your name at a partner temple, shown in the app as \"Partner Shiva temple, Ujjain\" or \"Partner Hanuman temple, Varanasi\": ₹151 for one person, ₹251 for two, ₹451 for a family of four. A video of the puja is sent to you afterwards. Pay by UPI or card; prices are in rupees, abroad too.\nMandir Plus subscription: ₹99 a month or ₹499 a year ($2.99 / $19.99 abroad) for a 40-day akhand jyoti that stays lit in your phone mandir, up to 11 Gods in your mandir, and no ads."
+}
