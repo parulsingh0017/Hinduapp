@@ -1,0 +1,13 @@
+{
+  "id": "P010",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I do my own puja every morning and when something big comes up I call our family panditji, so why would I give ₹151 to a new app with no reviews and a temple it won't even name properly? I might keep the free panchang and aarti, but I am not paying for puja through a phone.",
+  "objection": "How do I know the puja is really done in my name? Anyone can send a video, and the same video can go to a hundred people. 'Partner Shiva temple, Ujjain' doesn't tell me which temple or which pandit, and I don't know who these people are.",
+  "would_change_my_mind": "If the app named the actual temple and pandit, and the video showed the pandit saying my name, gotra and sankalp out loud on that day's tithi, and someone I know, like my sister or our panditji, had already used it and vouched for it.",
+  "price_too_cheap": 51,
+  "price_cheap": 101,
+  "price_expensive": 501,
+  "price_too_expensive": 1100
+}

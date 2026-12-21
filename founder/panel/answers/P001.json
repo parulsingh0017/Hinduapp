@@ -1,0 +1,13 @@
+{
+  "id": "P001",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I do my own puja at home every morning and get my bhajans free on YouTube, so I don't need a phone mandir. A puja in my name or my parents' name would be nice, but I won't give my UPI to a new app with no reviews when it doesn't even name the temple or the pandit.",
+  "objection": "A new app with no reviews: is my payment safe, and will the puja really happen in my name? 'Partner Shiva temple, Ujjain' could be anyone. A video can be recorded once and sent to everybody.",
+  "would_change_my_mind": "The real temple name and the pandit's name, with the video showing him saying my name and gotra, plus a relative or someone from my mandir committee who has already used it and got the video.",
+  "price_too_cheap": 51,
+  "price_cheap": 101,
+  "price_expensive": 351,
+  "price_too_expensive": 551
+}

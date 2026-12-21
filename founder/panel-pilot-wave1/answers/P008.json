@@ -1,0 +1,13 @@
+{
+  "id": "P008",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I already go to my local temple every week and our pandit does pujas for us when we need them. I might download the free app for the panchang and aarti, but I'm not paying a brand-new app with no reviews to do a puja at some unnamed 'partner temple'.",
+  "objection": "Which temple is it? 'Partner Shiva temple, Ujjain' is not a name. I can't tell who the pandit is, or whether the video is really my sankalp or a generic one they send to everyone.",
+  "would_change_my_mind": "Naming the actual temple and pandit, and a video where my name and gotra are clearly spoken in the sankalp, ideally recommended by someone in my family or temple community.",
+  "price_too_cheap": 51,
+  "price_cheap": 251,
+  "price_expensive": 1100,
+  "price_too_expensive": 2500
+}
