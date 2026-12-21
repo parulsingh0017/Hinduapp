@@ -23,8 +23,8 @@ import soundfile as sf
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SR = 24000
-GAP_PHRASE = 0.28     # between beats inside one thought
-GAP_SENTENCE = 0.55   # after a beat that ends a sentence
+GAP_PHRASE = 0.2     # between beats inside one thought
+GAP_SENTENCE = 0.42   # after a beat that ends a sentence
 LEAD_IN = 0.6
 
 
@@ -41,6 +41,16 @@ def spoken(t):
     return re.sub(r"\s+", " ", t).strip()
 
 
+def stretch(x, tempo):
+    import subprocess, tempfile
+    with tempfile.TemporaryDirectory() as d:
+        a, b = os.path.join(d, "a.wav"), os.path.join(d, "b.wav")
+        sf.write(a, x, SR)
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", a, "-af", f"atempo={tempo}", b], check=True)
+        y, _ = sf.read(b, dtype="float32")
+    return y
+
+
 def main():
     ep = os.path.abspath(sys.argv[1])
     ref = os.path.join(HERE, "..", "voice", "ref_founder.wav")
@@ -53,6 +63,7 @@ def main():
     os.makedirs(cache, exist_ok=True)
     s = script.get("voice", {})
     ex, cfg, temp = s.get("exaggeration", 0.5), s.get("cfg_weight", 0.4), s.get("temperature", 0.7)
+    tempo = float(s.get("tempo", 1.0))  # faster delivery without changing pitch (ffmpeg atempo)
     ref_sig = hashlib.sha1(open(ref, "rb").read()).hexdigest()[:12]
 
     import torch
@@ -95,7 +106,7 @@ def main():
 
     timeline, report, pieces, t = [], [], [], LEAD_IN
     for i, beat in enumerate(script["beats"]):
-        text = beat["text"].strip()
+        text = beat.get("say", beat["text"]).strip()
         if not text:
             dur = beat.get("hold", 1.2)
             timeline.append({"i": i, "start": round(t, 3), "end": round(t + dur, 3)})
@@ -131,6 +142,8 @@ def main():
         on = np.argmax(a > 0.02 * a.max()) if a.max() > 0 else 0
         x = x[max(0, on - int(0.03 * SR)):]
         x = x / (np.abs(x).max() or 1) * 0.9
+        if tempo != 1.0:
+            x = stretch(x, tempo)
         start = t
         t += len(x) / SR
         timeline.append({"i": i, "start": round(start, 3), "end": round(t, 3)})

@@ -4,7 +4,8 @@
  "voice": {
   "exaggeration": 0.55,
   "cfg_weight": 0.4,
-  "temperature": 0.7
+  "temperature": 0.7,
+  "tempo": 1.1
  },
  "sources": [
   "Next-token prediction: Radford et al. 2019 (GPT-2) and OpenAI GPT-4 Technical Report 2023, sec. 2: the model is trained to predict the next token.",
@@ -16,7 +17,7 @@
   {
    "world": "hook",
    "scene": "chanda",
-   "text": "चंदा मामा…",
+   "text": "जल्दी बोलिए: चंदा मामा…",
    "big": "चंदा मामा ___ ?",
    "pause": 1.1
   },
@@ -32,13 +33,15 @@
    "world": "hook",
    "scene": "chanda",
    "text": "बधाई हो। आपने अभी वही किया, जो ChatGPT करता है।",
-   "cap": "आपने = ChatGPT"
+   "cap": "आपने = ChatGPT",
+   "say": "बधाई हो। आपने अभी वही किया, जो चैट जी पी टी करता है।"
   },
   {
    "world": "kid",
    "scene": "five",
    "text": "पहले, पाँच साल वालों के लिए।",
-   "big": "5"
+   "big": "5",
+   "say": "सबसे पहले, पाँच साल वालों के लिए।"
   },
   {
    "world": "kid",
@@ -87,7 +90,8 @@
    "scene": "vocab",
    "text": "ChatGPT के पास, शब्दों के टुकड़ों की एक डिक्शनरी है। लगभग एक से दो लाख टुकड़े।",
    "big": "1–2 लाख",
-   "cap": "टुकड़ा = token"
+   "cap": "टुकड़ा = token",
+   "say": "चैट जी पी टी के पास, शब्दों के टुकड़ों की एक डिक्शनरी है। लगभग एक से दो लाख टुकड़े।"
   },
   {
    "world": "real",

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><title>नौ महीने · पहली धड़कन</title></head>
+<body>
+<script type="module">
+import { setupReel, ramp, lerp, hash, backOut, cl, rr, glow, label, ease } from "/channels/tools/reel-lib.js";
+import { C, womb, cellBg, camera, embryo7, card, sparkles, heartTube, beatPulse, lentil, endCard, channelMark } from "/channels/nau-mahine/lib.js";
+
+// One heart muscle cell: a striped brick that squeezes on each beat.
+function cardioCell(ctx, x, y, s, squeeze, hue = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * (1 - 0.16 * squeeze), s * (1 + 0.08 * squeeze));
+  ctx.fillStyle = hue ? "#F07A86" : "#E85F70"; rr(ctx, -110, -46, 220, 92, 40); ctx.fill();
+  ctx.strokeStyle = "rgba(140,30,50,0.45)"; ctx.lineWidth = 6;
+  for (let i = -3; i <= 3; i++) { ctx.beginPath(); ctx.moveTo(i * 28, -34); ctx.lineTo(i * 28, 34); ctx.stroke(); }
+  ctx.fillStyle = "#7A2E4A"; ctx.beginPath(); ctx.ellipse(0, 0, 22, 16, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+function ring(ctx, x, y, k, r0, r1, color) {
+  if (k <= 0 || k >= 1) return;
+  ctx.strokeStyle = color; ctx.globalAlpha = 1 - k; ctx.lineWidth = 6;
+  ctx.beginPath(); ctx.arc(x, y, lerp(r0, r1, k), 0, Math.PI * 2); ctx.stroke(); ctx.globalAlpha = 1;
+}
+
+const scenes = {
+  hook(ctx, s) {
+    const { W, H, t, lt } = s;
+    womb(ctx, W, H, t);
+    camera(ctx, W, H, 1 + lt * 0.01);
+    glow(ctx, W / 2, 900, 420, "rgba(255,120,130,0.35)", 0.6 + 0.4 * beatPulse(t, 110));
+    heartTube(ctx, W / 2, 900, 1.25, t, { loop: 0, bpm: 110 });
+  },
+  size6(ctx, s) {
+    const { W, H, t, lt } = s;
+    womb(ctx, W, H, t);
+    embryo7(ctx, W / 2, 760, 1.35, t);
+    const a = ramp(lt, 1.0, 1.6);
+    ctx.globalAlpha = a; card(ctx, 160, 1060, 760, 250);
+    embryo7(ctx, 360, 1170, 0.36, t); lentil(ctx, 720, 1175, 46);
+    label(ctx, "आपका बच्चा", 360, 1270, { size: 38, color: C.rose }); label(ctx, "मसूर का दाना", 720, 1270, { size: 38, color: "#B4501F" });
+    label(ctx, "≈", 540, 1175, { size: 70, color: C.rose }); ctx.globalAlpha = 1;
+  },
+  tube(ctx, s) {
+    const { W, H, t, lt } = s;
+    womb(ctx, W, H, t, 1);
+    const z = ramp(lt, 0, 1.2);
+    ctx.save(); camera(ctx, W, H, lerp(1, 3.2, z), W / 2 - 20, 790);
+    embryo7(ctx, W / 2, 760, 1.35, t); ctx.restore();
+    if (z > 0.5) {
+      ctx.globalAlpha = ramp(lt, 0.8, 1.4);
+      womb(ctx, W, H, t, 1);
+      glow(ctx, W / 2, 900, 420, "rgba(255,120,130,0.35)", 0.6 + 0.4 * beatPulse(t, 110));
+      heartTube(ctx, W / 2, 900, 1.3, t, { loop: 0 });
+      if (s.k >= 1) label(ctx, "दिल की नली", W / 2, 1290, { size: 44, color: C.cream, alpha: ramp(s.bt, 0.3, 0.8), stroke: "rgba(70,20,40,0.5)" });
+      ctx.globalAlpha = 1;
+    }
+  },
+  cell(ctx, s) {
+    const { W, H, t, lt } = s;
+    cellBg(ctx, W, H);
+    camera(ctx, W, H, 1 + lt * 0.01);
+    const sq = beatPulse(t, 70);
+    glow(ctx, W / 2, 900, 300, "rgba(255,90,110,0.35)", sq);
+    cardioCell(ctx, W / 2, 900, 2.2, sq);
+    const ph = (t * 70 / 60) % 1;
+    ring(ctx, W / 2, 900, ph / 0.6, 260, 460, "rgba(255,180,190,0.8)");
+    if (s.k >= 1) label(ctx, "एक कोशिका, अकेली", W / 2, 1230, { size: 44, color: "#FFC2CF", alpha: ramp(s.bt, 0.2, 0.7) });
+  },
+  sync(ctx, s) {
+    const { W, H, t, lt } = s;
+    cellBg(ctx, W, H);
+    const syncK = ease.easeInOutCubic(ramp(lt, s.beatAt(1) - 0.3, s.beatAt(1) + 1.2));
+    for (let r = 0; r < 5; r++) for (let c = 0; c < 3; c++) {
+      const id = r * 3 + c;
+      const offset = hash(id) * (1 - syncK);
+      const bpm = lerp(55 + hash(id + 9) * 40, 90, syncK);
+      const sq = beatPulse(t + offset * 2, bpm);
+      cardioCell(ctx, 200 + c * 340 + (r % 2) * 40 - 20, 560 + r * 150, 1.05, sq, id % 2);
+    }
+    if (syncK > 0.9) { const ph = (t * 90 / 60) % 1; ring(ctx, W / 2, 860, ph / 0.7, 200, 620, "rgba(255,200,210,0.6)"); }
+  },
+  aarti(ctx, s) {
+    const { W, H, t, lt, dur } = s;
+    const g = ctx.createRadialGradient(W / 2, 900, 50, W / 2, 900, 1100); g.addColorStop(0, "#8A3A2A"); g.addColorStop(1, "#2A0E10");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    // a diya in the middle
+    glow(ctx, W / 2, 820, 260, "rgba(255,190,90,0.7)");
+    ctx.fillStyle = "#C9752E"; ctx.beginPath(); ctx.ellipse(W / 2, 880, 120, 44, 0, 0, Math.PI); ctx.fill();
+    ctx.fillStyle = "#FFC24A"; ctx.beginPath(); ctx.ellipse(W / 2, 820, 22, 54 * (1 + Math.sin(t * 13) * 0.06), 0, 0, Math.PI * 2); ctx.fill();
+    // clapping hands, falling into one rhythm
+    const syncK = ease.easeInOutCubic(ramp(lt, 0.4, dur * 0.7));
+    for (let i = 0; i < 4; i++) {
+      const x = i % 2 ? 790 : 290, y = i < 2 ? 560 : 1150;
+      const ph = ((t * lerp(1.3 + hash(i) * 1.1, 2, syncK) + hash(i + 3) * (1 - syncK)) % 1);
+      const open = Math.abs(Math.sin(ph * Math.PI)) * 60;
+      for (const side of [-1, 1]) {
+        ctx.save(); ctx.translate(x + side * (34 + open), y); ctx.rotate(side * -0.12);
+        ctx.fillStyle = "#C68863"; rr(ctx, -34, -130, 68, 200, 34); ctx.fill();            // palm and fingers
+        ctx.fillStyle = "#B57552"; rr(ctx, side > 0 ? -44 : 14, -40, 30, 90, 15); ctx.fill(); // thumb
+        ctx.fillStyle = "#C68863"; rr(ctx, -30, 60, 60, 140, 26); ctx.fill();             // wrist
+        [["#C0263A", 80], ["#F2B632", 100], ["#C0263A", 120]].forEach(([c, yy]) => { ctx.fillStyle = c; rr(ctx, -38, yy, 76, 14, 7); ctx.fill(); }); // bangles
+        ctx.restore();
+      }
+      if (open < 8) sparkles(ctx, x, y - 120, 0.35, 10, 110, "#FFD349");
+    }
+  },
+  loop(ctx, s) {
+    const { W, H, t, lt, dur } = s;
+    womb(ctx, W, H, t, 1);
+    glow(ctx, W / 2, 900, 440, "rgba(255,120,130,0.35)", 0.6 + 0.4 * beatPulse(t, 120));
+    const L = ease.easeInOutCubic(ramp(lt, 0.2, dur - 0.8));
+    heartTube(ctx, W / 2, 900, 1.25, t, { loop: L, bpm: 120 });
+    if (L > 0.95) {
+      const a = ramp(lt, dur - 0.8, dur - 0.3);
+      [["1", -110, -120], ["2", 110, -120], ["3", -100, 60], ["4", 100, 60]].forEach(([n, dx, dy]) => label(ctx, n, W / 2 + dx * 1.25, 900 + dy * 1.25, { size: 56, font: "Baloo", color: C.cream, alpha: a }));
+    }
+  },
+  scan(ctx, s) {
+    const { W, H, t, lt, k } = s;
+    ctx.fillStyle = "#050505"; ctx.fillRect(0, 0, W, H);
+    // ultrasound sector with speckle
+    const cx = W / 2, cy = 470, R = 980;
+    ctx.save(); ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, R, Math.PI / 2 - 0.62, Math.PI / 2 + 0.62); ctx.closePath(); ctx.clip();
+    ctx.fillStyle = "#1A1A1A"; ctx.fillRect(0, 0, W, H);
+    const frame = Math.floor(t * 12);
+    for (let i = 0; i < 2600; i++) { const x = hash(i * 3.1) * W, y = cy + hash(i * 7.3) * R; const v = hash(i + frame * 0.37) * 120 + 40; ctx.fillStyle = `rgb(${v},${v},${v})`; ctx.globalAlpha = 0.5; ctx.fillRect(x, y, 6, 3); }
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = "#050505"; ctx.beginPath(); ctx.ellipse(cx, 960, 250, 180, 0, 0, Math.PI * 2); ctx.fill();   // the sac
+    ctx.fillStyle = "#9A9A9A"; ctx.beginPath(); ctx.ellipse(cx - 20, 980, 70, 38, -0.3, 0, Math.PI * 2); ctx.fill(); // the embryo
+    const fl = beatPulse(t, 115);
+    glow(ctx, cx - 30, 975, 40, "rgba(255,255,255,0.9)", fl);
+    ctx.restore();
+    label(ctx, "6 हफ़्ते · अल्ट्रासाउंड", cx, 540, { size: 38, color: "rgba(255,255,255,0.6)", weight: 600 });
+    if (k >= 1) {
+      const a = ramp(s.bt, 0.2, 0.6);
+      ctx.globalAlpha = a; ctx.fillStyle = C.cream; rr(ctx, 290, 1180, 500, 120, 30); ctx.fill();
+      label(ctx, "1–2 हफ़्ते बाद, फिर से", W / 2, 1242, { size: 42, color: C.rose }); ctx.globalAlpha = 1;
+    }
+  },
+  rate(ctx, s) {
+    const { W, H, t, lt } = s;
+    womb(ctx, W, H, t, 1);
+    const heart = (x, y, sc, bpm, col) => {
+      const p = 1 + 0.12 * beatPulse(t, bpm);
+      ctx.save(); ctx.translate(x, y); ctx.scale(sc * p, sc * p); ctx.fillStyle = col;
+      ctx.beginPath(); ctx.moveTo(0, 40); ctx.bezierCurveTo(-70, -10, -50, -70, 0, -40); ctx.bezierCurveTo(50, -70, 70, -10, 0, 40); ctx.fill(); ctx.restore();
+    };
+    heart(300, 880, 2.2, 75, "#B85A6E"); heart(780, 880, 1.6, 170, C.coral);
+    label(ctx, "आप", 300, 1100, { size: 48, color: C.cream }); label(ctx, "बच्चा", 780, 1100, { size: 48, color: C.cream });
+    label(ctx, "≈ 75 / मिनट", 300, 1170, { size: 40, color: C.glow, weight: 600 }); label(ctx, "≈ 170 / मिनट", 780, 1170, { size: 40, color: C.glow, weight: 600 });
+  },
+  close(ctx, s) {
+    const { W, H, t, lt } = s;
+    womb(ctx, W, H, t, 1);
+    const slow = (t * 75 / 60) % 1, fast = (t * 150 / 60) % 1;
+    ring(ctx, W / 2, 900, slow / 0.8, 300, 620, "rgba(255,240,225,0.5)");
+    ring(ctx, W / 2, 900, fast / 0.6, 120, 300, "rgba(255,120,140,0.7)");
+    glow(ctx, W / 2, 900, 300, "rgba(255,240,220,0.6)");
+    embryo7(ctx, W / 2 + 10, 900, 1.0, t);
+  },
+  next(ctx, s) {
+    const { W, H, t, lt } = s;
+    const g = ctx.createRadialGradient(W / 2, 900, 50, W / 2, 900, 1100); g.addColorStop(0, "#5A2850"); g.addColorStop(1, "#1C0A18");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    // the neural plate: a sheet whose edges rise and roll toward each other
+    const k = ramp(lt, 0.2, 2.4);
+    ctx.save(); ctx.translate(W / 2, 900);
+    const kap = Math.max(1e-4, k * Math.PI * 1.75 / 800);
+    for (let i = 0; i < 48; i++) {
+      const sl = (i / 47 - 0.5) * 800;
+      const xx = Math.sin(kap * sl) / kap, yy = -(1 - Math.cos(kap * sl)) / kap;
+      ctx.fillStyle = i % 2 ? "#FF8FA3" : "#FFB3C1"; ctx.beginPath(); ctx.ellipse(xx, yy + 120 * k, 24, 110, kap * sl, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+  },
+};
+
+await setupReel({
+  scenes, bgm: "minimal_pad", bgmGain: 0.16, bg: C.deep,
+  theme: { bigColor: C.cream, subHi: C.gold, bigStroke: "rgba(74,23,48,0.65)" },
+  overlay(ctx, { t, W, H, script: sc }) {
+    channelMark(ctx, W, sc);
+    endCard(ctx, W, H, t, sc, "स्रोत: Moore, The Developing Human, अध्याय 13 · ACOG");
+  },
+});
+</script>
+</body></html>

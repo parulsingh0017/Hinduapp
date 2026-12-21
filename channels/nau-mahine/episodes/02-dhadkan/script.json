@@ -1,0 +1,35 @@
+{
+ "id": "nau-mahine-02-dhadkan",
+ "title": "दिल बनने से पहले ही धड़कने लगता है",
+ "week": "6–9",
+ "reviewed_by": null,
+ "voice": { "exaggeration": 0.5, "cfg_weight": 0.4, "temperature": 0.7, "tempo": 1.1 },
+ "sources": [
+  "Moore, Persaud & Torchia, The Developing Human, 11th ed., ch. 13 (Cardiovascular system): the heart tube forms and begins to beat at about 22–23 days after fertilisation (= about 5½ weeks of pregnancy); looping, then septation into four chambers by the end of week 8 after fertilisation (= week 10 of pregnancy).",
+  "Cardiac muscle cells beat on their own (automaticity) and synchronise through gap junctions: Guyton & Hall, Textbook of Medical Physiology, ch. 9–10.",
+  "Cardiac activity on transvaginal ultrasound from about 6 weeks; if none is seen with a very small embryo, a repeat scan is advised: ACOG Practice Bulletin 200; NICE NG126.",
+  "Embryonic heart rate rises from about 100–120 bpm at 6 weeks to about 170 bpm around 9 weeks, then slows: Doubilet & Benson, J Ultrasound Med 1995."
+ ],
+ "beats": [
+  { "scene": "hook", "text": "आपके बच्चे का दिल, बनने से पहले ही धड़कने लगता है।", "big": "पहले ही" },
+  { "scene": "size6", "text": "छठा हफ़्ता। बच्चा अभी, मसूर की दाल के एक दाने जितना है।", "big": "6वाँ हफ़्ता" },
+  { "scene": "tube", "text": "और उसका दिल? अभी दिल जैसा दिखता भी नहीं।" },
+  { "scene": "tube", "text": "ये बस एक छोटी सी नली है।", "big": "एक नली" },
+  { "scene": "cell", "text": "पर इस नली की कोशिकाओं में, एक कमाल की बात है।" },
+  { "scene": "cell", "text": "दिल की एक अकेली कोशिका भी, अपने आप धड़कती है।", "big": "अपने आप" },
+  { "scene": "cell", "text": "कोई उसे बताता नहीं। वो बस, धड़कती है।" },
+  { "scene": "sync", "text": "और जब ये कोशिकाएँ, एक दूसरे को छूती हैं," },
+  { "scene": "sync", "text": "तो सब एक ही ताल पकड़ लेती हैं।", "big": "एक ताल", "sfx": "chime", "sfxGain": 0.4 },
+  { "scene": "aarti", "text": "जैसे आरती में, सबकी तालियाँ अपने आप एक हो जाती हैं।" },
+  { "scene": "loop", "text": "फिर ये नली मुड़ती है, घूमती है,", "big": "मुड़ती है" },
+  { "scene": "loop", "text": "और अगले कुछ हफ़्तों में, चार कमरों वाला दिल बन जाता है।", "big": "4 कमरे" },
+  { "scene": "scan", "text": "छठे हफ़्ते के आसपास, अल्ट्रासाउंड में ये टिमटिमाहट दिख सकती है।", "big": "टिमटिमाहट" },
+  { "scene": "scan", "text": "पहले स्कैन में न दिखे, तो डॉक्टर अक्सर, एक दो हफ़्ते बाद फिर देखती हैं।" },
+  { "scene": "rate", "text": "और रफ़्तार? नौवें हफ़्ते तक, एक मिनट में लगभग एक सौ सत्तर बार।", "big": "170 / मिनट" },
+  { "scene": "rate", "text": "आपके दिल से, लगभग दोगुनी।", "big": "दोगुनी" },
+  { "scene": "close", "text": "तो अगली बार जब आप अपनी धड़कन सुनें, याद रखिएगा।", "pause": 0.4 },
+  { "scene": "close", "text": "आपके अंदर, एक और ताल चल रही है।", "big": "एक और ताल", "pause": 0.8 },
+  { "scene": "next", "text": "अगले वीडियो में: बच्चे का दिमाग़ कैसे बनता है।", "big": "दिमाग़" }
+ ],
+ "tail": 3.0
+}

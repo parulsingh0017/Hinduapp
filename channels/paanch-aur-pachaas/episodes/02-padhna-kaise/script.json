@@ -1,0 +1,31 @@
+{
+ "id": "paanch-aur-pachaas-02-padhna-kaise",
+ "title": "AI ने पढ़ना कैसे सीखा?",
+ "voice": { "exaggeration": 0.55, "cfg_weight": 0.4, "temperature": 0.7, "tempo": 1.1 },
+ "sources": [
+  "Pre-training as next-token prediction with a loss, minimised by gradient descent: Radford et al. 2019 (GPT-2); Brown et al. 2020 (GPT-3), sec. 2.",
+  "15 trillion tokens and 8B/70B/405B parameters, about 16,000 H100 GPUs: Meta, The Llama 3 Herd of Models, 2024, sec. 3.",
+  "Reading time: 250 words/min ≈ 330 tokens/min ≈ 4.75 lakh tokens/day ≈ 17 crore/year; 15 trillion / 17 crore ≈ 88,000 years, said as 'about 90 thousand years'.",
+  "Models absorb errors and biases in their training text: Bender et al. 2021; OpenAI GPT-4 System Card 2023."
+ ],
+ "beats": [
+  { "world": "hook", "scene": "pile", "text": "अगर आप दिन रात पढ़ें, बिना सोए, बिना रुके,", "pause": 0.3 },
+  { "world": "hook", "scene": "pile", "text": "तो AI जितना पढ़ने में, आपको नब्बे हज़ार साल लगेंगे।", "big": "90,000 साल", "sfx": "sub_drop", "sfxGain": 0.5 },
+  { "world": "kid", "scene": "five", "text": "तो उसने इतना पढ़ा कैसे? पहले, पाँच साल वालों के लिए।", "say": "तो उसने इतना पढ़ा कैसे? सबसे पहले, पाँच साल वालों के लिए।", "big": "5" },
+  { "world": "kid", "scene": "cover", "text": "चिंटू एक किताब लेता है, और आख़िरी शब्द छुपा देता है।", "big": "छुपा दो" },
+  { "world": "kid", "scene": "guess", "text": "फिर अंदाज़ा लगाता है। प्यासा कौआ, पानी?" },
+  { "world": "kid", "scene": "guess", "text": "ग़लत हुआ, तो थोड़ा सा सुधार। सही हुआ, तो शाबाश।", "big": "थोड़ा सुधार" },
+  { "world": "kid", "scene": "repeat", "text": "और ये खेल, वो करोड़ों बार खेलता है।", "big": "करोड़ों बार" },
+  { "world": "switch", "scene": "fifty", "text": "अब वही बात, पचास साल वालों के लिए।", "big": "50", "cut": true, "sfx": "sub_drop", "sfxGain": 0.6, "pause": 0.6 },
+  { "world": "real", "scene": "tokens", "text": "एक बड़े AI मॉडल ने, लगभग पंद्रह लाख करोड़ टुकड़े पढ़े।", "big": "15 लाख करोड़", "say": "एक बड़े ए आई मॉडल ने, लगभग पंद्रह लाख करोड़ टुकड़े पढ़े।" },
+  { "world": "real", "scene": "tokens", "text": "किताबें, वेबसाइट, लेख, कोड।" },
+  { "world": "real", "scene": "knobs", "text": "उसके अंदर, अरबों छोटे छोटे बटन हैं। जैसे रेडियो की सुई।", "big": "अरबों बटन" },
+  { "world": "real", "scene": "knobs", "text": "हर ग़लत अंदाज़े के बाद, हर बटन को, ज़रा सा घुमाया जाता है।" },
+  { "world": "real", "scene": "loss", "text": "ताकि अगली बार, ग़लती थोड़ी कम हो।", "big": "ग़लती ↓" },
+  { "world": "real", "scene": "loss", "text": "इसके लिए, हज़ारों कंप्यूटर चिप्स, महीनों तक चलते हैं।" },
+  { "world": "real", "scene": "mirror", "text": "पर एक बात याद रखिए। उसने इंटरनेट से पढ़ा है।" },
+  { "world": "real", "scene": "mirror", "text": "तो इंटरनेट की ग़लतियाँ और सोच भी, उसने सीख लीं।", "big": "ग़लतियाँ भी" },
+  { "world": "kid", "scene": "next", "text": "अगले वीडियो में: AI आपकी आवाज़ की नकल कैसे करता है?", "say": "अगले वीडियो में: ए आई आपकी आवाज़ की नकल कैसे करता है?", "big": "आवाज़ की नकल?" }
+ ],
+ "tail": 3.0
+}
