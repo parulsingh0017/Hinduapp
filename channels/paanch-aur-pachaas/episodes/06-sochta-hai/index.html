@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><title>पाँच और पचास · क्या AI सोचता है</title></head>
+<body>
+<script type="module">
+import { setupReel, ramp, lerp, hash, backOut, cl, rr, glow, label, ease } from "/channels/tools/reel-lib.js";
+import { K, R, kidWorld, realWorld, night, chintu, bubble, tile, block, shared, overlay, bigStyle, parrot } from "/channels/paanch-aur-pachaas/lib.js";
+
+function heartShape(ctx, x, y, s) { ctx.beginPath(); ctx.moveTo(x, y + 40 * s); ctx.bezierCurveTo(x - 70 * s, y - 10 * s, x - 50 * s, y - 70 * s, x, y - 40 * s); ctx.bezierCurveTo(x + 50 * s, y - 70 * s, x + 70 * s, y - 10 * s, x, y + 40 * s); }
+
+const scenes = {
+  ...shared,
+  chat(ctx, s) {
+    const { W, H, t, lt, k, bt } = s;
+    night(ctx, W, H, t);
+    ctx.fillStyle = "#1B1F2A"; rr(ctx, 230, 480, 620, 900, 60); ctx.fill(); ctx.fillStyle = "#F4F6FA"; rr(ctx, 252, 512, 576, 836, 40); ctx.fill();
+    const a1 = ramp(lt, 0.2, 0.5), a2 = ramp(lt, 0.9, 1.3);
+    ctx.globalAlpha = a1; ctx.fillStyle = "#DCF8C6"; rr(ctx, 400, 600, 390, 110, 24); ctx.fill(); label(ctx, "आज दिन बहुत ख़राब था", 595, 655, { size: 32, color: "#22304A", weight: 600 });
+    ctx.globalAlpha = a2; ctx.fillStyle = "#fff"; rr(ctx, 290, 750, 440, 150, 24); ctx.fill(); ctx.strokeStyle = "#E3E6EC"; ctx.lineWidth = 3; ctx.stroke();
+    label(ctx, "आपकी बात सुनकर,", 510, 800, { size: 32, color: "#22304A", weight: 600 }); label(ctx, "मुझे दुख हुआ 😔", 510, 850, { size: 32, color: "#22304A", weight: 600 });
+    ctx.globalAlpha = 1;
+    if (k >= 1) label(ctx, "?", 760, 1000 + Math.sin(t * 3) * 10, { size: 200, font: "Baloo", color: K.coral, alpha: ramp(bt, 0.1, 0.5) });
+  },
+  parrot(ctx, s) {
+    const { W, H, t, lt, k } = s;
+    kidWorld(ctx, W, H, t);
+    chintu(ctx, 300, 1180, 0.9, t);
+    parrot(ctx, 790, 1120, 1.0, t, { talk: k >= 1 ? 1 : 0 });
+    // lots of overheard speech bubbles drifting into the parrot
+    const words = ["सॉरी", "बधाई!", "उफ़", "वाह", "दुख हुआ", "ख़ुशी हुई"];
+    words.forEach((w, i) => { const q = ((t * 0.25 + i / words.length) % 1); bubble(ctx, lerp(200 + (i % 3) * 300, 760, q), lerp(560 + Math.floor(i / 3) * 140, 900, q), 220, 90, w, { a: 1 - q, size: 38, tail: "left" }); });
+  },
+  heart(ctx, s) {
+    const { W, H, t, lt } = s;
+    kidWorld(ctx, W, H, t);
+    chintu(ctx, W / 2, 1000, 1.4, t, { mood: "flat" });
+    const a = ramp(lt, 0.6, 1.0);
+    ctx.save(); ctx.globalAlpha = a; ctx.setLineDash([14, 12]); ctx.strokeStyle = K.coral; ctx.lineWidth = 8; heartShape(ctx, W / 2, 1060, 1.3); ctx.stroke(); ctx.restore();
+    label(ctx, "खाली", W / 2, 1290, { size: 46, font: "Baloo", color: K.ink, alpha: a });
+  },
+  pattern(ctx, s) {
+    const { W, H, t, lt } = s;
+    realWorld(ctx, W, H, t);
+    // a web of word tiles connected by lines; three things it lacks, crossed out
+    const words = [["दुख", 260, 560], ["सॉरी", 540, 520], ["बात", 820, 580], ["सुनकर", 360, 720], ["मुझे", 700, 720]];
+    ctx.strokeStyle = "rgba(46,196,182,0.4)"; ctx.lineWidth = 3;
+    for (let i = 0; i < words.length; i++) for (let j = i + 1; j < words.length; j++) { ctx.beginPath(); ctx.moveTo(words[i][1], words[i][2]); ctx.lineTo(words[j][1], words[j][2]); ctx.stroke(); }
+    words.forEach(([w, x, y], i) => tile(ctx, x, y, w, [R.teal, R.gold, R.coral, R.violet][i % 4], { size: 40, a: ramp(lt, 0.2 + i * 0.1, 0.5 + i * 0.1) }));
+    [["शरीर", 0], ["दर्द", 1], ["भूख", 2]].forEach(([w, i]) => {
+      const a = ramp(lt, 2.0 + i * 0.4, 2.3 + i * 0.4), x = 220 + i * 320, y = 1000;
+      tile(ctx, x, y, w, R.chalk, { size: 46, w: 240, a });
+      ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = R.coral; ctx.lineWidth = 10; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(x - 100, y - 40); ctx.lineTo(x + 100, y + 40); ctx.stroke(); ctx.restore();
+    });
+  },
+  steps(ctx, s) {
+    const { W, H, t, lt, dur } = s;
+    realWorld(ctx, W, H, t);
+    // a staircase of reasoning steps, climbed one at a time, to the answer
+    const n = 5, p = ramp(lt, 0.4, dur - 0.6, (q) => q);
+    for (let i = 0; i < n; i++) {
+      const x = 170 + i * 170, y = 1140 - i * 130, on = p * n > i;
+      ctx.fillStyle = on ? [R.teal, R.gold, R.coral, R.violet, "#3DDC97"][i] : "rgba(242,242,242,0.12)"; rr(ctx, x - 75, y - 30, 150, 60, 12); ctx.fill();
+      label(ctx, i < n - 1 ? "कदम " + (i + 1) : "जवाब ✓", x, y, { size: 30, color: on ? R.bg : R.dim, weight: 800 });
+    }
+    const ci = Math.min(n - 1, Math.floor(p * n));
+    chintu(ctx, 170 + ci * 170, 1140 - ci * 130 - 120, 0.4, t, { wire: true });
+  },
+  debate(ctx, s) {
+    const { W, H, t, lt } = s;
+    realWorld(ctx, W, H, t);
+    // a balance that keeps tipping: "it thinks" vs "it only predicts"
+    const tilt = Math.sin(t * 1.2) * 0.12;
+    ctx.save(); ctx.translate(W / 2, 760); ctx.fillStyle = R.chalk; ctx.fillRect(-8, 0, 16, 420); ctx.rotate(tilt);
+    ctx.fillRect(-380, -6, 760, 12);
+    [[-340, "सोचता है", R.teal], [340, "बस अंदाज़ा", R.coral]].forEach(([x, w, c]) => { ctx.strokeStyle = R.dim; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x - 80, 150); ctx.moveTo(x, 0); ctx.lineTo(x + 80, 150); ctx.stroke(); ctx.save(); ctx.translate(x, 170); ctx.rotate(-tilt); tile(ctx, 0, 0, w, c, { size: 40, w: 250 }); ctx.restore(); });
+    ctx.restore();
+  },
+  memory(ctx, s) {
+    const { W, H, t, lt } = s;
+    realWorld(ctx, W, H, t);
+    // yesterday's chat, then a new chat that starts blank
+    const card = (x, title, lines, a) => {
+      ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = R.bg2; ctx.strokeStyle = R.dim; ctx.lineWidth = 3; rr(ctx, x - 200, 560, 400, 600, 26); ctx.fill(); ctx.stroke(); ctx.restore();
+      label(ctx, title, x, 610, { size: 34, color: R.gold, alpha: a });
+      lines.forEach((l, i) => label(ctx, l, x, 700 + i * 70, { size: 30, color: R.chalk, alpha: a, weight: 600 }));
+    };
+    card(300, "कल की बात", ["मेरा नाम सुनीता है", "मुझे शुगर है", "…"], ramp(lt, 0.2, 0.6));
+    card(780, "नई बातचीत", ["?"], ramp(lt, 1.0, 1.4));
+    label(ctx, "→", 540, 860, { size: 80, color: R.dim, alpha: ramp(lt, 0.8, 1.2) });
+  },
+  human(ctx, s) {
+    const { W, H, t, lt } = s;
+    realWorld(ctx, W, H, t);
+    chintu(ctx, 280, 1050, 0.7, t, { wire: true });
+    const ppl = [["दोस्त", "#C68863", 640], ["डॉक्टर", "#E9F3FF", 880]];
+    ppl.forEach(([w, c, x], i) => {
+      const a = ramp(lt, 0.8 + i * 0.4, 1.2 + i * 0.4);
+      ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = "#C68863"; ctx.beginPath(); ctx.arc(x, 900, 70, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = i ? "#F2F2F2" : "#2E3F6E"; rr(ctx, x - 90, 980, 180, 200, 70); ctx.fill();
+      if (i) { ctx.strokeStyle = R.teal; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(x, 1040, 30, 0, Math.PI); ctx.stroke(); }
+      ctx.restore(); label(ctx, w, x, 1240, { size: 40, color: R.chalk, alpha: a });
+    });
+  },
+  next(ctx, s) {
+    const { W, H, t, lt } = s;
+    kidWorld(ctx, W, H, t);
+    // the same greeting costs one piece in English and several in Hindi
+    block(ctx, W / 2, 620, "hello", "#5B8CFF", 0, ramp(lt, 0.2, 0.5));
+    ["न", "म", "स्", "ते"].forEach((p, i) => block(ctx, 240 + i * 200, 860, p, [K.coral, K.grass2, "#B26BFF", "#FF9F43"][i], (hash(i) - 0.5) * 0.1, ramp(lt, 0.8 + i * 0.2, 1.1 + i * 0.2)));
+    chintu(ctx, W / 2, 1270, 0.6, t, { look: Math.sin(t * 2) });
+  },
+};
+
+await setupReel({
+  scenes, bgm: "bento_warm", bgmGain: 0.14, bg: R.bg,
+  theme: { bigColor: "#FFFFFF", bigStroke: "rgba(34,48,74,0.75)", subHi: "#FFD349" },
+  bigStyle, ...overlay("AI को हिंदी महँगी क्यों पड़ती है?", "स्रोत: Wei et al. (2022) · Mitchell & Krakauer (2023)"),
+});
+</script>
+</body></html>

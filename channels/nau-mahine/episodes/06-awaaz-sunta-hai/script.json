@@ -1,0 +1,28 @@
+{
+ "id": "nau-mahine-06-awaaz-sunta-hai",
+ "title": "बच्चा आपकी आवाज़ कब से सुनता है?",
+ "week": "20–40",
+ "reviewed_by": null,
+ "voice": { "exaggeration": 0.5, "cfg_weight": 0.4, "temperature": 0.7, "tempo": 1.1 },
+ "sources": [
+  "Fetal responses to sound from about 19–25 weeks, most fetuses responding by about 25 weeks (month 6): Hepper & Shahidullah, Archives of Disease in Childhood 1994.",
+  "The womb's sound environment (maternal heartbeat, breathing and digestion; outside sounds muffled, low frequencies passing best); the mother's own voice carried internally and heard more clearly: Gerhardt & Abrams, Journal of Perinatology 2000.",
+  "Newborns changed their sucking to hear their mother's voice rather than another woman's: DeCasper & Fifer, Science 1980.",
+  "Newborn cries carry the melody of the mother's language: Mampe, Friederici, Christophe & Wermke, Current Biology 2009."
+ ],
+ "beats": [
+  { "scene": "hook", "text": "आपका बच्चा, पैदा होने से पहले ही, आपकी आवाज़ पहचानना सीख जाता है।", "big": "पहचानता है" },
+  { "scene": "hook", "text": "और जन्म के बाद, वो दूसरों से ज़्यादा, आपकी आवाज़ सुनना चाहता है।", "big": "आपकी आवाज़" },
+  { "scene": "ear", "text": "छठे महीने के आसपास, ज़्यादातर बच्चे, आवाज़ सुनकर हिलने डुलने लगते हैं।", "big": "छठा महीना" },
+  { "scene": "inside", "text": "अंदर की दुनिया शांत नहीं है। आपकी धड़कन, आपकी साँस, पेट की गुड़गुड़।", "big": "शोर भरी दुनिया" },
+  { "scene": "muffle", "text": "बाहर की आवाज़ें, धीमी और भारी सुनाई देती हैं। जैसे पानी के अंदर से।", "big": "पानी के अंदर" },
+  { "scene": "mother", "text": "पर आपकी आवाज़ अलग है। वो आपके शरीर के अंदर से होकर, बच्चे तक पहुँचती है।", "big": "अंदर से" },
+  { "scene": "study", "text": "एक रिसर्च में, नवजात बच्चे, अपनी माँ की आवाज़ सुनने के लिए, ज़्यादा मेहनत करते थे।", "big": "माँ की आवाज़" },
+  { "scene": "cry", "text": "और एक और रिसर्च में, नवजात बच्चों के रोने में भी, माँ की भाषा का सुर था।", "big": "रोने में भी" },
+  { "scene": "sing", "text": "तो बात कीजिए। गाना गाइए। लोरी सुनाइए। आपका बच्चा सुन रहा है।", "big": "लोरी" },
+  { "scene": "sing", "text": "और पापा भी बोलें। उनकी आवाज़ भी, बच्चे तक पहुँचती है।" },
+  { "scene": "close", "text": "तो आपकी पहली लोरी, जन्म से पहले ही, शुरू हो सकती है।", "big": "पहली लोरी", "pause": 0.8 },
+  { "scene": "next", "text": "अगले वीडियो में: क्या बच्चा पेट में, सपने देखता है?", "big": "सपने?" }
+ ],
+ "tail": 3.0
+}
