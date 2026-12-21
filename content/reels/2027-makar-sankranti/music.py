@@ -142,7 +142,9 @@ def sfx(kind):
 
 for line in timeline["lines"]:
     if line.get("sfx"):
-        add(sfx(line["sfx"]), max(0, line["start"] - 0.05), 0.9, 1.0)
+        # Effects sit under the voice: the narrator carries the reel.
+        gain = 1.0 if line["sfx"] == "pop" else 0.5
+        add(sfx(line["sfx"]) * gain, max(0, line["start"] - 0.05), 0.9 * gain, 1.0 * gain)
 
 # Master: fades, gentle limiting, headroom for a voiceover.
 fade = np.minimum(1, t / 1.0) * np.minimum(1, (dur - t) / 2.5)

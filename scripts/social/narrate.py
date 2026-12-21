@@ -64,7 +64,7 @@ def storyteller(samples, sr, semitones):
             return np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
 
 
-def synth(model_dir, lines_path, out_dir, voice="33", speed="0.8", semitones="2"):
+def synth(model_dir, lines_path, out_dir, voice="33", speed="0.95", semitones="2"):
     import sherpa_onnx as so
 
     d = model_dir

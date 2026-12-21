@@ -95,7 +95,7 @@ const SPOKEN = window.LINE_DURATIONS;
 let cursor = LEAD;
 const TL = BEATS.map((b, i) => {
   const words = b.text.split(/\s+/).filter(Boolean).length;
-  const d = b.bubble ? 3.2 : SPOKEN ? SPOKEN[i] + 0.2 : Math.max(1.5, words * 0.45 + 0.5);
+  const d = b.bubble ? 3.2 : SPOKEN ? SPOKEN[i] + (/[।!?]\s*$/.test(b.text) ? 0.55 : 0.12) : Math.max(1.5, words * 0.42 + 0.4);
   const item = { ...b, start: +cursor.toFixed(2), end: +(cursor + d).toFixed(2) };
   cursor += d;
   return item;
@@ -149,6 +149,16 @@ const dotPat = (id, color, gap = 22, r = 2.6, op = 0.55) => {
 const DOTS_CREAM = dotPat('dotsCream', '#F1E4C4');
 const DOTS_INK = dotPat('dotsInk', '#2E2218', 26, 2.2, 0.35);
 const SKIN = '#C9905F', SKIN_D = '#A9733F';
+function pin(parent, x, y, r = 7) {
+  el('circle', { cx: x, cy: y, r, fill: '#C9A24A', stroke: '#2E2218', 'stroke-width': 2.5 }, parent);
+  el('circle', { cx: x, cy: y, r: r * 0.35, fill: '#6E4E16' }, parent);
+}
+// A row of dots along a path: the hem ornament on clothes.
+function hem(parent, d, color = '#EFE3C4', gap = 16, r = 3.2) {
+  const p = el('path', { d, fill: 'none', stroke: 'none' }, parent);
+  const L = p.getTotalLength();
+  for (let s = gap / 2; s < L; s += gap) { const q = p.getPointAtLength(s); el('circle', { cx: q.x, cy: q.y, r, fill: color }, parent); }
+}
 
 const INK = '#3A2416';
 const ink = { stroke: INK, 'stroke-width': 3, 'stroke-linejoin': 'round' };
@@ -165,6 +175,8 @@ function kid(parent, kind, x, y, sc = 1) {
     el('path', { d: 'M-52,-150 Q-70,-100 -30,-86 M52,-150 Q70,-100 30,-86', stroke: skin, 'stroke-width': 24, 'stroke-linecap': 'round', fill: 'none' }, g);
     el('ellipse', { cx: -26, cy: -84, rx: 22, ry: 18, fill: skin, ...ink }, g);
     el('ellipse', { cx: 26, cy: -84, rx: 22, ry: 18, fill: skin, ...ink }, g);
+    hem(g, 'M-110,-10 Q0,2 110,-10', '#F4D58A', 14, 3);
+    pin(g, -46, -168, 6); pin(g, 46, -168, 6); pin(g, -26, -84, 5); pin(g, 26, -84, 5);
   } else {
     el('ellipse', { cx: 0, cy: -14, rx: 122, ry: 38, fill: '#F2EBDC', ...ink }, g);
     el('ellipse', { cx: -70, cy: 6, rx: 26, ry: 12, fill: skin, ...ink }, g);
@@ -176,6 +188,8 @@ function kid(parent, kind, x, y, sc = 1) {
     el('circle', { cx: -74, cy: -34, r: 15, fill: skin, ...ink }, g);
     K.arm = el('path', { stroke: '#3E6FB0', 'stroke-width': 28, 'stroke-linecap': 'round', fill: 'none' }, g);
     K.hand = el('circle', { r: 15, fill: skin, ...ink }, g);
+    hem(g, 'M-62,-36 Q0,-30 62,-36', '#BFD3EE', 14, 3);
+    pin(g, -50, -180, 6); pin(g, -88, -110, 5); pin(g, -70, 6, 5); pin(g, 70, 6, 5);
   }
   K.head = el('g', {}, g);
   const hy = girl ? -270 : -262;
@@ -353,10 +367,13 @@ const MO = {};
   el('path', { d: 'M-112,1152 Q-20,1250 150,1385', stroke: '#8E2A2A', 'stroke-width': 10, fill: 'none' }, k);
   el('rect', { x: -24, y: 1090, width: 48, height: 50, fill: SKIN_D }, k);
   for (let i = 0; i <= 16; i++) { const a = Math.PI * (0.12 + 0.76 * i / 16); el('circle', { cx: Math.cos(a) * 70, cy: 1150 + Math.sin(a) * 80, r: 7, fill: '#5B3A20', stroke: '#2E2218', 'stroke-width': 1.5 }, k); }
+  hem(k, 'M-226,1410 Q0,1500 226,1410', '#F4D58A', 18, 3.6);
+  hem(k, 'M-140,1380 Q0,1410 140,1380', '#F4D58A', 16, 3.2);
   MO.armR = el('path', { stroke: SKIN, 'stroke-width': 36, 'stroke-linecap': 'round', fill: 'none' }, k);
   MO.handR = el('circle', { r: 25, fill: SKIN, ...ink }, k);
   el('path', { d: 'M-108,1172 Q-178,1290 -122,1366', stroke: SKIN, 'stroke-width': 36, 'stroke-linecap': 'round', fill: 'none' }, k);
   el('circle', { cx: -122, cy: 1368, r: 23, fill: SKIN, ...ink }, k);
+  pin(k, -112, 1168, 8); pin(k, 112, 1168, 8); pin(k, -152, 1280, 7); pin(k, -170, 1420, 7); pin(k, 170, 1420, 7);
   MO.head = el('g', {}, k);
   el('path', { d: 'M-66,1040 Q-70,960 0,955 Q70,960 66,1040 L74,1080 Q0,1060 -74,1080Z', fill: '#EDEAE2', ...ink }, MO.head);
   el('circle', { cx: 0, cy: 1040, r: 63, fill: SKIN, ...ink }, MO.head);
@@ -429,6 +446,8 @@ const TA = {};
   for (let i = 0; i < 7; i++) el('circle', { cx: -40 + i * 13.3, cy: 990 + Math.sin((i / 6) * Math.PI) * 14, r: 5, fill: '#E0B03C', stroke: '#2E2218', 'stroke-width': 1.5 }, k);
   el('path', { d: 'M-70,1010 Q-40,1060 -8,1000 M70,1010 Q40,1060 8,1000', stroke: SKIN_D, 'stroke-width': 30, 'stroke-linecap': 'round', fill: 'none' }, k);
   el('path', { d: 'M-14,1004 L0,940 L14,1004Z', fill: SKIN_D, ...ink, 'stroke-width': 2 }, k);
+  hem(k, 'M-165,1160 Q0,1225 165,1160', '#A3362B', 16, 3.4);
+  pin(k, -86, 960, 8); pin(k, 86, 960, 8); pin(k, -58, 1036, 6); pin(k, 58, 1036, 6);
   TA.head = el('g', {}, k);
   el('circle', { cx: 0, cy: 860, r: 58, fill: SKIN, ...ink }, TA.head);
   el('path', { d: 'M-58,850 Q-60,800 0,796 Q60,800 58,850 Q30,830 0,832 Q-30,830 -58,850Z', fill: '#2A1A12' }, TA.head);
@@ -507,6 +526,7 @@ const SH = {};
   el('path', { d: 'M420,950 C460,1010 620,1010 660,950 C700,900 760,900 770,860', stroke: '#4E7A5A', 'stroke-width': 25, fill: 'none', 'stroke-linecap': 'round' }, body);
   el('path', { d: 'M748,860 C740,800 800,790 806,840 C812,880 780,890 770,880Z', fill: '#4E7A5A', ...ink, 'stroke-width': 3 }, body);
   el('circle', { cx: 786, cy: 836, r: 3, fill: '#F4C452' }, body);
+  pin(body, 352, 1040, 10); pin(body, 728, 1040, 10);
   SH.head = el('g', {}, c);
   el('path', { d: 'M420,600 Q405,420 540,400 Q675,420 660,600 Q660,780 540,820 Q420,780 420,600Z', fill: BLUE, ...ink }, SH.head);
   el('circle', { cx: 414, cy: 650, r: 30, fill: 'none', stroke: '#E0B03C', 'stroke-width': 10 }, SH.head);
@@ -588,6 +608,8 @@ const JO = {};
   el('path', { d: 'M70,-120 Q100,-200 140,-215 L170,-190 Q130,-170 110,-100Z', fill: '#F6F1E6', ...ink }, JO.horse);
   el('path', { d: 'M86,-170 Q110,-230 140,-222', stroke: '#B8562A', 'stroke-width': 16, fill: 'none', 'stroke-linecap': 'round' }, JO.horse);
   el('circle', { cx: 150, cy: -205, r: 5, fill: '#2A1A12' }, JO.horse);
+  for (let i = 0; i < 4; i++) pin(JO.horse, -70 + i * 45, -70, 6);
+  hem(JO.ch, 'M-136,-60 L76,-60', '#E0B03C', 18, 3.4);
   JO.reeds = el('g', {}, c);
   for (let i = 0; i < 40; i++) { const x = i * 70; el('path', { d: `M${x},1960 Q${x + 10},1700 ${x + 30},1600`, stroke: i % 2 ? '#56693A' : '#3F5130', 'stroke-width': 12, fill: 'none', 'stroke-linecap': 'round' }, JO.reeds); }
 }

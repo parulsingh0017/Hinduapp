@@ -4,6 +4,19 @@ For anyone making a reel for the story channel: the designer, a narrator, or Cla
 Every story is told the same way: **a rishi tells it to two children** under a banyan tree.
 The cast never changes, so a viewer who has seen one reel recognises the next one in the first second.
 
+## How reels are made
+
+Everything is made here, end to end, with free tools only. There is no designer and no paid service:
+
+| Part | How |
+|---|---|
+| Pictures | Drawn in code in each reel's `reel.html`: folk building blocks (clouds on strings, ray suns, wave rows, dot-work, hems, puppet pins) and the three characters |
+| Voice | Kokoro (Apache-2.0), offline, with respellings for Hindi (`scripts/social/narrate.py`) |
+| Music and effects | Synthesised in each reel's `music.py` |
+| Rendering | `npm run social:reel -- <folder> --narrate <kokoro dir>` |
+
+A real voice, a designer or an image tool can replace any one part later without changing the rest.
+
 ## The cast
 
 Character art is drawn in code (`kid()` and the rishi in `2027-makar-sankranti/reel.html`), and
@@ -13,12 +26,13 @@ Character art is drawn in code (`kid()` and the rishi in `2027-makar-sankranti/r
 |---|---|---|---|
 | Name | to decide | to decide | to decide |
 | Look | Old, gentle, white beard to the chest, white hair in a top-knot, saffron robe, rudraksha mala, a kamandal beside him | Two plaits with red ribbons, a small bindi, a mustard-yellow pavadai (long skirt) with a maroon border | Short black hair with a tuft that sticks up, a blue kurta, white pyjama |
-| Character | Slow, warm, smiling with his eyes. He explains; he never lectures. | Curious. She is the one who asks "फिर क्या हुआ?" | Excitable. He gasps, laughs, asks "क्यों?" |
+| Character | Slow, warm, smiling with his eyes. He explains; he never lectures. | Curious. She asks the question that opens each story. | Excitable. He gasps, laughs, asks "क्यों?" |
 | On screen | Centre, seated, one hand raised as he tells | Left of the diya, hugging her knees | Right of the diya, cross-legged |
 
 How the cast is used in every reel:
 - **Open on all three:** the rishi starts, and the children look at him.
 - **The children react at the story's big moment,** in a short cutaway to their faces: a gasp, wide eyes.
+- **Drawn as paper puppets:** front-facing faces with big eyes and an ink outline, brass pins at every joint (shoulders, elbows, knees), and dotted hems on their clothes. Story characters (kings, deities) follow the same rules.
 - **Close on all three:** the rishi asks the question, and the children turn to the viewer. The child watching is the third child in the circle.
 
 ## Deities are drawn as folk-mural figures
@@ -76,14 +90,14 @@ Taken from the genre of the reference reels the user collected (frame-by-frame n
 
 ## Sound
 
-- **Narrator:** one deep, slow, warm male voice.
+- **Narrator:** one deep, warm male voice at about 110–120 words a minute (the reference runs at 150; small children need it slower). Pause about 0.55 s at the end of each sentence and barely at all between the phrases inside one.
   - A real voice is best.
   - The generated stand-in (Kokoro) mispronounces some Hindi. Check every word with
     `espeak-ng -v hi --ipa`, and add fixes to the `RESPELL` dictionary in `scripts/social/narrate.py`.
     Captions keep the correct spelling.
 - **Music:** tanpura drone and pad, kept about 12 dB under the voice.
 - **Effects:** one per action (whoosh, rumble, gong, shimmer, water, waves, flutter), tagged as
-  `sfx` on the beat in `reel.html`.
+  `sfx` on the beat in `reel.html`. Keep them quiet: the voice carries the reel.
 - **Level:** the final mix at −14 LUFS.
 
 ## Format
