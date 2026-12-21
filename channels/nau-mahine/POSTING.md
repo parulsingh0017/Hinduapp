@@ -144,3 +144,22 @@ Post at 9–10 PM IST: first-time mothers search at night. Make the first commen
 #pregnancy #babymovements #garbhavastha #thirdtrimester #hindi
 ```
 **Pinned comment:** `आपका बच्चा दिन में कब सबसे ज़्यादा हलचल करता है? 👇`
+
+## 08 · बच्चा पेट में हिचकी क्यों लेता है? (week 9–40)
+
+**Caption**
+```
+पेट में टिक… टिक… टिक… एक ही ताल में? ये लात नहीं, आपके बच्चे की हिचकी है 😄
+
+हिचकी 9वें हफ़्ते से ही अल्ट्रासाउंड में दिखती है; आप इन्हें बाद के महीनों में महसूस करती हैं।
+ये साँस वाली माँसपेशी (डायफ़्राम) की प्रैक्टिस है, और रिसर्च कहती है इससे दिमाग़ साँस को समझना सीख सकता है।
+आम तौर पर बिल्कुल सामान्य। कुछ अलग लगे, तो डॉक्टर से पूछने में कभी मत झिझकिए।
+
+📌 सेव कीजिए · 📤 उस दोस्त को भेजिए जो पूछती है "ये टिक-टिक क्या है?"
+
+जानकारी के लिए है, इलाज के लिए नहीं।
+स्रोत: de Vries et al. 1982 · Whitehead et al., Clinical Neurophysiology 2019 · NHS
+
+#pregnancy #babyhiccups #garbhavastha #pregnancyfacts #hindi
+```
+**Pinned comment:** `आपने बच्चे की हिचकी पहली बार कब महसूस की? 👇`

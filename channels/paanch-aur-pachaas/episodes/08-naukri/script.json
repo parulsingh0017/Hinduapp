@@ -1,0 +1,26 @@
+{
+ "id": "paanch-aur-pachaas-08-naukri",
+ "title": "क्या AI आपकी नौकरी ले लेगा?",
+ "voice": { "exaggeration": 0.55, "cfg_weight": 0.4, "temperature": 0.7, "tempo": 1.1 },
+ "sources": [
+  "About 40% of global employment is exposed to AI, and in many exposed jobs AI may complement work, not replace it: Cazzaniga et al., Gen-AI: Artificial Intelligence and the Future of Work, IMF Staff Discussion Note SDN/2024/001, January 2024.",
+  "Clerical work has the highest exposure; for most occupations the larger effect is augmentation, not automation: Gmyrek, Berg & Bescond, Generative AI and Jobs, ILO Working Paper 96, 2023.",
+  "Calculators changed what maths teachers teach instead of removing them: an illustrative historical example, not a statistic."
+ ],
+ "beats": [
+  { "world": "hook", "scene": "calc", "text": "जब कैलकुलेटर आया, तो क्या हिसाब पढ़ाने वाले टीचर, बेरोज़गार हो गए?", "big": "कैलकुलेटर" },
+  { "world": "hook", "scene": "calc", "text": "नहीं। पर उनका काम, बदल गया।", "say": "नहीं। पर उनके पढ़ाने का तरीका, बदल गया।", "big": "काम बदला" },
+  { "world": "kid", "scene": "five", "text": "पहले, पाँच साल वालों के लिए।", "say": "सबसे पहले, पाँच साल वालों के लिए।", "big": "5" },
+  { "world": "kid", "scene": "bakery", "text": "चिंटू एक बेकरी में काम करता है। वो आटा तौलता है, केक गिनता है, बिल बनाता है।" },
+  { "world": "kid", "scene": "bakery", "text": "पर केक का नया डिज़ाइन, ग्राहक से बात, और मुस्कान? वो बेकर दीदी करती हैं।", "big": "मुस्कान" },
+  { "world": "kid", "scene": "bakery", "text": "चिंटू ने दीदी का काम नहीं लिया। उनका थका देने वाला काम लिया।", "big": "थकाने वाला काम" },
+  { "world": "switch", "scene": "fifty", "text": "अब वही बात, पचास साल वालों के लिए।", "big": "50", "cut": true, "sfx": "sub_drop", "sfxGain": 0.6, "pause": 0.6 },
+  { "world": "real", "scene": "globe", "text": "IMF के मुताबिक़, दुनिया की क़रीब चालीस प्रतिशत नौकरियों पर, AI का असर पड़ेगा।", "say": "आई एम एफ के मुताबिक़, दुनिया की क़रीब चालीस प्रतिशत नौकरियों पर, ए आई का असर पड़ेगा।", "big": "क़रीब 40%" },
+  { "world": "real", "scene": "split", "text": "पर असर का मतलब, नौकरी जाना नहीं। कई कामों में AI मदद करेगा, कुछ में जगह लेगा।", "say": "पर असर का मतलब, नौकरी जाना नहीं। कई कामों में ए आई मदद करेगा, कुछ में जगह लेगा।", "big": "असर ≠ जाना" },
+  { "world": "real", "scene": "jobs", "text": "ILO की रिसर्च में, सबसे ज़्यादा असर, दफ़्तर के क्लर्क वाले कामों पर दिखा।", "say": "आई एल ओ की रिसर्च में, सबसे ज़्यादा असर, दफ़्तर के क्लर्क वाले कामों पर दिखा।", "big": "क्लर्क के काम" },
+  { "world": "real", "scene": "jobs", "text": "और ज़्यादातर नौकरियों में, AI काम को बढ़ाता है, पूरी तरह हटाता नहीं।", "say": "और ज़्यादातर नौकरियों में, ए आई काम को बढ़ाता है, पूरी तरह हटाता नहीं।", "big": "मदद ज़्यादा" },
+  { "world": "real", "scene": "learn", "text": "तो डरिए नहीं, सीखिए। जो AI से काम लेना जानता है, उसकी जगह लेना मुश्किल है।", "say": "तो डरिए नहीं, सीखिए। जो ए आई से काम लेना जानता है, उसकी जगह लेना मुश्किल है।", "big": "सीखिए" },
+  { "world": "kid", "scene": "next", "text": "अगले वीडियो में: AI ने शतरंज में, इंसान को कैसे हराया?", "say": "अगले वीडियो में: ए आई ने शतरंज में, इंसान को कैसे हराया?", "big": "शतरंज" }
+ ],
+ "tail": 3.0
+}

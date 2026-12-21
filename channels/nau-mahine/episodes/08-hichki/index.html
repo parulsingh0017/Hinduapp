@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><title>नौ महीने · हिचकी</title></head>
+<body>
+<script type="module">
+import { setupReel, ramp, lerp, hash, backOut, cl, rr, glow, label, ease } from "/channels/tools/reel-lib.js";
+import { C, womb, cellBg, camera, embryo7, embryo10, card, sparkles, endCard, channelMark } from "/channels/nau-mahine/lib.js";
+
+// One hiccup every ~1.1 s: returns 0..1 for the jerk.
+const hic = (t) => { const p = (t / 1.1) % 1; return p < 0.12 ? Math.sin(p / 0.12 * Math.PI) : 0; };
+const paper = (ctx, W, H) => { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#FFF1E6"); g.addColorStop(1, "#F6CDBF"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); };
+
+const scenes = {
+  hook(ctx, s) {
+    const { W, H, t, lt } = s;
+    womb(ctx, W, H, t, 1);
+    const h = hic(t);
+    for (let i = 0; i < 3; i++) { const q = ((t / 1.1 + i / 3) % 1); ctx.strokeStyle = `rgba(255,240,225,${0.5 * (1 - q)})`; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(W / 2, 980, 200 + q * 400, 0, Math.PI * 2); ctx.stroke(); }
+    embryo10(ctx, W / 2, 900 - h * 26, 1.3, t);
+    if (h > 0.5) label(ctx, "हिक!", W / 2 - 240, 700, { size: 64, font: "Baloo", color: C.cream, stroke: "rgba(74,23,48,0.5)" });
+  },
+  scan(ctx, s) {
+    const { W, H, t, lt, k } = s;
+    ctx.fillStyle = "#050505"; ctx.fillRect(0, 0, W, H);
+    const cx = W / 2, cy = 470, R = 980;
+    ctx.save(); ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, R, Math.PI / 2 - 0.62, Math.PI / 2 + 0.62); ctx.closePath(); ctx.clip();
+    ctx.fillStyle = "#1A1A1A"; ctx.fillRect(0, 0, W, H);
+    const frame = Math.floor(t * 12);
+    for (let i = 0; i < 2400; i++) { const x = hash(i * 3.1) * W, y = cy + hash(i * 7.3) * R, v = hash(i + frame * 0.37) * 120 + 40; ctx.fillStyle = `rgb(${v},${v},${v})`; ctx.globalAlpha = 0.5; ctx.fillRect(x, y, 6, 3); }
+    ctx.globalAlpha = 1; ctx.fillStyle = "#050505"; ctx.beginPath(); ctx.ellipse(cx, 960, 260, 190, 0, 0, Math.PI * 2); ctx.fill();
+    const h = hic(t); ctx.fillStyle = "#A8A8A8"; ctx.beginPath(); ctx.ellipse(cx - 10, 975 - h * 14, 90, 46, -0.3, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    label(ctx, "9 हफ़्ते · अल्ट्रासाउंड", cx, 540, { size: 38, color: "rgba(255,255,255,0.6)", weight: 600 });
+    if (k >= 1) { ctx.globalAlpha = ramp(s.bt, 0.2, 0.6); ctx.fillStyle = C.cream; rr(ctx, 290, 1180, 500, 110, 30); ctx.fill(); label(ctx, "महसूस: बाद के महीनों में", W / 2, 1236, { size: 38, color: C.rose }); ctx.globalAlpha = 1; }
+  },
+  diaphragm(ctx, s) {
+    const { W, H, t, lt } = s;
+    paper(ctx, W, H);
+    // a simple chest: two lungs above a domed diaphragm that snaps down on each hiccup
+    const h = hic(t);
+    ctx.fillStyle = "#F7B2BD"; ctx.beginPath(); ctx.ellipse(400, 760, 130, 200, 0.1, 0, Math.PI * 2); ctx.fill(); ctx.beginPath(); ctx.ellipse(680, 760, 130, 200, -0.1, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = C.coral; ctx.lineWidth = 22; ctx.lineCap = "round"; ctx.beginPath();
+    ctx.moveTo(230, 1010); ctx.quadraticCurveTo(540, lerp(820, 960, h), 850, 1010); ctx.stroke();
+    label(ctx, "फेफड़े", 540, 560, { size: 40, color: C.rose });
+    label(ctx, "डायफ़्राम", 540, 1080, { size: 44, color: C.coral, alpha: ramp(lt, 0.4, 0.9) });
+    if (h > 0.5) label(ctx, "हिक!", 880, 900, { size: 60, font: "Baloo", color: C.rose });
+  },
+  brain(ctx, s) {
+    const { W, H, t, lt } = s;
+    cellBg(ctx, W, H);
+    // each hiccup sends a pulse up to the brain, which lights up
+    const p = (t / 1.1) % 1;
+    ctx.fillStyle = "#F7A5B5"; ctx.beginPath(); ctx.ellipse(W / 2, 640, 230, 160, 0, 0, Math.PI * 2); ctx.fill();
+    glow(ctx, W / 2, 640, 260, "rgba(255,211,73,0.8)", Math.max(0, 1 - Math.abs(p - 0.35) * 4));
+    ctx.strokeStyle = "rgba(255,240,225,0.4)"; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(W / 2, 800); ctx.lineTo(W / 2, 1180); ctx.stroke();
+    ctx.fillStyle = C.gold; ctx.beginPath(); ctx.arc(W / 2, lerp(1180, 800, cl(p / 0.3)), 18, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = C.coral; ctx.lineWidth = 18; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(300, 1220); ctx.quadraticCurveTo(540, lerp(1100, 1200, hic(t)), 780, 1220); ctx.stroke();
+  },
+  normal(ctx, s) {
+    const { W, H, t, lt, k } = s;
+    womb(ctx, W, H, t, 1);
+    glow(ctx, W / 2, 900, 360, "rgba(255,240,220,0.55)");
+    embryo10(ctx, W / 2, 900 - hic(t) * 18, 1.2, t);
+    const a = backOut(ramp(lt, 0.4, 0.9, (q) => q));
+    ctx.save(); ctx.translate(W / 2 + 260, 680); ctx.scale(a, a); ctx.fillStyle = "#3DBB6E"; ctx.beginPath(); ctx.arc(0, 0, 70, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 14; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(-28, 0); ctx.lineTo(-6, 24); ctx.lineTo(32, -22); ctx.stroke(); ctx.restore();
+    if (k >= 1) { ctx.globalAlpha = ramp(s.bt, 0.4, 0.8); ctx.fillStyle = C.cream; rr(ctx, 290, 1180, 500, 110, 30); ctx.fill(); label(ctx, "कुछ अलग लगे? डॉक्टर से पूछिए", W / 2, 1236, { size: 34, color: C.rose }); ctx.globalAlpha = 1; }
+  },
+  close(ctx, s) {
+    const { W, H, t, lt } = s;
+    womb(ctx, W, H, t, 1);
+    // voice waves come in from the left; hiccup ticks go out to the right
+    for (let i = 0; i < 4; i++) { const q = ((t * 0.5 + i / 4) % 1); ctx.strokeStyle = `rgba(255,211,73,${0.7 * (1 - q)})`; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(-80, 900, 200 + q * 420, -0.5, 0.5); ctx.stroke(); }
+    for (let i = 0; i < 3; i++) { const q = ((t / 1.1 + i / 3) % 1); label(ctx, "टिक", lerp(W / 2 + 180, W - 80, q), 900 - i * 60, { size: 40, font: "Baloo", color: C.cream, alpha: 1 - q }); }
+    embryo10(ctx, W / 2, 900 - hic(t) * 16, 1.15, t);
+  },
+  next(ctx, s) {
+    const { W, H, t, lt } = s;
+    womb(ctx, W, H, t, 1);
+    ctx.save(); camera(ctx, W, H, 2.2, W / 2 - 120, 790); embryo10(ctx, W / 2, 900, 1.35, t); ctx.restore();
+    const open = ramp(lt, 1.2, 2.0);
+    if (open > 0) { ctx.fillStyle = `rgba(40,20,30,${open})`; ctx.beginPath(); ctx.ellipse(W / 2 - 150, 820, 34, 22 * open, 0, 0, Math.PI * 2); ctx.fill(); }
+  },
+};
+
+await setupReel({
+  scenes, bgm: "minimal_pad", bgmGain: 0.15, bg: C.deep,
+  theme: { bigColor: C.cream, subHi: C.gold, bigStroke: "rgba(74,23,48,0.65)" },
+  bigStyle: (b) => b.scene === "diaphragm" ? { color: C.rose, stroke: "rgba(255,244,230,0.9)" } : {},
+  overlay(ctx, { t, W, H, script: sc }) {
+    channelMark(ctx, W, sc);
+    endCard(ctx, W, H, t, sc, "स्रोत: de Vries et al. 1982 · Whitehead et al. 2019 · NHS");
+  },
+});
+</script>
+</body></html>

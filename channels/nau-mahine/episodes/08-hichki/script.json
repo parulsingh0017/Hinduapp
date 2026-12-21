@@ -1,0 +1,27 @@
+{
+ "id": "nau-mahine-08-hichki",
+ "title": "बच्चा पेट में हिचकी क्यों लेता है?",
+ "week": "9–40",
+ "reviewed_by": null,
+ "voice": { "exaggeration": 0.5, "cfg_weight": 0.4, "temperature": 0.7, "tempo": 1.1 },
+ "sources": [
+  "Fetal hiccups are seen on ultrasound from about 9 weeks of pregnancy: de Vries, Visser & Prechtl, Early Human Development 1982.",
+  "A hiccup is a sudden contraction of the diaphragm: standard physiology.",
+  "In newborns, hiccups trigger brain responses that may help the brain learn to monitor breathing: Whitehead et al., Clinical Neurophysiology 2019 (UCL).",
+  "Fetal hiccups are generally normal, felt as rhythmic twitches in the second half of pregnancy; any worry about movements goes to the maternity team: NHS, Your baby's movements."
+ ],
+ "beats": [
+  { "scene": "hook", "text": "पेट में टिक, टिक, टिक। एक ही ताल में। ये लात नहीं है।", "big": "टिक · टिक · टिक", "sfx": "click", "sfxGain": 0.3 },
+  { "scene": "hook", "text": "ये आपके बच्चे की, हिचकी है।", "big": "हिचकी!" },
+  { "scene": "scan", "text": "बच्चे को हिचकी, नौवें हफ़्ते से ही आने लगती है। अल्ट्रासाउंड में दिखती है।", "big": "9वाँ हफ़्ता" },
+  { "scene": "scan", "text": "पर आप इन्हें, अक्सर बाद के महीनों में, महसूस करती हैं।" },
+  { "scene": "diaphragm", "text": "हिचकी आती है, साँस वाली एक माँसपेशी के, अचानक सिकुड़ने से। डायफ़्राम।", "big": "डायफ़्राम" },
+  { "scene": "diaphragm", "text": "पेट में बच्चा हवा नहीं लेता। पर ये माँसपेशी, फिर भी प्रैक्टिस करती रहती है।", "big": "प्रैक्टिस" },
+  { "scene": "brain", "text": "एक रिसर्च के मुताबिक़, हिचकी से बच्चे का दिमाग़, अपनी साँस को समझना सीख सकता है।", "big": "दिमाग़ सीखता है" },
+  { "scene": "normal", "text": "तो कुछ मिनट की ये टिक टिक, आम तौर पर बिल्कुल सामान्य है।", "big": "सामान्य" },
+  { "scene": "normal", "text": "और अगर कभी कुछ अलग या अजीब लगे, तो अपनी डॉक्टर से पूछने में, कभी मत झिझकिए।" },
+  { "scene": "close", "text": "वो आपकी आवाज़ सुनता है, और आप उसकी हिचकी। आप दोनों की बातचीत, शुरू हो चुकी है।", "big": "बातचीत", "pause": 0.8 },
+  { "scene": "next", "text": "अगले वीडियो में: बच्चे की आँखें, कब खुलती हैं?", "big": "आँखें" }
+ ],
+ "tail": 3.0
+}
