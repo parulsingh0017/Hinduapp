@@ -1,0 +1,15 @@
+{
+  "id": "gayatri-jap",
+  "title": { "hi": "गायत्री मंत्र जप · 11 मिनट", "en": "Gayatri Mantra Jap · 11 min" },
+  "deity": "surya",
+  "kind": "mantra",
+  "lang": "sa",
+  "about": {
+    "hi": "राग में निरंतर गायत्री मंत्र जप, लगभग 40 आवृत्तियाँ। सुबह के ध्यान या माला जप के साथ सुनें।",
+    "en": "Continuous Gayatri chanting in a raga, about 40 repetitions. For morning meditation or alongside mala jap."
+  },
+  "verses": ["ॐ भूर्भुवः स्वः\nतत्सवितुर्वरेण्यं\nभर्गो देवस्य धीमहि\nधियो यो नः प्रचोदयात्॥"],
+  "audio": "gayatri-jap.mp3",
+  "credit": "गायत्री परिवार संगीत दल, शांतिकुंज हरिद्वार",
+  "license": "awgp.org free download (All World Gayatri Pariwar); written permission for app use pending"
+}
