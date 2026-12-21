@@ -1,0 +1,20 @@
+{
+  "id": "shri-hari-stotram",
+  "title": {
+    "hi": "श्री हरि स्तोत्रम्",
+    "en": "Shri Hari Stotram"
+  },
+  "deity": "vishnu",
+  "kind": "stotra",
+  "lang": "sa",
+  "about": {
+    "hi": "भगवान विष्णु की स्तुति का पहला श्लोक: जगत के पालनहार, जिनके गले में माला और मस्तक पर शरद का चंद्र है।",
+    "en": "The first verse of the hymn to Vishnu, keeper of the world, garlanded, with the autumn moon on his brow."
+  },
+  "verses": [
+    "जगज्जालपालं चलत्कण्ठमालं\nशरच्चन्द्रभालं महादैत्यकालम्।\nनभोनीलकायं दुरावारमायं\nसुपद्मासहायं भजेऽहं भजेऽहम्॥"
+  ],
+  "audio": "shri-hari-stotram.mp3",
+  "credit": "संकल्प परिवार की आवाज़, AI से बनाई गई",
+  "license": "owned: the founder's own voice, cloned with Chatterbox (MIT) and set to her chant melody"
+}
