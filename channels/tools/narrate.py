@@ -1,0 +1,155 @@
+"""
+Narrate an episode's script.json in the founder's cloned voice.
+
+    <tts-venv>/bin/python narrate.py <episode dir> [--ref voice/ref_founder.wav]
+
+- Each beat's `text` is spoken with Chatterbox Multilingual (MIT, Hindi). It adds an inaudible watermark
+  that marks the audio as AI-made; keep it on.
+- Whisper (faster-whisper large-v3-turbo) transcribes every take with word times:
+  - the take is cut just after the last expected word, because Chatterbox often babbles a few extra
+    syllables at the end;
+  - it is regenerated, up to 3 tries, if words are missing.
+- Takes are cached by (reference, text, settings), so editing one beat only regenerates that beat.
+
+Output, in <episode>/out/:
+- voice.wav: the whole narration, 24 kHz mono;
+- timeline.json: start and end of each beat, used by index.html for captions and scene timing;
+- check.json: what Whisper heard for each beat and the match score. Listen to anything under 0.85.
+"""
+import difflib, hashlib, json, os, re, sys
+
+import numpy as np
+import soundfile as sf
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SR = 24000
+GAP_PHRASE = 0.28     # between beats inside one thought
+GAP_SENTENCE = 0.55   # after a beat that ends a sentence
+LEAD_IN = 0.6
+
+
+def norm(t):
+    t = re.sub(r"[^\u0900-\u0963\u0966-\u097Fa-zA-Z0-9 ]", " ", t.lower())
+    for a, b in [("ँ", "ं"), ("़", ""), ("ी", "ि"), ("ू", "ु"), ("ं", ""), ("ॉ", "ा"), ("ै", "े"), ("ौ", "ो")]:
+        t = t.replace(a, b)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def spoken(t):
+    """What is sent to the TTS: drop quote marks and dashes that make it stumble."""
+    t = t.replace("—", ", ").replace("…", ", ").replace("'", "").replace('"', "").replace("‘", "").replace("’", "")
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def main():
+    ep = os.path.abspath(sys.argv[1])
+    ref = os.path.join(HERE, "..", "voice", "ref_founder.wav")
+    if "--ref" in sys.argv:
+        ref = sys.argv[sys.argv.index("--ref") + 1]
+    script = json.load(open(os.path.join(ep, "script.json")))
+    out = os.path.join(ep, "out")
+    cache = os.path.join(HERE, "..", "voice", "cache")
+    os.makedirs(out, exist_ok=True)
+    os.makedirs(cache, exist_ok=True)
+    s = script.get("voice", {})
+    ex, cfg, temp = s.get("exaggeration", 0.5), s.get("cfg_weight", 0.4), s.get("temperature", 0.7)
+    ref_sig = hashlib.sha1(open(ref, "rb").read()).hexdigest()[:12]
+
+    import torch
+    from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+    from faster_whisper import WhisperModel
+    torch.set_num_threads(os.cpu_count() or 4)
+    tts = None
+    asr = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8")
+
+    def take(text, seed):
+        nonlocal tts
+        if tts is None:
+            tts = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
+        torch.manual_seed(seed)
+        w = tts.generate(spoken(text), language_id="hi", audio_prompt_path=ref,
+                         exaggeration=ex, cfg_weight=cfg, temperature=temp)
+        return w.squeeze().numpy().astype(np.float32)
+
+    def check(x, text):
+        segs, _ = asr.transcribe(x, language="hi", word_timestamps=True, beam_size=5)
+        words = [w for sg in segs for w in (sg.words or [])]
+        heard = " ".join(w.word.strip() for w in words)
+        want = norm(text).split()
+        score = difflib.SequenceMatcher(None, norm(text), norm(heard)).ratio()
+        # Cut after the word that best matches the expected last word, searching from the end of the
+        # expected length (Whisper's word count roughly tracks ours).
+        end = None
+        if words and want:
+            last = want[-1]
+            best = (0.0, None)
+            for i, w in enumerate(words):
+                r = difflib.SequenceMatcher(None, last, norm(w.word)).ratio()
+                pos_ok = i >= max(0, len(want) - 4)
+                if pos_ok and r >= best[0] and r >= 0.5:
+                    best = (r, w.end)
+                    if i >= len(want) - 1 and r >= 0.8:
+                        break
+            end = best[1]
+        return score, heard, end
+
+    timeline, report, pieces, t = [], [], [], LEAD_IN
+    for i, beat in enumerate(script["beats"]):
+        text = beat["text"].strip()
+        if not text:
+            dur = beat.get("hold", 1.2)
+            timeline.append({"i": i, "start": round(t, 3), "end": round(t + dur, 3)})
+            pieces.append((t, np.zeros(1, np.float32)))
+            t += dur
+            continue
+        key = hashlib.sha1(json.dumps([ref_sig, text, ex, cfg, temp, 2]).encode()).hexdigest()[:16]
+        hit = os.path.join(cache, key + ".npz")
+        if os.path.exists(hit):
+            c = np.load(hit)
+            x, score, heard = c["wav"], float(c["score"]), str(c["heard"])
+            print(f"[{i:02d}] cached {score:.2f}  {text}", flush=True)
+        else:
+            best = None
+            for attempt in range(3):
+                raw = take(text, 101 + attempt * 17 + i)
+                score, heard, end = check(raw, text)
+                cut = raw
+                if end is not None:
+                    cut = raw[: min(len(raw), int((end + 0.14) * SR))]
+                    # Fade the cut so it never clicks.
+                    n = min(len(cut), int(0.06 * SR))
+                    cut = cut.copy(); cut[-n:] *= np.linspace(1, 0, n, dtype=np.float32)
+                print(f"[{i:02d}] try {attempt + 1}: {score:.2f} «{heard}»", flush=True)
+                if best is None or score > best[1]:
+                    best = (cut, score, heard)
+                if score >= 0.85:
+                    break
+            x, score, heard = best
+            np.savez(hit, wav=x, score=score, heard=heard)
+        # Trim leading silence and normalise each beat.
+        a = np.abs(x)
+        on = np.argmax(a > 0.02 * a.max()) if a.max() > 0 else 0
+        x = x[max(0, on - int(0.03 * SR)):]
+        x = x / (np.abs(x).max() or 1) * 0.9
+        start = t
+        t += len(x) / SR
+        timeline.append({"i": i, "start": round(start, 3), "end": round(t, 3)})
+        pieces.append((start, x))
+        report.append({"i": i, "text": text, "heard": heard, "match": round(score, 2)})
+        ends_sentence = text.rstrip("\"'”").endswith(("।", "?", "!", "."))
+        t += beat.get("pause", GAP_SENTENCE if ends_sentence else GAP_PHRASE)
+
+    total = t + script.get("tail", 2.5)
+    y = np.zeros(int(total * SR) + 1, np.float32)
+    for start, x in pieces:
+        k = int(start * SR)
+        y[k:k + len(x)] += x
+    sf.write(os.path.join(out, "voice.wav"), y, SR)
+    json.dump({"duration": round(total, 3), "beats": timeline}, open(os.path.join(out, "timeline.json"), "w"), indent=1)
+    json.dump(report, open(os.path.join(out, "check.json"), "w"), ensure_ascii=False, indent=1)
+    weak = [r["i"] for r in report if r["match"] < 0.85]
+    print(f"done: {total:.1f}s, {len(report) - len(weak)}/{len(report)} beats heard as written" + (f"; listen to beats {weak}" if weak else ""))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,33 @@
+{
+  "id": "nau-mahine-01-ungliyan",
+  "title": "उँगलियाँ बनाई नहीं जातीं, तराशी जाती हैं",
+  "week": "7–10",
+  "reviewed_by": null,
+  "voice": { "exaggeration": 0.5, "cfg_weight": 0.4, "temperature": 0.7 },
+  "sources": [
+    "Moore, Persaud & Torchia, The Developing Human, 11th ed., ch. 16 (Limbs): hand plates week 5, digital rays week 6, notches between rays end of week 7, digits separate by end of week 8 after fertilisation (= pregnancy weeks 7, 8, 9, 10).",
+    "Moore et al., ch. 6: crown-rump length about 10 mm at the start of week 7 of pregnancy, about 30 mm at week 10.",
+    "Interdigital cell death is apoptosis: Langman's Medical Embryology, 14th ed., ch. 12."
+  ],
+  "beats": [
+    { "scene": "hook",   "text": "आपके बच्चे की उँगलियाँ, बनाई नहीं जातीं।", "big": "बनाई नहीं" },
+    { "scene": "hook",   "text": "वो तराशी जाती हैं।", "big": "तराशी", "pause": 0.7 },
+    { "scene": "size7",  "text": "सातवाँ हफ़्ता। आपका बच्चा अभी, एक मटर के दाने जितना है।", "big": "7वाँ हफ़्ता", "cap": "मटर जितना · लगभग 1 सेमी" },
+    { "scene": "paddle", "text": "और उसका हाथ? चावल के दाने से भी छोटा। एक नन्हा सा चप्पू।", "big": "चप्पू" },
+    { "scene": "paddle", "text": "इस चप्पू में उँगलियाँ नहीं हैं। बस एक गोल, चपटी हथेली।", "cap": "हथेली, बिना उँगलियों के" },
+    { "scene": "rays",   "text": "आठवें हफ़्ते में, इसमें पाँच धारियाँ उभरती हैं।", "big": "5 धारियाँ", "cap": "8वाँ हफ़्ता" },
+    { "scene": "rays",   "text": "हर धारी के अंदर, एक हड्डी बनने की तैयारी है।", "cap": "हर धारी = एक उँगली" },
+    { "scene": "cells",  "text": "अब असली जादू।", "big": "जादू", "pause": 0.7 },
+    { "scene": "cells",  "text": "धारियों के बीच की कोशिकाएँ, ख़ुद को मिटा देती हैं।", "big": "मिटा देती हैं", "cap": "बीच की कोशिकाएँ" },
+    { "scene": "cells",  "text": "ये ग़लती नहीं है। शरीर ने इन्हें, यही करने के लिए बनाया था।", "cap": "प्रोग्राम्ड सेल डेथ" },
+    { "scene": "cells",  "text": "डॉक्टर इसे कहते हैं, एपोप्टोसिस।", "big": "Apoptosis" },
+    { "scene": "sculpt", "text": "जैसे मूर्तिकार, पत्थर हटाकर मूर्ति निकालता है।", "cap": "हटाकर बनाना" },
+    { "scene": "hand10", "text": "दसवें हफ़्ते तक, पाँचों उँगलियाँ अलग।", "big": "10वाँ हफ़्ता" },
+    { "scene": "hand10", "text": "बच्चा अब एक अंगूर जितना है। और उसके हाथ, बिल्कुल आपके हाथ जैसे।", "cap": "अंगूर जितना · लगभग 3 सेमी" },
+    { "scene": "turn",   "text": "इसके लिए आपको कुछ नहीं करना। आपका शरीर ये काम, चुपचाप कर रहा है।", "cap": "आपका शरीर, चुपचाप" },
+    { "scene": "close",  "text": "तो अगली बार जब बच्चा आपकी उँगली पकड़े, याद रखिएगा।", "pause": 0.4 },
+    { "scene": "close",  "text": "ये उँगलियाँ, तराशी गई थीं।", "big": "तराशी गई थीं", "pause": 0.8 },
+    { "scene": "next",   "text": "अगले वीडियो में: पहली धड़कन।", "big": "पहली धड़कन" }
+  ],
+  "tail": 3.0
+}

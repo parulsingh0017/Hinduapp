@@ -1,0 +1,145 @@
+{
+ "id": "paanch-aur-pachaas-01-agla-shabd",
+ "title": "ChatGPT असल में करता क्या है?",
+ "voice": {
+  "exaggeration": 0.55,
+  "cfg_weight": 0.4,
+  "temperature": 0.7
+ },
+ "sources": [
+  "Next-token prediction: Radford et al. 2019 (GPT-2) and OpenAI GPT-4 Technical Report 2023, sec. 2: the model is trained to predict the next token.",
+  "Vocabulary size: OpenAI tiktoken encodings, cl100k_base about 100,000 tokens and o200k_base about 200,000 tokens.",
+  "The percentages for 'दूर के' and the other words are illustrative and labelled as an example on screen.",
+  "One prediction per token generated: any decoder-only transformer, e.g. Vaswani et al. 2017 and GPT-2."
+ ],
+ "beats": [
+  {
+   "world": "hook",
+   "scene": "chanda",
+   "text": "चंदा मामा…",
+   "big": "चंदा मामा ___ ?",
+   "pause": 1.1
+  },
+  {
+   "world": "hook",
+   "scene": "chanda",
+   "text": "आपने मन में कहा, दूर के। है ना?",
+   "big": "दूर के!",
+   "sfx": "chime",
+   "sfxGain": 0.5
+  },
+  {
+   "world": "hook",
+   "scene": "chanda",
+   "text": "बधाई हो। आपने अभी वही किया, जो ChatGPT करता है।",
+   "cap": "आपने = ChatGPT"
+  },
+  {
+   "world": "kid",
+   "scene": "five",
+   "text": "पहले, पाँच साल वालों के लिए।",
+   "big": "5"
+  },
+  {
+   "world": "kid",
+   "scene": "chintu",
+   "text": "ये है चिंटू। चिंटू एक खेल का चैंपियन है।",
+   "big": "चिंटू",
+   "sfx": "pop",
+   "sfxGain": 0.5
+  },
+  {
+   "world": "kid",
+   "scene": "game",
+   "text": "खेल का नाम है: अगला शब्द बताओ।",
+   "big": "अगला शब्द?"
+  },
+  {
+   "world": "kid",
+   "scene": "books",
+   "text": "चिंटू ने लाखों कहानियाँ पढ़ी हैं।",
+   "cap": "लाखों कहानियाँ"
+  },
+  {
+   "world": "kid",
+   "scene": "game2",
+   "text": "तो आप कुछ भी आधा बोलो, चिंटू बता देगा, आगे क्या आएगा।",
+   "cap": "आधा वाक्य → अगला शब्द"
+  },
+  {
+   "world": "kid",
+   "scene": "stack",
+   "text": "एक शब्द। फिर अगला। फिर अगला। और पूरा जवाब बन जाता है।",
+   "big": "शब्द + शब्द + शब्द"
+  },
+  {
+   "world": "switch",
+   "scene": "fifty",
+   "text": "अब वही बात, पचास साल वालों के लिए।",
+   "big": "50",
+   "pause": 0.6,
+   "cut": true,
+   "sfx": "sub_drop",
+   "sfxGain": 0.6
+  },
+  {
+   "world": "real",
+   "scene": "vocab",
+   "text": "ChatGPT के पास, शब्दों के टुकड़ों की एक डिक्शनरी है। लगभग एक से दो लाख टुकड़े।",
+   "big": "1–2 लाख",
+   "cap": "टुकड़ा = token"
+  },
+  {
+   "world": "real",
+   "scene": "probs",
+   "text": "हर बार, वो हर टुकड़े को एक नंबर देता है। अगला यही होगा, इसकी कितनी संभावना।",
+   "cap": "हर टुकड़े की संभावना"
+  },
+  {
+   "world": "real",
+   "scene": "probs",
+   "text": "दूर के, नब्बे प्रतिशत। प्यारे, चार प्रतिशत।",
+   "cap": "उदाहरण के लिए"
+  },
+  {
+   "world": "real",
+   "scene": "loop",
+   "text": "फिर वो एक टुकड़ा चुनता है, उसे जोड़ता है, और पूरा हिसाब फिर से।",
+   "big": "चुनो → जोड़ो → दोहराओ"
+  },
+  {
+   "world": "real",
+   "scene": "loop",
+   "text": "एक पैराग्राफ़ लिखने में, ये हिसाब सैकड़ों बार होता है।",
+   "cap": "हर टुकड़े पर एक बार"
+  },
+  {
+   "world": "real",
+   "scene": "truth",
+   "text": "इसीलिए AI, कभी-कभी पूरे भरोसे से ग़लत बोलता है।",
+   "pause": 0.4
+  },
+  {
+   "world": "real",
+   "scene": "truth",
+   "text": "उसे सच नहीं चाहिए। उसे चाहिए, जो सुनने में सही लगे।",
+   "big": "सही लगे ≠ सच",
+   "sfx": "stamp",
+   "sfxGain": 0.55,
+   "sfxAt": 0.3
+  },
+  {
+   "world": "real",
+   "scene": "check",
+   "text": "तो दवा या पैसे जैसी ज़रूरी बातें, हमेशा ख़ुद जाँचिए।",
+   "cap": "दवा · पैसा · ख़बर: ख़ुद जाँचें"
+  },
+  {
+   "world": "kid",
+   "scene": "next",
+   "text": "पर चिंटू ने इतना पढ़ा कैसे? अगले वीडियो में।",
+   "big": "पढ़ा कैसे?"
+  }
+ ],
+ "tail": 3.0
+}
