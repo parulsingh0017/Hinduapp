@@ -22,8 +22,15 @@ export type EventName =
 
 let ready: Promise<string | null> | null = null;
 
+/**
+ * Only the phone apps are counted. The web preview is for showing the app to
+ * people, and counting it would mix demo visits into the launch numbers.
+ */
+const COUNTED = Platform.OS === 'android' || Platform.OS === 'ios';
+
 /** Signs in anonymously once (the session persists across launches) and resolves to the user id. */
 export function ensureUser(): Promise<string | null> {
+  if (!COUNTED) return Promise.resolve(null);
   if (ready) return ready;
   ready = (async () => {
     const sb = supabase();
@@ -97,7 +104,7 @@ export function useUsageTracking(enabled: boolean, lang: string, cityId: string)
  */
 export async function deleteMyData(): Promise<boolean> {
   const sb = supabase();
-  if (!sb) return true;
+  if (!sb || !COUNTED) return true;
   try {
     const uid = await ensureUser();
     if (!uid) return false;
