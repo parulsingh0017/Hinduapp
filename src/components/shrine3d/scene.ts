@@ -327,6 +327,7 @@ export function createShrine(canvas, opts = {}) {
   const tmpM = new THREE.Matrix4();
   const tmpQ = new THREE.Quaternion();
   const tmpS = new THREE.Vector3();
+  const tmpV = new THREE.Vector3();
   const marigoldColors = ['#ff8a00', '#ffb000', '#ff6a00', '#ffc21a'].map((c) => new THREE.Color(c));
   garlandPoints.forEach((p, i) => {
     const s = rand(0.03, 0.04);
@@ -753,11 +754,38 @@ export function createShrine(canvas, opts = {}) {
     scene.add(holder);
   }
   
-  const DROPS = 24;
-  const drops = new THREE.InstancedMesh(new THREE.SphereGeometry(0.012, 8, 6), new THREE.MeshStandardMaterial({ color: '#cfe6ff', metalness: 0, roughness: 0.05, transparent: true, opacity: 0.8 }), DROPS);
-  const dropState = Array.from({ length: DROPS }, () => ({ y: -1, v: 0 }));
+  // Water: clear drops falling from the kalash's spout, as in a real abhishek; they splash where
+  // they land, and during the offering the yoni's spout drains to the floor.
+  const waterMat = new THREE.MeshStandardMaterial({ color: '#eaf6ff', emissive: '#7fb2e0', emissiveIntensity: 0.35, metalness: 0.15, roughness: 0.01, transparent: true, opacity: 0.78 });
+  const DROPS = 90;
+  const drops = new THREE.InstancedMesh(new THREE.SphereGeometry(0.02, 12, 10), waterMat, DROPS);
+  const dropState = Array.from({ length: DROPS }, () => ({ x: 0, y: -1, z: 0, v: 0, s: 1 }));
+  drops.frustumCulled = false; // instances move every frame, so the start-up bounds would hide them
   scene.add(drops);
-  let pouring = 0; // seconds of heavy pouring left (abhishek)
+  const SPLASH = 160;
+  const splashes = new THREE.InstancedMesh(new THREE.SphereGeometry(0.008, 6, 5), waterMat, SPLASH);
+  const splashState = Array.from({ length: SPLASH }, () => ({ p: new THREE.Vector3(), v: new THREE.Vector3(), life: 0 }));
+  splashes.frustumCulled = false; // instances move every frame, so the start-up bounds would hide them
+  scene.add(splashes);
+  const SPOUT_DROPS = 30;
+  const spoutDrops = new THREE.InstancedMesh(new THREE.SphereGeometry(0.016, 10, 8), waterMat, SPOUT_DROPS);
+  const spoutState = Array.from({ length: SPOUT_DROPS }, () => ({ y: -1, v: 0, x: 0, z: 0 }));
+  spoutDrops.frustumCulled = false; // instances move every frame, so the start-up bounds would hide them
+  scene.add(spoutDrops);
+  let pouring = 0; // seconds of pouring left (abhishek)
+  let draining = 0; // the spout keeps draining a little after the pour
+  let splashNext = 0;
+  let dropAcc = 0; // drops due from the kalash, so they fall one by one with gaps
+  function splash(x, y, z, n) {
+    for (let k = 0; k < n; k++) {
+      const sp = splashState[splashNext];
+      splashNext = (splashNext + 1) % SPLASH;
+      const a = Math.random() * Math.PI * 2, out = 0.25 + Math.random() * 0.55;
+      sp.p.set(x, y + 0.01, z);
+      sp.v.set(Math.cos(a) * out, 0.6 + Math.random() * 0.7, Math.sin(a) * out);
+      sp.life = 0.35 + Math.random() * 0.25;
+    }
+  }
   
   // ---------------------------------------------------------------------------
   // Offered flowers: whole marigolds and roses that fall, tumble and stay
@@ -849,7 +877,8 @@ export function createShrine(canvas, opts = {}) {
   }
   
   function offerWater() {
-    pouring = 6;
+    pouring = 5.5;
+    draining = 7.5;
     play('bowl', 0.35);
     buzz(20);
     mark('jal');
@@ -1009,25 +1038,70 @@ export function createShrine(canvas, opts = {}) {
     }
     smokeGeo.attributes.position.needsUpdate = true;
   
-    // water: a slow drip always, a stream during abhishek
+    // water: one slow drip from the kalash always; a steady thread of drops during the offering
     pouring = Math.max(0, pouring - dt);
+    draining = Math.max(0, draining - dt);
+    const KALASH_SPOUT_Y = 1.45;
+    dropAcc += (pouring > 0 ? 24 : 0.9) * dt;
     for (let i = 0; i < DROPS; i++) {
       const d = dropState[i];
       if (d.y < 0) {
-        const rate = pouring > 0 ? 18 : 0.6;
-        if (Math.random() < rate * dt) {
-          d.y = 1.46;
-          d.v = 0;
+        if (dropAcc >= 1) {
+          dropAcc -= 1;
+          d.x = (Math.random() - 0.5) * (pouring > 0 ? 0.018 : 0.004);
+          d.z = (Math.random() - 0.5) * (pouring > 0 ? 0.018 : 0.004);
+          d.y = KALASH_SPOUT_Y;
+          d.v = 0.1 + Math.random() * 0.2;
+          d.s = 0.8 + Math.random() * 0.45;
         }
       } else {
         d.v += 9.8 * dt;
         d.y -= d.v * dt;
-        if (d.y < 0.79) d.y = -1;
+        const floor = landY(d.x, d.z);
+        if (d.y <= floor) {
+          splash(d.x, floor, d.z, pouring > 0 ? 3 : 5);
+          d.y = -1;
+        }
       }
-      tmpM.compose(new THREE.Vector3(0, d.y < 0 ? -5 : d.y, 0), tmpQ.identity(), tmpS.set(1, d.y < 0 ? 1 : 1.6, 1));
+      // a falling drop stretches a little along its fall, the way real drops look in motion
+      const stretch = d.y < 0 ? 1 : 1 + Math.min(1.4, d.v * 0.28);
+      tmpM.compose(tmpV.set(d.x, d.y < 0 ? -5 : d.y, d.z), tmpQ.identity(), tmpS.set(d.s / Math.sqrt(stretch), d.s * stretch, d.s / Math.sqrt(stretch)));
       drops.setMatrixAt(i, tmpM);
     }
     drops.instanceMatrix.needsUpdate = true;
+    for (let i = 0; i < SPLASH; i++) {
+      const sp = splashState[i];
+      if (sp.life > 0) {
+        sp.life -= dt;
+        sp.v.y -= 9.8 * dt;
+        sp.p.addScaledVector(sp.v, dt);
+      }
+      tmpM.compose(sp.life > 0 ? sp.p : tmpV.set(0, -5, 0), tmpQ.identity(), tmpS.setScalar(sp.life > 0 ? Math.min(1, sp.life * 3) : 1));
+      splashes.setMatrixAt(i, tmpM);
+    }
+    splashes.instanceMatrix.needsUpdate = true;
+    // the yoni's spout drains the offered water to the floor
+    for (let i = 0; i < SPOUT_DROPS; i++) {
+      const d = spoutState[i];
+      if (d.y < 0) {
+        if (draining > 0 && draining < 7 && Math.random() < 9 * dt * Math.min(1, draining / 2)) {
+          d.x = -0.84 + (Math.random() - 0.5) * 0.01;
+          d.z = (Math.random() - 0.5) * 0.02;
+          d.y = 0.3;
+          d.v = 0.05;
+        }
+      } else {
+        d.v += 9.8 * dt;
+        d.y -= d.v * dt;
+        if (d.y <= 0.02) {
+          splash(d.x, 0.02, d.z, 2);
+          d.y = -1;
+        }
+      }
+      tmpM.compose(tmpV.set(d.x, d.y < 0 ? -5 : d.y, d.z), tmpQ.identity(), tmpS.set(1, d.y < 0 ? 1 : 1 + Math.min(1.2, d.v * 0.3), 1));
+      spoutDrops.setMatrixAt(i, tmpM);
+    }
+    spoutDrops.instanceMatrix.needsUpdate = true;
     linga.material.roughness = 0.16 - Math.min(1, pouring) * 0.1;
   
     // flowers: fall with a little drag and sway, settle upright where they land
