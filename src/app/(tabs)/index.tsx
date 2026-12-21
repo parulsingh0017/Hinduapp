@@ -6,16 +6,16 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { DeityArt } from '@/components/Art';
 import { TempleArt } from '@/components/TempleArt';
-import { formatDateKey, nextWeekdayKey, StreakBadge } from '@/components/blocks';
+import { ShareToday } from '@/components/home/ShareToday';
+import { VratSection } from '@/components/home/VratSection';
+import { formatDateKey, StreakBadge } from '@/components/blocks';
 import { Icon, Row, Txt } from '@/components/ui';
 import { DAY_DEITY, deityById } from '@/data/deities';
-import { TEMPLES } from '@/data/media';
-import { PUJAS } from '@/data/pujas';
+import { OFFICIAL_TEMPLES } from '@/data/media';
 import { DAILY_PRAYER } from '@/data/tracks';
-import { GEN_FESTIVAL_BANNERS, GEN_PUJA_CARDS, GEN_VRAT_BANNERS } from '@/data/generated-assets';
+import { GEN_VRAT_BANNERS } from '@/data/generated-assets';
 import { WEEKDAY } from '@/lib/astro/names';
 import { dateKey, weekdayOfKey } from '@/lib/astro/time';
-import { formatINR } from '@/lib/i18n';
 import { usePlayer } from '@/lib/player';
 import { useApp } from '@/lib/store';
 import { useFestivals } from '@/lib/usePanchang';
@@ -33,22 +33,17 @@ const ICONS = {
   thali: require('../../../assets/icons3d/thali.png'),
 };
 const CARD_AARTI = require('../../../assets/icons3d/card-aarti.png');
-const CARD_SHIV = require('../../../assets/icons3d/card-epuja-shiv.png');
 
 type GridItem = { hi: string; en: string; icon: number; to: string };
 const GRID: GridItem[] = [
-  { hi: 'पूजा बुक करें', en: 'Book puja', icon: ICONS.temple, to: '/puja' },
   { hi: 'ई-पूजा', en: 'E-puja', icon: ICONS.epuja, to: '/epuja' },
-  {
-    hi: 'पंडित बुक करें',
-    en: 'Book pandit',
-    icon: ICONS.pandit,
-    to: '/pandit',
-  },
   { hi: 'प्रार्थना', en: 'Prayers', icon: ICONS.prarthana, to: '/prayers' },
+  { hi: 'लाइव दर्शन', en: 'Live darshan', icon: ICONS.temple, to: '/darshan' },
+  { hi: 'पंचांग', en: 'Panchang', icon: ICONS.thali, to: '/panchang' },
   { hi: 'देवता', en: 'Deities', icon: ICONS.devta, to: '/deities' },
   { hi: 'त्योहार', en: 'Festivals', icon: ICONS.tyohar, to: '/festivals' },
   { hi: 'वॉलपेपर', en: 'Wallpapers', icon: ICONS.wallpaper, to: '/wallpapers' },
+  { hi: 'ध्यान', en: 'Meditation', icon: ICONS.diya, to: '/meditation' },
 ];
 
 /** Gold "-•- title -•-" heading used between sections. */
@@ -84,7 +79,6 @@ export default function Bhakti() {
   const deity = deityById(DAY_DEITY[weekday])!;
   const festivals = useFestivals(city, key, 75);
   const majors = festivals.filter((f) => f.kind === 'major').slice(0, 6);
-  const todayPujas = [...PUJAS].sort((a, b) => ((a.weekday - weekday + 7) % 7) - ((b.weekday - weekday + 7) % 7));
 
   return (
     <View style={{ flex: 1, backgroundColor: C.bg }}>
@@ -200,111 +194,16 @@ export default function Bhakti() {
             </View>
           </Pressable>
 
-          {/* today's pujas */}
-          <Ornament title={hi ? 'आज की पूजाएँ' : "Today's pujas"} sub={hi ? 'मंदिरों में आपके नाम से होने वाली विशेष पूजाएँ' : 'Special pujas performed in your name'} />
-        </View>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 14, paddingHorizontal: 16 }}>
-          {todayPujas.map((pj, i) => {
-            const d = deityById(pj.deityId);
-            return (
-              <Pressable key={pj.id} onPress={() => router.push(`/puja/${pj.id}`)} style={[styles.pujaCard, shadow]}>
-                {GEN_PUJA_CARDS[pj.id] ? (
-                  <Image source={GEN_PUJA_CARDS[pj.id]} style={{ width: 240, height: 150 }} contentFit="cover" />
-                ) : (
-                  <DeityArt deityId={pj.deityId} width={240} height={150} radius={0} variant={i + 1} />
-                )}
-                {pj.weekday === weekday ? (
-                  <View style={styles.todayTag}>
-                    <Txt size={11} weight="bold" color="#fff">
-                      {hi ? 'आज' : 'Today'}
-                    </Txt>
-                  </View>
-                ) : null}
-                <View style={{ padding: 12, gap: 2 }}>
-                  <Txt size={12} color={C.inkSoft}>
-                    {d?.name[lang]} {hi ? 'के लिए पूजा' : 'puja'}
-                  </Txt>
-                  <Txt size={16} weight="bold" color={C.ink} numberOfLines={1}>
-                    {pj.title[lang]}
-                  </Txt>
-                  <Row
-                    style={{
-                      justifyContent: 'space-between',
-                      alignItems: 'center',
-                      marginTop: 6,
-                    }}>
-                    <Txt size={15} weight="bold" color={C.ink}>
-                      {formatINR(pj.packages[0].price)}{' '}
-                      <Txt size={12} color={C.inkSoft}>
-                        {hi ? 'से आगे' : 'onwards'}
-                      </Txt>
-                    </Txt>
-                    <View style={styles.orangeBtn}>
-                      <Icon name="arrow-forward" size={16} color="#fff" />
-                    </View>
-                  </Row>
-                </View>
-              </Pressable>
-            );
-          })}
-        </ScrollView>
+          {/* today's card, for the family WhatsApp group */}
+          <Ornament title={hi ? 'आज का शुभ संदेश' : "Today's blessing"} sub={hi ? 'रोज़ सुबह परिवार को भेजिए' : 'Send it to the family every morning'} />
+          <ShareToday />
 
-        {/* festival pujas */}
-        <View style={{ paddingHorizontal: 16 }}>
-          <Ornament title={hi ? 'आने वाले त्योहारों की पूजाएँ' : 'Pujas for coming festivals'} sub={hi ? 'आपके नाम से की जाने वाली पूजाएँ' : 'Performed in your name'} />
-        </View>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 14, paddingHorizontal: 16 }}>
-          {majors
-            .filter((f) => PUJAS.some((x) => x.deityId === f.deityId))
-            .slice(0, 4)
-            .map((f, i) => {
-              const pj = PUJAS.find((x) => x.deityId === f.deityId)!;
-              return (
-                <Pressable key={f.id + f.dateKey} onPress={() => router.push(`/puja/${pj.id}`)} style={[styles.pujaCard, shadow]}>
-                  {GEN_FESTIVAL_BANNERS[f.id] ? (
-                    <Image source={GEN_FESTIVAL_BANNERS[f.id]} style={{ width: 240, height: 150 }} contentFit="cover" />
-                  ) : f.deityId ? (
-                    <DeityArt deityId={f.deityId} width={240} height={150} radius={0} variant={i + 2} />
-                  ) : (
-                    <Image source={i % 2 ? CARD_SHIV : CARD_AARTI} style={{ width: 240, height: 150 }} contentFit="cover" />
-                  )}
-                  <View style={styles.dateTag}>
-                    <Txt size={12} weight="bold" color={C.primaryDeep}>
-                      {formatDateKey(f.dateKey, lang, false)}
-                    </Txt>
-                  </View>
-                  <View style={{ padding: 12, gap: 2 }}>
-                    <Txt size={12} color={C.inkSoft}>
-                      {f.name[lang]} {hi ? 'के लिए पूजा' : 'puja'}
-                    </Txt>
-                    <Txt size={16} weight="bold" numberOfLines={1}>
-                      {pj.title[lang]}
-                    </Txt>
-                    <Row
-                      style={{
-                        justifyContent: 'space-between',
-                        alignItems: 'center',
-                        marginTop: 6,
-                      }}>
-                      <Txt size={15} weight="bold">
-                        {formatINR(pj.packages[0].price)}{' '}
-                        <Txt size={12} color={C.inkSoft}>
-                          {hi ? 'से आगे' : 'onwards'}
-                        </Txt>
-                      </Txt>
-                      <View style={styles.orangeBtn}>
-                        <Icon name="arrow-forward" size={16} color="#fff" />
-                      </View>
-                    </Row>
-                  </View>
-                </Pressable>
-              );
-            })}
-        </ScrollView>
+          {/* coming vrats with their real times */}
+          <Ornament title={hi ? 'आने वाले व्रत' : 'Coming vrats'} sub={hi ? `${city.name.hi} के समय से` : `Times for ${city.name.en}`} />
+          <VratSection />
 
-        <View style={{ paddingHorizontal: 16 }}>
           {/* festival calendar */}
-          <Ornament title={hi ? 'आने वाले त्योहार' : 'Coming festivals'} sub={hi ? 'पूजा बुक करें या घर पर मनाएँ' : 'Book a puja or celebrate at home'} />
+          <Ornament title={hi ? 'आने वाले त्योहार' : 'Coming festivals'} sub={hi ? 'घर पर कैसे मनाएँ, विधि और कथा' : 'How to celebrate at home'} />
           <View style={[styles.calendar, shadow]}>
             {majors.slice(0, 4).map((f) => (
               <Pressable key={f.id + f.dateKey} onPress={() => router.push('/festivals')} accessibilityRole="button">
@@ -336,7 +235,7 @@ export default function Bhakti() {
           <Ornament title={hi ? 'दर्शन' : 'Darshan'} sub={hi ? 'मंदिरों के अपने चैनल से' : "From the temples' own channels"} />
         </View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 14, paddingHorizontal: 16 }}>
-          {[...TEMPLES]
+          {[...OFFICIAL_TEMPLES]
             .sort((a, b) => Number(b.sources[0].kind === 'channel') - Number(a.sources[0].kind === 'channel'))
             .slice(0, 6)
             .map((tm) => (
@@ -395,10 +294,6 @@ export default function Bhakti() {
               </Pressable>
             ))}
           </Row>
-          <Txt size={12} color={C.inkFaint} center style={{ marginTop: 24 }}>
-            {hi ? 'अगली पूजा: ' : 'Next puja: '}
-            {formatDateKey(nextWeekdayKey(key, todayPujas[0].weekday), lang)}
-          </Txt>
         </View>
       </ScrollView>
     </View>

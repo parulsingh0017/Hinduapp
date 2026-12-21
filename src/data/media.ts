@@ -110,6 +110,9 @@ export const TEMPLES: Temple[] = [
   },
 ];
 
+/** Temples with an official channel of their own. A YouTube search is not a darshan, so search-only temples stay out of v1. */
+export const OFFICIAL_TEMPLES = TEMPLES.filter((t) => t.sources.some((src) => src.kind !== 'search'));
+
 export const templeById = (id: string) => TEMPLES.find((t) => t.id === id);
 
 export type Bhajan = {

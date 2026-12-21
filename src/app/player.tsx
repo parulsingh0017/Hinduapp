@@ -25,7 +25,8 @@ export default function Player() {
   const insets = useSafeAreaInsets();
   const p = usePlayer();
   const { lang, t } = useApp();
-  const [mode, setMode] = useState<'audio' | 'text'>('audio');
+  // Prayers without a recording open as read-along text; the tanpura plays underneath for chanting along.
+  const [modePref, setMode] = useState<'audio' | 'text' | null>(null);
   const [tab, setTab] = useState<'details' | 'foryou'>('details');
   const [barW, setBarW] = useState(1);
   const [showLine, setShowLine] = useState(true);
@@ -46,6 +47,7 @@ export default function Player() {
     );
   }
 
+  const mode = modePref ?? (track.placeholder ? 'text' : 'audio');
   const deity = deityById(track.deityId);
   const backdrop = deityPaintings(track.deityId)[0] ?? FALLBACK_ART;
   const progress = p.duration ? p.position / p.duration : 0;
@@ -106,7 +108,7 @@ export default function Player() {
           ) : (
             <ScrollView style={styles.textBox} contentContainerStyle={{ padding: 18 }} nestedScrollEnabled>
               {lines.map((v, i) => (
-                <Txt key={i} weight="display" size={18} color={i === lineIdx && p.playing ? '#FFE7B0' : 'rgba(255,255,255,0.8)'} center style={{ marginBottom: 10, fontFamily: F.display }}>
+                <Txt key={i} weight="display" size={18} color={i === lineIdx && p.playing && !track.placeholder ? '#FFE7B0' : 'rgba(255,255,255,0.8)'} center style={{ marginBottom: 10, fontFamily: F.display }}>
                   {v}
                 </Txt>
               ))}

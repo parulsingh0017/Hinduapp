@@ -4,11 +4,10 @@ import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { DeityArt } from '@/components/Art';
-import { nextWeekdayKey, PujaCard, TrackCard } from '@/components/blocks';
+import { TrackCard } from '@/components/blocks';
 import { Button, Card, D, FavButton, Row, Screen, Tabs, Txt } from '@/components/ui';
 import { deityById } from '@/data/deities';
 import { deityImages } from '@/data/visuals';
-import { PUJAS } from '@/data/pujas';
 import { TRACKS } from '@/data/tracks';
 import { WEEKDAY } from '@/lib/astro/names';
 import { dateKey } from '@/lib/astro/time';
@@ -24,7 +23,7 @@ export default function DeityScreen() {
   const fests = useFestivals(city, key, 365)
     .filter((f) => f.deityId === id && f.kind === 'major')
     .slice(0, 3);
-  const [tab, setTab] = useState<'prayers' | 'festivals' | 'puja'>('prayers');
+  const [tab, setTab] = useState<'prayers' | 'festivals'>('prayers');
   if (!d)
     return (
       <Screen title="—" tone="dark">
@@ -32,7 +31,6 @@ export default function DeityScreen() {
       </Screen>
     );
   const tracks = TRACKS.filter((x) => x.deityId === d.id);
-  const pujas = PUJAS.filter((p) => p.deityId === d.id);
 
   return (
     <Screen title={d.name[lang]} right={<FavButton id={`deity:${d.id}`} />} tone="dark">
@@ -84,7 +82,6 @@ export default function DeityScreen() {
           tabs={[
             { key: 'prayers', label: t('prayers') },
             { key: 'festivals', label: t('festivals') },
-            { key: 'puja', label: lang === 'hi' ? 'पूजा' : 'Puja' },
           ]}
           value={tab}
           onChange={setTab}
@@ -125,15 +122,6 @@ export default function DeityScreen() {
         </Card>
       )}
 
-      {tab === 'puja' && (
-        <View style={{ gap: 14, marginTop: 14 }}>
-          {pujas.length ? (
-            pujas.map((p) => <PujaCard key={p.id} puja={p} nextKey={nextWeekdayKey(key, p.weekday)} />)
-          ) : (
-            <Button title={t('bookPuja')} variant="outline" onPress={() => router.push('/puja')} />
-          )}
-        </View>
-      )}
     </Screen>
   );
 }

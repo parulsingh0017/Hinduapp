@@ -11,13 +11,15 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { PlayerProvider } from '@/lib/player';
 import { useReminderTaps } from '@/lib/reminders';
 import { AppProvider, useApp } from '@/lib/store';
+import { useVratReminderRefresh } from '@/lib/vratReminders';
 import { C } from '@/theme';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
 function RootNavigator() {
-  const { hydrated } = useApp();
+  const { hydrated, vratReminders, city, lang } = useApp();
   useReminderTaps();
+  useVratReminderRefresh(hydrated && vratReminders, city, lang);
 
   useEffect(() => {
     if (!hydrated) return;
@@ -29,13 +31,11 @@ function RootNavigator() {
       <Stack.Screen name="(tabs)" />
       <Stack.Screen name="onboarding" options={{ animation: 'fade' }} />
       <Stack.Screen name="player" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
-      <Stack.Screen name="login" options={{ presentation: 'modal' }} />
       <Stack.Screen name="city" options={{ presentation: 'modal' }} />
       <Stack.Screen name="meditation/session" options={{ presentation: 'fullScreenModal', animation: 'fade', gestureEnabled: false }} />
       <Stack.Screen name="japa" options={{ animation: 'fade' }} />
       <Stack.Screen name="gods" options={{ animation: 'fade', contentStyle: { backgroundColor: '#140804' } }} />
       <Stack.Screen name="man" options={{ animation: 'fade', contentStyle: { backgroundColor: '#140804' } }} />
-      <Stack.Screen name="plus" options={{ presentation: 'modal' }} />
     </Stack>
   );
 }

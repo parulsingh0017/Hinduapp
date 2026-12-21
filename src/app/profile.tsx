@@ -13,7 +13,7 @@ import { BRAND, C, R } from '@/theme';
 const DIYA = require('../../assets/icons3d/diya-lit.png');
 
 export default function Profile() {
-  const { lang, t, profile, streak, bookings, favorites, logout } = useApp();
+  const { lang, t, profile, streak, favorites } = useApp();
   const level = diyaLevel(streak.count);
   const nextLevel = DIYA_LEVELS.find((l) => l.min > streak.count);
 
@@ -27,11 +27,6 @@ export default function Profile() {
           {t('namaste')}
           {profile.name ? `, ${profile.name}` : ''}
         </Txt>
-        {profile.phone ? (
-          <Txt size={14} color={C.inkSoft}>
-            {profile.phone}
-          </Txt>
-        ) : null}
         {profile.rashi !== undefined ? (
           <Txt size={14} color={C.inkSoft}>
             {RASHI[profile.rashi][lang]}
@@ -75,11 +70,9 @@ export default function Profile() {
           {nextLevel ? `${nextLevel.min - streak.count} ${lang === 'hi' ? 'दिन और: ' : 'more days to '}${nextLevel.name[lang]}. ` : ''}
           {t('streakHow')}
         </Txt>
-        {!profile.phone ? <Button title={t('login')} icon="log-in-outline" style={{ marginTop: 14 }} onPress={() => router.push('/login')} /> : null}
       </Card>
 
       <Card style={{ marginTop: 16, paddingVertical: 4 }}>
-        <Item icon="receipt-outline" label={t('myBookings')} badge={bookings.length || undefined} to="/bookings" />
         <Item icon="heart-outline" label={t('favourites')} badge={favorites.length || undefined} to="/favorites" />
         <Item icon="sparkles-outline" label={t('findRashi')} to="/rashi-finder" />
         <ReminderSetting />
@@ -101,7 +94,6 @@ export default function Profile() {
         />
       </Card>
 
-      {profile.phone ? <Button title={t('logout')} variant="ghost" style={{ marginTop: 16 }} onPress={logout} /> : null}
     </Screen>
   );
 }

@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { TempleArt } from '@/components/TempleArt';
 import { Icon, IconBtn, Row, Txt } from '@/components/ui';
-import { TEMPLES } from '@/data/media';
+import { OFFICIAL_TEMPLES } from '@/data/media';
 import { useApp } from '@/lib/store';
 import { R } from '@/theme';
 
@@ -13,7 +13,7 @@ export default function DarshanList() {
   const insets = useSafeAreaInsets();
   const { lang } = useApp();
   const hi = lang === 'hi';
-  const temples = [...TEMPLES].sort((a, b) => Number(b.sources[0].kind === 'channel') - Number(a.sources[0].kind === 'channel'));
+  const temples = [...OFFICIAL_TEMPLES].sort((a, b) => Number(b.sources[0].kind === 'channel') - Number(a.sources[0].kind === 'channel'));
   return (
     <View style={{ flex: 1, backgroundColor: '#140806' }}>
       <ScrollView contentContainerStyle={{ paddingTop: insets.top + 8, paddingBottom: insets.bottom + 40, paddingHorizontal: 16 }}>

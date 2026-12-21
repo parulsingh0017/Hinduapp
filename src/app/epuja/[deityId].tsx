@@ -3,7 +3,7 @@ import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState, type ComponentProps } from 'react';
-import { Animated, Easing, Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Shrine3D, { type ShrineAct, type ShrineHandle } from '@/components/shrine3d/Shrine3D';
@@ -30,12 +30,12 @@ const ACTS: { key: ShrineAct; hi: string; en: string }[] = [
   { key: 'aarti', hi: 'आरती', en: 'Aarti' },
 ];
 
-type Phase = 'loading' | 'shrine' | 'login' | 'puja' | 'done';
+type Phase = 'loading' | 'shrine' | 'puja' | 'done';
 
 export default function EPuja() {
   const { deityId } = useLocalSearchParams<{ deityId: string }>();
   const insets = useSafeAreaInsets();
-  const { lang, profile, setProfile, checkIn, streak, reminderPromptSeen, reminderTime, set } = useApp();
+  const { lang, checkIn, streak, reminderPromptSeen, reminderTime, set } = useApp();
   const hi = lang === 'hi';
   const d = deityById(deityId) ?? deityById('shiva')!;
   const painting = altarImage(d.id);
@@ -116,10 +116,7 @@ export default function EPuja() {
     });
   };
 
-  const start = () => {
-    if (!profile.phone) setPhase('login');
-    else setPhase('puja');
-  };
+  const start = () => setPhase('puja');
   const nextAct = ACTS.find((a) => !done.includes(a.key));
   const perform = (act: ShrineAct) => {
     if (failed || !shrine.current) onAction(act);
@@ -205,16 +202,6 @@ export default function EPuja() {
       ) : null}
 
       {phase === 'loading' ? <OmLoader stage={stage} progress={progress} hi={hi} top={insets.top} onClose={close} /> : null}
-      {phase === 'login' ? (
-        <LoginSheet
-          hi={hi}
-          onDone={(phone) => {
-            setProfile({ phone });
-            setPhase('puja');
-          }}
-          onLeave={close}
-        />
-      ) : null}
 
       {toast !== null ? (
         <View style={[styles.toast, { top: insets.top + 64 }]}>
@@ -298,99 +285,6 @@ function OmLoader({ stage, progress, hi, top, onClose }: { stage: string; progre
   );
 }
 
-/** Phone login over the shrine; leaving asks once before going back. */
-function LoginSheet({ hi, onDone, onLeave }: { hi: boolean; onDone: (phone: string) => void; onLeave: () => void }) {
-  const [phone, setPhone] = useState('');
-  const [step, setStep] = useState<'phone' | 'otp'>('phone');
-  const [code, setCode] = useState('');
-  const [leaving, setLeaving] = useState(false);
-  const valid = /^[6-9]\d{9}$/.test(phone);
-  return (
-    <View style={StyleSheet.absoluteFill}>
-      <Pressable style={styles.scrim} onPress={() => setLeaving(true)} />
-      <LinearGradient colors={[C.primaryDeep, C.primary]} style={styles.loginHead}>
-        <IconBtn name="chevron-back" color="#fff" onPress={() => setLeaving(true)} label="back" />
-        <View style={{ alignItems: 'center', paddingHorizontal: 20 }}>
-          <Image source={require('../../../assets/icons3d/epuja.png')} style={{ width: 72, height: 72 }} />
-          <Txt size={18} weight="bold" color="#fff" center>
-            {hi ? 'पूजा शुरू करने के लिए लॉग इन करें' : 'Log in to begin the puja'}
-          </Txt>
-          <Txt size={13} color="#FFE7B0" center>
-            {hi ? 'संकल्प में आपका नाम, गोत्र, राशि और नक्षत्र लिए जाते हैं।' : 'Your name, gotra, rashi and nakshatra are taken in the sankalp.'}
-          </Txt>
-        </View>
-      </LinearGradient>
-      <View style={styles.loginSheet}>
-        {step === 'phone' ? (
-          <>
-            <Txt size={17} weight="bold">
-              {hi ? 'कृपया अपना फ़ोन नंबर दर्ज करें' : 'Enter your phone number'}
-            </Txt>
-            <Txt size={13} color={C.inkSoft}>
-              {hi ? 'इसे सत्यापित करने के लिए हम आपको एक वन-टाइम कोड (OTP) भेजेंगे।' : 'We will send a one-time code (OTP) to verify it.'}
-            </Txt>
-            <Row gap={8} style={{ marginTop: 14 }}>
-              <View style={styles.cc}>
-                <Txt size={16}>🇮🇳 +91</Txt>
-              </View>
-              <TextInput value={phone} onChangeText={(v) => setPhone(v.replace(/\D/g, '').slice(0, 10))} keyboardType="phone-pad" placeholder="98765 43210" style={styles.input} maxLength={10} />
-            </Row>
-            <Pressable disabled={!valid} onPress={() => setStep('otp')} style={[styles.cta, { marginTop: 20, opacity: valid ? 1 : 0.5 }]}>
-              <Txt size={17} weight="bold" color="#fff">
-                {hi ? 'SMS पर OTP पाएं' : 'Get OTP by SMS'}
-              </Txt>
-            </Pressable>
-          </>
-        ) : (
-          <>
-            <Txt size={17} weight="bold">
-              {hi ? `+91 ${phone} पर भेजा गया कोड डालें` : `Enter the code sent to +91 ${phone}`}
-            </Txt>
-            <TextInput
-              value={code}
-              onChangeText={(v) => setCode(v.replace(/\D/g, '').slice(0, 4))}
-              keyboardType="number-pad"
-              placeholder="• • • •"
-              style={[styles.input, { marginTop: 14, textAlign: 'center', letterSpacing: 12, fontSize: 24 }]}
-              maxLength={4}
-            />
-            <Txt size={12} color={C.inkFaint} style={{ marginTop: 6 }}>
-              {hi ? 'डेमो: कोई भी 4 अंक' : 'Demo: any 4 digits'}
-            </Txt>
-            <Pressable disabled={code.length !== 4} onPress={() => onDone(phone)} style={[styles.cta, { marginTop: 16, opacity: code.length === 4 ? 1 : 0.5 }]}>
-              <Txt size={17} weight="bold" color="#fff">
-                {hi ? 'पुष्टि करें' : 'Verify'}
-              </Txt>
-            </Pressable>
-          </>
-        )}
-      </View>
-      {leaving ? (
-        <View style={StyleSheet.absoluteFill}>
-          <Pressable style={styles.scrim} onPress={() => setLeaving(false)} />
-          <View style={styles.leaveSheet}>
-            <Txt size={18} weight="bold">
-              {hi ? 'क्या आप वाकई वापस जाना चाहते हैं?' : 'Do you really want to go back?'}
-            </Txt>
-            <Txt size={14} color={C.inkSoft} style={{ marginTop: 4 }}>
-              {hi ? 'लॉग इन करके आप अपने नाम से पूजा कर पाएँगे और साधना स्ट्रीक बना पाएँगे।' : 'Logging in lets you do the puja in your name and keep a sadhana streak.'}
-            </Txt>
-            <Pressable onPress={() => setLeaving(false)} style={[styles.cta, { marginTop: 16 }]}>
-              <Txt size={16} weight="bold" color="#fff">
-                {hi ? 'नहीं, पेज पर रहें' : 'No, stay'}
-              </Txt>
-            </Pressable>
-            <Pressable onPress={onLeave} style={{ alignItems: 'center', paddingVertical: 12 }}>
-              <Txt size={15} color={C.saffron} weight="bold">
-                {hi ? 'हाँ, वापस जाएँ' : 'Yes, go back'}
-              </Txt>
-            </Pressable>
-          </View>
-        </View>
-      ) : null}
-    </View>
-  );
-}
 
 type ReminderResult = Awaited<ReturnType<typeof enableDailyReminder>>;
 
@@ -524,8 +418,6 @@ const styles = StyleSheet.create({
   barTrack: { width: 160, height: 4, borderRadius: 2, backgroundColor: 'rgba(255,255,255,0.2)', overflow: 'hidden' },
   barFill: { height: 4, backgroundColor: '#F3C776' },
   scrim: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.55)' },
-  loginHead: { position: 'absolute', left: 0, right: 0, top: 0, paddingTop: 40, paddingBottom: 60 },
-  loginSheet: { position: 'absolute', left: 0, right: 0, bottom: 0, top: 230, backgroundColor: C.card, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20 },
   cc: { borderWidth: 1, borderColor: C.line, borderRadius: R.sm, paddingHorizontal: 12, justifyContent: 'center' },
   input: { flex: 1, minWidth: 0, borderWidth: 1, borderColor: C.line, borderRadius: R.sm, paddingHorizontal: 12, minHeight: 50, fontSize: 18, fontFamily: F.ui, color: C.ink },
   leaveSheet: { position: 'absolute', left: 0, right: 0, bottom: 0, backgroundColor: C.card, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, paddingBottom: 34, gap: 4 },

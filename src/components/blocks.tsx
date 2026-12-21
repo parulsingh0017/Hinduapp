@@ -2,19 +2,17 @@
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { deityById } from '@/data/deities';
-import type { Puja } from '@/data/pujas';
 import { trackById, type Track } from '@/data/tracks';
 import type { Festival } from '@/lib/astro/festivals';
 import { addDaysToKey, parseDateKey, weekdayOfKey } from '@/lib/astro/time';
 import { WEEKDAY } from '@/lib/astro/names';
-import { formatINR, monthName, type Lang } from '@/lib/i18n';
+import { monthName, type Lang } from '@/lib/i18n';
 import { usePlayer } from '@/lib/player';
 import { diyaLevel, useApp } from '@/lib/store';
 import { C, R } from '@/theme';
 
 import { DeityArt } from './Art';
-import { Card, D, Icon, Row, Txt, usePalette, useTone } from './ui';
+import { D, Icon, Row, Txt, usePalette, useTone } from './ui';
 
 export function formatDateKey(key: string, lang: Lang, withWeekday = true) {
   const { m, d } = parseDateKey(key);
@@ -77,51 +75,15 @@ export function TrackCard({ track, queue, width = 150 }: { track: Track; queue?:
         {track.title[lang]}
       </Txt>
       <Row gap={4}>
-        <Icon name="volume-medium-outline" size={14} color={pal.inkSoft} />
+        <Icon name={track.placeholder ? 'book-outline' : 'volume-medium-outline'} size={14} color={pal.inkSoft} />
         <Txt size={12} color={pal.inkSoft}>
-          {lang === 'hi' ? 'ऑडियो' : 'Audio'} · {track.verses.length} {lang === 'hi' ? 'पद' : 'verses'}
+          {track.placeholder ? (lang === 'hi' ? 'स्वयं पाठ' : 'Chant along') : lang === 'hi' ? 'ऑडियो' : 'Audio'} · {track.verses.length} {lang === 'hi' ? 'पद' : 'verses'}
         </Txt>
       </Row>
     </Pressable>
   );
 }
 
-export function PujaCard({ puja, nextKey }: { puja: Puja; nextKey: string }) {
-  const { lang, t } = useApp();
-  const pal = usePalette();
-  const d = deityById(puja.deityId);
-  return (
-    <Card style={{ padding: 0, overflow: 'hidden' }} onPress={() => router.push(`/puja/${puja.id}`)}>
-      <DeityArt deityId={puja.deityId} width={1000} height={150} radius={0} style={{ width: '100%' }} variant={2} />
-      <View style={{ padding: 16 }}>
-        <Txt size={18} weight="bold" color={pal.heading}>
-          {puja.title[lang]}
-        </Txt>
-        <Txt size={13} color={pal.inkSoft}>
-          {d?.name[lang]} · {puja.venue[lang]}
-        </Txt>
-        <Row style={{ justifyContent: 'space-between', marginTop: 12 }}>
-          <View>
-            <Txt size={12} color={pal.inkSoft}>
-              {t('nextOn')}: {formatDateKey(nextKey, lang)}
-            </Txt>
-            <Txt size={18} weight="bold">
-              {formatINR(puja.packages[0].price)}{' '}
-              <Txt size={13} color={pal.inkSoft}>
-                {t('from')}
-              </Txt>
-            </Txt>
-          </View>
-          <View style={styles.bookBtn}>
-            <Txt size={14} weight="bold" color="#fff">
-              {t('bookPuja')} →
-            </Txt>
-          </View>
-        </Row>
-      </View>
-    </Card>
-  );
-}
 
 export function nextWeekdayKey(fromKey: string, weekday: number) {
   const wd = weekdayOfKey(fromKey);
