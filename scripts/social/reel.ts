@@ -2,17 +2,20 @@
  * Render a story reel to a 1080×1920 MP4.
  *
  *   npm run social:reel -- content/reels/2027-makar-sankranti
+ *   npm run social:reel -- content/reels/2027-makar-sankranti --narrate <kokoro model dir>
  *   npm run social:reel -- content/reels/2027-makar-sankranti --voice ~/narration.m4a
  *
  * A reel folder holds reel.html (window.REEL and window.render(t)) and music.py.
  * Output, in social-out/reels/<name>/: <name>.mp4, music.wav, timeline.json, and
  * voiceover.md (the narration with timecodes, to read while recording).
  *
- * With --voice, the narration is mixed over the music, which ducks under it.
+ * With --voice, a recorded narration is mixed over the music, which ducks under it. With
+ * --narrate, Kokoro speaks each line (scripts/social/narrate.py) and the reel is retimed to fit
+ * the speech; set SOCIAL_TTS_PYTHON to a Python that has sherpa-onnx 1.13 installed.
  * Needs Playwright (Chromium), ffmpeg and python3 with numpy.
  */
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { basename, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -21,13 +24,21 @@ type Line = { scene: string; text: string; start: number; end: number };
 type Reel = { fps: number; duration: number; lines: Line[]; runs: { scene: string; start: number; end: number }[] };
 
 const args = process.argv.slice(2);
-const dir = args.find((a) => !a.startsWith('--') && args[args.indexOf(a) - 1] !== '--voice');
+const dir = args.find((a) => !a.startsWith('--') && !['--voice', '--narrate'].includes(args[args.indexOf(a) - 1]));
 if (!dir || !existsSync(join(dir, 'reel.html'))) {
   console.error('Usage: npm run social:reel -- <reel folder with reel.html> [--voice narration.m4a] [--keep-frames]');
   process.exit(1);
 }
 const voiceIdx = args.indexOf('--voice');
-const voice = voiceIdx >= 0 ? resolve(args[voiceIdx + 1]) : undefined;
+let voice = voiceIdx >= 0 ? resolve(args[voiceIdx + 1]) : undefined;
+const narrateIdx = args.indexOf('--narrate');
+const kokoro = narrateIdx >= 0 ? resolve(args[narrateIdx + 1]) : undefined;
+if (kokoro && voice) {
+  console.error('Use --voice or --narrate, not both.');
+  process.exit(1);
+}
+const ttsPython = process.env.SOCIAL_TTS_PYTHON ?? 'python3';
+const narrateScript = resolve('scripts/social/narrate.py');
 if (voice && !existsSync(voice)) {
   console.error(`Voice file not found: ${voice}`);
   process.exit(1);
@@ -48,7 +59,17 @@ async function main() {
     const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
     const errors: string[] = [];
     page.on('pageerror', (e: Error) => errors.push(e.message));
-    await page.goto(pathToFileURL(resolve(dir!, 'reel.html')).href);
+    const url = pathToFileURL(resolve(dir!, 'reel.html')).href;
+    if (kokoro) {
+      // Speak every line first, then reload the page timed to the real speech.
+      await page.goto(url);
+      const texts = await page.evaluate(() => (window as unknown as { REEL: Reel }).REEL.lines.map((l) => l.text));
+      writeFileSync(join(out, 'lines.json'), JSON.stringify(texts));
+      execFileSync(ttsPython, ['-I', narrateScript, 'synth', kokoro, join(out, 'lines.json'), join(out, 'narration')], { stdio: 'inherit' });
+      const { durations } = JSON.parse(readFileSync(join(out, 'narration', 'durations.json'), 'utf8'));
+      await page.addInitScript(`window.LINE_DURATIONS = ${JSON.stringify(durations)};`);
+    }
+    await page.goto(url);
     await page.evaluate(() => document.fonts.ready);
     if (errors.length) throw new Error(`reel.html: ${errors.join('; ')}`);
     reel = await page.evaluate(() => (window as unknown as { REEL: Reel }).REEL);
@@ -66,13 +87,18 @@ async function main() {
 
   writeFileSync(join(out, 'timeline.json'), JSON.stringify(reel, null, 2));
   execFileSync('python3', ['-I', resolve(dir!, 'music.py'), join(out, 'timeline.json'), join(out, 'music.wav')], { stdio: 'inherit' });
+  if (kokoro) {
+    voice = join(out, 'narration.wav');
+    execFileSync(ttsPython, ['-I', narrateScript, 'assemble', join(out, 'timeline.json'), join(out, 'narration'), voice], { stdio: 'inherit' });
+  }
 
-  const mp4 = join(out, `${name}${voice ? '-voice' : ''}.mp4`);
+  const mp4 = join(out, `${name}${kokoro ? '-narrated' : voice ? '-voice' : ''}.mp4`);
   const audio = voice
     ? [
         '-i', join(out, 'music.wav'), '-i', voice, '-filter_complex',
         // The music ducks whenever the narrator speaks, then comes back up.
-        '[2:a]aresample=44100,aformat=channel_layouts=stereo,apad[v];[v]asplit[v1][v2];[1:a][v1]sidechaincompress=threshold=0.03:ratio=10:attack=15:release=350[bed];[bed][v2]amix=inputs=2:duration=first:normalize=0[a]',
+        // The bed sits ~12 dB under the voice, then the whole mix is normalised to -14 LUFS.
+        '[2:a]aresample=44100,aformat=channel_layouts=stereo,volume=1.4,apad[v];[v]asplit[v1][v2];[1:a]volume=0.32[m];[m][v1]sidechaincompress=threshold=0.03:ratio=6:attack=15:release=400[bed];[bed][v2]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100[a]',
         '-map', '0:v', '-map', '[a]',
       ]
     : ['-i', join(out, 'music.wav'), '-map', '0:v', '-map', '1:a'];

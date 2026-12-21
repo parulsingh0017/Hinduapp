@@ -6,7 +6,13 @@ aged 2–7: they can show it on their phone, or watch it once and tell the story
 ```bash
 npm run social:reel -- content/reels/2027-makar-sankranti                      # music only
 npm run social:reel -- content/reels/2027-makar-sankranti --voice narration.m4a # with your voice
+SOCIAL_TTS_PYTHON=<python with sherpa-onnx 1.13> npm run social:reel -- content/reels/2027-makar-sankranti --narrate <kokoro-multi-lang-v1_0>
 ```
+
+`--narrate` has Kokoro (Apache-2.0, so commercial use is fine) speak each line in a male Hindi
+voice (hm_omega), and retimes the reel to the speech. Setup is in `scripts/social/narrate.py`. It
+pronounces Hindi through eSpeak rules, so listen for wrong stress or schwa (for example in
+संक्रांति, बच्चों, भगीरथ) before posting. A human narrator is still better.
 
 Output: `social-out/reels/2027-makar-sankranti/`, containing the MP4 and `voiceover.md` (each line with its timecode).
 
@@ -44,6 +50,6 @@ Output: `social-out/reels/2027-makar-sankranti/`, containing the MP4 and `voiceo
 ## Before posting
 
 - [ ] Watch it once with the sound on and once with it off.
-- [ ] Add a voice, either in Instagram's Voiceover or with `--voice`. A real voice matters more than anything else in this reel.
+- [ ] Listen to the narrated version in full. If a word is mispronounced, respell it in `reel.html` (the caption shows the same text) or record a human voice with `--voice`.
 - [ ] Post between 6 and 14 January. Instagram has no reliable best hour; evenings, when parents put children to bed, suit this story.
 - [ ] Cover frame: the rishi with the title (the first second).

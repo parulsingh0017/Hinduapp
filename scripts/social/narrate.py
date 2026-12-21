@@ -1,0 +1,73 @@
+"""
+Narration for story reels with Kokoro (Apache-2.0), offline. Used by `npm run social:reel -- <dir> --narrate`.
+
+    python3 narrate.py synth <model_dir> <lines.json> <out_dir> [voice] [speed]
+        Writes out_dir/line-NN.wav per line and out_dir/durations.json.
+    python3 narrate.py assemble <timeline.json> <out_dir> <narration.wav>
+        Places each line's audio at its start time in one track.
+
+Setup (once): pip install "sherpa-onnx==1.13.8" numpy   (2.x dropped the eSpeak step Hindi needs)
+and unpack kokoro-multi-lang-v1_0 from the sherpa-onnx "tts-models" GitHub release.
+Hindi voices: 33 hm_omega (male, default), 34 hm_psi (male), 31 hf_alpha, 32 hf_beta (female).
+Kokoro and its weights are Apache-2.0, so output can be used commercially.
+"""
+import json
+import os
+import sys
+import wave
+
+import numpy as np
+
+LEAD = 0.15  # seconds of breath before each line starts
+
+
+def write_wav(path, samples, sr):
+    pcm = (np.clip(samples, -1, 1) * 32767).astype(np.int16)
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(sr)
+        w.writeframes(pcm.tobytes())
+
+
+def synth(model_dir, lines_path, out_dir, voice="33", speed="0.85"):
+    import sherpa_onnx as so
+
+    d = model_dir
+    tts = so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(kokoro=so.OfflineTtsKokoroModelConfig(
+        model=f"{d}/model.onnx", voices=f"{d}/voices.bin", tokens=f"{d}/tokens.txt", data_dir=f"{d}/espeak-ng-data",
+        dict_dir=f"{d}/dict", lexicon=f"{d}/lexicon-us-en.txt,{d}/lexicon-zh.txt", lang="hi"), num_threads=4)))
+    os.makedirs(out_dir, exist_ok=True)
+    durations = []
+    for i, text in enumerate(json.load(open(lines_path))):
+        # Dashes and ellipses are for the eye; the voice reads them as a pause.
+        spoken = text.replace("—", ",").replace("…", ",").strip(" ,")
+        a = tts.generate(spoken, sid=int(voice), speed=float(speed))
+        x = np.asarray(a.samples, dtype=np.float32)
+        nz = np.flatnonzero(np.abs(x) > 0.01)
+        if len(nz):
+            x = x[max(0, nz[0] - 600): nz[-1] + 2400]  # trim silence, keep a short tail
+        peak = np.abs(x).max() or 1
+        x = x / peak * 0.89
+        write_wav(f"{out_dir}/line-{i:02d}.wav", x, a.sample_rate)
+        durations.append(round(LEAD + len(x) / a.sample_rate, 3))
+        print(f"line {i}: {durations[-1]:.2f} s")
+    json.dump({"durations": durations, "sample_rate": a.sample_rate, "voice": int(voice)}, open(f"{out_dir}/durations.json", "w"))
+
+
+def assemble(timeline_path, out_dir, out_path):
+    tl = json.load(open(timeline_path))
+    sr = json.load(open(f"{out_dir}/durations.json"))["sample_rate"]
+    track = np.zeros(int(tl["duration"] * sr) + sr)
+    for i, line in enumerate(tl["lines"]):
+        with wave.open(f"{out_dir}/line-{i:02d}.wav") as w:
+            x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
+        at = int((line["start"] + LEAD) * sr)
+        track[at: at + len(x)] += x[: len(track) - at]
+    write_wav(out_path, track, sr)
+    print(f"{out_path}: {tl['duration']:.1f} s")
+
+
+if __name__ == "__main__":
+    cmd, *rest = sys.argv[1:]
+    {"synth": synth, "assemble": assemble}[cmd](*rest)

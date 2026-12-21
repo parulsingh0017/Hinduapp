@@ -65,9 +65,11 @@ const LINES = [
 const FPS = 30, LEAD = 0.9, END_LEN = 5;
 // Calm storytelling pace for small children: about 2.3 words a second, plus a breath.
 let cursor = LEAD;
-const TL = LINES.map((l) => {
+// With a recorded or synthesised narration, each line lasts as long as its audio plus a pause.
+const SPOKEN = window.LINE_DURATIONS;
+const TL = LINES.map((l, i) => {
   const words = l.text.split(/\s+/).filter((w) => /[\u0900-\u097F]/.test(w)).length;
-  const d = Math.max(3, words / 2.3 + 0.9);
+  const d = SPOKEN ? SPOKEN[i] + 0.75 : Math.max(3, words / 2.3 + 0.9);
   const item = { ...l, words, start: +cursor.toFixed(2), end: +(cursor + d).toFixed(2) };
   cursor += d;
   return item;
