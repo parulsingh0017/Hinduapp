@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><title>बरगद बैठक · display picture</title>
+<!-- Profile picture for the बरगद बैठक channel, 1080×1080, drawn to survive Instagram's circle crop
+     and its smallest size (32 px). Add ?name to the URL for the version with the name lettered in. -->
+<style>
+@font-face { font-family: Tiro; src: url(../../node_modules/@expo-google-fonts/tiro-devanagari-hindi/400Regular/TiroDevanagariHindi_400Regular.ttf); }
+html, body { margin: 0; width: 1080px; height: 1080px; overflow: hidden; background: #C98E4F; }
+svg { display: block; }
+#grain { position: absolute; inset: 0; mix-blend-mode: multiply; opacity: .5; }
+</style></head><body>
+<svg id="s" width="1080" height="1080" viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <radialGradient id="bg"><stop offset="0" stop-color="#F0D29C"/><stop offset=".7" stop-color="#DDAE6E"/><stop offset="1" stop-color="#B9783E"/></radialGradient>
+  <radialGradient id="glow"><stop offset="0" stop-color="#FFE7A8" stop-opacity=".95"/><stop offset="1" stop-color="#FFE7A8" stop-opacity="0"/></radialGradient>
+  <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="3" fill="#F3E6C8" opacity=".55"/></pattern>
+  <pattern id="inkdots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="14" cy="14" r="2.4" fill="#2E2218" opacity=".25"/></pattern>
+  <filter id="cut" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="9" stdDeviation="7" flood-color="#1E1208" flood-opacity=".4"/></filter>
+</defs>
+<rect width="1080" height="1080" fill="url(#bg)"/>
+<rect width="1080" height="1080" fill="url(#inkdots)"/>
+<g id="emblem"></g>
+</svg>
+<div id="grain"></div>
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, a, p) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+const ink = { stroke: '#2E2218', 'stroke-width': 7, 'stroke-linejoin': 'round' };
+const named = location.search.includes('name');
+const root = document.getElementById('emblem');
+const svg = document.getElementById('s');
+// folk border: an ink ring and a ring of cream dots, inside the circle crop
+el('circle', { cx: 540, cy: 540, r: 512, fill: 'none', stroke: '#2E2218', 'stroke-width': 10 }, svg);
+for (let i = 0; i < 72; i++) { const a = (i / 72) * Math.PI * 2; el('circle', { cx: 540 + Math.cos(a) * 486, cy: 540 + Math.sin(a) * 486, r: 7, fill: i % 2 ? '#F3E6C8' : '#A3362B' }, svg); }
+// Everything sits inside the dotted ring, so the circle crop never cuts the picture.
+const defs = svg.querySelector('defs');
+const clip = el('clipPath', { id: 'inside' }, defs); el('circle', { cx: 540, cy: 540, r: 470 }, clip);
+const frame = el('g', { 'clip-path': 'url(#inside)' }, root);
+const g = el('g', { transform: named ? 'translate(540,500) scale(.86) translate(-540,-540)' : '' }, frame);
+// sun halo behind the canopy
+el('circle', { cx: 540, cy: 430, r: 330, fill: 'url(#glow)' }, g);
+const rays = el('g', { transform: 'translate(540,430)' }, g);
+for (let k = 0; k < 24; k++) { const a = (k / 24) * Math.PI * 2, w = Math.PI / 24, p = (r, aa) => `${Math.cos(aa) * r},${Math.sin(aa) * r}`;
+  el('polygon', { points: `${p(300, a - w)} ${p(400, a)} ${p(300, a + w)}`, fill: k % 2 ? '#B8562A' : '#DDA03A', stroke: '#2E2218', 'stroke-width': 4 }, rays); }
+// ground
+el('path', { d: 'M150,900 Q540,820 930,900 Q900,1010 540,1020 Q180,1010 150,900Z', fill: '#8C9A62', ...ink }, g);
+el('path', { d: 'M150,900 Q540,820 930,900 Q900,1010 540,1020 Q180,1010 150,900Z', fill: 'url(#dots)' }, g);
+// trunk and aerial roots
+el('path', { d: 'M455,900 C480,790 470,700 500,600 L580,600 C610,700 600,790 625,900Z', fill: '#6B4A2F', ...ink, filter: 'url(#cut)' }, g);
+for (const x of [300, 350, 400, 690, 740, 790]) el('path', { d: `M${x},560 C${x + 6},680 ${x - 4},780 ${x + 2},${860 + (x % 3) * 10}`, stroke: '#4A3420', 'stroke-width': 7, fill: 'none' }, g);
+// canopy: overlapping rounds, ink-outlined, with dot-work
+const canopy = el('g', { filter: 'url(#cut)' }, g);
+[[350, 470, 150, '#41603A'], [540, 360, 190, '#4A6B40'], [730, 470, 150, '#41603A'], [440, 520, 150, '#557A48'], [640, 520, 150, '#557A48'], [540, 540, 130, '#4F6E43'], [250, 540, 100, '#4F6E43'], [830, 540, 100, '#4F6E43']]
+  .forEach(([cx, cy, r, f]) => { el('circle', { cx, cy, r, fill: f, ...ink }, canopy); el('circle', { cx, cy, r: r - 4, fill: 'url(#dots)' }, canopy); });
+// the three of them, under the tree
+const who = el('g', { filter: 'url(#cut)' }, g);
+const skin = '#C9905F';
+// rishi
+el('ellipse', { cx: 540, cy: 900, rx: 105, ry: 34, fill: '#D9772B', ...ink }, who);
+el('path', { d: 'M470,895 Q462,800 505,760 Q540,748 575,760 Q618,800 610,895Z', fill: '#E5862F', ...ink }, who);
+el('path', { d: 'M505,760 Q540,830 610,880', stroke: '#8E2A2A', 'stroke-width': 9, fill: 'none' }, who);
+el('circle', { cx: 540, cy: 712, r: 38, fill: skin, ...ink }, who);
+el('circle', { cx: 540, cy: 664, r: 22, fill: '#F2F0EA', ...ink }, who);
+el('path', { d: 'M506,722 Q500,790 540,812 Q580,790 574,722 Q556,740 540,739 Q524,740 506,722Z', fill: '#F6F3EC', ...ink }, who);
+el('path', { d: 'M520,706 q8,6 14,0 M546,706 q8,6 14,0', stroke: '#2E2218', 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round' }, who);
+el('rect', { x: 537, y: 676, width: 6, height: 18, rx: 3, fill: '#C8503A' }, who);
+// girl
+el('path', { d: 'M335,905 Q340,840 390,836 Q440,840 445,905Z', fill: '#D9A23A', ...ink }, who);
+el('path', { d: 'M362,840 Q362,800 390,796 Q418,800 418,840Z', fill: '#8E2A2A', ...ink }, who);
+el('circle', { cx: 390, cy: 768, r: 30, fill: '#D9A06E', ...ink }, who);
+el('path', { d: 'M360,768 Q358,736 390,734 Q422,736 420,768 Q408,750 392,750 Q376,752 360,768Z', fill: '#2A1A12' }, who);
+el('path', { d: 'M362,766 Q350,800 356,826 M418,766 Q430,800 424,826', stroke: '#2A1A12', 'stroke-width': 10, fill: 'none', 'stroke-linecap': 'round' }, who);
+el('circle', { cx: 379, cy: 770, r: 4.5, fill: '#2E2218' }, who); el('circle', { cx: 401, cy: 770, r: 4.5, fill: '#2E2218' }, who);
+el('path', { d: 'M381,784 q9,7 18,0', stroke: '#7A2E22', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' }, who);
+el('circle', { cx: 390, cy: 752, r: 3.5, fill: '#C8283A' }, who);
+// boy
+el('ellipse', { cx: 690, cy: 900, rx: 60, ry: 20, fill: '#F2EBDC', ...ink }, who);
+el('path', { d: 'M652,895 Q648,830 668,806 Q690,798 712,806 Q732,830 728,895Z', fill: '#3E6FB0', ...ink }, who);
+el('circle', { cx: 690, cy: 772, r: 30, fill: '#BE7F4E', ...ink }, who);
+el('path', { d: 'M660,770 Q660,740 690,738 Q720,740 720,770 Q706,752 690,754 Q674,752 660,770Z', fill: '#1E140E' }, who);
+el('path', { d: 'M686,740 q-4,-20 8,-24 q-2,10 4,18Z', fill: '#1E140E' }, who);
+el('circle', { cx: 679, cy: 774, r: 4.5, fill: '#2E2218' }, who); el('circle', { cx: 701, cy: 774, r: 4.5, fill: '#2E2218' }, who);
+el('path', { d: 'M681,788 q9,7 18,0', stroke: '#7A2E22', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' }, who);
+// diya
+el('circle', { cx: 540, cy: 905, r: 46, fill: 'url(#glow)' }, g);
+el('path', { d: 'M514,912 Q540,940 566,912 Q560,904 520,904Z', fill: '#B8642F', ...ink, 'stroke-width': 4 }, g);
+el('path', { d: 'M540,876 Q550,892 540,906 Q530,892 540,876Z', fill: '#FFB43A', stroke: '#2E2218', 'stroke-width': 3 }, g);
+if (named) {
+  const t = el('text', { x: 540, y: 958, 'text-anchor': 'middle', 'font-family': 'Tiro', 'font-size': 92, fill: '#7A1E14', stroke: '#F3E6C8', 'stroke-width': 10, 'paint-order': 'stroke' }, svg);
+  t.textContent = 'बरगद बैठक';
+}
+// paper grain
+const c = document.createElement('canvas'); c.width = 540; c.height = 540; const x = c.getContext('2d'); const im = x.createImageData(540, 540);
+let sd = 7; const r = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
+for (let i = 0; i < im.data.length; i += 4) { const v = 222 + r() * 33 - (r() < .02 ? 30 : 0); im.data[i] = v; im.data[i + 1] = v - 5; im.data[i + 2] = v - 14; im.data[i + 3] = 255; }
+x.putImageData(im, 0, 0); const gr = document.getElementById('grain'); gr.style.backgroundImage = `url(${c.toDataURL()})`; gr.style.backgroundSize = '1080px 1080px';
+</script></body></html>
