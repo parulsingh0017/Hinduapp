@@ -490,6 +490,44 @@ export function createShrine(canvas, opts = {}) {
   }
   kalash.position.set(0, 1.46, 0);
   scene.add(kalash);
+
+  // A copper lota for the devotee's own water offering: it comes in from the front right,
+  // tilts towards the deity and pours, then withdraws. The pivot turns it to face the deity;
+  // the body tilts in that plane.
+  const lotaPivot = new THREE.Group();
+  const lotaBody = new THREE.Group();
+  lotaBody.add(
+    lathe(
+      [
+        [0, 0],
+        [0.045, 0],
+        [0.085, 0.025],
+        [0.105, 0.07],
+        [0.1, 0.12],
+        [0.07, 0.155],
+        [0.045, 0.175],
+        [0.044, 0.195],
+        [0.058, 0.215],
+        [0.066, 0.228],
+        [0.06, 0.232],
+        [0.04, 0.215],
+        [0, 0.215],
+      ],
+      copper,
+    ),
+  );
+  const lotaBand = new THREE.Mesh(new THREE.TorusGeometry(0.104, 0.006, 8, 48), brass);
+  lotaBand.rotation.x = Math.PI / 2;
+  lotaBand.position.y = 0.085;
+  lotaBody.add(lotaBand);
+  lotaPivot.add(lotaBody);
+  const LOTA_HOME = new THREE.Vector3(0.36, 1.0, 0.34);
+  lotaPivot.position.copy(LOTA_HOME);
+  lotaPivot.rotation.y = Math.atan2(-LOTA_HOME.z, LOTA_HOME.x); // local -x faces the deity
+  lotaPivot.visible = false;
+  scene.add(lotaPivot);
+  const LOTA_LIP = new THREE.Vector3(-0.064, 0.23, 0);
+  let lotaT = -1; // seconds into the pour, or -1 when put away
   
   // ---------------------------------------------------------------------------
   // Flames: billboards with a flickering shader, each with its own light
@@ -759,7 +797,7 @@ export function createShrine(canvas, opts = {}) {
   const waterMat = new THREE.MeshStandardMaterial({ color: '#eaf6ff', emissive: '#7fb2e0', emissiveIntensity: 0.35, metalness: 0.15, roughness: 0.01, transparent: true, opacity: 0.78 });
   const DROPS = 90;
   const drops = new THREE.InstancedMesh(new THREE.SphereGeometry(0.02, 12, 10), waterMat, DROPS);
-  const dropState = Array.from({ length: DROPS }, () => ({ x: 0, y: -1, z: 0, v: 0, s: 1 }));
+  const dropState = Array.from({ length: DROPS }, () => ({ x: 0, y: -1, z: 0, v: 0, vx: 0, vz: 0, s: 1 }));
   drops.frustumCulled = false; // instances move every frame, so the start-up bounds would hide them
   scene.add(drops);
   const SPLASH = 160;
@@ -776,6 +814,7 @@ export function createShrine(canvas, opts = {}) {
   let draining = 0; // the spout keeps draining a little after the pour
   let splashNext = 0;
   let dropAcc = 0; // drops due from the kalash, so they fall one by one with gaps
+  let lotaAcc = 0; // drops due from the lota while it pours
   function splash(x, y, z, n) {
     for (let k = 0; k < n; k++) {
       const sp = splashState[splashNext];
@@ -879,6 +918,7 @@ export function createShrine(canvas, opts = {}) {
   function offerWater() {
     pouring = 5.5;
     draining = 7.5;
+    lotaT = 0;
     play('bowl', 0.35);
     buzz(20);
     mark('jal');
@@ -1042,14 +1082,48 @@ export function createShrine(canvas, opts = {}) {
     pouring = Math.max(0, pouring - dt);
     draining = Math.max(0, draining - dt);
     const KALASH_SPOUT_Y = 1.45;
-    dropAcc += (pouring > 0 ? 24 : 0.9) * dt;
+    dropAcc += 0.9 * dt;
+    // the lota: come in, tilt to pour, hold, tilt back, withdraw
+    let lotaPouring = false;
+    if (lotaT >= 0) {
+      lotaT += dt;
+      const ease = (x) => x * x * (3 - 2 * x);
+      const t = lotaT;
+      const appear = ease(Math.min(1, t / 0.45)) * (1 - ease(Math.max(0, Math.min(1, (t - 4.9) / 0.5))));
+      const tilt = 1.75 * ease(Math.max(0, Math.min(1, (t - 0.45) / 0.6))) * (1 - ease(Math.max(0, Math.min(1, (t - 4.3) / 0.6))));
+      lotaPivot.visible = appear > 0.01;
+      lotaPivot.scale.setScalar(Math.max(0.001, appear * 1.3));
+      lotaPivot.position.set(LOTA_HOME.x, LOTA_HOME.y - (1 - appear) * 0.12, LOTA_HOME.z);
+      lotaBody.rotation.z = tilt + (tilt > 1.6 ? Math.sin(t * 5) * 0.015 : 0);
+      lotaPouring = tilt > 1.35;
+      if (t > 5.45) {
+        lotaT = -1;
+        lotaPivot.visible = false;
+      }
+    }
+    if (lotaPouring) lotaAcc += 28 * dt;
+    lotaPivot.updateMatrixWorld(true);
     for (let i = 0; i < DROPS; i++) {
       const d = dropState[i];
       if (d.y < 0) {
-        if (dropAcc >= 1) {
+        if (lotaAcc >= 1) {
+          // from the lota's lip, aimed so the arc lands on the deity (linga top or pedestal)
+          lotaAcc -= 1;
+          const lip = lotaBody.localToWorld(tmpV.copy(LOTA_LIP));
+          const tx = (Math.random() - 0.5) * 0.05, tz = (Math.random() - 0.5) * 0.05 + 0.02;
+          const ty = landY(tx, tz);
+          const FT = 0.4 + Math.random() * 0.06;
+          d.x = lip.x; d.y = lip.y; d.z = lip.z;
+          d.vx = (tx - lip.x) / FT;
+          d.vz = (tz - lip.z) / FT;
+          d.v = (lip.y - ty - 0.5 * 9.8 * FT * FT) / FT;
+          d.s = 0.7 + Math.random() * 0.4;
+        } else if (dropAcc >= 1) {
           dropAcc -= 1;
-          d.x = (Math.random() - 0.5) * (pouring > 0 ? 0.018 : 0.004);
-          d.z = (Math.random() - 0.5) * (pouring > 0 ? 0.018 : 0.004);
+          d.x = (Math.random() - 0.5) * 0.004;
+          d.z = (Math.random() - 0.5) * 0.004;
+          d.vx = 0;
+          d.vz = 0;
           d.y = KALASH_SPOUT_Y;
           d.v = 0.1 + Math.random() * 0.2;
           d.s = 0.8 + Math.random() * 0.45;
@@ -1057,6 +1131,8 @@ export function createShrine(canvas, opts = {}) {
       } else {
         d.v += 9.8 * dt;
         d.y -= d.v * dt;
+        d.x += d.vx * dt;
+        d.z += d.vz * dt;
         const floor = landY(d.x, d.z);
         if (d.y <= floor) {
           splash(d.x, floor, d.z, pouring > 0 ? 3 : 5);
