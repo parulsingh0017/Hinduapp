@@ -32,6 +32,8 @@ RESPELL = {
     "जटाएँ": "जटाएं", "जटाओं": "जटाओ", "काँप": "कांप", "गाँव": "गांव", "गाँवों": "गांवों",
     "गईं": "गयीं", "फैलाईं": "फैलायीं", "संक्रांति": "संक्रान्ति",
     "छलाँग": "छलांग", "ऊँचे": "ऊंचे",
+    # eSpeak doubles the k in क्य ("kkyon"); कियों comes out as "ki-yõ", close to how it's said.
+    "क्यों": "कियों", "क्योंकि": "कियोंकि",
 }
 
 
@@ -65,6 +67,24 @@ def storyteller(samples, sr, semitones):
             return np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
 
 
+def child(samples, sr, semitones=5):
+    """A child's voice from Kokoro's female Hindi voice: higher pitch and formants, same pace, a little room."""
+    ratio = 2 ** (float(semitones) / 12)
+    with tempfile.TemporaryDirectory() as tmp:
+        raw, done = os.path.join(tmp, "raw.wav"), os.path.join(tmp, "done.wav")
+        write_wav(raw, samples, sr)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-af",
+                        f"asetrate={sr * ratio:.0f},aresample={sr},atempo={1 / ratio:.5f},"
+                        "highpass=f=180,aecho=0.8:0.4:28:0.08", done], check=True)
+        with wave.open(done) as w:
+            return np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
+
+
+# Who can speak a line. A line in lines.json is either plain text (the narrator) or
+# {"text": ..., "voice": "girl"} for one of the children.
+CAST = {"girl": {"sid": 31, "speed": 1.0}, "boy": {"sid": 32, "speed": 1.05}}
+
+
 def synth(model_dir, lines_path, out_dir, voice="33", speed="0.95", semitones="2"):
     import sherpa_onnx as so
 
@@ -75,16 +95,21 @@ def synth(model_dir, lines_path, out_dir, voice="33", speed="0.95", semitones="2
     os.makedirs(out_dir, exist_ok=True)
     durations = []
     sr = 24000
-    for i, text in enumerate(json.load(open(lines_path))):
+    for i, line in enumerate(json.load(open(lines_path))):
+        who = line.get("voice") if isinstance(line, dict) else None
+        text = line["text"] if isinstance(line, dict) else line
         if not text.strip():  # a silent beat, such as a child's speech bubble
             write_wav(f"{out_dir}/line-{i:02d}.wav", np.zeros(1, dtype=np.float32), sr)
             durations.append(0)
             print(f"line {i}: silent")
             continue
-        a = tts.generate(speakable(text), sid=int(voice), speed=float(speed))
+        cast = CAST.get(who)
+        a = tts.generate(speakable(text), sid=cast["sid"] if cast else int(voice), speed=cast["speed"] if cast else float(speed))
         sr = a.sample_rate
         x = np.asarray(a.samples, dtype=np.float32)
-        if float(semitones):
+        if cast:
+            x = child(x, a.sample_rate)
+        elif float(semitones):
             x = storyteller(x, a.sample_rate, semitones)
         nz = np.flatnonzero(np.abs(x) > 0.01)
         if len(nz):

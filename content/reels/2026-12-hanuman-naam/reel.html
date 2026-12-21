@@ -54,7 +54,7 @@ svg { position: absolute; inset: 0; width: 1080px; height: 1920px; filter: satur
 // text: what the narrator says and the caption shows (at most 5 words). key: the word in gold.
 // bubble: a child's line shown in a speech bubble, not spoken. sfx: a sound on the action.
 const BEATS = [
-  { scene: 'morning', bubble: 'ऋषि दादा, हनुमान जी का नाम हनुमान क्यों पड़ा?', text: '', sfx: 'pop' },
+  { scene: 'morning', bubble: 'ऋषि दादा, हनुमान जी का नाम हनुमान क्यों पड़ा?', text: '', voice: 'girl', sfx: 'pop' },
   { scene: 'morning', text: 'इसकी एक मज़ेदार कहानी है।', key: 'मज़ेदार' },
   { scene: 'morning', beat: 'dive', text: 'सुनो…', key: 'सुनो', sfx: 'bell' },
   { scene: 'forest', text: 'बाल हनुमान को भूख लगी।', key: 'भूख' },
@@ -94,7 +94,8 @@ const SPOKEN = window.LINE_DURATIONS;
 let cursor = LEAD;
 const TL = BEATS.map((b, i) => {
   const words = b.text.split(/\s+/).filter(Boolean).length;
-  const d = b.bubble ? 3.2 : SPOKEN ? SPOKEN[i] + (/[।!?]\s*$/.test(b.text) ? 0.55 : 0.12) : Math.max(1.5, words * 0.42 + 0.4);
+  // A spoken bubble stays up while the child speaks, and a little longer so it can be read.
+  const d = b.bubble ? (SPOKEN && SPOKEN[i] ? Math.max(2.6, SPOKEN[i] + 0.5) : 3.2) : SPOKEN ? SPOKEN[i] + (/[।!?]\s*$/.test(b.text) ? 0.55 : 0.12) : Math.max(1.5, words * 0.42 + 0.4);
   const item = { ...b, start: +cursor.toFixed(2), end: +(cursor + d).toFixed(2) };
   cursor += d;
   return item;

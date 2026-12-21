@@ -11,7 +11,7 @@ Everything is made here, end to end, with free tools only. There is no designer 
 | Part | How |
 |---|---|
 | Pictures | Drawn in code in each reel's `reel.html`: folk building blocks (clouds on strings, ray suns, wave rows, dot-work, hems, puppet pins) and the three characters |
-| Voice | Kokoro (Apache-2.0), offline, with respellings for Hindi (`scripts/social/narrate.py`) |
+| Voice | Kokoro (Apache-2.0), offline, with respellings for Hindi (`scripts/social/narrate.py`). The rishi is the male Hindi voice, about 2 semitones lower; the girl is the female Hindi voice, about 5 semitones higher (around 280 Hz) |
 | Music and effects | Synthesised in each reel's `music.py` |
 | Rendering | `npm run social:reel -- <folder> --narrate <kokoro dir>` |
 
@@ -80,7 +80,7 @@ Taken from the genre of the reference reels the user collected (frame-by-frame n
 - **Captions:** 2–5 words at a time, in Tiro Devanagari Hindi at about 74 px, in cream, placed
   beside the action. They never sit in a box. One key word is in gold.
 - **Pace:** a new phrase every 1.5–3 seconds.
-- **The children's lines** go in speech bubbles and are not spoken.
+- **The children's lines** are spoken in a child's voice and shown in a speech bubble at the same time. The opening question has to be heard, because nobody reads the first second of a reel.
 
 ## Motion and edit
 
