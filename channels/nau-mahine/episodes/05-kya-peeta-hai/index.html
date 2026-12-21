@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><title>नौ महीने · क्या पीता है</title></head>
+<body>
+<script type="module">
+import { setupReel, ramp, lerp, hash, backOut, cl, rr, glow, label, ease } from "/channels/tools/reel-lib.js";
+import { C, womb, cellBg, camera, embryo10, card, sparkles, endCard, channelMark } from "/channels/nau-mahine/lib.js";
+
+function bubbles(ctx, t, n = 30, x0 = 140, w = 800, y0 = 1400, h = 900, toward = null) {
+  for (let i = 0; i < n; i++) {
+    const p = (t * (0.08 + hash(i) * 0.06) + hash(i + 3)) % 1;
+    let x = x0 + hash(i + 4) * w, y = y0 - p * h;
+    if (toward) { x = lerp(x, toward[0], p * p); y = lerp(y0 - p * 200, toward[1], p * p); }
+    ctx.strokeStyle = `rgba(255,245,235,${0.6 * (1 - p)})`; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(x, y, 5 + hash(i + 2) * 12, 0, Math.PI * 2); ctx.stroke();
+  }
+}
+function sac(ctx, W, t, a = 1) {
+  ctx.save(); ctx.globalAlpha *= a;
+  const g = ctx.createRadialGradient(W / 2, 900, 50, W / 2, 900, 420); g.addColorStop(0, "rgba(255,236,214,0.55)"); g.addColorStop(1, "rgba(255,200,180,0.15)");
+  ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(W / 2, 900, 400, 440, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = "rgba(255,240,230,0.5)"; ctx.lineWidth = 6; ctx.stroke();
+  for (let i = 0; i < 3; i++) { ctx.strokeStyle = "rgba(255,255,255,0.18)"; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(W / 2, 900, 300 - i * 70 + Math.sin(t + i) * 8, 330 - i * 70, 0.2, 0, Math.PI * 2); ctx.stroke(); }
+  ctx.restore();
+}
+function lime(ctx, x, y, r) {
+  const g = ctx.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.1, x, y, r); g.addColorStop(0, "#D6F27A"); g.addColorStop(1, "#6FAE2A");
+  ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(x, y, r * 1.1, r, 0, 0, Math.PI * 2); ctx.fill();
+}
+function arrowArc(ctx, cx, cy, r, a0, a1, color) {
+  ctx.strokeStyle = color; ctx.lineWidth = 10; ctx.lineCap = "round"; ctx.beginPath(); ctx.arc(cx, cy, r, a0, a1); ctx.stroke();
+  const x = cx + Math.cos(a1) * r, y = cy + Math.sin(a1) * r, d = a1 + Math.PI / 2;
+  ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(x + Math.cos(d) * 26, y + Math.sin(d) * 26); ctx.lineTo(x + Math.cos(d + 2.4) * 22, y + Math.sin(d + 2.4) * 22); ctx.lineTo(x + Math.cos(d - 2.4) * 22, y + Math.sin(d - 2.4) * 22); ctx.fill();
+}
+
+const scenes = {
+  hook(ctx, s) {
+    const { W, H, t, lt } = s;
+    womb(ctx, W, H, t, 1);
+    camera(ctx, W, H, 1 + lt * 0.01);
+    sac(ctx, W, t);
+    bubbles(ctx, t, 26, 240, 600, 1300, 700, [W / 2 - 150, 830]);
+    embryo10(ctx, W / 2, 900, 1.35, t);
+  },
+  size12(ctx, s) {
+    const { W, H, t, lt } = s;
+    womb(ctx, W, H, t, 1);
+    embryo10(ctx, W / 2, 760, 1.25, t);
+    const a = ramp(lt, 1.0, 1.6);
+    ctx.globalAlpha = a; card(ctx, 160, 1060, 760, 250);
+    embryo10(ctx, 360, 1170, 0.32, t); lime(ctx, 720, 1175, 60);
+    label(ctx, "आपका बच्चा", 360, 1272, { size: 38, color: C.rose }); label(ctx, "नींबू", 720, 1272, { size: 38, color: "#4C7A26" });
+    label(ctx, "≈", 540, 1175, { size: 70, color: C.rose }); ctx.globalAlpha = 1;
+  },
+  fluid(ctx, s) {
+    const { W, H, t, lt } = s;
+    womb(ctx, W, H, t, 1);
+    sac(ctx, W, t, ramp(lt, 0, 0.6));
+    bubbles(ctx, t, 30, 200, 680, 1300, 800);
+    embryo10(ctx, W / 2, 900, 1.2, t);
+  },
+  swallow(ctx, s) {
+    const { W, H, t, lt } = s;
+    womb(ctx, W, H, t, 1); sac(ctx, W, t);
+    // a stream of droplets into the mouth; the tummy glows
+    for (let i = 0; i < 10; i++) { const p = ((t * 0.6 + i / 10) % 1); const x = lerp(230, W / 2 - 150, p), y = lerp(760, 850, p) + Math.sin(p * 6) * 10; ctx.fillStyle = `rgba(170,220,255,${0.9 * (1 - p * 0.5)})`; ctx.beginPath(); ctx.arc(x, y, 12, 0, Math.PI * 2); ctx.fill(); }
+    embryo10(ctx, W / 2, 900, 1.35, t);
+    glow(ctx, W / 2 + 40, 1000, 110, "rgba(255,240,180,0.85)", ramp(lt, 1.0, 1.8) * (0.7 + 0.3 * Math.sin(t * 4)));
+    label(ctx, "पेट और आँतें", W / 2 + 40, 1240, { size: 42, color: C.cream, alpha: ramp(lt, 1.2, 1.8), stroke: "rgba(70,20,40,0.5)" });
+  },
+  loop(ctx, s) {
+    const { W, H, t, lt, k } = s;
+    const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#FFF1E6"); g.addColorStop(1, "#F6CDBF"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    const cx = W / 2, cy = 890, r = 300;
+    const nodes = [["पीना", -Math.PI / 2, "#7FC8F8"], ["पेट", 0.1, C.gold], ["गुर्दे", Math.PI * 0.7, C.coral], ["पेशाब", Math.PI * 1.2, C.lilac]];
+    const shown = ramp(lt, 0.2, 2.4, (q) => q);
+    nodes.forEach(([w, a, c], i) => {
+      const aa = ramp(shown, i / 4, i / 4 + 0.15);
+      const nx = cx + Math.cos(a) * r, ny = cy + Math.sin(a) * r;
+      ctx.save(); ctx.globalAlpha = aa; ctx.fillStyle = c; ctx.beginPath(); ctx.arc(nx, ny, 86, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      label(ctx, w, nx, ny + (w.length > 6 ? 130 : 0), { size: w.length > 6 ? 40 : 46, color: w.length > 6 ? C.rose : "#fff", alpha: aa });
+      if (i < 3) { const na = nodes[i + 1][1]; ctx.save(); ctx.globalAlpha = ramp(shown, (i + 1) / 4, (i + 1) / 4 + 0.1); arrowArc(ctx, cx, cy, r, a + 0.32, na - 0.32, "rgba(122,46,74,0.6)"); ctx.restore(); }
+    });
+    if (shown >= 1) { ctx.save(); ctx.globalAlpha = ramp(lt, 2.4, 2.8); arrowArc(ctx, cx, cy, r, Math.PI * 1.2 + 0.32, Math.PI * 1.5 - 0.32, "rgba(122,46,74,0.6)"); ctx.restore(); }
+    // a droplet circling the loop
+    const a = -Math.PI / 2 + t * 1.6; ctx.fillStyle = "#5FB3F0"; ctx.beginPath(); ctx.arc(cx + Math.cos(a) * r, cy + Math.sin(a) * r, 16, 0, Math.PI * 2); ctx.fill();
+    if (k >= 1) { const a2 = ramp(s.bt, 0.3, 0.8); ctx.globalAlpha = a2; ctx.fillStyle = C.cream; rr(ctx, cx - 210, cy - 60, 420, 120, 30); ctx.fill(); label(ctx, "आगे चलकर: ज़्यादातर", cx, cy, { size: 40, color: C.rose }); ctx.globalAlpha = 1; }
+  },
+  fresh(ctx, s) {
+    const { W, H, t, lt } = s;
+    womb(ctx, W, H, t, 1); sac(ctx, W, t);
+    // fluid flowing in and out across the membrane
+    for (let i = 0; i < 16; i++) {
+      const a = i / 16 * Math.PI * 2, p = ((t * 0.5 + hash(i)) % 1), inward = i % 2 === 0;
+      const d = inward ? lerp(560, 400, p) : lerp(400, 560, p);
+      ctx.fillStyle = inward ? `rgba(170,230,255,${1 - p})` : `rgba(255,230,180,${1 - p})`;
+      ctx.beginPath(); ctx.arc(W / 2 + Math.cos(a) * d * 0.95, 900 + Math.sin(a) * d * 1.05, 12, 0, Math.PI * 2); ctx.fill();
+    }
+    embryo10(ctx, W / 2, 900, 1.2, t);
+  },
+  taste(ctx, s) {
+    const { W, H, t, lt } = s;
+    womb(ctx, W, H, t, 1); sac(ctx, W, t);
+    // food icons dissolve into the fluid as coloured swirls
+    const foods = [["🥕", "rgba(255,140,40,0.35)"], ["🧄", "rgba(255,255,230,0.4)"], ["🍋", "rgba(220,240,90,0.35)"], ["🌶️", "rgba(255,80,60,0.3)"]];
+    foods.forEach(([e, col], i) => {
+      const born = 0.3 + i * 0.5, p = cl((lt - born) / 1.6), x = 200 + i * 230;
+      label(ctx, e, x, lerp(480, 760, p), { size: 90, alpha: 1 - p });
+      if (p > 0.3) { ctx.save(); ctx.globalAlpha = (p - 0.3); ctx.fillStyle = col; ctx.beginPath(); ctx.ellipse(W / 2 + Math.sin(t + i) * 120, 900 + Math.cos(t * 0.8 + i) * 150, 160, 90, t * 0.3 + i, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+    });
+    embryo10(ctx, W / 2, 920, 1.15, t);
+  },
+  carrot(ctx, s) {
+    const { W, H, t, lt, k, bt } = s;
+    const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#FFF1E6"); g.addColorStop(1, "#F6CDBF"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    // a glass of carrot juice, then a baby's bowl
+    ctx.save(); ctx.translate(320, 900);
+    ctx.fillStyle = "rgba(255,255,255,0.7)"; rr(ctx, -110, -200, 220, 380, 30); ctx.fill();
+    ctx.fillStyle = "#FF8A2A"; rr(ctx, -96, -120 + (1 - ramp(lt, 0.2, 0.8)) * 200, 192, 286 - (1 - ramp(lt, 0.2, 0.8)) * 200, 22); ctx.fill();
+    ctx.restore(); label(ctx, "प्रेग्नेंसी में", 320, 1170, { size: 40, color: C.rose });
+    if (k >= 1) {
+      const a = ramp(bt, 0.2, 0.7);
+      ctx.save(); ctx.globalAlpha = a; ctx.translate(780, 930);
+      ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.ellipse(0, 40, 160, 70, 0, 0, Math.PI); ctx.fill(); ctx.fillStyle = "#FFB066"; ctx.beginPath(); ctx.ellipse(0, 40, 150, 30, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#F7C79C"; ctx.beginPath(); ctx.arc(0, -150, 100, 0, Math.PI * 2); ctx.fill(); // baby face
+      ctx.strokeStyle = "#8A4A2A"; ctx.lineWidth = 7; ctx.lineCap = "round"; ctx.beginPath(); ctx.arc(-34, -160, 12, Math.PI, 0); ctx.stroke(); ctx.beginPath(); ctx.arc(34, -160, 12, Math.PI, 0); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, -120, 32, 0.2, Math.PI - 0.2); ctx.stroke(); ctx.restore();
+      label(ctx, "बाद में: पसंद 😋", 780, 1170, { size: 40, color: C.rose, alpha: a });
+      ctx.globalAlpha = a; ctx.strokeStyle = "rgba(122,46,74,0.5)"; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(470, 900); ctx.lineTo(600, 900); ctx.stroke(); ctx.globalAlpha = 1;
+    }
+  },
+  close(ctx, s) {
+    const { W, H, t, lt } = s;
+    womb(ctx, W, H, t, 1);
+    glow(ctx, W / 2, 900, 380, "rgba(255,240,220,0.65)");
+    ["🍛", "🥕", "🫓", "🍎", "🥛"].forEach((e, i) => { const a = i / 5 * Math.PI * 2 + t * 0.2; label(ctx, e, W / 2 + Math.cos(a) * 360, 900 + Math.sin(a) * 400, { size: 80, alpha: 0.9 }); });
+    embryo10(ctx, W / 2, 900, 1.1, t);
+  },
+  next(ctx, s) {
+    const { W, H, t, lt } = s;
+    womb(ctx, W, H, t, 1);
+    for (let i = 0; i < 4; i++) { const q = ((lt * 0.6 + i / 4) % 1); ctx.strokeStyle = `rgba(255,240,225,${0.6 * (1 - q)})`; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(-100, 900, 300 + q * 700, -0.6, 0.6); ctx.stroke(); }
+    embryo10(ctx, W / 2 + 120, 900, 1.2, t);
+  },
+};
+
+await setupReel({
+  scenes, bgm: "minimal_pad", bgmGain: 0.16, bg: C.deep,
+  theme: { bigColor: C.cream, subHi: C.gold, bigStroke: "rgba(74,23,48,0.65)" },
+  bigStyle: (b) => ["loop", "carrot"].includes(b.scene) ? { color: C.rose, stroke: "rgba(255,244,230,0.9)" } : {},
+  overlay(ctx, { t, W, H, script: sc }) {
+    channelMark(ctx, W, sc);
+    endCard(ctx, W, H, t, sc, "स्रोत: Moore, अध्याय 7 · Mennella et al., Pediatrics 2001");
+  },
+});
+</script>
+</body></html>

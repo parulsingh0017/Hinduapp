@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><title>पाँच और पचास · तस्वीर कैसे बनती है</title></head>
+<body>
+<script type="module">
+import { setupReel, ramp, lerp, hash, backOut, cl, rr, glow, label, ease } from "/channels/tools/reel-lib.js";
+import { K, R, kidWorld, realWorld, night, chintu, bubble, tile, block, shared, overlay, bigStyle } from "/channels/paanch-aur-pachaas/lib.js";
+
+// The picture: a cat sitting on a hill at sunset, drawn flat.
+function catScene(ctx, x, y, w, h, t) {
+  ctx.save(); ctx.beginPath(); rr(ctx, x - w / 2, y - h / 2, w, h, 20); ctx.clip();
+  const g = ctx.createLinearGradient(0, y - h / 2, 0, y + h / 2); g.addColorStop(0, "#FF9F6B"); g.addColorStop(0.6, "#FFD7A0"); ctx.fillStyle = g; ctx.fillRect(x - w / 2, y - h / 2, w, h);
+  ctx.fillStyle = "#FFE48A"; ctx.beginPath(); ctx.arc(x + w * 0.25, y - h * 0.05, w * 0.12, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#7A5C8F"; ctx.beginPath(); ctx.moveTo(x - w / 2, y + h * 0.15); ctx.lineTo(x - w * 0.2, y - h * 0.2); ctx.lineTo(x + w * 0.05, y + h * 0.1); ctx.lineTo(x + w * 0.3, y - h * 0.12); ctx.lineTo(x + w / 2, y + h * 0.15); ctx.lineTo(x + w / 2, y + h / 2); ctx.lineTo(x - w / 2, y + h / 2); ctx.fill();
+  ctx.fillStyle = "#4F8A5B"; ctx.beginPath(); ctx.ellipse(x - w * 0.1, y + h * 0.5, w * 0.6, h * 0.28, 0, 0, Math.PI * 2); ctx.fill();
+  // cat silhouette
+  const cx = x - w * 0.12, cy = y + h * 0.12, s = w / 700;
+  ctx.fillStyle = "#2B2238"; ctx.beginPath(); ctx.ellipse(cx, cy, 70 * s, 90 * s, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx, cy - 100 * s, 55 * s, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(cx - 50 * s, cy - 130 * s); ctx.lineTo(cx - 40 * s, cy - 185 * s); ctx.lineTo(cx - 12 * s, cy - 145 * s); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(cx + 50 * s, cy - 130 * s); ctx.lineTo(cx + 40 * s, cy - 185 * s); ctx.lineTo(cx + 12 * s, cy - 145 * s); ctx.fill();
+  ctx.strokeStyle = "#2B2238"; ctx.lineWidth = 16 * s; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(cx + 60 * s, cy + 60 * s); ctx.quadraticCurveTo(cx + 150 * s, cy + 40 * s + Math.sin(t * 2) * 10 * s, cx + 120 * s, cy - 40 * s); ctx.stroke();
+  ctx.restore();
+}
+// Deterministic noise over a rectangle; amount 1 = pure noise, 0 = none. `seed` changes the grain each step.
+function noise(ctx, x, y, w, h, amount, seed = 0, cell = 14) {
+  if (amount <= 0) return;
+  for (let yy = 0; yy < h; yy += cell) for (let xx = 0; xx < w; xx += cell) {
+    const v = hash(xx * 0.37 + yy * 1.91 + seed * 7.7) * 255 | 0;
+    ctx.fillStyle = `rgba(${v},${v},${v},${amount})`; ctx.fillRect(x - w / 2 + xx, y - h / 2 + yy, cell, cell);
+  }
+}
+
+const scenes = {
+  ...shared,
+  reveal(ctx, s) {
+    const { W, H, t, lt, k, bt } = s;
+    realWorld(ctx, W, H, t, 0.4);
+    // beat 1: the finished picture; beat 2: it dissolves back into the noise it came from
+    const n = k >= 1 ? ease.easeInOutCubic(ramp(bt, 0.0, 1.6)) : 0;
+    catScene(ctx, W / 2, 880, 800, 700, t);
+    noise(ctx, W / 2, 880, 800, 700, n, Math.floor(t * 10));
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 8; rr(ctx, W / 2 - 400, 530, 800, 700, 20); ctx.stroke();
+  },
+  window(ctx, s) {
+    const { W, H, t, lt, k, bt, dur } = s;
+    kidWorld(ctx, W, H, t);
+    // a window; the fog thins in steps each time Chintu wipes
+    const wipes = k === 0 ? 0 : k === 1 ? Math.min(3, Math.floor(bt / 0.9) + 1) : 6;
+    const fog = Math.max(0, 1 - wipes * 0.16 - (k >= 2 ? ramp(bt, 0, 1.2) * 0.1 : 0));
+    ctx.fillStyle = K.wood; rr(ctx, 170, 520, 740, 640, 30); ctx.fill();
+    catScene(ctx, W / 2, 840, 680, 580, t);
+    ctx.save(); ctx.beginPath(); rr(ctx, 200, 550, 680, 580, 14); ctx.clip();
+    ctx.fillStyle = `rgba(235,240,245,${fog * 0.96})`; ctx.fillRect(200, 550, 680, 580);
+    noise(ctx, W / 2, 840, 680, 580, fog * 0.25, 3, 20);
+    ctx.restore();
+    ctx.fillStyle = K.wood; ctx.fillRect(530, 550, 20, 580); ctx.fillRect(200, 830, 680, 20);
+    const arm = Math.sin(t * 9) * 60 * (k === 1 ? 1 : 0);
+    chintu(ctx, 820 + arm * 0.3, 1330, 0.7, t, { wave: k === 1 ? 1 : 0 });
+  },
+  noising(ctx, s) {
+    const { W, H, t, lt, k } = s;
+    realWorld(ctx, W, H, t);
+    // a strip of frames: clean → noisier (beat 1) and the arrow back (beat 2)
+    for (let i = 0; i < 5; i++) {
+      const x = 160 + i * 190, y = 860, a = ramp(lt, 0.3 + i * 0.25, 0.6 + i * 0.25);
+      ctx.save(); ctx.globalAlpha = a; catScene(ctx, x, y, 170, 220, t); noise(ctx, x, y, 170, 220, i / 4, i * 13, 10); ctx.restore();
+      ctx.strokeStyle = R.dim; ctx.lineWidth = 3; ctx.globalAlpha = a; rr(ctx, x - 85, y - 110, 170, 220, 14); ctx.stroke(); ctx.globalAlpha = 1;
+    }
+    label(ctx, "शोर मिलाओ →", W / 2, 680, { size: 44, color: R.teal, alpha: ramp(lt, 0.4, 0.9) });
+    if (k >= 1) label(ctx, "← शोर हटाना सीखो", W / 2, 1050, { size: 44, color: R.gold, alpha: ramp(s.bt, 0.3, 0.8) });
+  },
+  prompt(ctx, s) {
+    const { W, H, t, lt } = s;
+    realWorld(ctx, W, H, t);
+    ctx.fillStyle = R.bg2; ctx.strokeStyle = R.teal; ctx.lineWidth = 4; rr(ctx, 120, 760, 840, 140, 30); ctx.fill(); ctx.stroke();
+    const txt = "पहाड़ पर बैठी बिल्ली"; const n = Math.floor(cl((lt - 0.3) / 1.4) * txt.length);
+    label(ctx, txt.slice(0, n) + ((t * 2) % 1 < 0.5 ? "▌" : ""), 170, 830, { size: 54, font: "Tiro", weight: 400, color: R.chalk, align: "left" });
+    noise(ctx, W / 2, 1150, 500, 300, 1, Math.floor(t * 12));
+  },
+  steps(ctx, s) {
+    const { W, H, t, lt, dur } = s;
+    realWorld(ctx, W, H, t);
+    const p = ease.easeInOutCubic(ramp(lt, 0.3, dur - 0.5));
+    catScene(ctx, W / 2, 870, 760, 640, t);
+    noise(ctx, W / 2, 870, 760, 640, 1 - p, Math.floor(p * 30));
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 6; rr(ctx, W / 2 - 380, 550, 760, 640, 20); ctx.stroke();
+    label(ctx, "कदम " + Math.max(1, Math.round(p * 30)) + " / 30", W / 2, 1260, { size: 44, font: "Tiro", weight: 400, color: R.gold });
+  },
+  fake(ctx, s) {
+    const { W, H, t, lt } = s;
+    realWorld(ctx, W, H, t);
+    // a crossed-out camera beside a finished picture
+    catScene(ctx, 640, 880, 520, 460, t); ctx.strokeStyle = "#fff"; ctx.lineWidth = 6; rr(ctx, 380, 650, 520, 460, 18); ctx.stroke();
+    ctx.save(); ctx.translate(230, 880); ctx.fillStyle = R.chalk; rr(ctx, -110, -70, 220, 150, 24); ctx.fill(); rr(ctx, -40, -100, 80, 40, 10); ctx.fill();
+    ctx.fillStyle = R.bg; ctx.beginPath(); ctx.arc(0, 5, 48, 0, Math.PI * 2); ctx.fill();
+    const x = ramp(lt, 0.4, 0.8); ctx.strokeStyle = R.coral; ctx.lineWidth = 14; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(-120, -110); ctx.lineTo(-120 + 240 * x, -110 + 230 * x); ctx.stroke(); ctx.restore();
+  },
+  lens(ctx, s) {
+    const { W, H, t, lt } = s;
+    realWorld(ctx, W, H, t);
+    // a phone: forwarded photo, then a reverse search with results
+    ctx.fillStyle = "#1B1F2A"; rr(ctx, 290, 470, 500, 810, 50); ctx.fill(); ctx.fillStyle = "#F4F6FA"; rr(ctx, 310, 500, 460, 750, 34); ctx.fill();
+    catScene(ctx, 540, 680, 380, 260, t);
+    label(ctx, "Forwarded many times", 540, 840, { size: 28, color: "#667", weight: 600 });
+    const a = ramp(lt, 1.2, 1.7);
+    ctx.globalAlpha = a; ctx.fillStyle = "#E8F0FE"; rr(ctx, 340, 890, 400, 70, 35); ctx.fill(); label(ctx, "🔍 Google Lens", 540, 925, { size: 32, color: "#1A73E8" });
+    [["पहली बार: AI आर्ट साइट", "#E5484D"], ["2 दिन पहले", "#667"]].forEach(([w, c], i) => label(ctx, w, 540, 1010 + i * 60, { size: 30, color: c, weight: 600, alpha: ramp(lt, 2.0 + i * 0.3, 2.4 + i * 0.3) }));
+    ctx.globalAlpha = 1;
+  },
+  next(ctx, s) {
+    const { W, H, t, lt } = s;
+    kidWorld(ctx, W, H, t);
+    chintu(ctx, W / 2, 1100, 1.15, t, { look: Math.sin(t * 1.5) });
+    for (let i = 0; i < 3; i++) { const p = ((lt * 0.7 + i / 3) % 1); label(ctx, "?", W / 2 + 160 + i * 40, 720 - p * 200, { size: 80 + i * 20, font: "Baloo", color: K.coral, alpha: 1 - p }); }
+  },
+};
+
+await setupReel({
+  scenes, bgm: "bento_warm", bgmGain: 0.14, bg: R.bg,
+  theme: { bigColor: "#FFFFFF", bigStroke: "rgba(34,48,74,0.75)", subHi: "#FFD349" },
+  bigStyle, ...overlay("क्या AI सच में सोचता है?", "स्रोत: Ho et al. (2020) · Rombach et al. (2022)"),
+});
+</script>
+</body></html>

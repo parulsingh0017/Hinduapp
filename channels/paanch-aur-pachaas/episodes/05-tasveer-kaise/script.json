@@ -1,0 +1,27 @@
+{
+ "id": "paanch-aur-pachaas-05-tasveer-kaise",
+ "title": "AI तस्वीर बनाता कैसे है?",
+ "voice": { "exaggeration": 0.55, "cfg_weight": 0.4, "temperature": 0.7, "tempo": 1.1 },
+ "sources": [
+  "Diffusion models: training adds noise to images step by step, and the model learns to predict and remove it: Ho, Jain & Abbeel, Denoising Diffusion Probabilistic Models, NeurIPS 2020.",
+  "Text-guided generation from noise in tens of steps (often 20–50): Rombach et al., High-Resolution Image Synthesis with Latent Diffusion Models, CVPR 2022.",
+  "Checking where an image first appeared with a reverse image search (Google Lens): standard advice from Indian fact-checkers such as BOOM and Alt News."
+ ],
+ "beats": [
+  { "world": "hook", "scene": "reveal", "text": "ये फ़ोटो, किसी कैमरे से नहीं खिंची।", "big": "कैमरा नहीं" },
+  { "world": "hook", "scene": "reveal", "text": "ये शुरू हुई थी, बस शोर से। पुराने टीवी की झिलमिल जैसे।", "big": "शोर से", "sfx": "glitch", "sfxGain": 0.3 },
+  { "world": "kid", "scene": "five", "text": "पहले, पाँच साल वालों के लिए।", "say": "सबसे पहले, पाँच साल वालों के लिए।", "big": "5" },
+  { "world": "kid", "scene": "window", "text": "चिंटू की खिड़की पर, धुंध जमी है।" },
+  { "world": "kid", "scene": "window", "text": "उसे बताया गया, इसके पीछे एक बिल्ली है। वो थोड़ा पोंछता है। फिर थोड़ा और।", "big": "थोड़ा पोंछो" },
+  { "world": "kid", "scene": "window", "text": "और धीरे धीरे, बिल्ली दिखने लगती है।", "big": "बिल्ली!", "sfx": "chime", "sfxGain": 0.4 },
+  { "world": "switch", "scene": "fifty", "text": "अब वही बात, पचास साल वालों के लिए।", "big": "50", "cut": true, "sfx": "sub_drop", "sfxGain": 0.6, "pause": 0.6 },
+  { "world": "real", "scene": "noising", "text": "सीखते समय, AI को लाखों तस्वीरें दी गईं, और उनमें धीरे धीरे शोर मिलाया गया।", "say": "सीखते समय, ए आई को लाखों तस्वीरें दी गईं, और उनमें धीरे धीरे शोर मिलाया गया।", "big": "शोर मिलाओ" },
+  { "world": "real", "scene": "noising", "text": "उसका काम था, ये अंदाज़ा लगाना, कि कितना शोर हटाएँ, तो तस्वीर वापस आए।", "big": "शोर हटाओ" },
+  { "world": "real", "scene": "prompt", "text": "अब आप लिखते हैं: पहाड़ पर बैठी बिल्ली।" },
+  { "world": "real", "scene": "steps", "text": "AI पूरे शोर से शुरू करता है, और कई कदमों में, आपकी बात के हिसाब से, शोर हटाता जाता है।", "say": "ए आई पूरे शोर से शुरू करता है, और कई कदमों में, आपकी बात के हिसाब से, शोर हटाता जाता है।", "big": "20–50 कदम" },
+  { "world": "real", "scene": "fake", "text": "इसीलिए आज, कोई भी तस्वीर, बिना कैमरे के बन सकती है।", "big": "बिना कैमरे" },
+  { "world": "real", "scene": "lens", "text": "तो कोई चौंकाने वाली फ़ोटो फ़ॉरवर्ड करने से पहले, गूगल लेंस से देखिए, वो पहली बार कहाँ छपी थी।", "big": "पहले जाँचिए" },
+  { "world": "kid", "scene": "next", "text": "अगले वीडियो में: क्या AI सच में सोचता है?", "say": "अगले वीडियो में: क्या ए आई सच में सोचता है?", "big": "सोचता है?" }
+ ],
+ "tail": 3.0
+}

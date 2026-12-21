@@ -1,0 +1,29 @@
+{
+ "id": "nau-mahine-05-kya-peeta-hai",
+ "title": "बच्चा पेट में क्या पीता है?",
+ "week": "12–20",
+ "reviewed_by": null,
+ "voice": { "exaggeration": 0.5, "cfg_weight": 0.4, "temperature": 0.7, "tempo": 1.1 },
+ "sources": [
+  "Fetal swallowing of amniotic fluid from about week 12 of pregnancy; fetal urine enters the fluid and becomes its main source in the second half of pregnancy; the fluid is continually exchanged: Moore, The Developing Human, 11th ed., ch. 7; Brace, Clinical Obstetrics and Gynecology 1997.",
+  "Crown-rump length about 5–6 cm at 12 weeks (a lime): Robinson & Fleming 1975 CRL charts.",
+  "Flavours of the mother's diet reach the amniotic fluid (garlic): Mennella, Johnson & Beauchamp, Chemical Senses 1995. Carrot juice in late pregnancy and infants' later preference for carrot-flavoured cereal: Mennella, Jagnow & Beauchamp, Pediatrics 2001."
+ ],
+ "beats": [
+  { "scene": "hook", "text": "आपका बच्चा, आपके पेट में पानी पीता है। और फिर, उसी पानी में पेशाब करता है।", "big": "पीता है 💧" },
+  { "scene": "hook", "text": "और ये बिल्कुल ठीक है। यही उसकी ट्रेनिंग है।", "big": "ट्रेनिंग" },
+  { "scene": "size12", "text": "बारहवाँ हफ़्ता। बच्चा अब, एक नींबू जितना है।", "big": "12वाँ हफ़्ता" },
+  { "scene": "fluid", "text": "उसके चारों ओर है, एक गुनगुना पानी। एमनियोटिक फ़्लूइड।", "big": "एमनियोटिक फ़्लूइड" },
+  { "scene": "swallow", "text": "बच्चा इसे निगलता है। इससे उसका पेट और आँतें, काम करना सीखते हैं।", "big": "निगलना" },
+  { "scene": "loop", "text": "फिर उसके गुर्दे इसे छानते हैं, और बच्चा पेशाब कर देता है, वापस उसी पानी में।", "big": "वापस" },
+  { "scene": "loop", "text": "आगे चलकर, ये पानी ज़्यादातर, बच्चे के ही पेशाब से बनता है।" },
+  { "scene": "fresh", "text": "घबराइए नहीं। ये पानी, लगातार बदलता और नया होता रहता है।", "big": "लगातार नया" },
+  { "scene": "taste", "text": "और सबसे मज़ेदार बात। इस पानी में, आपके खाने का स्वाद आता है।", "big": "स्वाद" },
+  { "scene": "carrot", "text": "एक रिसर्च में, जिन माँओं ने प्रेग्नेंसी में, गाजर का जूस पिया,", "pause": 0.3 },
+  { "scene": "carrot", "text": "उनके बच्चों को बाद में, गाजर वाला खाना, ज़्यादा पसंद आया।", "big": "गाजर 🥕" },
+  { "scene": "close", "text": "तो जो आप खाती हैं, बच्चा उसका स्वाद, पहले से चख रहा है।", "pause": 0.3 },
+  { "scene": "close", "text": "आपकी रसोई, उसकी पहली क्लास है।", "big": "पहली क्लास", "pause": 0.8 },
+  { "scene": "next", "text": "अगले वीडियो में: बच्चा आपकी आवाज़, कब से सुनता है?", "big": "आपकी आवाज़" }
+ ],
+ "tail": 3.0
+}
