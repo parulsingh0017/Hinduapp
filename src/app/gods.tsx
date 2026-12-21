@@ -17,6 +17,7 @@ import { deityImages, MANDIR_DEITIES, WEEKDAY_DEITY } from '@/data/visuals';
 import { feel } from '@/lib/sfx';
 import { useApp, type MandirGod } from '@/lib/store';
 import { track } from '@/lib/backend';
+import { todayWeekday } from '@/lib/astro/time';
 
 const L = (lang: string, hi: string, en: string) => (lang === 'hi' ? hi : en);
 
@@ -38,7 +39,7 @@ export default function Gods() {
   const app = useApp();
   const { lang, update, set } = app;
   const [photo, setPhoto] = useState<string | null>(null);
-  const today = WEEKDAY_DEITY[new Date().getDay()];
+  const today = WEEKDAY_DEITY[todayWeekday(app.city.tz)];
   const col = (width - 16 * 2 - 12) / 2;
 
   const commit = (g: MandirGod) => {

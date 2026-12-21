@@ -11,6 +11,7 @@ import { usePlayer } from '@/lib/player';
 import { useApp } from '@/lib/store';
 import { toIAST } from '@/lib/translit';
 import { F, R } from '@/theme';
+import { todayWeekday } from '@/lib/astro/time';
 
 const KINDS: { key: TrackKind | 'all'; hi: string; en: string }[] = [
   { key: 'all', hi: 'सभी', en: 'All' },
@@ -31,12 +32,12 @@ const fold = (s: string) =>
 const searchKey = (tr: (typeof TRACKS)[number]) => fold(`${tr.title.en} ${tr.title.hi} ${toIAST(tr.title.hi, tr.lang ?? 'sa')}`);
 
 export default function Prayers() {
-  const { lang, t, addRecent } = useApp();
+  const { lang, t, addRecent, city } = useApp();
   const p = usePlayer();
   const params = useLocalSearchParams<{ track?: string; deity?: string }>();
   const [kind, setKind] = useState<TrackKind | 'all'>('all');
   const [q, setQ] = useState('');
-  const today = new Date().getDay();
+  const today = todayWeekday(city.tz);
   const kinds = KINDS.filter((k) => k.key === 'all' || TRACKS.some((tr) => tr.kind === k.key));
   const list = TRACKS.filter((tr) => (kind === 'all' || tr.kind === kind) && (!params.deity || tr.deityId === params.deity) && (!q.trim() || searchKey(tr).includes(fold(q.trim()))));
 

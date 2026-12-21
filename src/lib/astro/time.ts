@@ -81,3 +81,8 @@ export function formatTime(date: Date | null | undefined, timeZone: string, loca
   const ampm = w.hh < 12 ? (locale === 'hi' ? 'AM' : 'AM') : 'PM';
   return `${String(h12).padStart(2, '0')}:${String(w.mm).padStart(2, '0')} ${ampm}`;
 }
+
+/** Today's weekday (0 = Sunday) in the given time zone, so every screen agrees with the chosen city. */
+export function todayWeekday(timeZone: string): number {
+  return weekdayOfKey(dateKey(new Date(), timeZone));
+}

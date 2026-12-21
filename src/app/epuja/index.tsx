@@ -11,15 +11,16 @@ import { DAY_DEITY, DEITIES } from '@/data/deities';
 import { deityImages, deityPaintings } from '@/data/visuals';
 import { useApp } from '@/lib/store';
 import { C, R } from '@/theme';
+import { todayWeekday } from '@/lib/astro/time';
 
 /** Choose whom to worship: a large darshan of the deity, a strip to switch, and the e-puja button. */
 export default function EPujaChooser() {
   const { id } = useLocalSearchParams<{ id?: string }>();
   const insets = useSafeAreaInsets();
-  const { lang } = useApp();
+  const { lang, city } = useApp();
   const hi = lang === 'hi';
   const withArt = DEITIES.filter((d) => deityPaintings(d.id).length);
-  const first = id ?? DAY_DEITY[new Date().getDay()];
+  const first = id ?? DAY_DEITY[todayWeekday(city.tz)];
   const [sel, setSel] = useState(withArt.find((d) => d.id === first)?.id ?? withArt[0].id);
   const deity = withArt.find((d) => d.id === sel)!;
   // the main picture of the God, cropped on its face (focus) rather than the left edge

@@ -8,12 +8,13 @@ import { DAY_DEITY, DEITIES, deityById } from '@/data/deities';
 import { deityPaintings } from '@/data/visuals';
 import { useApp } from '@/lib/store';
 import { C, R } from '@/theme';
+import { todayWeekday } from '@/lib/astro/time';
 
 export default function Deities() {
-  const { lang, t, addRecent } = useApp();
+  const { lang, t, addRecent, city } = useApp();
   // deities we hold real art for come first; the rest wait for commissioned art
   const ordered = [...DEITIES].sort((a, b) => Number(deityPaintings(b.id).length > 0) - Number(deityPaintings(a.id).length > 0));
-  const todayId = DAY_DEITY[new Date().getDay()];
+  const todayId = DAY_DEITY[todayWeekday(city.tz)];
   const today = deityPaintings(todayId).length ? deityById(todayId)! : deityById('hanuman')!;
   return (
     <Screen title={t('allDeities')} tone="dark">
