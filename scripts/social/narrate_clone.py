@@ -18,6 +18,7 @@ caption beats at the quietest points, as in narrate.py.
 Needs torch, f5-tts and transformers (a separate environment from Kokoro's), and ffmpeg.
 """
 import difflib
+import hashlib
 import json
 import os
 import re
@@ -76,8 +77,18 @@ def synth(voice_dir, lines_path, out_dir):
     if os.path.exists(idx):
         recorded = {norm(k): os.path.join(voice_dir, "lines", v) for k, v in json.load(open(idx)).items()}
 
+    # Takes are cached by voice sample, text and speed, so a re-render only regenerates the lines that changed.
+    cache_dir = os.path.join(voice_dir, "cache")
+    os.makedirs(cache_dir, exist_ok=True)
+
     def take(who, text, speed):
         """Generate, check with Whisper, retry on missing words; keep the best take."""
+        key = hashlib.sha1(json.dumps([open(ref[who][0], "rb").read().hex()[:4096], ref[who][1], text, speed]).encode()).hexdigest()[:16]
+        hit = os.path.join(cache_dir, f"{key}.npz")
+        if os.path.exists(hit):
+            c = np.load(hit)
+            print(f"   cached: {float(c['score']):.2f}")
+            return c["wav"], float(c["score"])
         best, best_score = None, -1
         for attempt in range(3):
             wav, sr, _ = tts.infer(ref_file=ref[who][0], ref_text=ref[who][1], gen_text=" " + spoken(text),
@@ -95,6 +106,7 @@ def synth(voice_dir, lines_path, out_dir):
                 best, best_score = np.asarray(wav, dtype=np.float32), score
             if score >= 0.88:
                 break
+        np.savez(hit, wav=best, score=best_score)
         return best, best_score
 
     os.makedirs(out_dir, exist_ok=True)

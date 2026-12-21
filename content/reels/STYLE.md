@@ -88,6 +88,20 @@ Taken from the genre of the reference reels the user collected (frame-by-frame n
 - Scenes cross-fade over 0.7 s. Each scene lasts as long as its narration.
 - The narrator's lips don't move. His head nods gently while he speaks, and the children blink.
 
+## Direction: four rules for every shot
+
+First used in the Kubera reel (`2026-12-kubera-potli/reel.html`); its helpers (`swing`, `hop`,
+`settleOf`, `keyed`, `scr`) can be copied into the next reel.
+
+1. **Movement:** ease in and out; pull back before a jump (`hop`, `swing`); let the loose parts (ears,
+   crown, scroll) wobble and settle after the body stops (`settleOf`).
+2. **Light:** one bright spot per shot and everything else darker. Each scene's `draw` returns its
+   spot, and the `#spot` layer darkens around it; the two spots blend through a cross-fade.
+3. **Camera:** every move has a start, an end and a reason, written as a comment above its
+   `keyed(...)` keys, for example "in on Maa as she ties the bundle: the story turns on it".
+4. **Sound:** every big move gets an effect (`sfx` on the beat), and one moment gets silence:
+   mark those beats `silence: true` and the music drops out under them.
+
 ## Sound
 
 - **Narrator:** one deep, warm male voice at about 110–120 words a minute (the reference runs at 150; small children need it slower). Pause about 0.55 s at the end of each sentence and barely at all between the phrases inside one.
@@ -96,7 +110,8 @@ Taken from the genre of the reference reels the user collected (frame-by-frame n
     `espeak-ng -v hi --ipa`, and add fixes to the `RESPELL` dictionary in `scripts/social/narrate.py`.
     Captions keep the correct spelling.
 - **Music:** tanpura drone and pad, kept about 12 dB under the voice.
-- **Effects:** one per action (whoosh, rumble, gong, shimmer, water, waves, flutter), tagged as
+- **Effects:** one per action (whoosh, rumble, gong, shimmer, water, waves, flutter, coins, munch,
+  crunch, gulp, chime), tagged as
   `sfx` on the beat in `reel.html`. Keep them quiet: the voice carries the reel.
 - **Level:** the final mix at −14 LUFS.
 

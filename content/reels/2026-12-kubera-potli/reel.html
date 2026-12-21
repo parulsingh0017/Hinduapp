@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>कुबेर का भोज और माँ की पोटली</title>
+<!--
+  Kubera's feast and Maa's bundle (a folk tale), built to content/reels/prompts/creation.md and the direction
+  rules in content/reels/STYLE.md: movement pulls back before a move and settles after it; one bright spot
+  per shot; every camera move has a start, an end and a reason; a sound for every big move, and one silence.
+  Render: npm run social:reel -- content/reels/2026-12-kubera-potli --clone social-out/voices
+  window.render(t) draws the frame at t seconds; window.REEL describes the timeline.
+-->
+<style>
+@font-face { font-family: Tiro; src: url(../../../node_modules/@expo-google-fonts/tiro-devanagari-hindi/400Regular/TiroDevanagariHindi_400Regular.ttf); }
+@font-face { font-family: Mukta; font-weight: 500; src: url(../../../node_modules/@expo-google-fonts/mukta/500Medium/Mukta_500Medium.ttf); }
+@font-face { font-family: Mukta; font-weight: 700; src: url(../../../node_modules/@expo-google-fonts/mukta/700Bold/Mukta_700Bold.ttf); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1080px; height: 1920px; overflow: hidden; background: #1a1712; }
+svg { position: absolute; inset: 0; width: 1080px; height: 1920px; filter: saturate(.82) sepia(.12) contrast(.97); }
+.layer { position: absolute; inset: 0; pointer-events: none; }
+#grain { mix-blend-mode: multiply; opacity: .55; }
+#vignette { background: radial-gradient(ellipse 72% 60% at 50% 46%, rgba(0,0,0,0) 50%, rgba(30,16,6,.55) 100%); }
+#spot { pointer-events: none; }
+#leak { background: radial-gradient(circle at 0% 8%, rgba(255,196,120,.38), rgba(255,196,120,0) 45%); mix-blend-mode: screen; }
+#cap { position: absolute; left: 70px; right: 70px; text-align: center; font-family: Tiro, serif; font-size: 74px; line-height: 1.22;
+  color: #FFF3DC; text-shadow: 0 4px 18px rgba(18,10,2,.85), 0 0 3px rgba(0,0,0,.9); }
+#cap .k { color: #F4C452; }
+#bubble { position: absolute; left: 50px; top: 800px; max-width: 760px; background: #FFF6E4; color: #3A2416; border: 5px solid #3A2416;
+  border-radius: 44px; padding: 26px 38px 22px; font-family: Tiro, serif; font-size: 56px; line-height: 1.25; box-shadow: 0 12px 0 rgba(58,36,22,.25); transform-origin: 18% 100%; }
+#bubble::after { content: ''; position: absolute; left: 90px; bottom: -46px; border: 24px solid transparent; border-top: 26px solid #3A2416; border-left-width: 12px; }
+#bubble::before { content: ''; position: absolute; left: 95px; bottom: -32px; border: 18px solid transparent; border-top: 20px solid #FFF6E4; border-left-width: 9px; z-index: 1; }
+#endcard { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 300px 90px 420px; }
+#endcard .t1 { font-family: Tiro, serif; color: #7A1E14; font-size: 92px; line-height: 1.15; margin-top: 40px; }
+#endcard .t2 { font-family: Mukta, sans-serif; font-weight: 500; color: #6B3A1E; font-size: 40px; margin-top: 34px; }
+#endcard .q { font-family: Mukta, sans-serif; font-weight: 700; color: #A8461A; font-size: 42px; margin-top: 40px; }
+#endcard .src { font-family: Mukta, sans-serif; font-weight: 500; color: #8A6A55; font-size: 27px; margin-top: 46px; line-height: 1.4; }
+</style>
+</head>
+<body>
+<svg id="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="layer" id="spot"></div>
+<div class="layer" id="grain"></div>
+<div class="layer" id="vignette"></div>
+<div class="layer" id="leak"></div>
+<div class="layer" id="endcard" style="opacity:0">
+  <div class="t1">आज रात ये कहानी<br>अपने बच्चे को सुनाइए</div>
+  <div class="t2">बुधवार · गणेश जी का दिन</div>
+  <div class="q">अगली कहानी: बुढ़िया माँ का एक वरदान</div>
+  <div class="src">लोक कथा</div>
+</div>
+<div class="layer"><div id="cap"></div></div>
+<div class="layer"><div id="bubble" style="opacity:0"></div></div>
+
+<script>
+// ---------------- story: one short phrase per beat ----------------
+// text: what the narrator says and the caption shows (at most 5 words). key: the word in gold.
+// bubble: a child's line, shown in a speech bubble and played from the real recording. sfx: a sound on the action.
+// silence: the music drops out (the one quiet moment). capY: where the caption sits, if not the scene's place.
+const BEATS = [
+  { scene: 'morning', bubble: 'ऋषिवर, क्या कोई गणेश जी का पेट भर सकता है?', text: '', voice: 'girl', sfx: 'pop' },
+  { scene: 'morning', text: 'अरे हाँ! पर सोने से नहीं…', key: 'सोने' },
+  { scene: 'morning', beat: 'dive', text: 'सुनो कैसे।', key: 'सुनो', sfx: 'bell' },
+  { scene: 'palace', text: 'धन के देवता कुबेर', key: 'कुबेर', sfx: 'shimmer' },
+  { scene: 'palace', beat: 'pile', text: 'के पास सोना ही सोना था।', key: 'सोना', sfx: 'coins' },
+  { scene: 'palace', beat: 'proud', text: 'उन्हें बड़ा घमंड था।', key: 'घमंड', sfx: 'pop' },
+  { scene: 'palace', beat: 'boast', text: 'बोले, "मैं सबको खिलाऊँगा!"', key: 'खिलाऊँगा', sfx: 'gong' },
+  { scene: 'kailash', beat: 'invite', text: 'उन्होंने शिव-पार्वती को बुलाया।', key: 'शिव-पार्वती', sfx: 'whoosh' },
+  { scene: 'kailash', beat: 'shivasmile', text: 'शिव जी मुस्कुराए,', key: 'मुस्कुराए' },
+  { scene: 'kailash', beat: 'send', text: '"हमारा गणेश जाएगा।"', key: 'गणेश', sfx: 'pop' },
+  { scene: 'kailash', beat: 'tie', text: 'जाते-जाते माँ पार्वती ने', key: 'माँ' },
+  { scene: 'kailash', beat: 'tie', text: 'चुपके से एक पोटली बाँधी,', key: 'पोटली', sfx: 'chime' },
+  { scene: 'kailash', beat: 'rice', text: 'मुट्ठी भर भुने चावल।', key: 'चावल' },
+  { scene: 'kailash', beat: 'say', text: '"भूख लगे, तो खा लेना।"', key: 'भूख', sfx: 'flutter' },
+  { scene: 'feast', text: 'कुबेर का महल चमक रहा था।', key: 'महल', sfx: 'shimmer' },
+  { scene: 'feast', beat: 'sit', text: 'गणेश खाने बैठे…', key: 'खाने', sfx: 'pop' },
+  { scene: 'feast', beat: 'eat', text: 'लड्डू, खीर, पूरी, सब खत्म!', key: 'खत्म', sfx: 'munch' },
+  { scene: 'feast', beat: 'more', text: 'गणेश बोले, "और भी लाओ!"', key: 'लाओ', sfx: 'gulp' },
+  { scene: 'feast', beat: 'empty', text: 'रसोई खाली हो गई,', key: 'खाली', sfx: 'munch' },
+  { scene: 'feast', beat: 'plates', text: 'गणेश ने सोने की थालियाँ', key: 'थालियाँ', sfx: 'crunch' },
+  { scene: 'feast', beat: 'plates', text: 'भी खा लीं!', key: 'खा', sfx: 'crunch' },
+  { scene: 'feast', beat: 'panic', text: 'कुबेर घबरा गए,', key: 'घबरा', sfx: 'pop' },
+  { scene: 'feast', beat: 'panic', text: '"बस करो, गणेश!"', key: 'बस' },
+  { scene: 'feast', beat: 'remember', text: 'तब गणेश को याद आई', key: 'याद', silence: true, capY: 1640 },
+  { scene: 'feast', beat: 'remember', text: 'माँ की पोटली।', key: 'पोटली', silence: true, capY: 1640 },
+  { scene: 'feast', beat: 'munch', text: 'एक मुट्ठी चावल खाए…', key: 'मुट्ठी', silence: true, capY: 1640, sfx: 'chime' },
+  { scene: 'feast', beat: 'full', text: 'और पेट भर गया!', key: 'भर', capY: 1640, sfx: 'shimmer' },
+  { scene: 'feast', beat: 'humble', text: 'कुबेर समझ गए,', key: 'समझ' },
+  { scene: 'feast', beat: 'humble', text: 'जो सोना न कर सका,', key: 'सोना' },
+  { scene: 'feast', beat: 'humble', text: 'वो माँ के प्यार ने किया।', key: 'प्यार', sfx: 'bell' },
+  { scene: 'morning', beat: 'lesson', text: 'पेट और मन,', key: 'मन' },
+  { scene: 'morning', text: 'सोने से नहीं,', key: 'सोने' },
+  { scene: 'morning', text: 'माँ-पापा के प्यार से भरता है।', key: 'प्यार' },
+  { scene: 'morning', beat: 'ask', text: 'बताओ, माँ के हाथ का', key: 'माँ' },
+  { scene: 'morning', beat: 'ask', text: 'क्या सबसे अच्छा लगता है?', key: 'सबसे' },
+];
+// Where the caption sits in each scene: beside the action, inside Instagram's safe area.
+const CAP_Y = { morning: 360, palace: 330, kailash: 330, feast: 330 };
+const FPS = 30, LEAD = 0.5, END_LEN = 5;
+const SPOKEN = window.LINE_DURATIONS;
+let cursor = LEAD;
+const TL = BEATS.map((b, i) => {
+  const words = b.text.split(/\s+/).filter(Boolean).length;
+  // A spoken bubble stays up while the child speaks, and a little longer so it can be read.
+  const d = b.bubble ? (SPOKEN && SPOKEN[i] ? Math.max(2.6, SPOKEN[i] + 0.5) : 3.2) : SPOKEN ? SPOKEN[i] + (/[।!?…]\s*$/.test(b.text) ? 0.5 : 0.02) : Math.max(1.5, words * 0.42 + 0.4);
+  const item = { ...b, start: +cursor.toFixed(2), end: +(cursor + d).toFixed(2) };
+  cursor += d;
+  return item;
+});
+const END_START = cursor + 0.6;
+const DURATION = +(END_START + END_LEN).toFixed(2);
+const RUNS = [];
+for (const l of TL) {
+  const last = RUNS[RUNS.length - 1];
+  if (last && last.scene === l.scene) last.end = l.end;
+  else RUNS.push({ scene: l.scene, start: l.start, end: l.end });
+}
+RUNS[0].start = 0;
+RUNS[RUNS.length - 1].end = END_START;
+RUNS.push({ scene: 'end', start: END_START, end: DURATION + 1 });
+window.REEL = { fps: FPS, duration: DURATION, lines: TL, runs: RUNS };
+const beatAt = (t) => TL.find((l) => t >= l.start && t < l.end);
+const beatOf = (name) => TL.find((l) => l.beat === name);
+
+// ---------------- helpers ----------------
+const NS = 'http://www.w3.org/2000/svg';
+const svg = document.getElementById('art');
+function el(tag, attrs = {}, parent = svg) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  parent.appendChild(e);
+  return e;
+}
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+const lerp = (a, b, k) => a + (b - a) * k;
+let seed = 11;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const defs = el('defs');
+function grad(id, stops, x2 = 0, y2 = 1) {
+  const g = el('linearGradient', { id, x1: 0, y1: 0, x2, y2 }, defs);
+  stops.forEach(([o, c, op = 1]) => el('stop', { offset: o, 'stop-color': c, 'stop-opacity': op }, g));
+  return `url(#${id})`;
+}
+function filter(id, build) { const f = el('filter', { id, x: '-50%', y: '-50%', width: '200%', height: '200%' }, defs); build(f); return `url(#${id})`; }
+const GLOW = filter('glow', (f) => { el('feGaussianBlur', { stdDeviation: 14, result: 'b' }, f); const m = el('feMerge', {}, f); el('feMergeNode', { in: 'b' }, m); el('feMergeNode', { in: 'SourceGraphic' }, m); });
+const SOFT = filter('soft', (f) => el('feGaussianBlur', { stdDeviation: 28 }, f));
+const CUT = filter('cutout', (f) => el('feDropShadow', { dx: 0, dy: 8, stdDeviation: 6, 'flood-color': '#1E1208', 'flood-opacity': 0.42 }, f));
+// Dot-work, the folk texture laid over hills, ground and robes.
+const dotPat = (id, color, gap = 22, r = 2.6, op = 0.55) => {
+  const p = el('pattern', { id, width: gap, height: gap, patternUnits: 'userSpaceOnUse' }, defs);
+  el('circle', { cx: gap / 2, cy: gap / 2, r, fill: color, opacity: op }, p);
+  el('circle', { cx: 0, cy: 0, r: r * 0.7, fill: color, opacity: op * 0.7 }, p);
+  return `url(#${id})`;
+};
+const DOTS_CREAM = dotPat('dotsCream', '#F1E4C4');
+const DOTS_INK = dotPat('dotsInk', '#2E2218', 26, 2.2, 0.35);
+const SKIN = '#C9905F', SKIN_D = '#A9733F';
+function pin(parent, x, y, r = 7) {
+  el('circle', { cx: x, cy: y, r, fill: '#C9A24A', stroke: '#2E2218', 'stroke-width': 2.5 }, parent);
+  el('circle', { cx: x, cy: y, r: r * 0.35, fill: '#6E4E16' }, parent);
+}
+// A row of dots along a path: the hem ornament on clothes.
+function hem(parent, d, color = '#EFE3C4', gap = 16, r = 3.2) {
+  const p = el('path', { d, fill: 'none', stroke: 'none' }, parent);
+  const L = p.getTotalLength();
+  for (let s = gap / 2; s < L; s += gap) { const q = p.getPointAtLength(s); el('circle', { cx: q.x, cy: q.y, r, fill: color }, parent); }
+}
+
+const INK = '#3A2416';
+const ink = { stroke: INK, 'stroke-width': 3, 'stroke-linejoin': 'round' };
+// One of the two children, drawn front-on so the face reads. kind: 'girl' | 'boy'.
+function kid(parent, kind, x, y, sc = 1) {
+  const g = el('g', { transform: `translate(${x},${y}) scale(${sc})`, 'data-cut': 1 }, parent);
+  const girl = kind === 'girl';
+  const skin = girl ? '#D9A06E' : '#BE7F4E';
+  const K = { g };
+  if (girl) {
+    el('path', { d: 'M-118,0 Q-112,-112 0,-120 Q112,-112 118,0Z', fill: '#D9A23A', ...ink }, g);
+    el('path', { d: 'M-118,0 Q0,12 118,0 L114,-16 Q0,-4 -114,-16Z', fill: '#8E2A2A' }, g);
+    el('path', { d: 'M-58,-118 Q-62,-205 0,-212 Q62,-205 58,-118Z', fill: '#8E2A2A', ...ink }, g);
+    el('path', { d: 'M-52,-150 Q-70,-100 -30,-86 M52,-150 Q70,-100 30,-86', stroke: skin, 'stroke-width': 24, 'stroke-linecap': 'round', fill: 'none' }, g);
+    el('ellipse', { cx: -26, cy: -84, rx: 22, ry: 18, fill: skin, ...ink }, g);
+    el('ellipse', { cx: 26, cy: -84, rx: 22, ry: 18, fill: skin, ...ink }, g);
+    hem(g, 'M-110,-10 Q0,2 110,-10', '#F4D58A', 14, 3);
+    pin(g, -46, -168, 6); pin(g, 46, -168, 6); pin(g, -26, -84, 5); pin(g, 26, -84, 5);
+  } else {
+    el('ellipse', { cx: 0, cy: -14, rx: 122, ry: 38, fill: '#F2EBDC', ...ink }, g);
+    el('ellipse', { cx: -70, cy: 6, rx: 26, ry: 12, fill: skin, ...ink }, g);
+    el('ellipse', { cx: 70, cy: 6, rx: 26, ry: 12, fill: skin, ...ink }, g);
+    el('path', { d: 'M-64,-24 Q-70,-140 -46,-198 Q0,-214 46,-198 Q70,-140 64,-24Z', fill: '#3E6FB0', ...ink }, g);
+    el('path', { d: 'M0,-204 L0,-140', stroke: '#2C5288', 'stroke-width': 4 }, g);
+    for (let i = 0; i < 3; i++) el('circle', { cx: 0, cy: -190 + i * 20, r: 3.5, fill: '#F2EBDC' }, g);
+    el('path', { d: 'M-50,-180 Q-96,-110 -74,-36', stroke: '#3E6FB0', 'stroke-width': 28, 'stroke-linecap': 'round', fill: 'none' }, g);
+    el('circle', { cx: -74, cy: -34, r: 15, fill: skin, ...ink }, g);
+    K.arm = el('path', { stroke: '#3E6FB0', 'stroke-width': 28, 'stroke-linecap': 'round', fill: 'none' }, g);
+    K.hand = el('circle', { r: 15, fill: skin, ...ink }, g);
+    hem(g, 'M-62,-36 Q0,-30 62,-36', '#BFD3EE', 14, 3);
+    pin(g, -50, -180, 6); pin(g, -88, -110, 5); pin(g, -70, 6, 5); pin(g, 70, 6, 5);
+  }
+  K.head = el('g', {}, g);
+  const hy = girl ? -270 : -262;
+  if (girl) {
+    el('path', { d: `M-50,${hy - 10} Q-78,${hy + 60} -60,${hy + 120}`, stroke: '#2A1A12', 'stroke-width': 18, 'stroke-linecap': 'round', fill: 'none' }, K.head);
+    el('path', { d: `M50,${hy - 10} Q78,${hy + 60} 60,${hy + 120}`, stroke: '#2A1A12', 'stroke-width': 18, 'stroke-linecap': 'round', fill: 'none' }, K.head);
+    [-60, 60].forEach((bx) => el('path', { d: `M${bx - 14},${hy + 112} l14,8 l14,-8 l0,18 l-14,-8 l-14,8Z`, fill: '#D93A3A' }, K.head));
+  }
+  el('rect', { x: -14, y: hy + 40, width: 28, height: 30, fill: skin }, K.head);
+  el('circle', { cx: 0, cy: hy, r: 56, fill: skin, ...ink }, K.head);
+  el('circle', { cx: -56, cy: hy + 6, r: 11, fill: skin, ...ink }, K.head);
+  el('circle', { cx: 56, cy: hy + 6, r: 11, fill: skin, ...ink }, K.head);
+  if (girl) {
+    el('path', { d: `M-58,${hy + 2} Q-62,${hy - 62} 0,${hy - 64} Q62,${hy - 62} 58,${hy + 2} Q40,${hy - 34} 4,${hy - 40} Q-30,${hy - 30} -58,${hy + 2}Z`, fill: '#2A1A12' }, K.head);
+    el('circle', { cx: 0, cy: hy - 26, r: 5, fill: '#C8283A' }, K.head);
+  } else {
+    el('path', { d: `M-58,${hy - 4} Q-60,${hy - 60} 0,${hy - 62} Q60,${hy - 60} 58,${hy - 4} Q30,${hy - 40} 0,${hy - 36} Q-34,${hy - 40} -58,${hy - 4}Z`, fill: '#1E140E' }, K.head);
+    el('path', { d: `M-6,${hy - 58} q-6,-28 10,-34 q-2,16 8,26Z`, fill: '#1E140E' }, K.head);
+  }
+  el('path', { d: `M-34,${hy - 16} q12,-8 22,0 M12,${hy - 16} q12,-8 22,0`, stroke: '#2A1A12', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' }, K.head);
+  K.eyes = el('g', {}, K.head);
+  K.pupils = [];
+  [-22, 22].forEach((ex) => {
+    el('ellipse', { cx: ex, cy: hy + 2, rx: 12, ry: 14, fill: '#FFFFFF', stroke: INK, 'stroke-width': 2 }, K.eyes);
+    const p = el('g', {}, K.eyes);
+    el('circle', { cx: ex, cy: hy + 4, r: 8, fill: '#2A1A12' }, p);
+    el('circle', { cx: ex + 3, cy: hy, r: 2.6, fill: '#FFFFFF' }, p);
+    K.pupils.push(p);
+  });
+  K.lids = el('path', { d: `M-34,${hy + 2} q12,6 24,0 M10,${hy + 2} q12,6 24,0`, stroke: INK, 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round', opacity: 0 }, K.head);
+  el('circle', { cx: -34, cy: hy + 22, r: 10, fill: '#E8746A', opacity: 0.45 }, K.head);
+  el('circle', { cx: 34, cy: hy + 22, r: 10, fill: '#E8746A', opacity: 0.45 }, K.head);
+  el('path', { d: `M-3,${hy + 12} q3,8 6,0`, stroke: '#8A5434', 'stroke-width': 3, fill: 'none', 'stroke-linecap': 'round' }, K.head);
+  K.smile = el('path', { d: `M-16,${hy + 30} Q0,${hy + 44} 16,${hy + 30}`, stroke: '#7A2E22', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' }, K.head);
+  K.oh = el('ellipse', { cx: 0, cy: hy + 36, rx: 9, ry: 12, fill: '#7A2E22', opacity: 0 }, K.head);
+  K.hy = hy;
+  // gaze: -1 left … 1 right, 0 at the viewer. mouth: 'smile' | 'oh'. hand: 0 down … 1 raised.
+  K.pose = (t, { gaze = 0, mouth = 'smile', hand = 0, sway = 0, blinkOffset = 0 }) => {
+    K.pupils.forEach((p) => p.setAttribute('transform', `translate(${gaze * 5},${Math.abs(gaze) * 1})`));
+    const blink = ((t + blinkOffset) % 3.7) < 0.13;
+    K.eyes.setAttribute('opacity', blink ? 0 : 1);
+    K.lids.setAttribute('opacity', blink ? 1 : 0);
+    K.smile.setAttribute('opacity', mouth === 'smile' ? 1 : 0);
+    K.oh.setAttribute('opacity', mouth === 'oh' ? 1 : 0);
+    K.head.setAttribute('transform', `rotate(${gaze * 6 + Math.sin(t * 1.3) * sway} 0 ${hy + 60})`);
+    if (K.arm) {
+      const hx = 74 + hand * 6, hyy = -34 - hand * 250;
+      K.arm.setAttribute('d', `M50,-180 Q${96 + hand * 10},${-110 - hand * 120} ${hx},${hyy}`);
+      K.hand.setAttribute('cx', hx); K.hand.setAttribute('cy', hyy - 2);
+    }
+  };
+  return K;
+}
+
+
+
+const P = { leaf: '#4F6E43', leafL: '#7C9455', sand: '#C9A86A' };
+
+// ---------------- folk building blocks ----------------
+// A scalloped cloud with inner arches and a row of dots, hung from the top on a string.
+function folkCloud(parent, x, y, s = 1, fill = '#7E968C') {
+  const g = el('g', { 'data-cut': 1 }, parent);
+  el('line', { x1: 150, y1: -3000, x2: 150, y2: 10, stroke: '#EFE3C4', 'stroke-width': 2.5 / s, opacity: 0.6 }, g);
+  el('path', { d: 'M20,110 C0,105 0,80 22,74 C14,48 40,30 66,40 C70,12 110,0 134,18 C150,-4 200,-2 212,24 C238,14 270,30 264,56 C292,58 300,92 280,104 C276,116 258,118 250,110 L52,110 C44,120 26,118 20,110Z', fill, stroke: '#2E2218', 'stroke-width': 4 / s, 'stroke-linejoin': 'round' }, g);
+  el('path', { d: 'M62,86 C68,58 104,54 116,84 M116,84 C124,46 178,44 188,84 M188,84 C196,62 228,62 236,86', stroke: '#EFE3C4', 'stroke-width': 4 / s, fill: 'none', 'stroke-linecap': 'round' }, g);
+  for (let i = 0; i < 12; i++) el('circle', { cx: 60 + i * 16, cy: 100, r: 3.2 / s, fill: '#EFE3C4' }, g);
+  return { g, x, y, s, p: rnd() * 6 };
+}
+const placeCloud = (c, t, sway = 1) => c.g.setAttribute('transform', `translate(${c.x + Math.sin(t * 0.6 + c.p) * 10 * sway},${c.y + Math.sin(t * 0.9 + c.p) * 6}) scale(${c.s}) rotate(${Math.sin(t * 0.7 + c.p) * 1.2 * sway} 150 -3000)`);
+// A folk sun: alternating triangular rays, dotted rings.
+function folkSun(parent, r = 80) {
+  const g = el('g', { 'data-cut': 1 }, parent);
+  const rays = el('g', {}, g);
+  for (let k = 0; k < 18; k++) {
+    const a = (k / 18) * Math.PI * 2, w = Math.PI / 18;
+    const pt = (rr, aa) => `${Math.cos(aa) * rr},${Math.sin(aa) * rr}`;
+    el('polygon', { points: `${pt(r * 0.95, a - w)} ${pt(r * 1.5, a)} ${pt(r * 0.95, a + w)}`, fill: k % 2 ? '#B8562A' : '#DDA03A', stroke: '#2E2218', 'stroke-width': 2.5 }, rays);
+  }
+  el('circle', { r, fill: '#E8B24A', stroke: '#2E2218', 'stroke-width': 3.5 }, g);
+  el('circle', { r: r * 0.8, fill: 'none', stroke: '#B8562A', 'stroke-width': 5 }, g);
+  for (let k = 0; k < 28; k++) { const a = (k / 28) * Math.PI * 2; el('circle', { cx: Math.cos(a) * r * 0.66, cy: Math.sin(a) * r * 0.66, r: r * 0.045, fill: '#7A2E1A' }, g); }
+  el('circle', { r: r * 0.48, fill: '#F2CF7A', stroke: '#B8562A', 'stroke-width': 3 }, g);
+  for (let k = 0; k < 10; k++) { const a = (k / 10) * Math.PI * 2; el('circle', { cx: Math.cos(a) * r * 0.26, cy: Math.sin(a) * r * 0.26, r: r * 0.05, fill: '#B8562A' }, g); }
+  el('circle', { r: r * 0.09, fill: '#B8562A' }, g);
+  return { g, rays };
+}
+// A row of curled wave crests: a teal band with a scalloped top and cream curls on each scallop.
+function waveRow(parent, y, unit, amp, fill, phase = 0) {
+  const g = el('g', { 'data-cut': 1 }, parent);
+  let d = `M-300,${y}`;
+  for (let x = -300; x < 1400; x += unit) d += ` a${unit / 2},${amp} 0 0 1 ${unit},0`;
+  d += ` L1400,${y + 900} L-300,${y + 900}Z`;
+  el('path', { d, fill, stroke: '#2E2218', 'stroke-width': 3 }, g);
+  for (let x = -300; x < 1400; x += unit) {
+    el('path', { d: `M${x + unit * 0.18},${y - amp * 0.35} q${unit * 0.32},${-amp * 0.95} ${unit * 0.62},${-amp * 0.2} q${-unit * 0.16},${-amp * 0.15} ${-unit * 0.2},${amp * 0.28}`, stroke: '#EFE3C4', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' }, g);
+    el('circle', { cx: x + unit * 0.5, cy: y + amp * 0.6, r: 3, fill: '#EFE3C4', opacity: 0.7 }, g);
+  }
+  return { g, unit, phase };
+}
+const moveWave = (w, t, speed = 18, bob = 6) => w.g.setAttribute('transform', `translate(${((t * speed + w.phase) % w.unit) - w.unit / 2},${Math.sin(t * 1.2 + w.phase) * bob})`);
+// Banyan leaves hanging into the top corner: a foreground frame.
+function leafFrame(parent, side) {
+  const g = el('g', { 'data-cut': 1 }, parent);
+  for (let i = 0; i < 16; i++) {
+    const x = side < 0 ? -40 + (i % 6) * 56 + rnd() * 30 : 1120 - (i % 6) * 56 - rnd() * 30;
+    const y = -30 + Math.floor(i / 6) * 70 + rnd() * 40;
+    const a = (side < 0 ? 20 : -20) + rnd() * 50 - 25 + 90;
+    const l = el('g', { transform: `translate(${x},${y}) rotate(${a})` }, g);
+    el('path', { d: 'M0,0 C30,-40 90,-42 130,0 C90,42 30,40 0,0Z', fill: i % 3 ? P.leaf : '#3E5A36', stroke: '#2E2218', 'stroke-width': 3 }, l);
+    el('path', { d: 'M4,0 L122,0 M40,0 l20,-14 M70,0 l18,-13 M40,0 l20,14 M70,0 l18,13', stroke: P.leafL, 'stroke-width': 2.5, fill: 'none' }, l);
+  }
+  return g;
+}
+// A coconut-palm frond entering from a corner.
+function palmFrond(parent, x, y, rot, len = 620) {
+  const g = el('g', { transform: `translate(${x},${y}) rotate(${rot})`, 'data-cut': 1 }, parent);
+  el('path', { d: `M0,0 Q${len * 0.5},-60 ${len},40`, stroke: '#4A5A30', 'stroke-width': 10, fill: 'none' }, g);
+  for (let i = 1; i < 26; i++) {
+    const k = i / 26, px = len * k, py = -60 * 4 * k * (1 - k) + 40 * k * k;
+    const l = 150 * (1 - k * 0.6);
+    el('path', { d: `M${px},${py} q${l * 0.3},${-l * 0.6} ${l * 0.2},${-l}`, stroke: i % 2 ? '#56693A' : '#3F5130', 'stroke-width': 9, fill: 'none', 'stroke-linecap': 'round' }, g);
+    el('path', { d: `M${px},${py} q${l * 0.4},${l * 0.5} ${l * 0.35},${l * 0.95}`, stroke: i % 2 ? '#3F5130' : '#56693A', 'stroke-width': 9, fill: 'none', 'stroke-linecap': 'round' }, g);
+  }
+  return g;
+}
+// A folk kite with a dotted border and a wavy tail.
+function folkKite(parent, color) {
+  const g = el('g', { 'data-cut': 1 }, parent);
+  el('path', { d: 'M0,-66 L48,0 L0,76 L-48,0Z', fill: color, stroke: '#2E2218', 'stroke-width': 3.5 }, g);
+  el('path', { d: 'M0,-66 L0,76 M-48,0 L48,0', stroke: '#EFE3C4', 'stroke-width': 3 }, g);
+  for (let k = 0; k < 4; k++) el('circle', { cx: 0, cy: -40 + k * 30, r: 4, fill: '#EFE3C4' }, g);
+  const tail = el('path', { stroke: color, 'stroke-width': 5, fill: 'none' }, g);
+  return { g, tail };
+}
+const flyKite = (k, t, x, y, p) => {
+  k.g.setAttribute('transform', `translate(${x + Math.sin(t * 1.1 + p) * 24},${y + Math.cos(t * 0.9 + p) * 16}) rotate(${Math.sin(t * 1.4 + p) * 12})`);
+  let d = 'M0,76';
+  for (let i = 1; i <= 6; i++) d += ` Q${Math.sin(t * 3 + i + p) * 18},${76 + i * 24 - 12} 0,${76 + i * 24}`;
+  k.tail.setAttribute('d', d);
+};
+// The camera: each scene draws into a group the camera zooms and pans.
+function camera(scene, cx, cy) { const cam = el('g', {}, scene); cam.dataset.cx = cx; cam.dataset.cy = cy; return cam; }
+const shoot = (cam, zoom, dx = 0, dy = 0) => (cam._v = [zoom, dx, dy], cam.setAttribute('transform', `translate(${+cam.dataset.cx + dx},${+cam.dataset.cy + dy}) scale(${zoom}) translate(${-cam.dataset.cx},${-cam.dataset.cy})`));
+// Where a point in a scene lands on screen once the camera has moved: [x, y, radius].
+const scr = (cam, x, y, r) => { const [z, dx, dy] = cam._v, cx = +cam.dataset.cx, cy = +cam.dataset.cy; return [(x - cx) * z + cx + dx, (y - cy) * z + cy + dy, r * z]; };
+
+const scenes = {};
+const scene = (name) => (scenes[name] = el('g', { id: `scene-${name}`, opacity: 0 }));
+
+// ---------------- scene: morning under the banyan ----------------
+const MO = {};
+{
+  const g = scene('morning');
+  el('rect', { width: 1080, height: 1920, fill: grad('dawn', [[0, '#6F8F8A'], [0.42, '#C7B489'], [0.6, '#E2C496'], [1, '#E2C496']]) }, g);
+  MO.cam = camera(g, 600, 1150);
+  const c = MO.cam;
+  MO.sun = folkSun(c, 70);
+  MO.clouds = [folkCloud(c, 40, 260, 0.75), folkCloud(c, 700, 200, 0.6, '#8BA096'), folkCloud(c, 420, 400, 0.5)];
+  el('path', { d: 'M-60,1080 Q160,960 380,1030 T760,990 T1140,1040 V1300 H-60Z', fill: '#8E8A99', stroke: '#2E2218', 'stroke-width': 3 }, c);
+  el('path', { d: 'M-60,1080 Q160,960 380,1030 T760,990 T1140,1040 V1300 H-60Z', fill: DOTS_CREAM, opacity: 0.4 }, c);
+  el('path', { d: 'M-80,1120 Q240,1060 540,1100 T1160,1090 V1960 H-80Z', fill: '#8C9A62', stroke: '#2E2218', 'stroke-width': 3 }, c);
+  el('path', { d: 'M-80,1120 Q240,1060 540,1100 T1160,1090 V1960 H-80Z', fill: DOTS_CREAM, opacity: 0.35 }, c);
+  // banyan
+  el('path', { d: 'M140,1200 C180,1010 160,830 220,700 L330,700 C360,830 330,1010 380,1200 Z', fill: '#6B4A2F', stroke: '#2E2218', 'stroke-width': 4 }, c);
+  for (let i = 0; i < 12; i++) { const x = -30 + i * 56; el('path', { d: `M${x},760 C${x + 8},900 ${x - 6},1020 ${x + 4},${1090 + (i % 3) * 30}`, stroke: '#4A3420', 'stroke-width': 5, fill: 'none' }, c); }
+  [[110, 560, 230, '#41603A'], [330, 470, 250, '#4A6B40'], [560, 590, 200, '#41603A'], [-60, 690, 200, '#557A48'], [260, 690, 220, '#557A48']]
+    .forEach(([cx, cy, r, f]) => { el('circle', { cx, cy, r, fill: f, stroke: '#2E2218', 'stroke-width': 4 }, c); el('circle', { cx, cy, r: r - 2, fill: DOTS_CREAM, opacity: 0.22 }, c); });
+  // the rishi
+  const k = el('g', { transform: 'translate(600,-170)', 'data-cut': 1 }, c);
+  const ink = { stroke: '#2E2218', 'stroke-width': 3.5, 'stroke-linejoin': 'round' };
+  el('ellipse', { cx: 0, cy: 1440, rx: 280, ry: 44, fill: '#8F5A2A', ...ink }, k);
+  el('ellipse', { cx: 0, cy: 1400, rx: 232, ry: 86, fill: '#D9772B', ...ink }, k);
+  el('ellipse', { cx: 0, cy: 1400, rx: 228, ry: 82, fill: DOTS_CREAM, opacity: 0.3 }, k);
+  el('path', { d: 'M-150,1395 Q-172,1235 -112,1152 Q0,1112 112,1152 Q172,1235 150,1395 Z', fill: '#E5862F', ...ink }, k);
+  el('path', { d: 'M-112,1152 Q-20,1250 150,1385 L150,1300 Q40,1200 30,1125 Z', fill: '#F0A04A', ...ink }, k);
+  el('path', { d: 'M-112,1152 Q-20,1250 150,1385', stroke: '#8E2A2A', 'stroke-width': 10, fill: 'none' }, k);
+  el('rect', { x: -24, y: 1090, width: 48, height: 50, fill: SKIN_D }, k);
+  for (let i = 0; i <= 16; i++) { const a = Math.PI * (0.12 + 0.76 * i / 16); el('circle', { cx: Math.cos(a) * 70, cy: 1150 + Math.sin(a) * 80, r: 7, fill: '#5B3A20', stroke: '#2E2218', 'stroke-width': 1.5 }, k); }
+  hem(k, 'M-226,1410 Q0,1500 226,1410', '#F4D58A', 18, 3.6);
+  hem(k, 'M-140,1380 Q0,1410 140,1380', '#F4D58A', 16, 3.2);
+  MO.armR = el('path', { stroke: SKIN, 'stroke-width': 36, 'stroke-linecap': 'round', fill: 'none' }, k);
+  MO.handR = el('circle', { r: 25, fill: SKIN, ...ink }, k);
+  el('path', { d: 'M-108,1172 Q-178,1290 -122,1366', stroke: SKIN, 'stroke-width': 36, 'stroke-linecap': 'round', fill: 'none' }, k);
+  el('circle', { cx: -122, cy: 1368, r: 23, fill: SKIN, ...ink }, k);
+  pin(k, -112, 1168, 8); pin(k, 112, 1168, 8); pin(k, -152, 1280, 7); pin(k, -170, 1420, 7); pin(k, 170, 1420, 7);
+  MO.head = el('g', {}, k);
+  el('path', { d: 'M-66,1040 Q-70,960 0,955 Q70,960 66,1040 L74,1080 Q0,1060 -74,1080Z', fill: '#EDEAE2', ...ink }, MO.head);
+  el('circle', { cx: 0, cy: 1040, r: 63, fill: SKIN, ...ink }, MO.head);
+  el('circle', { cx: 0, cy: 962, r: 36, fill: '#F2F0EA', ...ink }, MO.head);
+  el('rect', { x: -30, y: 984, width: 60, height: 10, rx: 5, fill: '#D9D4C8' }, MO.head);
+  el('path', { d: 'M-40,1016 Q-26,1008 -12,1016 M12,1016 Q26,1008 40,1016', stroke: '#F4F1EA', 'stroke-width': 6, fill: 'none', 'stroke-linecap': 'round' }, MO.head);
+  MO.eyes = el('path', { stroke: '#2E2218', 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round' }, MO.head);
+  el('rect', { x: -4, y: 990, width: 8, height: 26, rx: 4, fill: '#C8503A' }, MO.head);
+  el('path', { d: 'M-58,1058 Q-72,1170 0,1238 Q72,1170 58,1058 Q32,1092 0,1090 Q-32,1092 -58,1058Z', fill: '#F6F3EC', ...ink }, MO.head);
+  el('path', { d: 'M-30,1120 q30,20 60,0 M-24,1160 q24,16 48,0', stroke: '#D9D2C2', 'stroke-width': 3, fill: 'none' }, MO.head);
+  el('path', { d: 'M-36,1072 Q-18,1060 0,1070 Q18,1060 36,1072 Q18,1084 0,1078 Q-18,1084 -36,1072Z', fill: '#E6E1D6', ...ink, 'stroke-width': 2 }, MO.head);
+  el('circle', { cx: 0, cy: 1290, r: 80, fill: '#FFD27A', opacity: 0.4, filter: SOFT }, k);
+  el('path', { d: 'M-46,1300 Q0,1350 46,1300 Q40,1290 -40,1290Z', fill: '#B8642F', ...ink }, k);
+  MO.flame = el('path', { d: 'M0,1250 Q16,1275 0,1292 Q-16,1275 0,1250Z', fill: '#FFB43A' }, k);
+  MO.girl = kid(c, 'girl', 200, 1318, 0.9);
+  MO.boy = kid(c, 'boy', 900, 1318, 0.9);
+  MO.leaves = leafFrame(g, -1);
+  MO.glow = el('circle', { cx: 600, cy: 1080, r: 0, fill: '#FFE3A0', opacity: 0, filter: SOFT }, g);
+}
+
+// ---------------- motion: anticipation and settle ----------------
+// Pull back before a move, overshoot and settle after it, instead of sliding at a constant speed.
+const backOut = (x) => { x = clamp(x); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const hop = (x) => { x = clamp(x); return x < 0.25 ? -0.25 * Math.sin((x / 0.25) * Math.PI) : Math.sin(((x - 0.25) / 0.75) * Math.PI) * (1 - (x - 0.25) * 0.5); };
+const INKS = { stroke: '#2E2218', 'stroke-width': 3.5, 'stroke-linejoin': 'round' };
+function limbPath(parent, w, color) {
+  return [el('path', { stroke: '#2E2218', 'stroke-width': w + 6, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, parent), el('path', { stroke: color, 'stroke-width': w, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, parent)];
+}
+function setLimb([a, b], x0, y0, a1, a2, l1, l2) {
+  const r = Math.PI / 180, ex = x0 + Math.cos(a1 * r) * l1, ey = y0 + Math.sin(a1 * r) * l1, hx = ex + Math.cos(a2 * r) * l2, hy = ey + Math.sin(a2 * r) * l2;
+  const d = `M${x0},${y0} L${ex},${ey} L${hx},${hy}`; a.setAttribute('d', d); b.setAttribute('d', d); return [ex, ey, hx, hy];
+}
+
+// ---------------- the bundle: Maa's potli of roasted rice ----------------
+function potli(parent) {
+  const P = { g: el('g', {}, parent) };
+  P.glow = el('circle', { r: 70, fill: '#FFE3A0', opacity: 0.6, filter: SOFT }, P.g);
+  const b = el('g', { 'data-cut': 1 }, P.g);
+  el('path', { d: 'M-36,-6 Q-44,34 0,40 Q44,34 36,-6 Q20,-20 0,-18 Q-20,-20 -36,-6Z', fill: '#B8352B', ...INKS }, b);
+  el('path', { d: 'M-14,-18 Q-22,-40 -6,-44 Q0,-30 6,-44 Q22,-40 14,-18Z', fill: '#B8352B', ...INKS }, b);
+  el('path', { d: 'M-20,-16 Q0,-8 20,-16', stroke: '#E0B03C', 'stroke-width': 6, fill: 'none' }, b);
+  for (let k = 0; k < 6; k++) el('circle', { cx: -24 + k * 10, cy: 14 + Math.sin(k) * 4, r: 3.2, fill: '#F4D58A' }, b);
+  P.rice = el('g', { opacity: 0 }, P.g);
+  for (let k = 0; k < 22; k++) el('ellipse', { cx: (rnd() - 0.5) * 60, cy: -30 - rnd() * 40, rx: 5, ry: 2.6, fill: '#FFF6D8', stroke: '#C9A24A', 'stroke-width': 1, transform: `rotate(${rnd() * 180})` }, P.rice);
+  return P;
+}
+
+// ---------------- little Ganesha, a jointed paper puppet ----------------
+function ganesha(parent) {
+  const G = { g: el('g', { 'data-cut': 1 }, parent) };
+  const g = G.g, SK = '#E9A07A', SK2 = '#F2C2A0';
+  G.ears = [-1, 1].map((sd) => { const e = el('g', {}, g); el('ellipse', { cx: sd * 78, cy: -210, rx: 52, ry: 62, fill: SK, ...INKS }, e); el('ellipse', { cx: sd * 80, cy: -206, rx: 34, ry: 44, fill: SK2 }, e); el('ellipse', { cx: sd * 80, cy: -206, rx: 32, ry: 42, fill: DOTS_INK }, e); return e; });
+  el('ellipse', { cx: 0, cy: -8, rx: 112, ry: 34, fill: '#E8B33C', ...INKS }, g);
+  hem(g, 'M-100,6 Q0,30 100,6', '#A3362B', 14, 3.4);
+  el('ellipse', { cx: -86, cy: 8, rx: 24, ry: 12, fill: SK, ...INKS }, g); el('ellipse', { cx: 86, cy: 8, rx: 24, ry: 12, fill: SK, ...INKS }, g);
+  G.belly = el('g', {}, g);
+  el('ellipse', { cx: 0, cy: -84, rx: 70, ry: 66, fill: SK, ...INKS }, G.belly);
+  el('circle', { cx: 4, cy: -78, r: 4, fill: '#B8714A' }, G.belly);
+  el('path', { d: 'M-52,-130 Q0,-60 56,-44', stroke: '#A3362B', 'stroke-width': 10, fill: 'none' }, G.belly);
+  el('path', { d: 'M-40,-136 Q10,-90 50,-40', stroke: '#F6F1E6', 'stroke-width': 3, fill: 'none' }, G.belly);
+  G.bellyGlow = el('ellipse', { cx: 0, cy: -84, rx: 72, ry: 68, fill: '#FFE3A0', opacity: 0, filter: SOFT }, G.belly);
+  G.arms = [limbPath(g, 22, SK), limbPath(g, 22, SK)];
+  G.hands = [el('circle', { r: 14, fill: SK, ...INKS }, g), el('circle', { r: 14, fill: SK, ...INKS }, g)];
+  G.pins = [0, 1].map(() => { const p = el('g', {}, g); pin(p, 0, 0, 6); return p; });
+  pin(g, -50, -132, 7); pin(g, 50, -132, 7);
+  G.head = el('g', {}, g);
+  el('circle', { cx: 0, cy: -212, r: 62, fill: SK, ...INKS }, G.head);
+  el('path', { d: 'M-30,-262 L-22,-300 L-8,-278 L0,-318 L8,-278 L22,-300 L30,-262Z', fill: '#E0B03C', ...INKS, 'stroke-width': 3 }, G.head);
+  el('circle', { cx: 0, cy: -282, r: 6, fill: '#C8283A', stroke: '#2E2218', 'stroke-width': 2 }, G.head);
+  el('path', { d: 'M-12,-250 L12,-250 M-10,-243 L10,-243', stroke: '#F6F1E6', 'stroke-width': 4, 'stroke-linecap': 'round' }, G.head);
+  el('path', { d: 'M0,-262 L0,-244', stroke: '#C8283A', 'stroke-width': 4, 'stroke-linecap': 'round' }, G.head);
+  G.eyes = el('g', {}, G.head);
+  [-25, 25].forEach((ex) => { el('path', { d: `M${ex - 15},-222 Q${ex},-238 ${ex + 15},-222 Q${ex},-210 ${ex - 15},-222Z`, fill: '#FFFFFF', stroke: '#2E2218', 'stroke-width': 2 }, G.eyes); el('circle', { cx: ex + 1, cy: -223, r: 6.5, fill: '#2A1A12' }, G.eyes); el('circle', { cx: ex + 3, cy: -226, r: 2, fill: '#FFFFFF' }, G.eyes); });
+  G.lids = el('path', { d: 'M-40,-222 q15,8 30,0 M10,-222 q15,8 30,0', stroke: '#2E2218', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round', opacity: 0 }, G.head);
+  el('path', { d: 'M30,-176 Q46,-160 40,-140', stroke: '#2E2218', 'stroke-width': 13, fill: 'none', 'stroke-linecap': 'round' }, G.head);
+  el('path', { d: 'M30,-176 Q46,-160 40,-140', stroke: '#F6EAC6', 'stroke-width': 8, fill: 'none', 'stroke-linecap': 'round' }, G.head);
+  el('path', { d: 'M-30,-176 Q-38,-166 -36,-158', stroke: '#2E2218', 'stroke-width': 13, fill: 'none', 'stroke-linecap': 'round' }, G.head);
+  el('path', { d: 'M-30,-176 Q-38,-166 -36,-158', stroke: '#F6EAC6', 'stroke-width': 8, fill: 'none', 'stroke-linecap': 'round' }, G.head);
+  G.mouth = el('path', { stroke: '#7A2E22', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' }, G.head);
+  G.trunk = el('path', { fill: SK, stroke: '#2E2218', 'stroke-width': 3.5, 'stroke-linejoin': 'round' }, G.head);
+  G.rings = el('path', { stroke: '#C98060', 'stroke-width': 3, fill: 'none', 'stroke-dasharray': '3 14' }, G.head);
+  G.laddoo = el('circle', { r: 15, fill: '#E0A040', stroke: '#2E2218', 'stroke-width': 2.5, opacity: 0 }, G.head);
+  // pose: belly 1…1.5, curl 0 (trunk down) … 1 (up at the mouth), arms [[shoulder, elbow] × 2], eyes 'open' | 'closed', mouth 'smile' | 'oh' | 'chew'.
+  G.pose = (t, p) => {
+    const { x = 0, y = 0, s = 1, belly = 1, curl = 0, laddoo = false, arms = [[110, 60], [70, 120]], eyes = 'open', mouth = 'smile', glow = 0, bob = 0, settle = 99 } = p;
+    const flap = Math.exp(-settle * 4) * Math.sin(settle * 16) * 14;
+    g.setAttribute('transform', `translate(${x},${y - bob}) scale(${s})`);
+    G.belly.setAttribute('transform', `translate(0,-84) scale(${belly},${1 + (belly - 1) * 0.8}) translate(0,84)`);
+    G.bellyGlow.setAttribute('opacity', glow);
+    G.ears.forEach((e, i) => e.setAttribute('transform', `rotate(${Math.sin(t * 2.2 + i) * 4 + (i ? flap : -flap)} ${i ? 40 : -40} -210)`));
+    const h = G.head; h.setAttribute('transform', `rotate(${Math.sin(t * 1.3) * 2} 0 -150)`);
+    // Rest: down from between the eyes, curling up to the left at the tip. curl 1: up to the mouth.
+    const sway = Math.sin(t * 2) * 5 * (1 - curl);
+    const P = [[0, -200], [lerp(-2, 44, curl), lerp(-138, -128, curl)], [lerp(-52, 62, curl) + sway, lerp(-100, -172, curl)], [lerp(-62, 22, curl) + sway, lerp(-132, -178, curl)]];
+    const bz = (u, i) => (1 - u) ** 3 * P[0][i] + 3 * (1 - u) ** 2 * u * P[1][i] + 3 * (1 - u) * u * u * P[2][i] + u ** 3 * P[3][i];
+    const pts = []; for (let k = 0; k <= 14; k++) pts.push([bz(k / 14, 0), bz(k / 14, 1)]);
+    const side = (sg) => pts.map(([px, py], k) => { const [qx, qy] = pts[Math.min(14, k + 1)], [ox, oy] = pts[Math.max(0, k - 1)]; const dx = qx - ox, dy = qy - oy, l = Math.hypot(dx, dy) || 1, w = lerp(19, 9, k / 14) * sg; return [px - (dy / l) * w, py + (dx / l) * w]; });
+    const A = side(1), B = side(-1).reverse();
+    G.trunk.setAttribute('d', `M${A.map((p2) => p2.map((v) => v.toFixed(1)).join(',')).join(' L')} A9,9 0 0 1 ${B[0][0].toFixed(1)},${B[0][1].toFixed(1)} L${B.map((p2) => p2.map((v) => v.toFixed(1)).join(',')).join(' L')}Z`);
+    const ex = P[3][0], ey = P[3][1];
+    G.rings.setAttribute('d', `M${P[0]} C${P[1]} ${P[2]} ${P[3]}`);
+    G.laddoo.setAttribute('cx', ex); G.laddoo.setAttribute('cy', ey - 10); G.laddoo.setAttribute('opacity', laddoo ? 1 : 0);
+    const m = mouth === 'oh' ? 'M2,-160 q8,12 16,0 q-8,-6 -16,0Z' : mouth === 'chew' ? `M0,-160 q10,${4 + Math.abs(Math.sin(t * 14)) * 8} 20,0` : 'M-2,-162 q12,12 24,0';
+    G.mouth.setAttribute('d', m); G.mouth.setAttribute('fill', mouth === 'oh' ? '#7A2E22' : 'none');
+    const closed = eyes === 'closed' || ((t + 1.1) % 3.6) < 0.12;
+    G.eyes.setAttribute('opacity', closed ? 0 : 1); G.lids.setAttribute('opacity', closed ? 1 : 0);
+    const s0 = setLimb(G.arms[0], -50, -132, arms[0][0], arms[0][1], 46, 40), s1 = setLimb(G.arms[1], 50, -132, arms[1][0], arms[1][1], 46, 40);
+    G.hands[0].setAttribute('cx', s0[2]); G.hands[0].setAttribute('cy', s0[3]); G.hands[1].setAttribute('cx', s1[2]); G.hands[1].setAttribute('cy', s1[3]);
+    G.pins[0].setAttribute('transform', `translate(${s0[0]},${s0[1]})`); G.pins[1].setAttribute('transform', `translate(${s1[0]},${s1[1]})`);
+  };
+  return G;
+}
+function mouse(parent) {
+  const g = el('g', { 'data-cut': 1 }, parent);
+  el('path', { d: 'M40,0 Q80,-4 90,-30', stroke: '#2E2218', 'stroke-width': 6, fill: 'none', 'stroke-linecap': 'round' }, g);
+  el('ellipse', { cx: 0, cy: -22, rx: 46, ry: 26, fill: '#9A8E8A', ...INKS }, g);
+  el('circle', { cx: -40, cy: -36, r: 20, fill: '#9A8E8A', ...INKS }, g);
+  el('circle', { cx: -40, cy: -58, r: 11, fill: '#E8A8A8', ...INKS, 'stroke-width': 2.5 }, g);
+  el('circle', { cx: -58, cy: -36, r: 3.5, fill: '#2E2218' }, g);
+  el('circle', { cx: -60, cy: -30, r: 4, fill: '#E87A7A' }, g);
+  el('path', { d: 'M-58,-30 l-24,-6 M-58,-28 l-24,4', stroke: '#2E2218', 'stroke-width': 1.5 }, g);
+  el('path', { d: 'M-30,-8 Q0,-2 34,-8', stroke: '#C9A24A', 'stroke-width': 5, fill: 'none' }, g);
+  return g;
+}
+
+// ---------------- Kubera ----------------
+function kubera(parent) {
+  const K = { g: el('g', { 'data-cut': 1 }, parent) };
+  const g = K.g, SK = '#D9A06E', GOLD = '#E0B03C';
+  el('rect', { x: -60, y: -70, width: 46, height: 72, rx: 14, fill: '#E8C25A', ...INKS }, g);
+  el('rect', { x: 14, y: -70, width: 46, height: 72, rx: 14, fill: '#E8C25A', ...INKS }, g);
+  el('ellipse', { cx: -38, cy: 4, rx: 34, ry: 12, fill: '#B8352B', ...INKS }, g); el('ellipse', { cx: 38, cy: 4, rx: 34, ry: 12, fill: '#B8352B', ...INKS }, g);
+  K.body = el('g', {}, g);
+  el('ellipse', { cx: 0, cy: -150, rx: 105, ry: 100, fill: GOLD, ...INKS }, K.body);
+  el('ellipse', { cx: 0, cy: -150, rx: 101, ry: 96, fill: DOTS_INK }, K.body);
+  el('path', { d: 'M-100,-130 Q0,-90 100,-130', stroke: '#A3362B', 'stroke-width': 14, fill: 'none' }, K.body);
+  for (let i = 0; i < 3; i++) { for (let k = 0; k <= 10; k++) { const a = Math.PI * (0.2 + 0.6 * k / 10); el('circle', { cx: Math.cos(a) * (58 + i * 16), cy: -232 + Math.sin(a) * (40 + i * 18), r: 6 - i, fill: ['#E8C25A', '#C8283A', '#3E8A6E'][i], stroke: '#2E2218', 'stroke-width': 1.5 }, K.body); } }
+  K.arms = [limbPath(g, 26, SK), limbPath(g, 26, SK)];
+  K.hands = [el('circle', { r: 16, fill: SK, ...INKS }, g), el('circle', { r: 16, fill: SK, ...INKS }, g)];
+  K.pins = [0, 1].map(() => { const p = el('g', {}, g); pin(p, 0, 0, 6); return p; });
+  pin(g, -86, -212, 8); pin(g, 86, -212, 8);
+  K.head = el('g', {}, g);
+  el('circle', { cx: 0, cy: -292, r: 56, fill: SK, ...INKS }, K.head);
+  K.crown = el('g', {}, K.head);
+  el('path', { d: 'M-48,-322 L-44,-400 L-22,-360 L0,-420 L22,-360 L44,-400 L48,-322Z', fill: GOLD, ...INKS }, K.crown);
+  [[-30, -350, '#C8283A'], [0, -372, '#3E8A6E'], [30, -350, '#C8283A']].forEach(([cx, cy, f]) => el('circle', { cx, cy, r: 8, fill: f, stroke: '#2E2218', 'stroke-width': 2 }, K.crown));
+  el('circle', { cx: -56, cy: -282, r: 12, fill: 'none', stroke: GOLD, 'stroke-width': 7 }, K.head); el('circle', { cx: 56, cy: -282, r: 12, fill: 'none', stroke: GOLD, 'stroke-width': 7 }, K.head);
+  K.eyes = el('g', {}, K.head);
+  K.pupils = [];
+  [-20, 20].forEach((ex) => { el('ellipse', { cx: ex, cy: -300, rx: 10, ry: 9, fill: '#FFFFFF', stroke: '#2E2218', 'stroke-width': 2 }, K.eyes); K.pupils.push(el('circle', { cx: ex, cy: -300, r: 4.5, fill: '#2A1A12' }, K.eyes)); });
+  K.brows = el('path', { stroke: '#2A1A12', 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round' }, K.head);
+  el('path', { d: 'M-4,-292 q4,12 8,0', stroke: '#8A5434', 'stroke-width': 3, fill: 'none' }, K.head);
+  el('path', { d: 'M0,-276 C-20,-290 -46,-282 -50,-262 C-40,-272 -20,-272 0,-268 C20,-272 40,-272 50,-262 C46,-282 20,-290 0,-276Z', fill: '#2A1A12' }, K.head);
+  K.mouth = el('path', { stroke: '#7A2E22', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' }, K.head);
+  K.sweat = el('g', { opacity: 0 }, K.head);
+  [[-64, -330], [60, -320], [-70, -296]].forEach(([x, y]) => el('path', { d: `M${x},${y} q-8,14 0,18 q8,-4 0,-18Z`, fill: '#9FD3E0', stroke: '#2E2218', 'stroke-width': 2 }, K.sweat));
+  const POSES = { proud: [[-210, 70], [320, 260]], worried: [[-120, -40], [300, 220]], namaste: [[-315, -60], [495, 240]], rest: [[-240, 80], [420, 100]] };
+  // Angles are written so every change of pose swings the arms outward and down, never across the face.
+  // mood: 'proud' | 'worried' | 'namaste' | 'rest'; slip: how far the crown has slipped.
+  K.pose = (t, { x = 0, y = 0, s = 1, mood = 'rest', from = 'rest', k = 1, slip = 0, bow = 0, puff = 0, settle = 99 }) => {
+    g.setAttribute('transform', `translate(${x},${y}) scale(${s}) rotate(${-bow * 10} 0 0)`);
+    K.body.setAttribute('transform', `translate(0,-150) scale(${1 + puff * 0.08}) translate(0,150)`);
+    const a = POSES[from], b = POSES[mood], m = (u, v) => lerp(u, v, k);
+    const s0 = setLimb(K.arms[0], -86, -212, m(a[0][0], b[0][0]), m(a[0][1], b[0][1]), 60, 54), s1 = setLimb(K.arms[1], 86, -212, m(a[1][0], b[1][0]), m(a[1][1], b[1][1]), 60, 54);
+    K.hands[0].setAttribute('cx', s0[2]); K.hands[0].setAttribute('cy', s0[3]); K.hands[1].setAttribute('cx', s1[2]); K.hands[1].setAttribute('cy', s1[3]);
+    K.pins[0].setAttribute('transform', `translate(${s0[0]},${s0[1]})`); K.pins[1].setAttribute('transform', `translate(${s1[0]},${s1[1]})`);
+    const worried = mood === 'worried' && k > 0.5;
+    K.head.setAttribute('transform', `rotate(${mood === 'proud' ? -6 * k : mood === 'namaste' ? 6 * k : Math.sin(t * 9) * (worried ? 3 : 0)} 0 -250)`);
+    K.crown.setAttribute('transform', `rotate(${slip * 18 + Math.exp(-settle * 4) * Math.sin(settle * 15) * 7} 40 -330) translate(${slip * 16},${slip * 6})`);
+    K.brows.setAttribute('d', worried ? 'M-32,-322 q12,-8 22,2 M10,-320 q12,-10 22,-2' : mood === 'proud' ? 'M-32,-316 q12,-6 22,0 M10,-316 q12,-6 22,0' : 'M-32,-318 q12,-4 22,0 M10,-318 q12,-4 22,0');
+    K.mouth.setAttribute('d', worried ? 'M-14,-252 q14,-10 28,0' : mood === 'proud' ? 'M-18,-256 q18,14 36,0' : 'M-12,-254 q12,8 24,0');
+    K.sweat.setAttribute('opacity', worried ? 1 : 0);
+    K.pupils.forEach((p) => p.setAttribute('transform', `translate(${worried ? Math.sin(t * 7) * 3 : 0},0)`));
+  };
+  return K;
+}
+
+// ---------------- scene: Kubera's golden palace ----------------
+const PA = {};
+{
+  const g = scene('palace');
+  el('rect', { width: 1080, height: 1920, fill: grad('palaceWall', [[0, '#7A4A2A'], [0.5, '#C98E4F'], [1, '#8A5A30']]) }, g);
+  PA.cam = camera(g, 540, 900);
+  const c = PA.cam;
+  for (let i = 0; i < 3; i++) {
+    const x = 180 + i * 360;
+    el('path', { d: `M${x - 130},1300 L${x - 130},620 Q${x},440 ${x + 130},620 L${x + 130},1300Z`, fill: '#5A3420', stroke: '#2E2218', 'stroke-width': 5 }, c);
+    el('path', { d: `M${x - 112},1300 L${x - 112},630 Q${x},470 ${x + 112},630 L${x + 112},1300Z`, fill: '#3A2418' }, c);
+    hem(c, `M${x - 130},620 Q${x},440 ${x + 130},620`, '#E0B03C', 16, 4);
+  }
+  for (let i = 0; i < 4; i++) { const x = i * 360; el('rect', { x: x - 26, y: 520, width: 52, height: 800, fill: '#E0B03C', stroke: '#2E2218', 'stroke-width': 4 }, c); el('rect', { x: x - 24, y: 520, width: 48, height: 800, fill: DOTS_INK }, c); }
+  el('rect', { y: 1300, width: 1080, height: 700, fill: '#7A4A2A', stroke: '#2E2218', 'stroke-width': 4 }, c);
+  el('rect', { y: 1300, width: 1080, height: 700, fill: DOTS_CREAM, opacity: 0.25 }, c);
+  PA.piles = el('g', { 'data-cut': 1 }, c);
+  [[180, 1330, 9], [900, 1330, 11], [300, 1360, 5], [790, 1370, 6], [250, 1720, 10], [860, 1730, 10]].forEach(([x, y, n]) => { for (let k = 0; k < n; k++) for (let j = 0; j <= k % 4; j++) el('ellipse', { cx: x - 50 + (k % 5) * 25 + j * 6, cy: y - j * 14 - Math.floor(k / 5) * 22, rx: 22, ry: 8, fill: '#F0C24A', stroke: '#2E2218', 'stroke-width': 2 }, PA.piles); });
+  PA.coins = el('g', {}, c);
+  PA.coinList = [];
+  for (let i = 0; i < 40; i++) PA.coinList.push({ e: el('ellipse', { rx: 14, ry: 14, fill: '#F0C24A', stroke: '#2E2218', 'stroke-width': 2 }, PA.coins), x: rnd() * 1080, y: rnd() * 1600, v: 300 + rnd() * 300, p: rnd() * 6 });
+  PA.k = kubera(c);
+}
+
+// ---------------- scene: Kailash: Shiva, Maa Parvati and little Ganesha ----------------
+const KA = {};
+{
+  const g = scene('kailash');
+  el('rect', { width: 1080, height: 1920, fill: grad('kailashDusk', [[0, '#2A3352'], [0.5, '#6E6A80'], [0.75, '#D9A47A'], [1, '#D9A47A']]) }, g);
+  KA.cam = camera(g, 540, 1050);
+  const c = KA.cam;
+  for (let i = 0; i < 40; i++) el('circle', { cx: rnd() * 1080, cy: rnd() * 700, r: 1.5 + rnd() * 2.5, fill: '#F1E4C4', opacity: 0.8 }, c);
+  el('circle', { cx: 880, cy: 540, r: 56, fill: '#F6EAC6', filter: GLOW }, c);
+  el('path', { d: 'M-100,1100 L200,760 L340,880 L560,600 L780,880 L900,780 L1180,1100Z', fill: '#61708F', stroke: '#2E2218', 'stroke-width': 4 }, c);
+  el('path', { d: 'M560,600 L480,700 L520,690 L560,730 L600,688 L640,700Z M200,760 L160,810 L210,800 L240,812Z', fill: '#F1EEE6', stroke: '#2E2218', 'stroke-width': 3 }, c);
+  el('path', { d: 'M-100,1100 L200,760 L340,880 L560,600 L780,880 L900,780 L1180,1100Z', fill: DOTS_CREAM, opacity: 0.3 }, c);
+  el('path', { d: 'M-80,1180 Q540,1080 1160,1180 V1960 H-80Z', fill: '#E9E6DE', stroke: '#2E2218', 'stroke-width': 4 }, c);
+  el('path', { d: 'M-80,1180 Q540,1080 1160,1180 V1960 H-80Z', fill: DOTS_INK }, c);
+  el('path', { d: 'M150,1260 Q540,1150 930,1260 Q900,1330 540,1340 Q180,1330 150,1260Z', fill: '#8D827A', stroke: '#2E2218', 'stroke-width': 4 }, c);
+  // Shiva, seated
+  const sh = el('g', { 'data-cut': 1, transform: 'translate(330,1240)' }, c);
+  const BL = '#7E9BB2';
+  el('line', { x1: -150, y1: 20, x2: -150, y2: -420, stroke: '#5A3A22', 'stroke-width': 9 }, sh);
+  el('path', { d: 'M-185,-400 L-185,-450 M-150,-420 L-150,-480 M-115,-400 L-115,-450 M-185,-420 Q-150,-380 -115,-420', stroke: '#C9C4B8', 'stroke-width': 8, fill: 'none', 'stroke-linecap': 'round' }, sh);
+  el('ellipse', { cx: 0, cy: -10, rx: 120, ry: 38, fill: '#E08A3A', ...INKS }, sh);
+  for (let k = 0; k < 6; k++) el('path', { d: `M${-90 + k * 34},-30 q8,14 0,32`, stroke: '#2E2218', 'stroke-width': 6, fill: 'none' }, sh);
+  el('path', { d: 'M-70,-20 Q-80,-160 -40,-190 Q0,-205 40,-190 Q80,-160 70,-20Z', fill: BL, ...INKS }, sh);
+  for (let i = 0; i <= 12; i++) { const a = Math.PI * (0.15 + 0.7 * i / 12); el('circle', { cx: Math.cos(a) * 44, cy: -185 + Math.sin(a) * 50, r: 5, fill: '#5B3A20' }, sh); }
+  el('path', { d: 'M-40,-185 C-20,-160 20,-160 40,-185 C56,-200 70,-200 72,-214', stroke: '#4E7A5A', 'stroke-width': 12, fill: 'none', 'stroke-linecap': 'round' }, sh);
+  pin(sh, -46, -176, 7); pin(sh, 46, -176, 7);
+  el('path', { d: 'M-46,-176 Q-90,-110 -40,-60', stroke: '#2E2218', 'stroke-width': 28, fill: 'none', 'stroke-linecap': 'round' }, sh);
+  el('path', { d: 'M-46,-176 Q-90,-110 -40,-60', stroke: BL, 'stroke-width': 21, fill: 'none', 'stroke-linecap': 'round' }, sh);
+  KA.shivaArm = [el('path', { stroke: '#2E2218', 'stroke-width': 28, fill: 'none', 'stroke-linecap': 'round' }, sh), el('path', { stroke: BL, 'stroke-width': 21, fill: 'none', 'stroke-linecap': 'round' }, sh)];
+  KA.shivaHand = el('circle', { r: 14, fill: BL, ...INKS }, sh);
+  const sht = el('g', {}, sh);
+  el('circle', { cx: 0, cy: -250, r: 50, fill: BL, ...INKS }, sht);
+  el('path', { d: 'M-36,-280 Q-40,-350 0,-370 Q40,-350 36,-280 Q18,-296 0,-294 Q-18,-296 -36,-280Z', fill: '#3B2A22', ...INKS }, sht);
+  el('path', { d: 'M24,-356 A20,20 0 1 1 40,-322 A15,15 0 1 0 24,-356Z', fill: '#F6EAC6', stroke: '#2E2218', 'stroke-width': 2 }, sht);
+  el('path', { d: 'M-22,-272 L22,-272 M-22,-264 L22,-264 M-20,-256 L20,-256', stroke: '#F1EBDD', 'stroke-width': 4, 'stroke-linecap': 'round' }, sht);
+  el('path', { d: 'M0,-282 q5,8 0,18 q-5,-8 0,-18Z', fill: '#C8503A' }, sht);
+  el('path', { d: 'M-26,-242 q10,7 18,0 M8,-242 q10,7 18,0', stroke: '#2E2218', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' }, sht);
+  KA.shivaMouth = el('path', { stroke: '#6E2E2A', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' }, sht);
+  // Maa Parvati, seated
+  const pv = el('g', { 'data-cut': 1, transform: 'translate(720,1240)' }, c);
+  KA.parvati = pv;
+  const PS = '#E4A97E';
+  el('ellipse', { cx: 0, cy: -10, rx: 120, ry: 38, fill: '#B8352B', ...INKS }, pv);
+  hem(pv, 'M-110,6 Q0,34 110,6', '#E0B03C', 14, 3.6);
+  el('path', { d: 'M-66,-20 Q-78,-160 -36,-188 Q0,-200 36,-188 Q78,-160 66,-20Z', fill: '#C8402F', ...INKS }, pv);
+  el('path', { d: 'M-36,-188 Q20,-120 66,-30 L66,-70 Q30,-130 30,-190Z', fill: '#E0B03C', ...INKS, 'stroke-width': 2.5 }, pv);
+  for (let i = 0; i <= 10; i++) { const a = Math.PI * (0.2 + 0.6 * i / 10); el('circle', { cx: Math.cos(a) * 34, cy: -184 + Math.sin(a) * 36, r: 4.5, fill: '#E0B03C', stroke: '#2E2218', 'stroke-width': 1.2 }, pv); }
+  pin(pv, -44, -176, 7); pin(pv, 44, -176, 7);
+  KA.maaArms = [limbPath(pv, 20, PS), limbPath(pv, 20, PS)];
+  KA.maaHands = [el('circle', { r: 13, fill: PS, ...INKS }, pv), el('circle', { r: 13, fill: PS, ...INKS }, pv)];
+  KA.maaBangles = [el('circle', { r: 15, fill: 'none', stroke: '#C8283A', 'stroke-width': 4 }, pv), el('circle', { r: 15, fill: 'none', stroke: '#C8283A', 'stroke-width': 4 }, pv)];
+  const ph = el('g', {}, pv); KA.maaHead = ph;
+  el('circle', { cx: 6, cy: -306, r: 26, fill: '#2A1A12', ...INKS }, ph);
+  for (let k = 0; k < 5; k++) el('circle', { cx: -10 + k * 8, cy: -326 + (k % 2) * 6, r: 5, fill: '#F6F1E6', stroke: '#2E2218', 'stroke-width': 1 }, ph);
+  el('circle', { cx: 0, cy: -248, r: 48, fill: PS, ...INKS }, ph);
+  el('path', { d: 'M-48,-250 Q-50,-302 0,-304 Q50,-302 48,-250 Q30,-282 0,-282 Q-30,-282 -48,-250Z', fill: '#2A1A12' }, ph);
+  el('path', { d: 'M0,-300 L0,-280', stroke: '#C8283A', 'stroke-width': 4 }, ph);
+  el('circle', { cx: 0, cy: -276, r: 6, fill: '#E0B03C', stroke: '#2E2218', 'stroke-width': 1.5 }, ph);
+  el('circle', { cx: 0, cy: -262, r: 5, fill: '#C8283A' }, ph);
+  KA.maaEyes = el('path', { d: 'M-24,-246 q9,7 17,0 M7,-246 q9,7 17,0', stroke: '#2E2218', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' }, ph);
+  el('path', { d: 'M-12,-222 q12,10 24,0', stroke: '#7A2E22', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' }, ph);
+  el('circle', { cx: -26, cy: -230, r: 8, fill: '#E8746A', opacity: 0.4 }, ph); el('circle', { cx: 26, cy: -230, r: 8, fill: '#E8746A', opacity: 0.4 }, ph);
+  el('circle', { cx: -48, cy: -240, r: 8, fill: 'none', stroke: '#E0B03C', 'stroke-width': 5 }, ph); el('circle', { cx: 48, cy: -240, r: 8, fill: 'none', stroke: '#E0B03C', 'stroke-width': 5 }, ph);
+  KA.scroll = el('g', { 'data-cut': 1, opacity: 0 }, c);
+  el('rect', { x: -70, y: -24, width: 140, height: 48, rx: 10, fill: '#F2E2B4', stroke: '#2E2218', 'stroke-width': 3 }, KA.scroll);
+  el('rect', { x: -12, y: -26, width: 24, height: 52, fill: '#B8352B' }, KA.scroll);
+  KA.g = ganesha(c);
+  KA.mouse = mouse(c);
+  KA.potli = potli(c);
+}
+
+// ---------------- scene: the feast ----------------
+const FE = {};
+{
+  const g = scene('feast');
+  el('rect', { width: 1080, height: 1920, fill: grad('feastWall', [[0, '#5A3420'], [0.55, '#B87A42'], [1, '#7A4A2A']]) }, g);
+  FE.cam = camera(g, 540, 1100);
+  const c = FE.cam;
+  for (let i = 0; i < 3; i++) { const x = 180 + i * 360; el('path', { d: `M${x - 120},1100 L${x - 120},500 Q${x},340 ${x + 120},500 L${x + 120},1100Z`, fill: '#4A2C1A', stroke: '#2E2218', 'stroke-width': 5 }, c); hem(c, `M${x - 120},500 Q${x},340 ${x + 120},500`, '#E0B03C', 16, 4); }
+  FE.lamps = [200, 540, 880].map((x) => { const l = el('g', {}, c); el('line', { x1: x, y1: -40, x2: x, y2: 300, stroke: '#E0B03C', 'stroke-width': 3 }, l); el('path', { d: `M${x - 30},300 Q${x},350 ${x + 30},300Z`, fill: '#E0B03C', stroke: '#2E2218', 'stroke-width': 3 }, l); el('path', { d: `M${x},270 q10,16 0,30 q-10,-14 0,-30Z`, fill: '#FFB43A' }, l); return l; });
+  el('rect', { y: 1100, width: 1080, height: 900, fill: '#7A4A2A', stroke: '#2E2218', 'stroke-width': 4 }, c);
+  el('rect', { y: 1100, width: 1080, height: 900, fill: DOTS_CREAM, opacity: 0.2 }, c);
+  FE.g = ganesha(c);
+  FE.mouse = mouse(c);
+  FE.potli = potli(c);
+  el('rect', { x: 40, y: 1250, width: 1000, height: 70, rx: 18, fill: '#8A5A30', stroke: '#2E2218', 'stroke-width': 4 }, c);
+  hem(c, 'M60,1300 L1020,1300', '#E0B03C', 20, 4);
+  // food and plates, which disappear one by one
+  FE.food = [];
+  for (let i = 0; i < 7; i++) {
+    const x = 120 + i * 140, f = el('g', { 'data-cut': 1 }, c);
+    const plate = el('ellipse', { cx: x, cy: 1258, rx: 60, ry: 18, fill: '#F0C24A', stroke: '#2E2218', 'stroke-width': 3 }, f);
+    const food = el('g', {}, f);
+    if (i % 3 === 0) for (let k = 0; k < 6; k++) el('circle', { cx: x - 24 + (k % 3) * 24, cy: 1240 - Math.floor(k / 3) * 22, r: 13, fill: '#E0A040', stroke: '#2E2218', 'stroke-width': 2 }, food);
+    else if (i % 3 === 1) { el('path', { d: `M${x - 40},1246 Q${x},1290 ${x + 40},1246Z`, fill: '#C9A24A', stroke: '#2E2218', 'stroke-width': 3 }, food); el('ellipse', { cx: x, cy: 1246, rx: 40, ry: 10, fill: '#FFF3D8', stroke: '#2E2218', 'stroke-width': 2 }, food); }
+    else for (let k = 0; k < 4; k++) el('ellipse', { cx: x, cy: 1244 - k * 9, rx: 40, ry: 12, fill: '#E8B060', stroke: '#2E2218', 'stroke-width': 2 }, food);
+    FE.food.push({ f, plate, food, x });
+  }
+  FE.k = kubera(c);
+  FE.memory = el('g', { opacity: 0 }, g);
+  const mc = el('clipPath', { id: 'maaClip' }, defs);
+  el('circle', { cx: 800, cy: 520, r: 150 }, mc);
+  el('circle', { cx: 800, cy: 528, r: 158, fill: '#1E1208', opacity: 0.35 }, FE.memory);
+  const mi = el('g', { 'clip-path': 'url(#maaClip)' }, FE.memory);
+  el('rect', { x: 640, y: 360, width: 320, height: 320, fill: '#F2D3A0' }, mi);
+  el('circle', { cx: 800, cy: 480, r: 200, fill: '#FFE3A0', opacity: 0.6, filter: SOFT }, mi);
+  const mh = el('g', { transform: 'translate(800,790) scale(1.1)' }, mi);
+  el('path', { d: 'M-66,-20 Q-78,-160 -36,-188 Q0,-200 36,-188 Q78,-160 66,-20Z', fill: '#C8402F', stroke: '#2E2218', 'stroke-width': 3 }, mh);
+  el('circle', { cx: 6, cy: -306, r: 26, fill: '#2A1A12' }, mh);
+  el('circle', { cx: 0, cy: -248, r: 48, fill: '#E4A97E', stroke: '#2E2218', 'stroke-width': 3 }, mh);
+  el('path', { d: 'M-48,-250 Q-50,-302 0,-304 Q50,-302 48,-250 Q30,-282 0,-282 Q-30,-282 -48,-250Z', fill: '#2A1A12' }, mh);
+  el('circle', { cx: 0, cy: -262, r: 5, fill: '#C8283A' }, mh);
+  el('path', { d: 'M-24,-246 q9,7 17,0 M7,-246 q9,7 17,0', stroke: '#2E2218', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' }, mh);
+  el('path', { d: 'M-14,-222 q14,12 28,0', stroke: '#7A2E22', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' }, mh);
+  el('circle', { cx: 800, cy: 520, r: 150, fill: 'none', stroke: '#EFE3C4', 'stroke-width': 10 }, FE.memory);
+  el('circle', { cx: 800, cy: 520, r: 156, fill: 'none', stroke: '#2E2218', 'stroke-width': 3 }, FE.memory);
+  FE.sparkle = el('g', { opacity: 0 }, c);
+  for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2; el('path', { d: `M${540 + Math.cos(a) * 170},${1000 + Math.sin(a) * 150} l5,-12 l5,12 l12,4 l-12,4 l-5,12 l-5,-12 l-12,-4Z`, fill: '#F4D58A', stroke: '#2E2218', 'stroke-width': 1.5 }, FE.sparkle); }
+}
+
+// ---------------- end card ----------------
+{
+  const g = scene('end');
+  el('rect', { width: 1080, height: 1920, fill: grad('paper', [[0, '#F6EAD0'], [1, '#EAD6AE']]) }, g);
+  el('rect', { width: 1080, height: 1920, fill: DOTS_INK, opacity: 0.25 }, g);
+  el('rect', { x: 44, y: 44, width: 992, height: 1832, rx: 30, fill: 'none', stroke: '#8E2A2A', 'stroke-width': 5 }, g);
+  for (let i = 0; i < 60; i++) { el('circle', { cx: 70 + i * 15.8, cy: 70, r: 4, fill: '#C9923F' }, g); el('circle', { cx: 70 + i * 15.8, cy: 1850, r: 4, fill: '#C9923F' }, g); }
+  const s = folkSun(g, 80); s.g.setAttribute('transform', 'translate(540,470)');
+}
+
+// ---------------- paper grain, drawn once ----------------
+{
+  const cv = document.createElement('canvas'); cv.width = 540; cv.height = 960;
+  const x = cv.getContext('2d'); const img = x.createImageData(540, 960);
+  for (let i = 0; i < img.data.length; i += 4) { const v = 220 + rnd() * 35 - (rnd() < 0.025 ? 34 : 0); img.data[i] = v; img.data[i + 1] = v - 5; img.data[i + 2] = v - 14; img.data[i + 3] = 255; }
+  x.putImageData(img, 0, 0);
+  const gr = document.getElementById('grain');
+  gr.style.backgroundImage = `url(${cv.toDataURL()})`; gr.style.backgroundSize = '1080px 1920px'; gr.style.filter = 'blur(0.6px)';
+}
+document.querySelectorAll('[data-cut]').forEach((n) => n.setAttribute('filter', CUT));
+
+// ---------------- render ----------------
+const cap = document.getElementById('cap');
+const bubble = document.getElementById('bubble');
+const endCard = document.getElementById('endcard');
+const leak = document.getElementById('leak');
+const spotEl = document.getElementById('spot');
+const runOf = (name, t) => RUNS.filter((r) => r.scene === name).find((r) => t >= r.start - 0.3 && t < r.end + 0.3);
+const progress = (name, t) => { const b = TL.filter((l) => l.beat === name); if (!b.length) return 0; if (t >= b[b.length - 1].end) return 1; const l = b.find((x) => t >= x.start && t < x.end); return l ? clamp((t - b[0].start) / (b[b.length - 1].end - b[0].start)) : 0; };
+const after = (name, t) => { const b = beatOf(name); return b ? t >= b.start : false; };
+
+function setCaption(line, t) {
+  if (!line || !line.text) { cap.style.opacity = 0; return; }
+  if (cap.dataset.line !== String(line.start)) {
+    cap.dataset.line = String(line.start);
+    cap.replaceChildren();
+    let at = -1;
+    if (line.key) for (let i = line.text.indexOf(line.key); i >= 0; i = line.text.indexOf(line.key, i + 1)) if (i === 0 || line.text[i - 1] === ' ') { at = i; break; }
+    cap.append(at < 0 ? line.text : line.text.slice(0, at));
+    if (at >= 0) { const k = document.createElement('span'); k.className = 'k'; k.textContent = line.key; cap.append(k, line.text.slice(at + line.key.length)); }
+  }
+  const a = Math.min(clamp((t - line.start) / 0.22), clamp((line.end - t) / 0.12));
+  cap.style.opacity = a.toFixed(3);
+  cap.style.top = `${(line.capY ?? CAP_Y[line.scene] ?? 1300) - 46 + (1 - ease(a)) * 14}px`;
+}
+
+window.render = function (t) {
+  // Light: each scene names its one bright spot; during a cross-fade the two spots blend.
+  let sw = 0, sx = 0, sy = 0, sr = 0;
+  for (const [name, g] of Object.entries(scenes)) {
+    const r = runOf(name, t);
+    const o = r ? Math.min(r.start === 0 ? 1 : clamp((t - r.start + 0.3) / 0.6), clamp((r.end + 0.3 - t) / 0.6)) : 0;
+    g.setAttribute('opacity', o.toFixed(3));
+    g.style.display = o > 0 ? '' : 'none';
+    const s = o > 0 ? draw[name](t - r.start, r.end - r.start, t) : null;
+    if (s) { sw += o; sx += s[0] * o; sy += s[1] * o; sr += s[2] * o; }
+  }
+  spotEl.style.opacity = Math.min(1, sw).toFixed(3);
+  if (sw > 0) spotEl.style.background = `radial-gradient(circle ${(sr / sw) * 1.9}px at ${sx / sw}px ${sy / sw}px, rgba(22,12,4,0) 0%, rgba(22,12,4,0) 46%, rgba(22,12,4,.5) 100%)`;
+  const line = beatAt(t);
+  setCaption(line, t);
+  if (line && line.bubble) {
+    if (bubble.textContent !== line.bubble) bubble.textContent = line.bubble;
+    const p = clamp((t - line.start) / 0.25), q = clamp((line.end - t) / 0.2);
+    bubble.style.opacity = Math.min(p, q).toFixed(3);
+    bubble.style.transform = `scale(${0.6 + 0.4 * ease(p) + Math.sin(clamp((t - line.start) / 0.45) * Math.PI) * 0.06})`;
+  } else bubble.style.opacity = 0;
+  const e = clamp((t - END_START + 0.2) / 0.7);
+  endCard.style.opacity = e.toFixed(3);
+  leak.style.opacity = (0.55 + 0.45 * Math.sin(t * 0.35)).toFixed(3);
+};
+
+
+// ---------------- direction helpers ----------------
+// Movement: swing() pulls back before a move, overshoots and settles; settle() is the time since a move ended,
+// which drives the loose parts (ears, crown) that keep wobbling after the body stops.
+const swing = (x) => { x = clamp(x); return x < 0.22 ? -0.12 * Math.sin((x / 0.22) * Math.PI) : backOut((x - 0.22) / 0.78); };
+const at = (name) => { const b = beatOf(name); return b ? b.start : Infinity; };
+const beatK = (name, t, d = 0.8) => clamp((t - at(name)) / d);
+const settleOf = (name, t, d) => (t < at(name) + d ? 99 : t - at(name) - d);
+// Keyframes: [[time, [values], seconds to get there]]; each key eases from wherever the last one left off.
+function keyed(t, keys) {
+  let cur = keys[0][1].slice();
+  for (let i = 1; i < keys.length; i++) {
+    const [tt, v, d = 1.2] = keys[i];
+    if (t < tt) break;
+    const k = ease(clamp((t - tt) / d));
+    cur = cur.map((c, j) => lerp(c, v[j], k));
+  }
+  return cur;
+}
+// Kubera's moods in time: { from, mood, k } for his pose, with anticipation on each change.
+function moodAt(t, keys) {
+  let i = 0;
+  while (i + 1 < keys.length && t >= keys[i + 1][0]) i++;
+  return i === 0 ? { from: keys[0][1], mood: keys[0][1], k: 1 } : { from: keys[i - 1][1], mood: keys[i][1], k: swing((t - keys[i][0]) / 0.7) };
+}
+const mixArms = (a, b, k) => a.map((p, i) => p.map((v, j) => lerp(v, b[i][j], k)));
+const ARMS = { rest: [[110, 60], [70, 120]], belly: [[100, 20], [70, 120]], more: [[110, 60], [-60, -80]], hold: [[60, 0], [120, 180]], joy: [[-120, -150], [-60, -30]] };
+
+const draw = {
+  morning(lt, len, t) {
+    const dive = beatOf('dive'), back = beatOf('lesson'), ask = beatOf('ask');
+    const second = t >= back.start - 0.4;
+    const local = second ? t - back.start + 0.4 : lt;
+    // Camera, first visit: settles on the three of them, then dives into the diya on "सुनो": into the story.
+    // Second visit: starts close on the rishi for the lesson, pulls back to the children for the question.
+    const d = !second && t >= dive.start ? ease((t - dive.start) / (dive.end - dive.start + 0.3)) : 0;
+    if (second) { const k = ease(clamp((t - back.start) / (ask.start - back.start + 1.2))); shoot(MO.cam, lerp(1.25, 1.0, k), 0, lerp(-100, 0, k)); }
+    else shoot(MO.cam, 1 + 0.05 * ease(local / 8) + 1.6 * d, 0, 0);
+    MO.glow.setAttribute('r', 900 * d);
+    MO.glow.setAttribute('opacity', 0.9 * d);
+    MO.sun.g.setAttribute('transform', `translate(830,${760 - local * 6})`);
+    MO.sun.rays.setAttribute('transform', `rotate(${t * 6})`);
+    MO.clouds.forEach((c) => placeCloud(c, t));
+    MO.leaves.setAttribute('transform', `rotate(${Math.sin(t * 0.8) * 1.2} 0 0)`);
+    const speaking = TL.some((l) => l.scene === 'morning' && l.text && t >= l.start && t < l.end);
+    MO.head.setAttribute('transform', `rotate(${speaking ? Math.sin(t * 3.1) * 2.2 : 0} 0 1080)`);
+    const w = speaking ? Math.sin(t * 2.4) * 10 : 0;
+    MO.armR.setAttribute('d', `M108,1172 Q${196 + w},1262 ${168 + w},${1188 - w * 0.5}`);
+    MO.handR.setAttribute('cx', 168 + w); MO.handR.setAttribute('cy', 1184 - w * 0.5);
+    const f = 1 + Math.sin(t * 13) * 0.08 + Math.sin(t * 7.3) * 0.05;
+    MO.flame.setAttribute('transform', `translate(0,1292) scale(${2 - f},${f}) translate(0,-1292)`);
+    MO.eyes.setAttribute('d', (t % 4.2) < 0.12 ? 'M-38,1038 L-14,1038 M14,1038 L38,1038' : 'M-38,1036 Q-26,1046 -14,1036 M14,1036 Q26,1046 38,1036');
+    const asking = t >= ask.start - 0.2;
+    const q = TL[0];
+    const girlAsks = t >= q.start && t < q.end;
+    MO.girl.pose(t, { gaze: asking || girlAsks ? 0.6 : 1, mouth: girlAsks ? 'oh' : 'smile', sway: 2.5, blinkOffset: 0.9 });
+    MO.boy.pose(t, { gaze: asking ? 0 : -1, mouth: asking ? 'oh' : 'smile', hand: asking ? swing((t - ask.start) / 0.7) : 0, blinkOffset: 2.1 });
+    // Light: the girl while she asks, the diya as we dive, the rishi while he speaks, all three at the question.
+    if (girlAsks) return scr(MO.cam, 200, 1060, 330);
+    if (d > 0) return scr(MO.cam, 600, 1100, 300);
+    if (asking) return scr(MO.cam, 560, 1050, 720);
+    return scr(MO.cam, 600, 1000, 400);
+  },
+  palace(lt, len, t) {
+    // Camera: starts close on Kubera's face, pulls back on "सोना ही सोना" to show the gold all round him,
+    // then pushes in as he boasts: his pride fills the frame.
+    const [z, dx, dy] = keyed(t, [[0, [1.6, 0, -520]], [at('pile'), [1.0, 0, -180], 1.6], [at('boast'), [1.22, 0, -330], 0.9]]);
+    shoot(PA.cam, z, dx, dy);
+    const rain = clamp((t - at('pile')) / 0.4);
+    PA.coinList.forEach((c) => {
+      c.e.setAttribute('cx', c.x + Math.sin(t * 2 + c.p) * 20);
+      c.e.setAttribute('cy', 200 + ((c.y + t * c.v) % 1300));
+      c.e.setAttribute('rx', 2 + 12 * Math.abs(Math.cos(t * 5 + c.p)));
+    });
+    PA.coins.setAttribute('opacity', rain);
+    const boast = t >= at('boast');
+    PA.k.pose(t, { x: 540, y: 1700 + Math.sin(t * 1.6) * 4, s: 1.4, mood: boast ? 'proud' : 'rest', from: 'rest', k: boast ? swing(beatK('boast', t, 0.8)) : 1, puff: swing(beatK('proud', t, 0.9)), settle: Math.min(settleOf('proud', t, 0.9), settleOf('boast', t, 0.8)) });
+    // Light: on his face, opening wide to the gold, then back to his face.
+    const [sx, sy, sr] = keyed(t, [[0, [540, 1290, 300]], [at('pile'), [540, 1320, 680], 1.2], [at('proud'), [540, 1270, 360], 0.8]]);
+    return scr(PA.cam, sx, sy, sr);
+  },
+  kailash(lt, len, t) {
+    // Camera: wide on Kailash as the invitation arrives, then in on Maa as she ties the bundle: the story turns on it.
+    const [z, dx, dy] = keyed(t, [[0, [1.2, 0, 80]], [at('tie'), [1.55, -270, -290], 1.6]]);
+    shoot(KA.cam, z, dx, dy);
+    // The invitation: flies in with a wobble that settles, and leaves once Shiva answers.
+    const sIn = clamp(lt / 1.1), sAfter = Math.max(0, lt - 1.1);
+    KA.scroll.setAttribute('opacity', (clamp(lt / 0.2) * (1 - clamp((t - at('send')) / 0.5))).toFixed(2));
+    KA.scroll.setAttribute('transform', `translate(${lerp(1300, 540, backOut(sIn))},${760 - Math.sin(sIn * Math.PI) * 120}) rotate(${(1 - sIn) * 40 + Math.exp(-sAfter * 4) * Math.sin(sAfter * 14) * 6})`);
+    // Shiva: a wider smile, then raises his hand: "our Ganesha will go".
+    const smile = t >= at('shivasmile');
+    KA.shivaMouth.setAttribute('d', smile ? 'M-18,-224 q18,16 36,0' : 'M-14,-222 q14,10 28,0');
+    const b = swing(beatK('send', t, 0.8)) * (1 - ease(beatK('tie', t, 0.8)));
+    const d = `M46,-176 Q${lerp(90, 120, b)},${lerp(-110, -170, b)} ${lerp(40, 104, b)},${lerp(-60, -250, b)}`;
+    KA.shivaArm.forEach((p) => p.setAttribute('d', d));
+    KA.shivaHand.setAttribute('cx', lerp(40, 104, b)); KA.shivaHand.setAttribute('cy', lerp(-60, -250, b));
+    // Maa: hands come together to tie the bundle, fingers busy with the knot, then she leans toward her son.
+    const tieK = swing(beatK('tie', t, 0.7)) * (1 - ease(beatK('say', t, 0.6)));
+    const knot = t >= at('tie') && t < at('rice') ? Math.sin(t * 12) * 8 : 0;
+    const A = mixArms([[110, 50], [70, 130]], [[100, 40 + knot], [110, 150 - knot]], tieK);
+    const h0 = setLimb(KA.maaArms[0], -44, -176, A[0][0], A[0][1], 44, 40), h1 = setLimb(KA.maaArms[1], 44, -176, A[1][0], A[1][1], 44, 40);
+    [h0, h1].forEach((h, i) => { KA.maaHands[i].setAttribute('cx', h[2]); KA.maaHands[i].setAttribute('cy', h[3]); KA.maaBangles[i].setAttribute('cx', lerp(h[0], h[2], 0.75)); KA.maaBangles[i].setAttribute('cy', lerp(h[1], h[3], 0.75)); });
+    KA.maaHead.setAttribute('transform', `rotate(${-9 * ease(beatK('say', t, 0.8)) + Math.sin(t * 1.2) * 1.5} 0 -210)`);
+    KA.maaEyes.setAttribute('d', (t % 3.9) < 0.12 ? 'M-24,-244 L-7,-244 M7,-244 L24,-244' : 'M-24,-246 q9,7 17,0 M7,-246 q9,7 17,0');
+    // The bundle: appears in her hands, shows its rice, then flies in an arc to Ganesha's side.
+    const hx = 720 + (h0[2] + h1[2]) / 2, hy = 1240 + (h0[3] + h1[3]) / 2 + 22;
+    const fly = ease(beatK('say', t, 0.9));
+    const px = lerp(hx, 628, fly), py = lerp(hy, 1555, fly) - Math.sin(fly * Math.PI) * 130;
+    const show = backOut(beatK('tie', t, 0.6));
+    KA.potli.g.setAttribute('transform', `translate(${px},${py}) scale(${0.85 * show})`);
+    KA.potli.g.setAttribute('opacity', t >= at('tie') ? 1 : 0);
+    KA.potli.glow.setAttribute('opacity', (0.45 + 0.2 * Math.sin(t * 3)).toFixed(2));
+    const rice = t >= at('rice') && t < at('say') ? Math.sin(clamp((t - at('rice')) / (at('say') - at('rice'))) * Math.PI) : 0;
+    KA.potli.rice.setAttribute('opacity', rice.toFixed(2));
+    KA.potli.rice.setAttribute('transform', `translate(0,${-20 * rice})`);
+    // Ganesha: a happy hop when his father says he'll go; his ears flap and settle after he lands.
+    KA.g.pose(t, { x: 540, y: 1600, s: 0.85, bob: hop(beatK('send', t, 1.0)) * 70, settle: settleOf('send', t, 1.0), curl: 0.2 + 0.1 * Math.sin(t * 1.7), arms: t >= at('send') && t < at('tie') ? mixArms(ARMS.rest, ARMS.joy, Math.sin(beatK('send', t, 1.4) * Math.PI)) : ARMS.rest });
+    KA.mouse.setAttribute('transform', `translate(780,${1655 + Math.abs(Math.sin(t * 5)) * -4}) scale(0.9)`);
+    // Light: both parents, then Shiva, then Ganesha, then the bundle in Maa's hands and on its way.
+    const [sx, sy, sr] = t >= at('tie') ? [px, py, 280] : keyed(t, [[0, [540, 1000, 660]], [at('shivasmile'), [330, 990, 330], 0.7], [at('send'), [540, 1430, 340], 0.6]]);
+    return scr(KA.cam, sx, sy, sr);
+  },
+  feast(lt, len, t) {
+    // Camera: wide on the glittering hall; in on Ganesha as he eats; back out to show the empty table; across to
+    // Kubera's panic; slowly in on the bundle in the silence; back out to the two of them at the end.
+    const [z, dx, dy] = keyed(t, [[0, [1.2, 0, 60]], [at('sit'), [1.5, 0, -60], 1.2], [at('empty'), [1.2, 0, 60], 1.0], [at('panic'), [1.35, -200, -150], 0.6], [at('remember'), [1.7, 0, -100], 2.4], [at('full'), [1.45, 0, -40], 1.2], [at('humble'), [1.15, -60, 40], 1.6]]);
+    shoot(FE.cam, z, dx, dy);
+    FE.lamps.forEach((l, i) => l.setAttribute('transform', `rotate(${Math.sin(t * 0.9 + i) * 2} ${200 + i * 340} -40)`));
+    // The food, then the golden plates, fly into Ganesha's trunk one by one.
+    const eatAt = (i) => i < 3 ? lerp(at('eat'), at('more'), (i + 0.3) / 3) : i < 5 ? lerp(at('more'), at('empty'), (i - 3 + 0.3) / 2) : lerp(at('empty'), at('plates'), (i - 5 + 0.3) / 2);
+    const plateAt = (i) => lerp(at('plates'), at('panic'), (i + 0.2) / 7);
+    const order = [3, 0, 5, 1, 6, 2, 4];
+    let eaten = 0, chewing = false;
+    FE.food.forEach((it, j) => {
+      const i = order.indexOf(j);
+      const kf = ease(clamp((t - eatAt(i)) / 0.35)), kp = ease(clamp((t - plateAt(i)) / 0.35));
+      const fly = (k) => `translate(${(540 - it.x) * k},${-200 * k}) translate(${it.x},1250) scale(${1 - k}) translate(${-it.x},-1250)`;
+      it.food.setAttribute('transform', fly(kf)); it.food.setAttribute('opacity', kf < 1 ? 1 : 0);
+      it.plate.setAttribute('transform', fly(kp)); it.plate.setAttribute('opacity', kp < 1 ? 1 : 0);
+      eaten += kf + kp;
+      if ((t > eatAt(i) && t < eatAt(i) + 0.9) || (t > plateAt(i) && t < plateAt(i) + 0.9)) chewing = true;
+    });
+    // Ganesha: hops into his seat, eats (trunk to mouth), waves for more, then holds Maa's bundle and is full.
+    const remember = t >= at('remember'), munch = t >= at('munch'), full = t >= at('full');
+    const armsNow = keyed(t, [[0, ARMS.rest.flat()], [at('eat'), ARMS.belly.flat(), 0.4], [at('more'), ARMS.more.flat(), 0.4], [at('empty'), ARMS.belly.flat(), 0.5], [at('panic'), ARMS.more.flat(), 0.4], [at('remember'), ARMS.hold.flat(), 0.9], [at('full'), ARMS.belly.flat(), 0.8]]);
+    const arms = [[armsNow[0], armsNow[1]], [armsNow[2] + (t >= at('more') && t < at('remember') ? Math.sin(t * 9) * 12 : 0), armsNow[3]]];
+    const feeding = chewing && !remember;
+    const curl = munch && !full ? 0.5 + 0.5 * Math.sin(clamp((t - at('munch')) / 0.8) * Math.PI) : feeding ? 0.5 + 0.5 * Math.sin(t * 7) : 0.15 + 0.08 * Math.sin(t * 1.5);
+    const belly = (full ? lerp(1.4, 1.3, ease(beatK('full', t, 1))) : 1 + 0.4 * eaten / 14) + (feeding ? Math.abs(Math.sin(t * 7)) * 0.02 : 0);
+    FE.g.pose(t, { x: 540, y: 1250, s: 1.25, bob: hop(beatK('sit', t, 0.9)) * 60, settle: settleOf('sit', t, 0.9), belly, curl, laddoo: feeding && Math.sin(t * 7) < 0.3, arms, mouth: feeding || (munch && !full) ? 'chew' : t >= at('more') && t < at('empty') ? 'oh' : 'smile', eyes: full && t < at('humble') ? 'closed' : 'open', glow: full ? (0.35 + 0.15 * Math.sin(t * 3)) * (1 - beatK('humble', t, 2)) : 0 });
+    FE.mouse.setAttribute('transform', `translate(200,${1620 + Math.abs(Math.sin(t * 6)) * -5}) scale(1.1)`);
+    // Maa's bundle: rises from his waist into his hands in the silence, opens, and the rice goes to his mouth.
+    const rise = swing(beatK('remember', t, 1.0));
+    FE.potli.g.setAttribute('opacity', remember ? 1 : 0);
+    FE.potli.g.setAttribute('transform', `translate(${lerp(640, 540, rise)},${lerp(1340, 1130, rise)}) scale(0.95)`);
+    FE.potli.glow.setAttribute('opacity', (0.5 + 0.25 * Math.sin(t * 3)).toFixed(2));
+    const r = munch ? clamp((t - at('munch')) / 1.2) : 0;
+    FE.potli.rice.setAttribute('opacity', (munch ? Math.sin(r * Math.PI) : 0).toFixed(2));
+    FE.potli.rice.setAttribute('transform', `translate(0,${-90 * ease(r)}) scale(${1 - 0.5 * r})`);
+    // Maa's face in a warm circle while he remembers her.
+    const mem = remember ? backOut(beatK('remember', t, 0.8)) * (1 - ease(beatK('full', t, 0.9))) : 0;
+    FE.memory.setAttribute('opacity', clamp(mem).toFixed(2));
+    FE.memory.setAttribute('transform', `translate(800,520) scale(${0.7 + 0.3 * mem}) translate(-800,-520)`);
+    const sp = full ? Math.sin(clamp((t - at('full')) / 2.2) * Math.PI) : 0;
+    FE.sparkle.setAttribute('opacity', sp.toFixed(2));
+    FE.sparkle.setAttribute('transform', `translate(0,140) rotate(${t * 20} 540 1000)`);
+    // Kubera: proud, then worried (hands to head, crown slipping), then quiet, then a bow with folded hands.
+    const m = moodAt(t, [[0, 'proud'], [at('empty'), 'worried'], [at('remember'), 'rest'], [at('humble'), 'namaste']]);
+    const slip = swing(beatK('panic', t, 0.6)) * (1 - ease(beatK('humble', t, 0.8)));
+    // In the silence he steps out of frame: only Ganesha and the bundle are lit.
+    const away = ease(beatK('remember', t, 0.8)) * (1 - ease(beatK('humble', t, 1.0)));
+    FE.k.pose(t, { x: 860 + 260 * away, y: 1720 + Math.sin(t * 1.6) * 3, s: 0.95, ...m, puff: 1 - ease(beatK('empty', t, 0.6)), slip, bow: ease(beatK('humble', t, 1.0)), settle: settleOf('panic', t, 0.6) });
+    // Light: the hall, then Ganesha, the empty table, Kubera, the bundle (tightest), Ganesha, and both at the end.
+    const [sx, sy, sr] = keyed(t, [[0, [540, 1000, 700]], [at('sit'), [540, 1000, 400], 0.8], [at('empty'), [540, 1200, 650], 0.8], [at('panic'), [860, 1440, 340], 0.5], [at('remember'), [540, 1135, 240], 1.6], [at('full'), [540, 1080, 420], 1.0], [at('humble'), [720, 1300, 650], 1.2]]);
+    return scr(FE.cam, sx, sy, sr);
+  },
+  end() { return null; },
+};
+window.render(0);
+</script>
+</body>
+</html>
