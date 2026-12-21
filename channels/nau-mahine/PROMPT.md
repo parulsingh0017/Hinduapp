@@ -46,6 +46,13 @@ The channel never talks down to any of them.
   folic acid, cells → कोशिकाएँ (say "cells" once in brackets if the word is unfamiliar).
 - Short sentences, 6–12 words. About 130 words a minute. One idea per sentence.
 - Address her as **आप**. Say **"आपका बच्चा"**, never "the fetus". Use **भ्रूण** once, only when it teaches the word.
+- **Words the cloned voice breaks:** learned from Whisper checks on the first episodes.
+  - **Avoid:**
+    - "लगभग": comes out "लबबग", so write "क़रीब";
+    - long spoken numbers ("पंद्रह लाख करोड़", "एक सौ सत्तर"): show the number on screen and say something simple ("बहुत ज़्यादा", "दोगुनी");
+    - a beat of one or two words: the model babbles, so give it a full sentence.
+  - **Respell with `say`:** "ChatGPT" → "चैट जी पी टी", "AI" → "ए आई".
+  - **Openings:** the model sometimes drops a beat's first word, so start the hook with a word that can afford to be soft.
 </voice>
 
 <visual_style>

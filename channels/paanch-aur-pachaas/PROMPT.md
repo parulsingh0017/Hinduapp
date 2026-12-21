@@ -59,6 +59,13 @@ Parents and teachers share it because it's the one explanation that works on bot
   "token, यानी शब्द का एक टुकड़ा" ("a token, which means a piece of a word").
 - 5-year-old half: 5–8-word sentences. 50-year-old half: up to 14 words, with real numbers.
 - Never anthropomorphise without saying so: "AI 'सोचता' नहीं, वो अंदाज़ा लगाता है" ("AI doesn't 'think'; it guesses").
+- **Words the cloned voice breaks:** learned from Whisper checks on the first episodes.
+  - **Avoid:**
+    - "लगभग": comes out "लबबग", so write "क़रीब";
+    - long spoken numbers ("पंद्रह लाख करोड़", "एक सौ सत्तर"): show the number on screen and say something simple ("बहुत ज़्यादा", "दोगुनी");
+    - a beat of one or two words: the model babbles, so give it a full sentence.
+  - **Respell with `say`:** "ChatGPT" → "चैट जी पी टी", "AI" → "ए आई".
+  - **Openings:** the model sometimes drops a beat's first word, so start the hook with a word that can afford to be soft.
 </voice>
 
 <visual_style>
