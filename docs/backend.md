@@ -50,3 +50,6 @@ The number that matters for v1 is **`back_day_7 / new_users`** in `analytics.ret
   1. In Google Cloud, create an OAuth client.
   2. In Supabase, go to Authentication → Sign In / Providers → Google, and paste the client ID and secret.
   3. In the app, link the anonymous account to it.
+
+## What is counted
+Only the Android and iPhone apps sign in and send events. The web preview (the claude.ai link and any GitHub Pages copy) counts nothing, so demo visits never mix into launch numbers. The test accounts made while building were deleted on 21 Dec 2026, so the numbers start at zero.
