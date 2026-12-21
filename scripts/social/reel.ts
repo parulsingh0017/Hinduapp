@@ -4,6 +4,7 @@
  *   npm run social:reel -- content/reels/2027-makar-sankranti
  *   npm run social:reel -- content/reels/2027-makar-sankranti --narrate <kokoro model dir>
  *   npm run social:reel -- content/reels/2027-makar-sankranti --voice ~/narration.m4a
+ *   npm run social:reel -- content/reels/2026-12-hanuman-naam --clone social-out/voices
  *
  * A reel folder holds reel.html (window.REEL and window.render(t)) and music.py.
  * Output, in social-out/reels/<name>/: <name>.mp4, music.wav, timeline.json, and
@@ -11,7 +12,9 @@
  *
  * With --voice, a recorded narration is mixed over the music, which ducks under it. With
  * --narrate, Kokoro speaks each line (scripts/social/narrate.py) and the reel is retimed to fit
- * the speech; set SOCIAL_TTS_PYTHON to a Python that has sherpa-onnx 1.13 installed.
+ * the speech; set SOCIAL_TTS_PYTHON to a Python that has sherpa-onnx 1.13 installed. With --clone,
+ * the narrator and children speak in cloned human voices from the samples in that folder
+ * (scripts/social/narrate_clone.py); set SOCIAL_CLONE_PYTHON to a Python with f5-tts installed.
  * Needs Playwright (Chromium), ffmpeg and python3 with numpy.
  */
 import { execFileSync } from 'node:child_process';
@@ -24,7 +27,7 @@ type Line = { scene: string; text: string; start: number; end: number; bubble?: 
 type Reel = { fps: number; duration: number; lines: Line[]; runs: { scene: string; start: number; end: number }[] };
 
 const args = process.argv.slice(2);
-const dir = args.find((a) => !a.startsWith('--') && !['--voice', '--narrate'].includes(args[args.indexOf(a) - 1]));
+const dir = args.find((a) => !a.startsWith('--') && !['--voice', '--narrate', '--clone'].includes(args[args.indexOf(a) - 1]));
 if (!dir || !existsSync(join(dir, 'reel.html'))) {
   console.error('Usage: npm run social:reel -- <reel folder with reel.html> [--voice narration.m4a] [--keep-frames]');
   process.exit(1);
@@ -32,13 +35,16 @@ if (!dir || !existsSync(join(dir, 'reel.html'))) {
 const voiceIdx = args.indexOf('--voice');
 let voice = voiceIdx >= 0 ? resolve(args[voiceIdx + 1]) : undefined;
 const narrateIdx = args.indexOf('--narrate');
-const kokoro = narrateIdx >= 0 ? resolve(args[narrateIdx + 1]) : undefined;
+const cloneIdx = args.indexOf('--clone');
+// Either narrator takes the same steps: speak every line, retime the reel to it, assemble one track.
+const kokoro = cloneIdx >= 0 ? resolve(args[cloneIdx + 1]) : narrateIdx >= 0 ? resolve(args[narrateIdx + 1]) : undefined;
+const cloning = cloneIdx >= 0;
 if (kokoro && voice) {
   console.error('Use --voice or --narrate, not both.');
   process.exit(1);
 }
-const ttsPython = process.env.SOCIAL_TTS_PYTHON ?? 'python3';
-const narrateScript = resolve('scripts/social/narrate.py');
+const ttsPython = (cloning ? process.env.SOCIAL_CLONE_PYTHON : process.env.SOCIAL_TTS_PYTHON) ?? 'python3';
+const narrateScript = resolve(cloning ? 'scripts/social/narrate_clone.py' : 'scripts/social/narrate.py');
 if (voice && !existsSync(voice)) {
   console.error(`Voice file not found: ${voice}`);
   process.exit(1);
@@ -95,7 +101,7 @@ async function main() {
     execFileSync(ttsPython, ['-I', narrateScript, 'assemble', join(out, 'timeline.json'), join(out, 'narration'), voice], { stdio: 'inherit' });
   }
 
-  const mp4 = join(out, `${name}${kokoro ? '-narrated' : voice ? '-voice' : ''}.mp4`);
+  const mp4 = join(out, `${name}${cloning ? '-cloned' : kokoro ? '-narrated' : voice ? '-voice' : ''}.mp4`);
   const audio = voice
     ? [
         '-i', join(out, 'music.wav'), '-i', voice, '-filter_complex',
