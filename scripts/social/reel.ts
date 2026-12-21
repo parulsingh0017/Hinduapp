@@ -66,7 +66,13 @@ async function main() {
     const errors: string[] = [];
     page.on('pageerror', (e: Error) => errors.push(e.message));
     const url = pathToFileURL(resolve(dir!, 'reel.html')).href;
-    if (kokoro) {
+    const reuse = args.includes('--reuse-narration') && existsSync(join(out, 'narration', 'durations.json'));
+    if (kokoro && reuse) {
+      // Same spoken lines as last time (only pictures or captions changed): keep the narration.
+      const { durations } = JSON.parse(readFileSync(join(out, 'narration', 'durations.json'), 'utf8'));
+      await page.addInitScript(`window.LINE_DURATIONS = ${JSON.stringify(durations)};`);
+      console.log('Reusing the narration in', join(out, 'narration'));
+    } else if (kokoro) {
       // Speak every line first, then reload the page timed to the real speech.
       await page.goto(url);
       // A child's spoken line is its speech-bubble text in that child's voice; everything else is the narrator.

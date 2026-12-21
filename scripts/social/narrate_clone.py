@@ -108,7 +108,7 @@ def synth(voice_dir, lines_path, out_dir):
             groups.append([i])
             continue
         cur.append(i)
-        if text.strip().endswith(SENTENCE_END):
+        if text.strip().rstrip('"”\'').endswith(SENTENCE_END):  # a closing quote still ends the sentence
             groups.append(cur); cur = []
     if cur: groups.append(cur)
 

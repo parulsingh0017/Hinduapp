@@ -29,7 +29,7 @@ The bundle is planted at the start (Maa packs it quietly, like a tiffin) and pay
 
 | Scene | Who | Line (caption ≤5 words per beat) | Key word |
 |---|---|---|---|
-| Banyan | girl (recorded) | ऋषि दादा, क्या कोई गणेश जी का पेट भर सकता है? | |
+| Banyan | girl (recorded) | ऋषिवर, क्या कोई गणेश जी का पेट भर सकता है? | |
 | Banyan | rishi | हाँ! पर सोना नहीं… | सोना |
 | | | सुनो कैसे। | सुनो |
 | Kubera's palace | | धन के देवता कुबेर | कुबेर |
@@ -83,7 +83,7 @@ End card:
 
 ## 2. The old woman and the bowl of kheer (for Sankashti Chaturthi)
 
-**The girl asks:** "ऋषि दादा, गणेश जी से एक वरदान माँगें तो क्या माँगें?" ("Rishi Dada, if we could ask Ganesha for one wish, what should it be?")
+**The girl asks:** "ऋषिवर, गणेश जी से एक वरदान माँगें तो क्या माँगें?" ("Rishi Dada, if we could ask Ganesha for one wish, what should it be?")
 
 **The story:**
 1. A poor, blind old woman prays to Ganesha every day.
@@ -100,7 +100,7 @@ End card:
 
 ## 3. Ganesha and the cat
 
-**The girl asks:** "ऋषि दादा, गणेश जी जानवरों से इतना प्यार क्यों करते हैं?" ("Rishi Dada, why does Ganesha love animals so much?")
+**The girl asks:** "ऋषिवर, गणेश जी जानवरों से इतना प्यार क्यों करते हैं?" ("Rishi Dada, why does Ganesha love animals so much?")
 
 **The story:**
 1. Little Ganesha plays roughly with a cat: he pulls its tail and makes it roll in the dust.
@@ -116,7 +116,7 @@ End card:
 
 ## 4. The crow who made the Kaveri river
 
-**The girl asks:** "ऋषि दादा, कावेरी नदी कहाँ से आई?" ("Rishi Dada, where did the Kaveri river come from?")
+**The girl asks:** "ऋषिवर, कावेरी नदी कहाँ से आई?" ("Rishi Dada, where did the Kaveri river come from?")
 
 **The story:**
 1. The land is dry, and sage Agastya is carrying the Kaveri in his water pot.
@@ -130,7 +130,7 @@ End card:
 
 ## 5. Ganesha writes the Mahabharata (for older children)
 
-**The girl asks:** "ऋषि दादा, गणेश जी का एक दाँत टूटा क्यों है?" ("Rishi Dada, why is one of Ganesha's tusks broken?")
+**The girl asks:** "ऋषिवर, गणेश जी का एक दाँत टूटा क्यों है?" ("Rishi Dada, why is one of Ganesha's tusks broken?")
 
 **The story:**
 1. Vyasa needs someone to write down the Mahabharata as he speaks it.

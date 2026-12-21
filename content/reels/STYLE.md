@@ -30,7 +30,7 @@ Character art is drawn in code (`kid()` and the rishi in `2027-makar-sankranti/r
 | On screen | Centre, seated, one hand raised as he tells | Left of the diya, hugging her knees | Right of the diya, cross-legged |
 
 How the cast is used in every reel:
-- **Open on all three:** the rishi starts, and the children look at him.
+- **Open on all three:** the children ask, always addressing him as **ऋषिवर**, and the rishi answers.
 - **The children react at the story's big moment,** in a short cutaway to their faces: a gasp, wide eyes.
 - **Drawn as paper puppets:** front-facing faces with big eyes and an ink outline, brass pins at every joint (shoulders, elbows, knees), and dotted hems on their clothes. Story characters (kings, deities) follow the same rules.
 - **Close on all three:** the rishi asks the question, and the children turn to the viewer. The child watching is the third child in the circle.
