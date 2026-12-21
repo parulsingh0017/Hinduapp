@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Card, Chip, Icon, Row, Screen, Section, Txt, type IconName } from '@/components/ui';
 import type { StringKey } from '@/lib/i18n';
+import { deleteMyData } from '@/lib/backend';
 import { useApp } from '@/lib/store';
 import { BRAND, C, TAB_CLEARANCE } from '@/theme';
 
@@ -35,6 +36,7 @@ const LINKS: { label: StringKey; icon: IconName; to: string }[][] = [
 
 export default function More() {
   const { t, lang, set, city, startOver } = useApp();
+  const [deleting, setDeleting] = useState<'idle' | 'confirm' | 'busy' | 'failed'>('idle');
   const [confirming, setConfirming] = useState(false);
   return (
     <Screen title={t('more')} back={false} bottomInset={TAB_CLEARANCE}>
@@ -88,6 +90,38 @@ export default function More() {
           </Pressable>
         </Card>
       ) : null}
+
+      <Card style={{ marginTop: 16, paddingVertical: 4 }}>
+        <Pressable
+          onPress={async () => {
+            if (deleting === 'idle') return setDeleting('confirm');
+            if (deleting !== 'confirm') return;
+            setDeleting('busy');
+            const ok = await deleteMyData();
+            if (!ok) return setDeleting('failed');
+            setDeleting('idle');
+            startOver();
+            router.replace('/');
+          }}
+          style={styles.link}
+          accessibilityRole="button">
+          <Icon name="trash-outline" color={C.bad} />
+          <View style={{ flex: 1 }}>
+            <Txt size={16} color={deleting === 'confirm' ? C.bad : C.ink}>
+              {deleting === 'confirm'
+                ? lang === 'hi' ? 'पक्का? फिर से दबाएँ' : 'Sure? Tap again'
+                : deleting === 'busy'
+                  ? lang === 'hi' ? 'मिटा रहे हैं…' : 'Deleting…'
+                  : lang === 'hi' ? 'मेरा खाता और डेटा मिटाएँ' : 'Delete my account and data'}
+            </Txt>
+            <Txt size={12} color={deleting === 'failed' ? C.bad : C.inkSoft}>
+              {deleting === 'failed'
+                ? lang === 'hi' ? 'इंटरनेट से जुड़कर फिर कोशिश करें।' : 'Connect to the internet and try again.'
+                : lang === 'hi' ? 'सर्वर से आपका खाता और उपयोग का रिकॉर्ड हमेशा के लिए हट जाएगा, और ऐप शुरू से खुलेगा।' : 'Removes your account and usage record from our server for good, and resets the app.'}
+            </Txt>
+          </View>
+        </Pressable>
+      </Card>
 
       <Card style={{ marginTop: 16, paddingVertical: 4 }}>
         <Pressable
