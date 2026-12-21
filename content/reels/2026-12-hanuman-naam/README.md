@@ -6,6 +6,19 @@ The channel's first reel, for posting on a Tuesday (Hanuman's day). It's for par
 npm run social:reel -- content/reels/2026-12-hanuman-naam --narrate <kokoro-multi-lang-v1_0>
 ```
 
+## Voices
+
+- **The girl's question** is a real recording.
+- **The rishi** is a voice cloned from a 10-second sample with F5-Hindi (SPRINGLab, CC-BY-4.0):
+
+  ```bash
+  SOCIAL_CLONE_PYTHON=<python with f5-tts> npm run social:reel -- content/reels/2026-12-hanuman-naam --clone social-out/voices
+  ```
+
+- **The samples are kept out of git,** because they are real people's voices.
+- **Credit for the voice model:** "Voice model: F5-Hindi by SPRINGLab (CC-BY-4.0)".
+- **Whisper check:** every line was heard as written except "तभी", which the model drops, so the line plays as "पूरब में दिखा…".
+
 ## The story and its sources
 
 Valmiki Ramayana:
@@ -42,6 +55,7 @@ Simplified for small children: Rahu is left out, and "fell" stands in for the fa
 फॉलो कीजिए, ताकि कहानी छूटे नहीं।
 
 कथा: वाल्मीकि रामायण, किष्किन्धा काण्ड 66 · उत्तर काण्ड 35–36
+आवाज़ मॉडल: F5-Hindi (SPRINGLab)
 #hanuman #bajrangbali #ramayan #bachonkikahani #hindustories
 ```
 
