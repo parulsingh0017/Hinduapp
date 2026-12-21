@@ -1,0 +1,28 @@
+{
+ "id": "nau-mahine-07-sapne",
+ "title": "क्या बच्चा पेट में सपने देखता है?",
+ "week": "24–40",
+ "reviewed_by": null,
+ "voice": { "exaggeration": 0.5, "cfg_weight": 0.4, "temperature": 0.7, "tempo": 1.1 },
+ "sources": [
+  "Fetal eye-movement patterns on ultrasound, including rapid movements in later pregnancy: Birnholz, Science 1981.",
+  "Fetal behavioural states (quiet sleep, active sleep, waking) become established in the last weeks of pregnancy: Nijhuis et al., Early Human Development 1982.",
+  "Whether a fetus dreams cannot be known; the script says so.",
+  "Reduced fetal movements: contact the maternity unit the same day and don't wait until the next day: NHS, Your baby's movements; RCOG Green-top Guideline 57."
+ ],
+ "beats": [
+  { "scene": "hook", "text": "आपका बच्चा, पेट में ज़्यादातर समय सोता है।", "big": "सोता है" },
+  { "scene": "rem", "text": "और नींद में, उसकी आँखें इधर उधर घूमती हैं। ठीक वैसे, जैसे सपने देखते वक़्त हमारी।", "big": "आँखें घूमती हैं" },
+  { "scene": "ask", "text": "तो क्या वो सच में, सपने देखता है?", "pause": 0.6 },
+  { "scene": "ask", "text": "ईमानदार जवाब: हमें नहीं पता। उससे पूछ जो नहीं सकते।", "big": "पता नहीं" },
+  { "scene": "cycle", "text": "पर इतना पता है, कि आख़िरी महीनों तक, उसकी नींद के पक्के दौर बन जाते हैं।", "big": "नींद के दौर" },
+  { "scene": "cycle", "text": "कभी गहरी शांत नींद, कभी हलचल वाली नींद, और कभी, जागना।" },
+  { "scene": "swing", "text": "बहुत सी माँएँ बताती हैं, कि जब वो चलती हैं, तो बच्चा शांत रहता है। जैसे झूले में।", "big": "झूला" },
+  { "scene": "night", "text": "और रात को लेटते ही, हलचल शुरू!", "say": "और रात को लेटते ही, पेट में हलचल शुरू हो जाती है!", "big": "रात की हलचल" },
+  { "scene": "pattern", "text": "अपने बच्चे की हलचल का, रोज़ का पैटर्न पहचानिए।", "big": "पैटर्न पहचानिए" },
+  { "scene": "pattern", "text": "अगर कभी हलचल, रोज़ से कम लगे, तो अगले दिन का इंतज़ार मत कीजिए। उसी दिन, अस्पताल को बताइए।", "big": "उसी दिन बताइए", "sfx": "chime", "sfxGain": 0.3 },
+  { "scene": "close", "text": "वो सपने देखता है या नहीं, पता नहीं। पर आप उसके सपने, ज़रूर देखती हैं।", "big": "आपके सपने", "pause": 0.8 },
+  { "scene": "next", "text": "अगले वीडियो में: बच्चा पेट में, हिचकी क्यों लेता है?", "big": "हिचकी!" }
+ ],
+ "tail": 3.0
+}

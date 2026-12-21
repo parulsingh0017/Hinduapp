@@ -125,3 +125,22 @@ Post at 9–10 PM IST: first-time mothers search at night. Make the first commen
 #pregnancy #garbhsanskar #lori #babydevelopment #hindi
 ```
 **Pinned comment:** `आप बच्चे को कौन सी लोरी सुनाती हैं? 👇`
+
+## 07 · क्या बच्चा पेट में सपने देखता है? (week 24–40)
+
+**Caption**
+```
+आपका बच्चा पेट में ज़्यादातर समय सोता है 😴 और नींद में उसकी आँखें घूमती हैं, जैसे सपने देखते वक़्त हमारी।
+तो क्या वो सपने देखता है? ईमानदार जवाब: हमें नहीं पता।
+
+पर एक बात पक्की है: अपने बच्चे की हलचल का रोज़ का पैटर्न पहचानिए।
+⚠️ अगर कभी हलचल रोज़ से कम लगे, तो अगले दिन का इंतज़ार मत कीजिए। उसी दिन अस्पताल को बताइए।
+
+📌 सेव कीजिए · 📤 हर होने वाली माँ को भेजिए
+
+जानकारी के लिए है, इलाज के लिए नहीं। अपनी डॉक्टर से ज़रूर पूछें।
+स्रोत: Birnholz, Science 1981 · Nijhuis 1982 · NHS, Your baby's movements
+
+#pregnancy #babymovements #garbhavastha #thirdtrimester #hindi
+```
+**Pinned comment:** `आपका बच्चा दिन में कब सबसे ज़्यादा हलचल करता है? 👇`

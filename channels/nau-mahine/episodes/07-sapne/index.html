@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><title>नौ महीने · सपने</title></head>
+<body>
+<script type="module">
+import { setupReel, ramp, lerp, hash, backOut, cl, rr, glow, label, ease } from "/channels/tools/reel-lib.js";
+import { C, womb, camera, embryo10, card, sparkles, endCard, channelMark } from "/channels/nau-mahine/lib.js";
+
+const nightBg = (ctx, W, H, t) => {
+  const g = ctx.createRadialGradient(W / 2, 900, 50, W / 2, 900, 1100); g.addColorStop(0, "#5A3A6E"); g.addColorStop(1, "#1A0F26"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  for (let i = 0; i < 50; i++) { ctx.globalAlpha = 0.3 + 0.7 * Math.abs(Math.sin(t * 0.8 + i)); ctx.fillStyle = "#FFF6D8"; ctx.beginPath(); ctx.arc(hash(i) * W, hash(i + 1) * H, 2 + hash(i + 2) * 3, 0, Math.PI * 2); ctx.fill(); }
+  ctx.globalAlpha = 1;
+};
+const paper = (ctx, W, H) => { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#FFF1E6"); g.addColorStop(1, "#F6CDBF"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); };
+function zzz(ctx, x, y, t) { for (let i = 0; i < 3; i++) { const q = ((t * 0.4 + i / 3) % 1); label(ctx, "z", x + q * 80, y - q * 160, { size: 40 + q * 40, font: "Baloo", color: C.cream, alpha: 1 - q }); } }
+
+const scenes = {
+  hook(ctx, s) {
+    const { W, H, t, lt } = s;
+    womb(ctx, W, H, t, 1);
+    camera(ctx, W, H, 1 + lt * 0.01);
+    glow(ctx, W / 2, 900, 360, "rgba(255,240,220,0.55)");
+    embryo10(ctx, W / 2, 900, 1.35, t);
+    zzz(ctx, W / 2 + 120, 640, t);
+  },
+  rem(ctx, s) {
+    const { W, H, t, lt } = s;
+    womb(ctx, W, H, t, 1);
+    // close on the closed eye: the eyelid bulge darts side to side
+    ctx.save(); camera(ctx, W, H, lerp(1, 2.6, ease.easeInOutCubic(ramp(lt, 0, 1.4))), W / 2 - 120, 790);
+    embryo10(ctx, W / 2, 900, 1.35, t);
+    const dart = Math.sign(Math.sin(t * 5)) * 8 * Math.abs(Math.sin(t * 2.3));
+    ctx.fillStyle = "rgba(160,70,70,0.45)"; ctx.beginPath(); ctx.ellipse(W / 2 - 124 + dart, 781, 9, 6, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  },
+  ask(ctx, s) {
+    const { W, H, t, lt, k } = s;
+    nightBg(ctx, W, H, t);
+    embryo10(ctx, W / 2 - 60, 980, 1.0, t);
+    // a thought cloud with a question, then an honest "?"
+    const a = ramp(lt, 0.2, 0.7);
+    ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = "rgba(255,244,230,0.92)";
+    [[620, 640, 130], [740, 600, 110], [820, 690, 100], [700, 720, 110], [560, 720, 90]].forEach(([x, y, r]) => { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); });
+    ctx.beginPath(); ctx.arc(520, 850, 30, 0, Math.PI * 2); ctx.fill(); ctx.beginPath(); ctx.arc(480, 900, 18, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    label(ctx, k >= 1 ? "?" : "💭", 700, 670, { size: 140, font: "Baloo", color: C.rose, alpha: a });
+  },
+  cycle(ctx, s) {
+    const { W, H, t, lt } = s;
+    paper(ctx, W, H);
+    // a sleep chart: quiet sleep, active sleep, awake, drawn as a step line
+    const lv = [2, 2, 1, 1, 1, 2, 2, 0, 1, 1, 2, 2, 2, 1, 0, 1, 1, 2];
+    const names = [["जागना", C.coral], ["हलचल वाली नींद", C.lilac], ["गहरी नींद", C.rose]];
+    names.forEach(([w, c], i) => label(ctx, w, 120, 620 + i * 170, { size: 34, color: c, align: "left" }));
+    const p = ramp(lt, 0.3, s.dur - 0.4, (q) => q);
+    ctx.strokeStyle = C.rose; ctx.lineWidth = 12; ctx.lineJoin = "round"; ctx.beginPath();
+    for (let i = 0; i < lv.length * p; i++) { const x = 140 + i * 46, y = 680 + lv[i] * 170; if (i === 0) ctx.moveTo(x, y); else { ctx.lineTo(x, 680 + lv[i - 1] * 170); ctx.lineTo(x, y); } ctx.lineTo(x + 46, y); }
+    ctx.stroke();
+  },
+  swing(ctx, s) {
+    const { W, H, t, lt } = s;
+    womb(ctx, W, H, t, 1);
+    // a cradle swinging, with the baby asleep inside
+    const sw = Math.sin(t * 1.6) * 0.18;
+    ctx.save(); ctx.translate(W / 2, 520); ctx.rotate(sw);
+    ctx.strokeStyle = "#8A5A3A"; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(-200, 400); ctx.lineTo(0, 0); ctx.lineTo(200, 400); ctx.stroke();
+    ctx.fillStyle = "#C98A4B"; ctx.beginPath(); ctx.moveTo(-260, 400); ctx.quadraticCurveTo(0, 640, 260, 400); ctx.closePath(); ctx.fill();
+    ctx.restore();
+    ctx.save(); ctx.translate(W / 2, 520); ctx.rotate(sw); ctx.translate(-W / 2, -520); embryo10(ctx, W / 2, 860, 0.7, t); ctx.restore();
+    zzz(ctx, W / 2 + 200, 800, t);
+  },
+  night(ctx, s) {
+    const { W, H, t, lt } = s;
+    nightBg(ctx, W, H, t);
+    ctx.fillStyle = "#FFF3C4"; ctx.beginPath(); ctx.arc(820, 560, 80, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = "#1A0F26"; ctx.beginPath(); ctx.arc(855, 535, 70, 0, Math.PI * 2); ctx.fill();
+    glow(ctx, W / 2, 980, 320, "rgba(255,200,180,0.35)");
+    const kick = Math.max(0, Math.sin(t * 6)) ** 4;
+    embryo10(ctx, W / 2 + kick * 16, 980 - kick * 10, 1.1, t);
+    if (kick > 0.5) sparkles(ctx, W / 2 + 120, 1110, (kick - 0.5) * 2, 8, 100, C.gold);
+  },
+  pattern(ctx, s) {
+    const { W, H, t, lt, k, bt } = s;
+    paper(ctx, W, H);
+    // a week of movement, one bar a day; today's bar falls short in beat 2
+    const days = ["सोम", "मंगल", "बुध", "गुरु", "शुक्र", "शनि", "आज"], v = [0.8, 0.85, 0.78, 0.82, 0.8, 0.84, k >= 1 ? lerp(0.82, 0.35, ramp(bt, 0.2, 1.2)) : 0.8];
+    days.forEach((d, i) => {
+      const x = 150 + i * 130, h = 520 * v[i] * ramp(lt, 0.2 + i * 0.1, 0.6 + i * 0.1), low = i === 6 && k >= 1;
+      ctx.fillStyle = low ? C.coral : C.lilac; rr(ctx, x - 40, 1150 - h, 80, h, 14); ctx.fill();
+      label(ctx, d, x, 1200, { size: 30, color: C.rose, weight: 600 });
+    });
+    if (k >= 1) { const a = ramp(bt, 1.2, 1.6); ctx.globalAlpha = a; ctx.fillStyle = C.coral; rr(ctx, 250, 520, 580, 100, 50); ctx.fill(); label(ctx, "📞 उसी दिन, अस्पताल", W / 2, 572, { size: 40, color: "#fff" }); ctx.globalAlpha = 1; }
+  },
+  close(ctx, s) {
+    const { W, H, t, lt } = s;
+    nightBg(ctx, W, H, t);
+    glow(ctx, W / 2, 900, 380, "rgba(255,230,240,0.45)");
+    embryo10(ctx, W / 2, 900, 1.2, t);
+    for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2 + t * 0.15; ctx.fillStyle = "rgba(255,244,230,0.85)"; const x = W / 2 + Math.cos(a) * 380, y = 900 + Math.sin(a) * 420; ctx.beginPath(); for (let j = 0; j < 10; j++) { const r = j % 2 ? 10 : 24, b = j / 10 * Math.PI * 2; j ? ctx.lineTo(x + Math.cos(b) * r, y + Math.sin(b) * r) : ctx.moveTo(x + r, y); } ctx.fill(); }
+  },
+  next(ctx, s) {
+    const { W, H, t, lt } = s;
+    womb(ctx, W, H, t, 1);
+    const hic = ((t * 0.9) % 1) < 0.12 ? 1 : 0;
+    embryo10(ctx, W / 2, 900 - hic * 22, 1.25, t);
+    if (hic) label(ctx, "हिक!", W / 2 - 220, 700, { size: 70, font: "Baloo", color: C.cream, stroke: "rgba(74,23,48,0.5)" });
+  },
+};
+
+await setupReel({
+  scenes, bgm: "minimal_pad", bgmGain: 0.15, bg: C.deep,
+  theme: { bigColor: C.cream, subHi: C.gold, bigStroke: "rgba(74,23,48,0.65)" },
+  bigStyle: (b) => ["cycle", "pattern"].includes(b.scene) ? { color: C.rose, stroke: "rgba(255,244,230,0.9)" } : {},
+  overlay(ctx, { t, W, H, script: sc }) {
+    channelMark(ctx, W, sc);
+    endCard(ctx, W, H, t, sc, "स्रोत: Birnholz, Science 1981 · Nijhuis 1982 · NHS");
+  },
+});
+</script>
+</body></html>

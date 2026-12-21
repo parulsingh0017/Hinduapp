@@ -1,0 +1,27 @@
+{
+ "id": "paanch-aur-pachaas-07-hindi-mehngi",
+ "title": "AI को हिंदी महँगी क्यों पड़ती है?",
+ "voice": { "exaggeration": 0.55, "cfg_weight": 0.4, "temperature": 0.7, "tempo": 1.1 },
+ "sources": [
+  "Tokenizers need many more tokens for some languages than for English for the same content, so those languages cost more and fit less in context: Petrov et al., Language Model Tokenizers Introduce Unfairness Between Languages, NeurIPS 2023; Ahia et al., Do All Languages Cost the Same?, EMNLP 2023.",
+  "Pricing per token: model providers' API pricing pages.",
+  "Newer tokenizers compress Indian languages better (for example OpenAI's o200k_base compared with cl100k_base, 2024).",
+  "More and better training text in a language improves model quality in it: general finding, e.g. the Llama 3 report, 2024, multilingual sections."
+ ],
+ "beats": [
+  { "world": "hook", "scene": "compare", "text": "एक ही बात, अंग्रेज़ी में लिखो या हिंदी में।" },
+  { "world": "hook", "scene": "compare", "text": "AI के लिए, हिंदी कई गुना महँगी पड़ सकती है।", "say": "ए आई के लिए, हिंदी कई गुना महँगी पड़ सकती है।", "big": "कई गुना" },
+  { "world": "kid", "scene": "five", "text": "पहले, पाँच साल वालों के लिए।", "say": "सबसे पहले, पाँच साल वालों के लिए।", "big": "5" },
+  { "world": "kid", "scene": "lego", "text": "याद है चिंटू के लेगो टुकड़े? हर शब्द, टुकड़ों में कटता है।", "big": "लेगो टुकड़े" },
+  { "world": "kid", "scene": "lego", "text": "चिंटू ने अंग्रेज़ी ज़्यादा पढ़ी है। तो hello, उसके लिए एक बड़ा टुकड़ा है।", "say": "चिंटू ने अंग्रेज़ी ज़्यादा पढ़ी है। तो हेलो, उसके लिए एक बड़ा टुकड़ा है।" },
+  { "world": "kid", "scene": "lego", "text": "पर नमस्ते, उसके लिए नया है। तो वो इसे, छोटे छोटे कई टुकड़ों में तोड़ता है।", "big": "कई टुकड़े" },
+  { "world": "switch", "scene": "fifty", "text": "अब वही बात, पचास साल वालों के लिए।", "big": "50", "cut": true, "sfx": "sub_drop", "sfxGain": 0.6, "pause": 0.6 },
+  { "world": "real", "scene": "bill", "text": "AI हर टुकड़े पर हिसाब लगाता है। और कंपनियाँ, टुकड़ों के हिसाब से पैसे लेती हैं।", "say": "ए आई हर टुकड़े पर हिसाब लगाता है। और कंपनियाँ, टुकड़ों के हिसाब से पैसे लेती हैं।", "big": "टुकड़ों का बिल" },
+  { "world": "real", "scene": "bars", "text": "रिसर्च में पाया गया, कुछ भाषाओं को, उसी बात के लिए, अंग्रेज़ी से कई गुना ज़्यादा टुकड़े लगते हैं। हिंदी भी उनमें है।", "big": "ज़्यादा टुकड़े" },
+  { "world": "real", "scene": "cost", "text": "मतलब: ज़्यादा ख़र्च, धीमा जवाब, और AI की याददाश्त में, कम बात समाती है।", "say": "मतलब: ज़्यादा ख़र्च, धीमा जवाब, और ए आई की याददाश्त में, कम बात समाती है।", "big": "ख़र्च · समय · याद" },
+  { "world": "real", "scene": "better", "text": "अच्छी ख़बर: नए मॉडल, हिंदी के बड़े टुकड़े सीख रहे हैं।", "big": "सुधार जारी" },
+  { "world": "real", "scene": "write", "text": "और इंटरनेट पर जितनी अच्छी हिंदी होगी, AI की हिंदी उतनी बेहतर होगी।", "say": "और इंटरनेट पर जितनी अच्छी हिंदी होगी, ए आई की हिंदी उतनी बेहतर होगी।", "big": "हिंदी लिखिए" },
+  { "world": "kid", "scene": "next", "text": "अगले वीडियो में: क्या AI आपकी नौकरी ले लेगा?", "say": "अगले वीडियो में: क्या ए आई आपकी नौकरी ले लेगा?", "big": "नौकरी?" }
+ ],
+ "tail": 3.0
+}
