@@ -6,7 +6,7 @@ the girl's question opens it, a real detail answers it, and a new question close
 
 | # | Story | Source | Fits |
 |---|---|---|---|
-| 1 | **Kubera's feast:** a handful of rice beats a palace of gold | Folk tale, widely told; not in a Purana | Any Wednesday (Ganesha's day) |
+| 1 | **Kubera's feast and Maa's bundle:** a mother's handful of rice beats a palace of gold | Folk tale, widely told; not in a Purana | Any Wednesday (Ganesha's day) |
 | 2 | **The old woman and the bowl of kheer:** one clever wish that wins everything | Folk vrat-katha told on Ganesh Chauth | Sankashti Chaturthi, Sun 27 Dec 2026 |
 | 3 | **Ganesha and the cat:** the scratches turn up on his mother | Folk tale | Any Wednesday |
 | 4 | **The crow who made the Kaveri river** | South Indian tradition (Kaveri legend) | Any Wednesday; strong in the South |
@@ -14,53 +14,70 @@ the girl's question opens it, a real detail answers it, and a new question close
 
 ---
 
-## 1. Kubera's feast: full script
+## 1. Kubera's feast and Maa's bundle: full script (rewritten around a mother's love)
+
+A folk tale, simplified for children. It is not in a Purana, and the reel says "लोक कथा" ("folk tale").
 
 **The 4 steps:**
-1. **Someone to root for:** little Ganesha, the guest of honour.
-2. **What happens next:** he eats everything, and is still hungry.
-3. **The real detail:** a handful of rice from his parents fills him.
-4. **The next question:** why does Ganesha love modaks so much?
+1. **Someone to root for:** little Ganesha, sent off to a rich man's feast with his mother's love tied in a bundle.
+2. **What happens next:** he eats everything, and even the golden plates, and is still hungry.
+3. **The real detail:** a handful of his mother's roasted rice fills him at once.
+4. **The next question:** for the child, "What do you like most from Maa's hands?"
+
+**For parents:** children don't need gold or expensive things to be full. They need their parents' love.
+The bundle is planted at the start (Maa packs it quietly, like a tiffin) and pays off at the end.
 
 | Scene | Who | Line (caption ≤5 words per beat) | Key word |
 |---|---|---|---|
 | Banyan | girl (recorded) | ऋषि दादा, क्या कोई गणेश जी का पेट भर सकता है? | |
-| Banyan | rishi | सुनो, एक मज़ेदार कहानी… | मज़ेदार |
-| Kubera's palace | rishi | धन के देवता कुबेर | कुबेर |
+| Banyan | rishi | हाँ! पर सोना नहीं… | सोना |
+| | | सुनो कैसे। | सुनो |
+| Kubera's palace | | धन के देवता कुबेर | कुबेर |
 | | | के पास सोना ही सोना था। | सोना |
 | | | उन्हें बड़ा घमंड था। | घमंड |
-| | | उन्होंने शिव जी को | शिव जी |
-| | | भोज पर बुलाया। | भोज |
-| Kailash | | शिव जी मुस्कुराए, बोले — | मुस्कुराए |
+| | | बोले, "मैं सबको खिलाऊँगा!" | खिलाऊँगा |
+| Kailash | | उन्होंने शिव-पार्वती को बुलाया। | शिव-पार्वती |
+| | | शिव जी मुस्कुराए, | मुस्कुराए |
 | | | "हमारा गणेश जाएगा।" | गणेश |
-| Feast | | छोटे गणेश आए, | छोटे |
-| | | और खाने लगे… | खाने |
+| Kailash, close | | जाते-जाते माँ पार्वती ने | माँ |
+| | | चुपके से एक पोटली बाँधी — | पोटली |
+| | | मुट्ठी भर भुने चावल। | चावल |
+| | | "भूख लगे, तो खा लेना।" | भूख |
+| Feast | | कुबेर का महल चमक रहा था। | महल |
+| | | गणेश खाने बैठे… | खाने |
 | | | लड्डू, खीर, पूरी — | लड्डू |
 | | | सब खत्म! | खत्म |
 | | | "और लाओ!" | और |
-| | | रसोई खाली हो गई। | खाली |
-| | | गणेश ने सोने की थाली | थाली |
-| | | भी खानी शुरू कर दी! | |
-| Kubera panics | | कुबेर घबराए, | घबराए |
-| | | भागे कैलाश की ओर। | कैलाश |
-| Kailash | | माँ पार्वती ने | पार्वती |
-| | | मुट्ठी भर भुने चावल | चावल |
-| | | प्यार से खिलाए। | प्यार |
-| | | और गणेश का पेट | पेट |
-| | | झट से भर गया! | भर गया |
-| Banyan | | सोने से नहीं, | सोने |
-| | | प्यार से पेट भरता है। | प्यार |
-| | | पर बताओ, | |
-| | | गणेश जी को मोदक | मोदक |
-| | | इतने प्यारे क्यों हैं? | क्यों |
+| | | रसोई खाली हो गई, | खाली |
+| | | गणेश ने सोने की थालियाँ | थालियाँ |
+| | | भी खा लीं! | |
+| | | कुबेर घबरा गए, | घबरा |
+| | | "बस करो, गणेश!" | बस |
+| The bundle | | तब गणेश को याद आई | याद |
+| | | माँ की पोटली। | पोटली |
+| | | एक मुट्ठी चावल खाए… | मुट्ठी |
+| | | और पेट भर गया! | भर गया |
+| Kubera humbled | | कुबेर समझ गए, | समझ |
+| | | जो सोना न कर सका, | सोना |
+| | | वो माँ के प्यार ने किया। | प्यार |
+| Banyan | | पेट और मन, | मन |
+| | | सोने से नहीं, | सोने |
+| | | माँ-पापा के प्यार से भरता है। | प्यार |
+| | | बताओ, | |
+| | | माँ के हाथ का | माँ |
+| | | क्या सबसे अच्छा लगता है? | सबसे अच्छा |
 
-End card: "आज रात ये कहानी अपने बच्चे को सुनाइए" · "बुधवार · गणेश जी का दिन" · "अगली कहानी: गणेश जी और मोदक" · "लोक कथा".
+End card:
+- "आज रात ये कहानी अपने बच्चे को सुनाइए"
+- "बुधवार · गणेश जी का दिन"
+- "अगली कहानी: गणेश जी और मोदक"
+- "लोक कथा"
 
-**New pictures needed:**
-- little Ganesha as a puppet (elephant head, round belly, a mouse beside him);
-- Kubera (round, covered in gold);
-- a golden palace with a feast that disappears plate by plate;
-- Shiva and Parvati on Kailash, as full figures.
+**The pictures:**
+- **The bundle** is a small red cloth tied with a knot. It glows softly every time it appears, so children notice it at the start.
+- **The feast:** plates vanish one by one, Ganesha's belly grows, and Kubera's crown slips as he panics.
+- **The rice:** at the end, the bundle opens, the rice grains glow, Ganesha sighs happily, and Maa's face appears in a warm round inset (the same device as the children's gasp in the Hanuman reel).
+- **New puppets:** little Ganesha (elephant head, round belly, a mouse beside him), Kubera (round and covered in gold), and Shiva and Parvati as full figures.
 
 ---
 
