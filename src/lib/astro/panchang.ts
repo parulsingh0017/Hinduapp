@@ -272,11 +272,11 @@ function searchPhase(lon: number, from: Date): Date | null {
   return t ? t.date : null;
 }
 
-/** Light-weight: tithi at sunrise, sunset and midnight (used for calendars). */
+/** Light-weight: tithi at sunrise, sunset, midnight and the evening's moonrise (used for calendars). */
 export function tithiAtSunrise(
   dateKey: string,
   place: Place,
-): { tithi: number; tithiSunset: number; tithiMidnight: number; masa: number; adhik: boolean; sunrise: Date } {
+): { tithi: number; tithiSunset: number; tithiMidnight: number; tithiMoonrise: number; masa: number; adhik: boolean; sunrise: Date } {
   const { y, m, d } = parseDateKey(dateKey);
   const obs = new Astronomy.Observer(place.lat, place.lon, 0);
   const midnight = zonedToUtc(y, m, d, 0, 0, place.tz);
@@ -284,8 +284,10 @@ export function tithiAtSunrise(
   const sunset = riseSet(Astronomy.Body.Sun, obs, -1, sunrise) ?? new Date(sunrise.getTime() + 12 * 3600000);
   // Nishita ≈ midpoint between sunset and the next sunrise (≈ sunrise + 24h).
   const nishita = new Date((sunset.getTime() + sunrise.getTime() + DAY_MS) / 2);
+  // The first moonrise after sunset: the moon a Sankashti or Karwa Chauth fast is broken at.
+  const moonrise = riseSet(Astronomy.Body.Moon, obs, 1, sunset) ?? sunset;
   const { masa, adhik } = lunarMonth(sunrise);
-  return { tithi: tithiAt(sunrise), tithiSunset: tithiAt(sunset), tithiMidnight: tithiAt(nishita), masa, adhik, sunrise };
+  return { tithi: tithiAt(sunrise), tithiSunset: tithiAt(sunset), tithiMidnight: tithiAt(nishita), tithiMoonrise: tithiAt(moonrise), masa, adhik, sunrise };
 }
 
 /** Moon sign and nakshatra at a birth instant (for the "find your rashi" flow). */

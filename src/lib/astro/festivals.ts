@@ -18,8 +18,8 @@ export type Festival = {
   deityId?: string;
 };
 
-/** When the tithi must prevail: at sunrise (default), at sunset (pradosh) or at midnight (nishita). */
-type At = 'sunrise' | 'sunset' | 'midnight';
+/** When the tithi must prevail: at sunrise (default), sunset (pradosh), midnight (nishita) or moonrise (chandrodaya). */
+type At = 'sunrise' | 'sunset' | 'midnight' | 'moonrise';
 type Rule = { masa: number; tithi: number; id: string; name: Bi; deityId?: string; at?: At };
 
 const b = (hi: string, en: string): Bi => ({ hi, en });
@@ -45,7 +45,7 @@ const MAJOR: Rule[] = [
   { masa: 6, tithi: 8, id: 'durga-ashtami', name: b('दुर्गा अष्टमी', 'Durga Ashtami'), deityId: 'durga' },
   { masa: 6, tithi: 10, id: 'dussehra', name: b('दशहरा', 'Dussehra'), deityId: 'ram' },
   { masa: 6, tithi: 15, id: 'sharad-purnima', name: b('शरद पूर्णिमा', 'Sharad Purnima'), deityId: 'lakshmi' },
-  { masa: 6, tithi: 19, id: 'karwa-chauth', name: b('करवा चौथ', 'Karwa Chauth'), deityId: 'shiva', at: 'sunset' },
+  { masa: 6, tithi: 19, id: 'karwa-chauth', name: b('करवा चौथ', 'Karwa Chauth'), deityId: 'shiva', at: 'moonrise' },
   { masa: 6, tithi: 28, id: 'dhanteras', name: b('धनतेरस', 'Dhanteras'), deityId: 'lakshmi', at: 'sunset' },
   { masa: 6, tithi: 29, id: 'narak-chaturdashi', name: b('नरक चतुर्दशी', 'Narak Chaturdashi'), deityId: 'krishna' },
   { masa: 6, tithi: 30, id: 'diwali', name: b('दीपावली', 'Diwali'), deityId: 'lakshmi', at: 'sunset' },
@@ -69,7 +69,7 @@ const MONTHLY: { tithis: number[]; id: string; name: Bi; deityId?: string; at?: 
   { tithis: [15], id: 'purnima', name: b('पूर्णिमा', 'Purnima'), deityId: 'vishnu' },
   { tithis: [30], id: 'amavasya', name: b('अमावस्या', 'Amavasya') },
   { tithis: [4], id: 'vinayaka-chaturthi', name: b('विनायक चतुर्थी', 'Vinayaka Chaturthi'), deityId: 'ganesha' },
-  { tithis: [19], id: 'sankashti', name: b('संकष्टी चतुर्थी', 'Sankashti Chaturthi'), deityId: 'ganesha', at: 'sunset' },
+  { tithis: [19], id: 'sankashti', name: b('संकष्टी चतुर्थी', 'Sankashti Chaturthi'), deityId: 'ganesha', at: 'moonrise' },
   { tithis: [13, 28], id: 'pradosh', name: b('प्रदोष व्रत', 'Pradosh Vrat'), deityId: 'shiva', at: 'sunset' },
   { tithis: [29], id: 'masik-shivaratri', name: b('मासिक शिवरात्रि', 'Masik Shivaratri'), deityId: 'shiva', at: 'midnight' },
 ];
@@ -94,7 +94,7 @@ export function festivalsBetween(startKey: string, days: number, place: Place): 
   for (let i = -1; i < days; i++) {
     const key = addDaysToKey(startKey, i);
     const s = tithiAtSunrise(key, place);
-    info.push({ key, masa: s.masa, adhik: s.adhik, tithi: { sunrise: s.tithi, sunset: s.tithiSunset, midnight: s.tithiMidnight } });
+    info.push({ key, masa: s.masa, adhik: s.adhik, tithi: { sunrise: s.tithi, sunset: s.tithiSunset, midnight: s.tithiMidnight, moonrise: s.tithiMoonrise } });
   }
 
   const out: Festival[] = [];
@@ -118,7 +118,7 @@ export function festivalsBetween(startKey: string, days: number, place: Place): 
       }
       return covered;
     };
-    const ownedBy: Record<At, number[]> = { sunrise: owned('sunrise'), sunset: owned('sunset'), midnight: owned('midnight') };
+    const ownedBy: Record<At, number[]> = { sunrise: owned('sunrise'), sunset: owned('sunset'), midnight: owned('midnight'), moonrise: owned('moonrise') };
 
     // Tithis already marked by a named festival today, so the generic monthly
     // entry (e.g. plain "Ekadashi" on Gita Jayanti) is not listed twice.
