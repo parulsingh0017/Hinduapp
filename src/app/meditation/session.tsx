@@ -14,6 +14,7 @@ import type { Lang } from '@/lib/i18n';
 import { setLoop, setVolume } from '@/lib/audio';
 import { fmtSecs, usePlayer } from '@/lib/player';
 import { useApp } from '@/lib/store';
+import { track } from '@/lib/backend';
 
 const RING = 240;
 const STROKE = 6;
@@ -85,6 +86,7 @@ function SessionView({ m, minutes, bg, gl, voice }: { m: Meditation; minutes: nu
         bgPlayer.pause();
         if (!sleep) ring();
         update((s) => ({ meditation: { sessions: s.meditation.sessions + 1, minutes: s.meditation.minutes + minutes } }));
+        track('meditation_done', { minutes });
         checkIn();
         return;
       }

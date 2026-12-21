@@ -12,6 +12,7 @@ import { PlayerProvider } from '@/lib/player';
 import { useReminderTaps } from '@/lib/reminders';
 import { AppProvider, useApp } from '@/lib/store';
 import { useVratReminderRefresh } from '@/lib/vratReminders';
+import { useUsageTracking } from '@/lib/backend';
 import { C } from '@/theme';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -20,6 +21,7 @@ function RootNavigator() {
   const { hydrated, vratReminders, city, lang } = useApp();
   useReminderTaps();
   useVratReminderRefresh(hydrated && vratReminders, city, lang);
+  useUsageTracking(hydrated, lang, city.id);
 
   useEffect(() => {
     if (!hydrated) return;

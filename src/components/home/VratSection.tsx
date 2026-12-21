@@ -12,6 +12,7 @@ import { dateKey } from '@/lib/astro/time';
 import { useApp } from '@/lib/store';
 import { cancelVratReminders, comingVrats, keyTime, scheduleVratReminders } from '@/lib/vratReminders';
 import { C, R, shadow } from '@/theme';
+import { track } from '@/lib/backend';
 
 export function VratSection() {
   const { lang, city, vratReminders, set } = useApp();
@@ -44,6 +45,7 @@ export function VratSection() {
       const r = await scheduleVratReminders(city, lang, true);
       if (r === 'scheduled') {
         set({ vratReminders: true });
+        track('vrat_reminders_on');
         setNote(hi ? 'हर व्रत और त्योहार से एक शाम पहले, शाम 7 बजे याद दिलाएँगे।' : "We'll remind you at 7 PM the evening before each vrat and festival.");
       } else if (r === 'denied') {
         setNote(hi ? 'सूचनाएँ बंद हैं। फ़ोन की सेटिंग्स में संकल्प के लिए सूचनाएँ चालू करें।' : 'Notifications are off. Turn them on for Sankalp in phone Settings.');

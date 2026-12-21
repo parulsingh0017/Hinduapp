@@ -3,6 +3,7 @@ import { useCallback } from 'react';
 import { altarImage, mandirDeity, MANDIR_DEITIES, WEEKDAY_DEITY, type MandirDeity } from '@/data/visuals';
 import { dateKey } from '@/lib/astro/time';
 import { useApp, type MandirGod } from '@/lib/store';
+import { track } from '@/lib/backend';
 
 export const OFFERINGS = ['diya', 'phool', 'ghanti', 'aarti', 'pranam'] as const;
 export type Offering = (typeof OFFERINGS)[number];
@@ -30,7 +31,9 @@ export function useMandir() {
   const shown = resolveGod(gods[index], lang);
 
   const offer = useCallback(
-    (o: Offering) =>
+    (o: Offering) => {
+      if (o === 'diya') track('diya_lit', { where: 'mandir' });
+      if (o === 'pranam') track('puja_complete', { where: 'mandir' });
       update((s) => {
         const t = dateKey(new Date(), city.tz);
         const list = s.puja.last === t ? s.puja.today : [];
@@ -39,7 +42,8 @@ export function useMandir() {
         const completedNow = o === 'pranam';
         const sankalp = completedNow && s.sankalp && !s.sankalp.days.includes(t) ? { ...s.sankalp, days: [...s.sankalp.days, t] } : s.sankalp;
         return { puja: { last: t, today: next, days: s.puja.days + (completedNow && !list.includes('pranam') ? 1 : 0) }, sankalp };
-      }),
+      });
+    },
     [update, city.tz],
   );
 
