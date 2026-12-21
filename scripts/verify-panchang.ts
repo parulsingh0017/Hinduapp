@@ -58,12 +58,21 @@ check('Diwali 2027', on('diwali'), '2027-10-29');
 check('Makar Sankranti 2027', fest.find((f) => f.name.en === 'Makar Sankranti')?.dateKey ?? '—', '2027-01-14');
 
 // Kshaya tithis: one that begins after a sunrise and ends before the next belongs to the day it
-// falls in, not the day after (which by then has a different tithi all day).
+// falls in, not the day after (which by then has a different tithi all day). Expected dates are
+// Drik Panchang's (New Delhi / New York, checked Dec 2026). For Ekadashi, Drik lists the Smarta
+// fast on this date and the Vaishnava fast a day later; the engine follows the Smarta date.
 check('Datta Jayanti 2026 (kshaya Purnima)', on('datta-jayanti'), '2026-12-23');
 check('Sharad Navratri 2027 (kshaya Pratipada)', on('navratri-sharad'), '2027-09-30');
+check('Magha Purnima 2027 (kshaya)', fest.find((f) => f.id === 'purnima-2027-02-20')?.dateKey ?? '—', '2027-02-20');
+check('Kamika Ekadashi 2027, Smarta (kshaya)', fest.find((f) => f.id === 'ekadashi-2027-07-29')?.dateKey ?? '—', '2027-07-29');
+const ny = { lat: 40.7128, lon: -74.006, tz: 'America/New_York' };
+check('Hartalika Teej 2027, New York (kshaya Tritiya)', festivalsBetween('2027-08-25', 15, ny).find((f) => f.id.startsWith('hartalika-teej'))?.dateKey ?? '—', '2027-09-02');
 const fest28 = festivalsBetween('2028-10-10', 15, delhi);
 const on28 = (id: string) => fest28.find((f) => f.id.startsWith(id))?.dateKey ?? '—';
 check('Govardhan 2028 is the day after Diwali (kshaya Pratipada)', on28('govardhan'), addDaysToKey(on28('diwali'), 1));
+check('Govardhan 2028', on28('govardhan'), '2028-10-18');
+const fest28b = festivalsBetween('2028-08-15', 15, delhi);
+check('Hartalika Teej 2028 (kshaya Tritiya)', fest28b.find((f) => f.id.startsWith('hartalika-teej'))?.dateKey ?? '—', '2028-08-22');
 
 // Invariant: every sunrise-rule festival's tithi is present between its day's sunrise and the next.
 let misplaced = 0;

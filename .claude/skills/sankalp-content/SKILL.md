@@ -59,11 +59,11 @@ PNGs need Playwright. Without it the HTML cards are still written; open them at 
 - **No fear claims.** "Warna barbaad ho jaoge", "kangaal", "anarth": the panchang says when, not
   what will befall you. `social:hook` flags these as DON'T POST. Stakes are fine when they are
   true: "start nothing new in Rahu kaal", "do parana before Dwadashi ends".
-- **A file ending `-CHECK-DATE` is not ready to post.** The festival's tithi begins and ends
-  between two sunrises (kshaya). The engine keeps it on the day it falls in, which is the usual
-  rule, but traditions differ on such days (Vaishnava Ekadashi is often a day later), so check one
-  published calendar first. The same goes for Diwali, Janmashtami, Maha Shivaratri, Karwa Chauth and
-  Holika Dahan, where printed calendars disagree by a day.
+- **A file ending `-CHECK-DATE` is not ready to post.** It is a kshaya Ekadashi (its tithi
+  touches no sunrise): the date given is the Smarta one, and Vaishnava calendars fast the next day.
+  Name the tradition or give both dates. Other kshaya festivals sit on the day the tithi falls in,
+  which matches Drik Panchang. Diwali, Janmashtami, Maha Shivaratri, Karwa Chauth and Holika Dahan
+  still deserve a check against one published calendar: printed calendars disagree by a day.
 - **Rashifal is Chandra gochar, and the caption says so.** It is the house the transiting Moon is
   in from the reader's Moon sign. Do not dress it up as a personal prediction.
 - **Deity images:** the cards are typographic on purpose. Most photos in `assets/photos` are

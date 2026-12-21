@@ -170,7 +170,7 @@ export function buildCards(f: Facts, featured?: FestivalFacts): CardFile[] {
     { name: '1-panchang', html: panchangCard(f) },
     { name: '2-rahu-kaal-cities', html: rahuCard(f) },
   ];
-  if (featured) cards.push({ name: `3-festival-${featured.rule}${featured.kshaya ? '-CHECK-DATE' : ''}`, html: festivalCard(f, featured) });
+  if (featured) cards.push({ name: `3-festival-${featured.rule}${featured.checkDate ? '-CHECK-DATE' : ''}`, html: festivalCard(f, featured) });
   cards.push({ name: '4-rashifal', html: rashifalCard(f) });
   return cards;
 }

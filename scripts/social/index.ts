@@ -55,7 +55,7 @@ function postMarkdown(f: Facts): string {
     '',
     '1. `cards/1-panchang.png`: today\'s panchang',
     '2. `cards/2-rahu-kaal-cities.png`: Rahu kaal by city (the shareable one)',
-    fest ? `3. \`cards/3-festival-${fest.rule}${fest.kshaya ? '-CHECK-DATE' : ''}.png\`: ${fest.festival.name.en}, ${fest.daysAway === 0 ? 'today' : `in ${fest.daysAway} day(s)`}` : '3. No festival within three days, so no festival card.',
+    fest ? `3. \`cards/3-festival-${fest.rule}${fest.checkDate ? '-CHECK-DATE' : ''}.png\`: ${fest.festival.name.en}, ${fest.daysAway === 0 ? 'today' : `in ${fest.daysAway} day(s)`}` : '3. No festival within three days, so no festival card.',
     '4. `cards/4-rashifal.png`: rashifal for all twelve signs',
     '',
     '## Hooks, ranked',
@@ -89,8 +89,8 @@ function postMarkdown(f: Facts): string {
     '## Before it goes out',
     '',
     `- [ ] Times are for ${f.city.name.en}. The caption says so; keep that line.`,
-    fest?.kshaya
-      ? `- [ ] **Check the date first.** ${fest.festival.name.en}'s tithi begins and ends between two sunrises (kshaya), so no sunrise sees it. The engine keeps it on ${fest.festival.dateKey}, the day it falls in, but traditions differ on such days (Vaishnava calendars often fast the next day for Ekadashi). Check one published calendar before posting.`
+    fest?.checkDate
+      ? `- [ ] **Say which Ekadashi this is.** Its tithi touches no sunrise (kshaya). ${fest.festival.dateKey} is the Smarta date; Vaishnava (ISKCON) calendars fast the next day. Name the tradition in the caption or post both dates.`
       : '',
     fest && ['diwali', 'janmashtami', 'maha-shivaratri', 'karwa-chauth', 'holika-dahan'].includes(fest.rule)
       ? '- [ ] This festival is one where printed calendars can differ by a day. Check one published calendar before posting.'

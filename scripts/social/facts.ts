@@ -92,10 +92,11 @@ export type FestivalFacts = {
   keyTimes: { label: Bi; value: Bi }[];
   /**
    * The festival's tithi is kshaya: it begins after this day's sunrise and ends before the next,
-   * so no sunrise sees it. The engine keeps it on the day it falls in, which is the usual rule,
-   * but traditions differ on such days (Vaishnava Ekadashi, for one), so a post needs a check.
+   * so no sunrise sees it. The engine keeps it on the day it falls in, as Drik Panchang does.
    */
   kshaya: boolean;
+  /** Traditions split on this date: a kshaya Ekadashi is kept a day later by Vaishnava calendars. */
+  checkDate: boolean;
 };
 
 export type CityFacts = { city: City; p: PanchangDay };
@@ -172,7 +173,7 @@ function festivalFacts(f: Festival, fromKey: string, city: City): FestivalFacts 
 
   const daysAway = Math.round((Date.parse(f.dateKey) - Date.parse(fromKey)) / 86400000);
   const deity = DEITIES.find((d) => d.id === f.deityId)?.name;
-  return { festival: f, rule, daysAway, deity, keyTimes, kshaya };
+  return { festival: f, rule, daysAway, deity, keyTimes, kshaya, checkDate: kshaya && /ekadashi/.test(rule) };
 }
 
 export function gatherFacts(key: string, city: City, tableCities: City[], lookahead = 7): Facts {
@@ -246,8 +247,8 @@ export function factsRecord(f: Facts) {
     brahmaMuhurta: w(f.p.brahmaMuhurta),
     goodChoghadiya: f.goodChoghadiya.map((c) => `${c.kind.en} ${windowEn(c.window, tz)}`),
     rahuKaalByCity: Object.fromEntries(f.cities.map((c) => [c.city.name.en, c.p.rahuKaal ? windowEn(c.p.rahuKaal, c.city.tz) : null])),
-    festivalsToday: f.today.map((x) => ({ name: x.festival.name.en, ...(x.kshaya ? { checkDate: 'kshaya tithi: traditions differ, verify the date' } : {}), keyTimes: x.keyTimes.map((k) => `${k.label.en}: ${k.value.en}`) })),
-    upcoming: f.upcoming.map((x) => ({ date: x.festival.dateKey, inDays: x.daysAway, name: x.festival.name.en, ...(x.kshaya ? { checkDate: 'kshaya tithi: traditions differ, verify the date' } : {}) })),
+    festivalsToday: f.today.map((x) => ({ name: x.festival.name.en, ...(x.checkDate ? { checkDate: 'kshaya Ekadashi: Smarta date; Vaishnava calendars fast the next day' } : {}), keyTimes: x.keyTimes.map((k) => `${k.label.en}: ${k.value.en}`) })),
+    upcoming: f.upcoming.map((x) => ({ date: x.festival.dateKey, inDays: x.daysAway, name: x.festival.name.en, ...(x.checkDate ? { checkDate: 'kshaya Ekadashi: Smarta date; Vaishnava calendars fast the next day' } : {}) })),
     moonSignAtNoon: f.moonRashiAtNoon.en,
     rashifal: f.rashifal.map((r) => ({ rashi: r.rashi.en, houseFromMoon: r.house, favourable: r.favourable, headline: r.headline.en })),
   };
