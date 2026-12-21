@@ -73,7 +73,6 @@ def bell(f0=880.0, length=5.0):
 
 
 runs = timeline["runs"]
-add(bell(880), 0.05)
 
 
 def shaped_noise(length, lo, hi):
@@ -201,7 +200,7 @@ for line in timeline["lines"]:
         add(sfx(line["sfx"]) * gain, max(0, line["start"] - 0.05), 0.9 * gain, 1.0 * gain)
 
 # Master: fades, gentle limiting, headroom for a voiceover.
-fade = np.minimum(1, t / 1.0) * np.minimum(1, (dur - t) / 2.5)
+fade = np.minimum(1, t / 0.15) * np.minimum(1, (dur - t) / 2.5)  # the cold open starts at full level
 mix = np.stack([L, Rt], axis=1) * fade[:, None]
 mix = np.tanh(mix * 1.4) / 1.4
 mix *= 0.5 / (np.abs(mix).max() + 1e-9)

@@ -67,14 +67,14 @@ def storyteller(samples, sr, semitones):
             return np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
 
 
-def child(samples, sr, semitones=5):
+def child(samples, sr, semitones=5, tempo=1.0):
     """A child's voice from Kokoro's female Hindi voice: higher pitch and formants, same pace, a little room."""
     ratio = 2 ** (float(semitones) / 12)
     with tempfile.TemporaryDirectory() as tmp:
         raw, done = os.path.join(tmp, "raw.wav"), os.path.join(tmp, "done.wav")
         write_wav(raw, samples, sr)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-af",
-                        f"asetrate={sr * ratio:.0f},aresample={sr},atempo={1 / ratio:.5f},"
+                        f"asetrate={sr * ratio:.0f},aresample={sr},atempo={tempo / ratio:.5f},"
                         "highpass=f=180,aecho=0.8:0.4:28:0.08", done], check=True)
         with wave.open(done) as w:
             return np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768

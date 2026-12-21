@@ -33,6 +33,7 @@ svg { position: absolute; inset: 0; width: 1080px; height: 1920px; filter: satur
 #endcard .t1 { font-family: Tiro, serif; color: #7A1E14; font-size: 92px; line-height: 1.15; margin-top: 40px; }
 #endcard .t2 { font-family: Mukta, sans-serif; font-weight: 500; color: #6B3A1E; font-size: 40px; margin-top: 34px; }
 #endcard .q { font-family: Mukta, sans-serif; font-weight: 700; color: #A8461A; font-size: 42px; margin-top: 40px; }
+#endcard .share { font-family: Tiro, serif; color: #8E2A2A; font-size: 54px; line-height: 1.25; margin-top: 44px; }
 #endcard .src { font-family: Mukta, sans-serif; font-weight: 500; color: #8A6A55; font-size: 27px; margin-top: 46px; line-height: 1.4; }
 </style>
 </head>
@@ -45,6 +46,7 @@ svg { position: absolute; inset: 0; width: 1080px; height: 1920px; filter: satur
 <div class="layer" id="endcard" style="opacity:0">
   <div class="t1">आज रात ये कहानी<br>अपने बच्चे को सुनाइए</div>
   <div class="t2">बुधवार · गणेश जी का दिन</div>
+  <div class="share">जिस माँ ने आज टिफ़िन बाँधा,<br>उसे ये कहानी भेजिए</div>
   <div class="q">अगली कहानी: बुढ़िया माँ का एक वरदान</div>
   <div class="src">लोक कथा</div>
 </div>
@@ -56,8 +58,10 @@ svg { position: absolute; inset: 0; width: 1080px; height: 1920px; filter: satur
 // text: what the narrator says and the caption shows (at most 5 words). key: the word in gold.
 // bubble: a child's line, shown in a speech bubble and played from the real recording. sfx: a sound on the action.
 // silence: the music drops out (the one quiet moment). capY: where the caption sits, if not the scene's place.
+// flash: a flash-forward shown before the story starts (the cold open).
 const BEATS = [
-  { scene: 'morning', bubble: 'ऋषिवर, क्या कोई गणेश जी का पेट भर सकता है?', text: '', voice: 'girl', sfx: 'pop' },
+  // Cold open: the girl's question over the story's most surprising picture, so the first second stops the scroll.
+  { scene: 'feast', flash: true, bubble: 'ऋषिवर, क्या कोई गणेश जी का पेट भर सकता है?', text: 'क्या कोई गणेश जी का पेट भर सकता है?', key: 'पेट', voice: 'girl', sfx: 'crunch' },
   { scene: 'morning', text: 'अरे हाँ! पर सोने से नहीं…', key: 'सोने' },
   { scene: 'morning', beat: 'dive', text: 'सुनो कैसे।', key: 'सुनो', sfx: 'bell' },
   { scene: 'palace', text: 'धन के देवता कुबेर', key: 'कुबेर', sfx: 'shimmer' },
@@ -95,7 +99,7 @@ const BEATS = [
 ];
 // Where the caption sits in each scene: beside the action, inside Instagram's safe area.
 const CAP_Y = { morning: 360, palace: 330, kailash: 330, feast: 330 };
-const FPS = 30, LEAD = 0.5, END_LEN = 5;
+const FPS = 30, LEAD = BEATS[0].flash ? 0 : 0.5, END_LEN = 5;
 const SPOKEN = window.LINE_DURATIONS;
 let cursor = LEAD;
 const TL = BEATS.map((b, i) => {
@@ -460,12 +464,16 @@ function ganesha(parent) {
   el('path', { d: 'M-30,-176 Q-38,-166 -36,-158', stroke: '#2E2218', 'stroke-width': 13, fill: 'none', 'stroke-linecap': 'round' }, G.head);
   el('path', { d: 'M-30,-176 Q-38,-166 -36,-158', stroke: '#F6EAC6', 'stroke-width': 8, fill: 'none', 'stroke-linecap': 'round' }, G.head);
   G.mouth = el('path', { stroke: '#7A2E22', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' }, G.head);
-  G.trunk = el('path', { fill: SK, stroke: '#2E2218', 'stroke-width': 3.5, 'stroke-linejoin': 'round' }, G.head);
+  // The trunk: a chain of overlapping discs that shrink toward the tip (ink discs under skin discs give the outline).
+  const tg = el('g', {}, G.head);
+  G.tOut = []; G.tIn = [];
+  for (let k = 0; k <= 18; k++) G.tOut.push(el('circle', { fill: '#2E2218' }, tg));
+  for (let k = 0; k <= 18; k++) G.tIn.push(el('circle', { fill: SK }, tg));
   G.rings = el('path', { stroke: '#C98060', 'stroke-width': 3, fill: 'none', 'stroke-dasharray': '3 14' }, G.head);
   G.laddoo = el('circle', { r: 15, fill: '#E0A040', stroke: '#2E2218', 'stroke-width': 2.5, opacity: 0 }, G.head);
   // pose: belly 1…1.5, curl 0 (trunk down) … 1 (up at the mouth), arms [[shoulder, elbow] × 2], eyes 'open' | 'closed', mouth 'smile' | 'oh' | 'chew'.
   G.pose = (t, p) => {
-    const { x = 0, y = 0, s = 1, belly = 1, curl = 0, laddoo = false, arms = [[110, 60], [70, 120]], eyes = 'open', mouth = 'smile', glow = 0, bob = 0, settle = 99 } = p;
+    let { x = 0, y = 0, s = 1, belly = 1, curl = 0, laddoo = false, arms = [[110, 60], [70, 120]], eyes = 'open', mouth = 'smile', glow = 0, bob = 0, settle = 99 } = p;
     const flap = Math.exp(-settle * 4) * Math.sin(settle * 16) * 14;
     g.setAttribute('transform', `translate(${x},${y - bob}) scale(${s})`);
     G.belly.setAttribute('transform', `translate(0,-84) scale(${belly},${1 + (belly - 1) * 0.8}) translate(0,84)`);
@@ -473,13 +481,15 @@ function ganesha(parent) {
     G.ears.forEach((e, i) => e.setAttribute('transform', `rotate(${Math.sin(t * 2.2 + i) * 4 + (i ? flap : -flap)} ${i ? 40 : -40} -210)`));
     const h = G.head; h.setAttribute('transform', `rotate(${Math.sin(t * 1.3) * 2} 0 -150)`);
     // Rest: down from between the eyes, curling up to the left at the tip. curl 1: up to the mouth.
+    curl = Math.min(curl, 0.85);
     const sway = Math.sin(t * 2) * 5 * (1 - curl);
-    const P = [[0, -200], [lerp(-2, 44, curl), lerp(-138, -128, curl)], [lerp(-52, 62, curl) + sway, lerp(-100, -172, curl)], [lerp(-62, 22, curl) + sway, lerp(-132, -178, curl)]];
+    const P = [[0, -200], [lerp(-2, -16, curl), lerp(-138, -118, curl)], [lerp(-52, 52, curl) + sway, lerp(-100, -104, curl)], [lerp(-62, 42, curl) + sway, lerp(-132, -150, curl)]];  // curl 1: a J up to the corner of the mouth
     const bz = (u, i) => (1 - u) ** 3 * P[0][i] + 3 * (1 - u) ** 2 * u * P[1][i] + 3 * (1 - u) * u * u * P[2][i] + u ** 3 * P[3][i];
-    const pts = []; for (let k = 0; k <= 14; k++) pts.push([bz(k / 14, 0), bz(k / 14, 1)]);
-    const side = (sg) => pts.map(([px, py], k) => { const [qx, qy] = pts[Math.min(14, k + 1)], [ox, oy] = pts[Math.max(0, k - 1)]; const dx = qx - ox, dy = qy - oy, l = Math.hypot(dx, dy) || 1, w = lerp(19, 9, k / 14) * sg; return [px - (dy / l) * w, py + (dx / l) * w]; });
-    const A = side(1), B = side(-1).reverse();
-    G.trunk.setAttribute('d', `M${A.map((p2) => p2.map((v) => v.toFixed(1)).join(',')).join(' L')} A9,9 0 0 1 ${B[0][0].toFixed(1)},${B[0][1].toFixed(1)} L${B.map((p2) => p2.map((v) => v.toFixed(1)).join(',')).join(' L')}Z`);
+    for (let k = 0; k <= 18; k++) {
+      const u = k / 18, px = bz(u, 0), py = bz(u, 1), r = lerp(17, 8, u);
+      G.tOut[k].setAttribute('cx', px.toFixed(1)); G.tOut[k].setAttribute('cy', py.toFixed(1)); G.tOut[k].setAttribute('r', (r + 3.5).toFixed(1));
+      G.tIn[k].setAttribute('cx', px.toFixed(1)); G.tIn[k].setAttribute('cy', py.toFixed(1)); G.tIn[k].setAttribute('r', r.toFixed(1));
+    }
     const ex = P[3][0], ey = P[3][1];
     G.rings.setAttribute('d', `M${P[0]} C${P[1]} ${P[2]} ${P[3]}`);
     G.laddoo.setAttribute('cx', ex); G.laddoo.setAttribute('cy', ey - 10); G.laddoo.setAttribute('opacity', laddoo ? 1 : 0);
@@ -702,6 +712,20 @@ const FE = {};
   for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2; el('path', { d: `M${540 + Math.cos(a) * 170},${1000 + Math.sin(a) * 150} l5,-12 l5,12 l12,4 l-12,4 l-5,12 l-5,-12 l-12,-4Z`, fill: '#F4D58A', stroke: '#2E2218', 'stroke-width': 1.5 }, FE.sparkle); }
 }
 
+// ---------------- the girl in a circle, asking her question over the cold open ----------------
+const GI = { g: el('g', { opacity: 0 }) };
+{
+  const cp = el('clipPath', { id: 'girlClip' }, defs);
+  el('circle', { cx: 200, cy: 1560, r: 135 }, cp);
+  el('circle', { cx: 200, cy: 1570, r: 143, fill: '#1E1208', opacity: 0.35 }, GI.g);
+  const inner = el('g', { 'clip-path': 'url(#girlClip)' }, GI.g);
+  el('rect', { x: 60, y: 1420, width: 280, height: 280, fill: '#E9D9B0' }, inner);
+  el('circle', { cx: 200, cy: 1540, r: 150, fill: '#FFE3A0', opacity: 0.7, filter: SOFT }, inner);
+  GI.kid = kid(inner, 'girl', 200, 1800, 0.95);
+  el('circle', { cx: 200, cy: 1560, r: 135, fill: 'none', stroke: '#EFE3C4', 'stroke-width': 10 }, GI.g);
+  el('circle', { cx: 200, cy: 1560, r: 141, fill: 'none', stroke: '#2E2218', 'stroke-width': 3 }, GI.g);
+}
+
 // ---------------- end card ----------------
 {
   const g = scene('end');
@@ -743,7 +767,7 @@ function setCaption(line, t) {
     cap.append(at < 0 ? line.text : line.text.slice(0, at));
     if (at >= 0) { const k = document.createElement('span'); k.className = 'k'; k.textContent = line.key; cap.append(k, line.text.slice(at + line.key.length)); }
   }
-  const a = Math.min(clamp((t - line.start) / 0.22), clamp((line.end - t) / 0.12));
+  const a = line.flash ? clamp((line.end - t) / 0.2) : Math.min(clamp((t - line.start) / 0.22), clamp((line.end - t) / 0.12));
   cap.style.opacity = a.toFixed(3);
   cap.style.top = `${(line.capY ?? CAP_Y[line.scene] ?? 1300) - 46 + (1 - ease(a)) * 14}px`;
 }
@@ -763,12 +787,17 @@ window.render = function (t) {
   if (sw > 0) spotEl.style.background = `radial-gradient(circle ${(sr / sw) * 1.9}px at ${sx / sw}px ${sy / sw}px, rgba(22,12,4,0) 0%, rgba(22,12,4,0) 46%, rgba(22,12,4,.5) 100%)`;
   const line = beatAt(t);
   setCaption(line, t);
-  if (line && line.bubble) {
+  if (line && line.bubble && !line.flash) {
     if (bubble.textContent !== line.bubble) bubble.textContent = line.bubble;
     const p = clamp((t - line.start) / 0.25), q = clamp((line.end - t) / 0.2);
     bubble.style.opacity = Math.min(p, q).toFixed(3);
     bubble.style.transform = `scale(${0.6 + 0.4 * ease(p) + Math.sin(clamp((t - line.start) / 0.45) * Math.PI) * 0.06})`;
   } else bubble.style.opacity = 0;
+  // The girl's circle, while she asks over the cold open; her mouth moves while she speaks.
+  const fl = TL[0].flash ? TL[0] : null;
+  const gi = fl ? clamp((fl.end + 0.1 - t) / 0.3) : 0;
+  GI.g.setAttribute('opacity', gi.toFixed(3));
+  if (gi > 0) GI.kid.pose(t, { gaze: 0.4, mouth: t < fl.end - 0.4 && Math.sin(t * 15) > -0.2 ? 'oh' : 'smile', sway: 3, blinkOffset: 1.3 });
   const e = clamp((t - END_START + 0.2) / 0.7);
   endCard.style.opacity = e.toFixed(3);
   leak.style.opacity = (0.55 + 0.45 * Math.sin(t * 0.35)).toFixed(3);
@@ -897,10 +926,19 @@ const draw = {
     return scr(KA.cam, sx, sy, sr);
   },
   feast(lt, len, t) {
+    // During the cold open, show the payoff: the last plates going into the trunk and Kubera starting to panic.
+    const fl = TL[0].flash ? TL[0] : null;
+    // Camera: starts close on Ganesha with a plate at his trunk, eases back to take in Kubera's panic.
+    let flashCam = null;
+    if (fl && t < fl.end + 0.4) {
+      const k = clamp(t / (fl.end + 0.4));
+      flashCam = [lerp(1.65, 1.3, ease(k)), lerp(0, -110, ease(k)), lerp(-60, -110, ease(k))];
+      t = lerp(at('plates') + 0.4, at('panic') + 0.9, k);
+    }
     // Camera: wide on the glittering hall; in on Ganesha as he eats; back out to show the empty table; across to
     // Kubera's panic; slowly in on the bundle in the silence; back out to the two of them at the end.
     const [z, dx, dy] = keyed(t, [[0, [1.2, 0, 60]], [at('sit'), [1.5, 0, -60], 1.2], [at('empty'), [1.2, 0, 60], 1.0], [at('panic'), [1.35, -200, -150], 0.6], [at('remember'), [1.7, 0, -100], 2.4], [at('full'), [1.45, 0, -40], 1.2], [at('humble'), [1.15, -60, 40], 1.6]]);
-    shoot(FE.cam, z, dx, dy);
+    if (flashCam) shoot(FE.cam, ...flashCam); else shoot(FE.cam, z, dx, dy);
     FE.lamps.forEach((l, i) => l.setAttribute('transform', `rotate(${Math.sin(t * 0.9 + i) * 2} ${200 + i * 340} -40)`));
     // The food, then the golden plates, fly into Ganesha's trunk one by one.
     const eatAt = (i) => i < 3 ? lerp(at('eat'), at('more'), (i + 0.3) / 3) : i < 5 ? lerp(at('more'), at('empty'), (i - 3 + 0.3) / 2) : lerp(at('empty'), at('plates'), (i - 5 + 0.3) / 2);

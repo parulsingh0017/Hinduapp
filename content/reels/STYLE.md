@@ -124,10 +124,23 @@ First used in the Kubera reel (`2026-12-kubera-potli/reel.html`); its helpers (`
 
 ## Every story must
 
-1. Be about the occasion it is posted for. The children's question opens it, and the festival's own meaning closes it.
+1. Be about the occasion it is posted for. The children's question opens it (over a cold open, see below), and the festival's own meaning closes it.
 2. Name its source: text and section (e.g. Valmiki Ramayana, Bala Kanda). Label folk tradition as tradition ("मान्यता है", "it is believed").
 3. Use dates and times from the app's panchang, checked against one published calendar.
 4. End with a question the parent can ask the child.
+
+## The first 3 seconds (skip rate)
+
+Most viewers decide in the first second whether to swipe, so the opening is built for that:
+- **Cold open on the payoff:** the first 3–4 s show the story's most surprising picture (Ganesha
+  eating the golden plates), not the banyan. The story then starts from the beginning under the banyan.
+- **The question over it:** the child's question is heard from 0.1 s and shown as a big caption from
+  the very first frame; her face sits in a circle in the corner so viewers know who's asking.
+- **A child's voice:** an adult's recording of the child's line is raised 4 semitones (pitch and
+  formants together) and quickened 6% (`CHILD_SEMITONES` in `scripts/social/narrate_clone.py`).
+- **A sound on frame one** (crunch, gong), with no fade-in on the music.
+- **The end asks for a share by name** ("जिस माँ ने आज टिफ़िन बाँधा, उसे भेजिए"): a specific person
+  to send it to gets more shares than "share this".
 
 ## Designer deliverables, for the first set
 

@@ -28,15 +28,21 @@ import wave
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from narrate import LEAD, assemble, polish, split_at_pauses, trim, write_wav  # noqa: E402
+from narrate import LEAD, assemble, child, polish, split_at_pauses, trim, write_wav  # noqa: E402
 
 # A trailing "…" carries on into the next sentence: this model can't say one word on its own.
 SENTENCE_END = ("।", "!", "?")
 
 SR = 24000
+# Takes per sentence; the one whose words and sounds both match best is kept.
+TAKES = 4
+# Children's lines recorded by an adult are raised this much (0 to play them as recorded).
+CHILD_SEMITONES = 4
 
 
 def spoken(text):
+    # Quotation marks have no sound in this model's training: left in, it invents one ("गए, "बस" → "gaye ta bas").
+    text = re.sub(r"[\"“”‘’']", "", text)
     return re.sub(r"\s+", " ", text.replace("—", ",").replace("…", ",")).strip(" ,")
 
 
@@ -70,6 +76,19 @@ def synth(voice_dir, lines_path, out_dir):
                 vocab_file=hf_hub_download("SPRINGLab/F5-Hindi-24KHz", "vocab.txt"),
                 vocoder_local_path=os.path.dirname(hf_hub_download("charactr/vocos-mel-24khz", "config.yaml")), device="cpu")
     asr = pipeline("automatic-speech-recognition", model="openai/whisper-large-v3-turbo", dtype=torch.float32, device="cpu")
+    # A phoneme recogniser checks the sounds (accent, stray syllables), which Whisper forgives.
+    import librosa
+    from pronounce_check import MODEL as PHONES, ipa, simplify, units
+    from transformers import AutoProcessor, Wav2Vec2ForCTC
+    pproc, pmodel = AutoProcessor.from_pretrained(PHONES), Wav2Vec2ForCTC.from_pretrained(PHONES).eval()
+    pvocab = set(pproc.tokenizer.get_vocab())
+
+    def sounds(text, wav, sr):
+        a16 = librosa.resample(np.asarray(wav, dtype=np.float32), orig_sr=sr, target_sr=16000)
+        with torch.no_grad():
+            heard = pproc.batch_decode(torch.argmax(pmodel(**pproc(a16, sampling_rate=16000, return_tensors="pt")).logits, -1))[0].split()
+        want = [u for w in re.sub(r"[^\u0900-\u097F\s]", " ", text).split() for u in units(ipa(w), pvocab)]
+        return difflib.SequenceMatcher(None, [simplify(p) for p in want], [simplify(p) for p in heard], autojunk=False).ratio(), "".join(heard)
     ref = {who: (os.path.join(voice_dir, f"{who}.wav"), open(os.path.join(voice_dir, f"{who}.txt")).read().strip())
            for who in ("rishi", "girl") if os.path.exists(os.path.join(voice_dir, f"{who}.wav"))}
     recorded = {}
@@ -83,14 +102,14 @@ def synth(voice_dir, lines_path, out_dir):
 
     def take(who, text, speed):
         """Generate, check with Whisper, retry on missing words; keep the best take."""
-        key = hashlib.sha1(json.dumps([open(ref[who][0], "rb").read().hex()[:4096], ref[who][1], text, speed]).encode()).hexdigest()[:16]
+        key = hashlib.sha1(json.dumps(["v3", open(ref[who][0], "rb").read().hex()[:4096], ref[who][1], text, speed]).encode()).hexdigest()[:16]
         hit = os.path.join(cache_dir, f"{key}.npz")
         if os.path.exists(hit):
             c = np.load(hit)
             print(f"   cached: {float(c['score']):.2f}")
             return c["wav"], float(c["score"])
-        best, best_score = None, -1
-        for attempt in range(3):
+        best, best_score, best_total = None, -1, -1
+        for attempt in range(TAKES):
             wav, sr, _ = tts.infer(ref_file=ref[who][0], ref_text=ref[who][1], gen_text=" " + spoken(text),
                                    nfe_step=32, speed=speed, remove_silence=False, seed=1000 + attempt)
             heard = asr({"raw": np.asarray(wav, dtype=np.float32), "sampling_rate": sr},
@@ -101,10 +120,12 @@ def synth(voice_dir, lines_path, out_dir):
             near = lambda w, ws: any(difflib.SequenceMatcher(None, w, g).ratio() >= 0.6 for g in ws)  # Whisper misspells (सूरच, और for ओर)
             if want and got and (not near(want[0], got[:2]) or not near(want[-1], got[-2:])):
                 score = min(score, 0.8)
-            print(f"   try {attempt + 1}: {score:.2f} heard «{heard.strip()}»")
-            if score > best_score:
-                best, best_score = np.asarray(wav, dtype=np.float32), score
-            if score >= 0.88:
+            snd, phones = sounds(text, wav, sr)
+            total = score + snd  # the words must be there, and they must sound like Hindi
+            print(f"   try {attempt + 1}: words {score:.2f}, sounds {snd:.2f}  «{heard.strip()}»  /{phones}/")
+            if total > best_total:
+                best, best_score, best_total = np.asarray(wav, dtype=np.float32), score, total
+            if score >= 0.95 and snd >= 0.78:
                 break
         np.savez(hit, wav=best, score=best_score)
         return best, best_score
@@ -134,7 +155,10 @@ def synth(voice_dir, lines_path, out_dir):
             who = first["voice"]
             if norm(text0) in recorded:  # a real recording of this exact line: use it as it is
                 x = trim(load(recorded[norm(text0)]), SR)
-                print(f"line {grp[0]}: {who}, real recording")
+                # An adult reading the child's line: raise pitch and formants together, and quicken it a little.
+                if who in ("girl", "boy") and CHILD_SEMITONES:
+                    x = child(x, SR, CHILD_SEMITONES, tempo=1.06)
+                print(f"line {grp[0]}: {who}, real recording" + (f", raised {CHILD_SEMITONES} semitones" if who in ("girl", "boy") else ""))
             else:
                 print(f"line {grp[0]}: {who}, cloned: {text0}")
                 x, score = take(who if who in ref else "rishi", text0, 1.0)
