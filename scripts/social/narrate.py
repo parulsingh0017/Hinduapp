@@ -1,10 +1,10 @@
 """
 Narration for story reels with Kokoro (Apache-2.0), offline. Used by `npm run social:reel -- <dir> --narrate`.
 
-    python3 narrate.py synth <model_dir> <lines.json> <out_dir> [voice] [speed] [semitones]
-        Writes out_dir/line-NN.wav per line and out_dir/durations.json. The voice is lowered by
-        `semitones` (default 2) without changing its pace, warmed and given a little room, so it
-        sounds like an old storyteller rather than an announcer. Needs ffmpeg.
+    python3 narrate.py synth <model_dir> <lines.json> <out_dir> [voice] [speed]
+        Speaks the narrator a whole sentence at a time (natural intonation), cuts each sentence back
+        into its caption beats at the quietest points, and writes out_dir/line-NN.wav per line and
+        out_dir/durations.json. Children's lines use a child's voice. Needs ffmpeg.
     python3 narrate.py assemble <timeline.json> <out_dir> <narration.wav>
         Places each line's audio at its start time in one track.
 
@@ -85,7 +85,47 @@ def child(samples, sr, semitones=5):
 CAST = {"girl": {"sid": 31, "speed": 1.0}, "boy": {"sid": 32, "speed": 1.05}}
 
 
-def synth(model_dir, lines_path, out_dir, voice="33", speed="0.95", semitones="2"):
+def polish(samples, sr):
+    """A little warmth and room for the narrator. No pitch shifting: it adds a metallic edge."""
+    with tempfile.TemporaryDirectory() as tmp:
+        raw, done = os.path.join(tmp, "raw.wav"), os.path.join(tmp, "done.wav")
+        write_wav(raw, samples, sr)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-af",
+                        "highpass=f=60,equalizer=f=150:t=q:w=1:g=2.5,equalizer=f=3500:t=q:w=1.5:g=-1.5,aecho=0.8:0.3:24:0.05", done], check=True)
+        with wave.open(done) as w:
+            return np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
+
+
+def trim(x, sr):
+    nz = np.flatnonzero(np.abs(x) > 0.01)
+    return x[max(0, nz[0] - int(0.025 * sr)): nz[-1] + int(0.1 * sr)] if len(nz) else x
+
+
+def split_at_pauses(x, sr, weights):
+    """Cut one sentence's audio into len(weights) pieces, each near its share of the length,
+    moved to the quietest moment within 0.4 s so no cut falls inside a word."""
+    frame = int(0.02 * sr)
+    energy = np.array([np.mean(x[i:i + frame] ** 2) for i in range(0, max(1, len(x) - frame), frame)])
+    total, cuts, acc = sum(weights), [0], 0
+    for w in weights[:-1]:
+        acc += w
+        target = int(len(energy) * acc / total)
+        lo, hi = max(cuts[-1] // frame + 1, target - 20), min(len(energy) - 1, target + 20)
+        best = lo + int(np.argmin(energy[lo:hi])) if hi > lo else target
+        cuts.append(best * frame)
+    cuts.append(len(x))
+    return [x[cuts[i]:cuts[i + 1]] for i in range(len(weights))]
+
+
+# Who can speak a line. A line in lines.json is either plain text (the narrator) or
+# {"text": ..., "voice": "girl"} for one of the children.
+CAST = {"girl": {"sid": 31, "speed": 1.0}, "boy": {"sid": 32, "speed": 1.05}}
+SENTENCE_END = ("।", "!", "?", "…")
+
+
+def synth(model_dir, lines_path, out_dir, voice="33", speed="0.95"):
+    """Speak the narrator's lines a sentence at a time, then cut each sentence back into its caption
+    beats. Spoken phrase by phrase, every fragment ended like a sentence, which is what sounded robotic."""
     import sherpa_onnx as so
 
     d = model_dir
@@ -93,43 +133,64 @@ def synth(model_dir, lines_path, out_dir, voice="33", speed="0.95", semitones="2
         model=f"{d}/model.onnx", voices=f"{d}/voices.bin", tokens=f"{d}/tokens.txt", data_dir=f"{d}/espeak-ng-data",
         dict_dir=f"{d}/dict", lexicon=f"{d}/lexicon-us-en.txt,{d}/lexicon-zh.txt", lang="hi"), num_threads=4)))
     os.makedirs(out_dir, exist_ok=True)
-    durations = []
+    lines = json.load(open(lines_path))
     sr = 24000
-    for i, line in enumerate(json.load(open(lines_path))):
-        who = line.get("voice") if isinstance(line, dict) else None
+    pieces, leads = [None] * len(lines), [0.0] * len(lines)
+
+    # Group the narrator's lines into sentences; a child's line or a silent beat stands alone.
+    groups, cur = [], []
+    for i, line in enumerate(lines):
         text = line["text"] if isinstance(line, dict) else line
-        if not text.strip():  # a silent beat, such as a child's speech bubble
-            write_wav(f"{out_dir}/line-{i:02d}.wav", np.zeros(1, dtype=np.float32), sr)
-            durations.append(0)
-            print(f"line {i}: silent")
+        if isinstance(line, dict) or not text.strip():
+            if cur: groups.append(cur); cur = []
+            groups.append([i])
             continue
-        cast = CAST.get(who)
-        a = tts.generate(speakable(text), sid=cast["sid"] if cast else int(voice), speed=cast["speed"] if cast else float(speed))
+        cur.append(i)
+        if text.strip().endswith(SENTENCE_END):
+            groups.append(cur); cur = []
+    if cur: groups.append(cur)
+
+    for grp in groups:
+        first = lines[grp[0]]
+        text0 = first["text"] if isinstance(first, dict) else first
+        if not text0.strip():
+            pieces[grp[0]] = np.zeros(1, dtype=np.float32)
+            continue
+        if isinstance(first, dict):
+            cast = CAST[first["voice"]]
+            a = tts.generate(speakable(text0), sid=cast["sid"], speed=cast["speed"])
+            sr = a.sample_rate
+            x = trim(child(np.asarray(a.samples, dtype=np.float32), sr), sr)
+            pieces[grp[0]] = x / (np.abs(x).max() or 1) * 0.89
+            leads[grp[0]] = LEAD
+            continue
+        texts = [lines[i] for i in grp]
+        a = tts.generate(speakable(" ".join(texts)), sid=int(voice), speed=float(speed))
         sr = a.sample_rate
-        x = np.asarray(a.samples, dtype=np.float32)
-        if cast:
-            x = child(x, a.sample_rate)
-        elif float(semitones):
-            x = storyteller(x, a.sample_rate, semitones)
-        nz = np.flatnonzero(np.abs(x) > 0.01)
-        if len(nz):
-            x = x[max(0, nz[0] - 600): nz[-1] + 2400]  # trim silence, keep a short tail
-        peak = np.abs(x).max() or 1
-        x = x / peak * 0.89
-        write_wav(f"{out_dir}/line-{i:02d}.wav", x, a.sample_rate)
-        durations.append(round(LEAD + len(x) / a.sample_rate, 3))
+        x = trim(polish(np.asarray(a.samples, dtype=np.float32), sr), sr)
+        x = x / (np.abs(x).max() or 1) * 0.89
+        weights = [max(1, len(speakable(t).replace(" ", ""))) for t in texts]
+        for k, (i, part) in enumerate(zip(grp, split_at_pauses(x, sr, weights))):
+            pieces[i] = part
+            leads[i] = LEAD if k == 0 else 0.0
+
+    durations = []
+    for i, x in enumerate(pieces):
+        write_wav(f"{out_dir}/line-{i:02d}.wav", x, sr)
+        durations.append(round(leads[i] + len(x) / sr, 3) if len(x) > 1 else 0)
         print(f"line {i}: {durations[-1]:.2f} s")
-    json.dump({"durations": durations, "sample_rate": sr, "voice": int(voice)}, open(f"{out_dir}/durations.json", "w"))
+    json.dump({"durations": durations, "leads": leads, "sample_rate": sr, "voice": int(voice)}, open(f"{out_dir}/durations.json", "w"))
 
 
 def assemble(timeline_path, out_dir, out_path):
     tl = json.load(open(timeline_path))
-    sr = json.load(open(f"{out_dir}/durations.json"))["sample_rate"]
+    meta = json.load(open(f"{out_dir}/durations.json"))
+    sr, leads = meta["sample_rate"], meta.get("leads")
     track = np.zeros(int(tl["duration"] * sr) + sr)
     for i, line in enumerate(tl["lines"]):
         with wave.open(f"{out_dir}/line-{i:02d}.wav") as w:
             x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
-        at = int((line["start"] + LEAD) * sr)
+        at = int((line["start"] + (leads[i] if leads else LEAD)) * sr)
         track[at: at + len(x)] += x[: len(track) - at]
     write_wav(out_path, track, sr)
     print(f"{out_path}: {tl['duration']:.1f} s")

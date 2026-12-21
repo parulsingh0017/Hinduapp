@@ -96,7 +96,7 @@ let cursor = LEAD;
 const TL = BEATS.map((b, i) => {
   const words = b.text.split(/\s+/).filter(Boolean).length;
   // A spoken bubble stays up while the child speaks, and a little longer so it can be read.
-  const d = b.bubble ? (SPOKEN && SPOKEN[i] ? Math.max(2.6, SPOKEN[i] + 0.5) : 3.2) : SPOKEN ? SPOKEN[i] + (/[।!?]\s*$/.test(b.text) ? 0.55 : 0.12) : Math.max(1.5, words * 0.42 + 0.4);
+  const d = b.bubble ? (SPOKEN && SPOKEN[i] ? Math.max(2.6, SPOKEN[i] + 0.5) : 3.2) : SPOKEN ? SPOKEN[i] + (/[।!?…]\s*$/.test(b.text) ? 0.5 : 0.02) : Math.max(1.5, words * 0.42 + 0.4);
   const item = { ...b, start: +cursor.toFixed(2), end: +(cursor + d).toFixed(2) };
   cursor += d;
   return item;
