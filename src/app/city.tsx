@@ -2,10 +2,10 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, TextInput } from 'react-native';
 
-import { Card, Icon, Screen, Txt } from '@/components/ui';
+import { Card, Icon, Screen, Txt, D } from '@/components/ui';
 import { CITIES } from '@/data/cities';
 import { useApp } from '@/lib/store';
-import { C, F, R } from '@/theme';
+import { F, R } from '@/theme';
 
 /** State (India) or country (abroad), in both languages, so the city list never shows raw time-zone names. */
 const REGION: Record<string, { hi: string; en: string }> = {
@@ -43,8 +43,8 @@ export default function CityPicker() {
   const query = q.trim().toLowerCase();
   const list = CITIES.filter((c) => !query || c.name.en.toLowerCase().includes(query) || c.name.hi.includes(q.trim()));
   return (
-    <Screen title={t('chooseCity')} subtitle={t('cityHint')}>
-      <TextInput value={q} onChangeText={setQ} placeholder={t('search')} placeholderTextColor={C.inkFaint} style={styles.input} />
+    <Screen tone="dark" title={t('chooseCity')} subtitle={t('cityHint')}>
+      <TextInput value={q} onChangeText={setQ} placeholder={t('search')} placeholderTextColor={D.inkFaint} style={styles.input} />
       <Card style={{ marginTop: 12, paddingVertical: 4 }}>
         {list.map((c, i) => (
           <Pressable
@@ -58,11 +58,11 @@ export default function CityPicker() {
               {c.name[lang]}
             </Txt>
             {REGION[c.id] ? (
-              <Txt size={13} color={C.inkSoft}>
+              <Txt size={13} color={D.inkSoft}>
                 {REGION[c.id][lang]}
               </Txt>
             ) : null}
-            {c.id === cityId ? <Icon name="checkmark" color={C.primary} /> : null}
+            {c.id === cityId ? <Icon name="checkmark" color={D.gold} /> : null}
           </Pressable>
         ))}
       </Card>
@@ -71,7 +71,7 @@ export default function CityPicker() {
 }
 
 const styles = StyleSheet.create({
-  input: { height: 48, borderRadius: R.pill, borderWidth: 1, borderColor: C.line, paddingHorizontal: 16, fontFamily: F.ui, fontSize: 16, backgroundColor: C.card, color: C.ink },
+  input: { height: 48, borderRadius: R.pill, borderWidth: 1, borderColor: D.line, paddingHorizontal: 16, fontFamily: F.ui, fontSize: 16, backgroundColor: D.cardSolid, color: D.ink },
   row: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 14 },
-  border: { borderBottomWidth: 1, borderBottomColor: C.line },
+  border: { borderBottomWidth: 1, borderBottomColor: D.line },
 });

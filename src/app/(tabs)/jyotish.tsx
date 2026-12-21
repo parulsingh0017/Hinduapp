@@ -135,7 +135,7 @@ export default function Jyotish() {
                     {`${r.symbol}\uFE0E`}
                   </Txt>
                   <Txt size={14} weight={rashi === i ? 'bold' : 'medium'} color={rashi === i ? D.bg : D.ink}>
-                    {r.hi}
+                    {lang === 'hi' ? r.hi : r.en.split(' (')[0]}
                   </Txt>
                   {i === profile.rashi ? <View style={[styles.mine, rashi === i && { backgroundColor: D.bg }]} /> : null}
                 </Pressable>

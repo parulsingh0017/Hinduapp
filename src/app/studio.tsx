@@ -1,3 +1,4 @@
+import { Redirect } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, Share, StyleSheet, View } from 'react-native';
 
@@ -12,7 +13,13 @@ import { C, F, R } from '@/theme';
  * along with the recording. Not linked from the main navigation; reach it
  * from More → Studio (dev builds) or /studio.
  */
-export default function Studio() {
+export default function StudioRoute() {
+  // A content tool for the team; store builds send anyone who finds the link home.
+  if (!__DEV__) return <Redirect href="/" />;
+  return <Studio />;
+}
+
+function Studio() {
   const { t, lang } = useApp();
   const p = usePlayer();
   const [trackId, setTrackId] = useState(TRACKS[0].id);

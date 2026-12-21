@@ -134,7 +134,7 @@ function Row2({ children }: { children: React.ReactNode }) {
 }
 
 const styles = StyleSheet.create({
-  full: { flex: 1, paddingHorizontal: 24 },
+  full: { overflow: 'hidden', flex: 1, paddingHorizontal: 24 },
   mandala: { position: 'absolute', alignSelf: 'center', top: 80 },
   lang: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', height: 56, borderRadius: R.md, borderWidth: 1.5, borderColor: 'rgba(255,255,255,0.4)', paddingHorizontal: 18, marginBottom: 10 },
   langOn: { backgroundColor: '#fff', borderColor: '#fff' },

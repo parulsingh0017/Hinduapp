@@ -142,7 +142,7 @@ export default function RashiFinder() {
               {`${r.symbol}\uFE0E`}
             </Txt>
             <Txt size={14} weight="medium">
-              {r.hi}
+              {lang === 'hi' ? r.hi : r.en.split(' (')[0]}
             </Txt>
           </Pressable>
         ))}
