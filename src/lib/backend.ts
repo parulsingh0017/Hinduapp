@@ -89,3 +89,25 @@ export function useUsageTracking(enabled: boolean, lang: string, cityId: string)
     return () => sub.remove();
   }, [enabled, lang, cityId]);
 }
+
+/**
+ * Deletes this user's account and everything stored about them on the server (profile and
+ * events cascade), then signs out. A fresh anonymous account starts at the next open.
+ * Resolves false if the server could not be reached, so the caller can say so.
+ */
+export async function deleteMyData(): Promise<boolean> {
+  const sb = supabase();
+  if (!sb) return true;
+  try {
+    const uid = await ensureUser();
+    if (!uid) return false;
+    const { error } = await sb.rpc('delete_me');
+    if (error) throw error;
+    await sb.auth.signOut();
+    ready = null;
+    return true;
+  } catch (e) {
+    console.warn('[backend] could not delete the account', e);
+    return false;
+  }
+}
