@@ -28,6 +28,7 @@ const LINKS: { label: StringKey; icon: IconName; to: string }[][] = [
     { label: 'prayers', icon: 'musical-notes-outline', to: '/prayers' },
     { label: 'deities', icon: 'people-outline', to: '/deities' },
     { label: 'wallpapers', icon: 'images-outline', to: '/wallpapers' },
+    { label: 'stories', icon: 'book-outline', to: '/katha' },
     { label: 'imageCredits', icon: 'camera-outline', to: '/credits' },
   ],
 ];

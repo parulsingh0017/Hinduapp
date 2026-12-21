@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { DeityArt } from '@/components/Art';
 import { TempleArt } from '@/components/TempleArt';
+import { KathaTonight } from '@/components/home/KathaTonight';
 import { ShareToday } from '@/components/home/ShareToday';
 import { VratSection } from '@/components/home/VratSection';
 import { formatDateKey, StreakBadge } from '@/components/blocks';
@@ -36,13 +37,13 @@ const CARD_AARTI = require('../../../assets/icons3d/card-aarti.png');
 
 type GridItem = { hi: string; en: string; icon: number; to: string };
 const GRID: GridItem[] = [
+  { hi: 'कथा', en: 'Stories', icon: ICONS.devta, to: '/katha' },
   { hi: 'ई-पूजा', en: 'E-puja', icon: ICONS.epuja, to: '/epuja' },
   { hi: 'प्रार्थना', en: 'Prayers', icon: ICONS.prarthana, to: '/prayers' },
   { hi: 'लाइव दर्शन', en: 'Live darshan', icon: ICONS.temple, to: '/darshan' },
   { hi: 'पंचांग', en: 'Panchang', icon: ICONS.thali, to: '/panchang' },
   { hi: 'देवता', en: 'Deities', icon: ICONS.devta, to: '/deities' },
   { hi: 'त्योहार', en: 'Festivals', icon: ICONS.tyohar, to: '/festivals' },
-  { hi: 'वॉलपेपर', en: 'Wallpapers', icon: ICONS.wallpaper, to: '/wallpapers' },
   { hi: 'ध्यान', en: 'Meditation', icon: ICONS.diya, to: '/meditation' },
 ];
 
@@ -157,6 +158,8 @@ export default function Bhakti() {
         </LinearGradient>
 
         <View style={{ paddingHorizontal: 16 }}>
+          {/* tonight's bedtime story: the hook */}
+          <KathaTonight />
           {/* icon grid */}
           <View style={[styles.grid, shadow]}>
             {GRID.map((g) => (

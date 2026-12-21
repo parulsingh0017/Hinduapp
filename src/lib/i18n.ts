@@ -97,6 +97,7 @@ const S = {
   audio: ['ऑडियो', 'Audio'],
   verses: ['पद', 'verses'],
   playAll: ['सब चलाएँ', 'Play all'],
+  stories: ['रात की कहानी', 'Bedtime stories'],
   placeholderAudio: ['इस पाठ की रिकॉर्डिंग अभी नहीं है। तानपुरा के साथ स्वयं पाठ कीजिए।', 'No recording of this one yet. Chant it yourself with the tanpura.'],
   findRashi: ['अपनी राशि जानें', 'Find your rashi'],
   dontKnowRashi: ['अपनी राशि नहीं पता?', "Don't know your rashi?"],
