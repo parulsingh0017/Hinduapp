@@ -92,7 +92,7 @@ export default function EPuja() {
       playSfx('chime', 0.6);
       feel.diya();
     } else if (act === 'phool') feel.petals();
-    else if (act === 'jal') playSfx('bowl', 0.4);
+    else if (act === 'jal') playSfx('jal', 0.7);
     else if (act === 'ghanti') {
       playSfx('ghanti', 0.9);
       feel.bell();

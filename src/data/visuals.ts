@@ -105,6 +105,7 @@ export const WEEKDAY_DEITY: Record<number, string> = { 0: 'ram', 1: 'shiva', 2: 
 export const SFX = {
   ghanti: require('../../assets/sfx/ghanti.mp3'),
   bowl: require('../../assets/sfx/bowl.mp3'),
+  jal: require('../../assets/sfx/jal.mp3'),
   aarti: require('../../assets/sfx/aarti-ghanta.mp3'),
   chime: require('../../assets/sfx/chime.mp3'),
 } as const;
