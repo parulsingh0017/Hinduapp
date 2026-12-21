@@ -48,3 +48,4 @@ example
 
 # social posts (npm run social)
 /social-out
+__pycache__/
