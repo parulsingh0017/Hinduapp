@@ -21,41 +21,52 @@ How the cast is used in every reel:
 - **The children react at the story's big moment,** in a short cutaway to their faces: a gasp, wide eyes.
 - **Close on all three:** the rishi asks the question, and the children turn to the viewer. The child watching is the third child in the circle.
 
-## Gods are never drawn as figures
+## Deities are drawn as folk-mural figures
 
-A deity appears only as a symbol or in nature: Shiva as a snowy peak under a crescent moon, the
-Ganga as a river of light, Krishna as a flute and a peacock feather, Ram as a bow, Hanuman as a
-mountain carried through the sky. This avoids the wrong-looking AI deity, offends no tradition's
-iconography, and gives a child something to imagine. Human characters (kings, sages, devotees) can be drawn.
+The narration and the picture must always agree: if the narrator says "शिव ने जटाएँ फैलाईं"
+("Shiva spread his matted hair"), Shiva is on screen spreading them. Deities are drawn in the
+manner of a temple mural or a shadow puppet:
+- ornamented, calm and dignified, never comic;
+- with canonical iconography: Shiva has blue-grey skin, matted hair, the crescent moon, the third
+  eye, a serpent and a rudraksha mala.
+
+Rivers and forces can stay elemental: the Ganga is a river of light. Never use a photorealistic
+or AI-rendered deity.
 
 ## Look: Indian paper theatre
 
-Taken from the genre of the reference reels the user collected, not from any one creator's art. Don't copy another channel's characters, scenes or voice.
+Taken from the genre of the reference reels the user collected (frame-by-frame notes in
+`prompts/creation.md`), not from any one creator's art.
 
-- **Flat cut-out layers,** each with a soft shadow below it, as if paper pieces stand on a small stage at different depths.
-- **Paper grain over everything,** and a warm vignette at the edges.
-- **Props hang on strings:** clouds, the sun, birds. Things sway gently, as on a puppet stage.
+- **Every phrase is illustrated literally, as it is spoken.** The action happens in that beat.
+- **Folk ornament on every shape:**
+  - scalloped clouds with arches and rows of dots, hung on strings;
+  - suns with triangular rays and dotted rings;
+  - rows of curled wave crests;
+  - dot-work textures and ink outlines throughout.
+- **Depth:** a foreground frame (banyan leaves, palm fronds, reeds), a middle ground and a
+  background, with the camera slowly pushing in or panning so the layers move at different speeds.
+- **Light:** paper grain, a warm vignette, a light leak in one corner, and a glow around every light source.
 - **Muted, warm palette,** never neon:
 
 | Role | Colour |
 |---|---|
-| Paper / cream | `#F3E6C8` |
-| Ochre | `#C8892E` |
+| Paper / cream | `#EFE3C4` |
+| Ochre | `#C9923F` |
 | Kumkum red | `#A3362B` |
-| Saffron (rishi's robe) | `#E07B27` |
-| Teal (water, sky accents) | `#2F6F73` |
-| Night indigo | `#1E2348` |
-| Leaf green | `#5C7A4A` |
-| Ink outline | `#3A2416` |
-| Key-word gold | `#FFC94A` |
-
-- **Faces:** big eyes with a white highlight, rosy cheeks, simple brows. Every face has a thin ink outline.
+| Saffron | `#D9772B` |
+| Teal | `#3F6F6E` |
+| Night indigo | `#1E2A44` |
+| Leaf green | `#4F6E43` |
+| Ink outline | `#2E2218` |
+| Key-word gold | `#F4C452` |
 
 ## Type
 
-- **Captions:** Tiro Devanagari Hindi, about 58 px, one line of the narration at a time, on a dark-brown rounded panel. The one key word of each line is in gold.
-- **Titles:** the hook in the first three seconds, in Tiro at about 86 px, with a pill in Mukta Bold below it.
-- **Fonts:** both are under the SIL Open Font License and are already in the app.
+- **Captions:** 2–5 words at a time, in Tiro Devanagari Hindi at about 74 px, in cream, placed
+  beside the action. They never sit in a box. One key word is in gold.
+- **Pace:** a new phrase every 1.5–3 seconds.
+- **The children's lines** go in speech bubbles and are not spoken.
 
 ## Motion and edit
 
@@ -65,9 +76,14 @@ Taken from the genre of the reference reels the user collected, not from any one
 
 ## Sound
 
-- **Narrator:** a deep, slow male voice telling the story to small children. A real voice is best. Next best is the same cloned voice every time, cloned only with consent and from a model that allows commercial use. The current generated voice is a stand-in.
-- **Music:** tanpura drone and soft bells, kept about 12 dB under the voice.
-- **Effects:** water and wind only where the story needs them.
+- **Narrator:** one deep, slow, warm male voice.
+  - A real voice is best.
+  - The generated stand-in (Kokoro) mispronounces some Hindi. Check every word with
+    `espeak-ng -v hi --ipa`, and add fixes to the `RESPELL` dictionary in `scripts/social/narrate.py`.
+    Captions keep the correct spelling.
+- **Music:** tanpura drone and pad, kept about 12 dB under the voice.
+- **Effects:** one per action (whoosh, rumble, gong, shimmer, water, waves, flutter), tagged as
+  `sfx` on the beat in `reel.html`.
 - **Level:** the final mix at −14 LUFS.
 
 ## Format
@@ -79,9 +95,10 @@ Taken from the genre of the reference reels the user collected, not from any one
 
 ## Every story must
 
-1. Name its source: text and section (e.g. Valmiki Ramayana, Bala Kanda). It must never present a folk tradition as scripture.
-2. Use dates and times from the app's panchang, checked against one published calendar.
-3. End with a question the parent can ask the child.
+1. Be about the occasion it is posted for. The children's question opens it, and the festival's own meaning closes it.
+2. Name its source: text and section (e.g. Valmiki Ramayana, Bala Kanda). Label folk tradition as tradition ("मान्यता है", "it is believed").
+3. Use dates and times from the app's panchang, checked against one published calendar.
+4. End with a question the parent can ask the child.
 
 ## Designer deliverables, for the first set
 

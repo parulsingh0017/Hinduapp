@@ -2,11 +2,12 @@
 <html lang="hi">
 <head>
 <meta charset="utf-8">
-<title>गंगा धरती पर कैसे आईं</title>
+<title>आज सब गंगासागर क्यों जाते हैं? (मकर संक्रांति)</title>
 <!--
-  A 9:16 story reel, drawn in code. No deity is depicted: a rishi tells the story, King
-  Bhagiratha is human, the Ganga is a river of light, and Shiva is suggested by a Himalayan
-  peak under a crescent moon. Render with: npm run social:reel -- content/reels/2027-makar-sankranti
+  Makar Sankranti 2027, built to content/reels/prompts/creation.md: a rishi answers the children's
+  question in short illustrated phrases, in Indian paper-theatre style (folk ornament, layered
+  depth, a moving camera, captions beside the action, sound effects on the action).
+  Render: npm run social:reel -- content/reels/2027-makar-sankranti [--narrate <kokoro dir>]
   window.render(t) draws the frame at t seconds; window.REEL describes the timeline.
 -->
 <style>
@@ -14,72 +15,93 @@
 @font-face { font-family: Mukta; font-weight: 500; src: url(../../../node_modules/@expo-google-fonts/mukta/500Medium/Mukta_500Medium.ttf); }
 @font-face { font-family: Mukta; font-weight: 700; src: url(../../../node_modules/@expo-google-fonts/mukta/700Bold/Mukta_700Bold.ttf); }
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { width: 1080px; height: 1920px; overflow: hidden; background: #1b1030; }
-svg { position: absolute; inset: 0; width: 1080px; height: 1920px; filter: saturate(.86) sepia(.08); }
+body { width: 1080px; height: 1920px; overflow: hidden; background: #1a1712; }
+svg { position: absolute; inset: 0; width: 1080px; height: 1920px; filter: saturate(.82) sepia(.12) contrast(.97); }
 .layer { position: absolute; inset: 0; pointer-events: none; }
-#cap { position: absolute; left: 64px; right: 64px; bottom: 392px; display: flex; justify-content: center; }
-#cap > span { background: rgba(38, 20, 10, .76); color: #FFF4E2; font-family: Tiro, serif; font-size: 58px;
-  line-height: 1.34; padding: 16px 38px 14px; border-radius: 26px; border: 2px solid rgba(232,179,60,.45); text-align: center; box-shadow: 0 10px 34px rgba(0,0,0,.35); }
-#cap .k { color: #FFC94A; }
-#hook { position: absolute; top: 300px; left: 60px; right: 60px; text-align: center; color: #fff; text-shadow: 0 4px 24px rgba(60,20,0,.55); }
-#hook .a { font-family: Tiro, serif; font-size: 86px; line-height: 1.15; }
-#hook .b { font-family: Mukta, sans-serif; font-weight: 700; font-size: 40px; margin-top: 10px; display: inline-block;
-  background: #FFC94A; color: #5A2A00; padding: 4px 26px; border-radius: 999px; text-shadow: none; }
-#mark { position: absolute; top: 252px; left: 58px; font-family: Tiro, serif; font-size: 38px; color: rgba(255,255,255,.88);
-  text-shadow: 0 2px 10px rgba(0,0,0,.45); }
-#grain { mix-blend-mode: multiply; opacity: .5; }
-#vignette { background: radial-gradient(ellipse 75% 62% at 50% 45%, rgba(0,0,0,0) 55%, rgba(48,22,8,.42) 100%); }
-#endcard { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 260px 90px 420px; }
-#endcard .t1 { font-family: Tiro, serif; color: #7A1E14; font-size: 92px; line-height: 1.15; }
+#grain { mix-blend-mode: multiply; opacity: .55; }
+#vignette { background: radial-gradient(ellipse 72% 60% at 50% 46%, rgba(0,0,0,0) 50%, rgba(30,16,6,.55) 100%); }
+#leak { background: radial-gradient(circle at 0% 8%, rgba(255,196,120,.38), rgba(255,196,120,0) 45%); mix-blend-mode: screen; }
+#cap { position: absolute; left: 70px; right: 70px; text-align: center; font-family: Tiro, serif; font-size: 74px; line-height: 1.22;
+  color: #FFF3DC; text-shadow: 0 4px 18px rgba(18,10,2,.85), 0 0 3px rgba(0,0,0,.9); }
+#cap .k { color: #F4C452; }
+#bubble { position: absolute; left: 50px; top: 800px; max-width: 760px; background: #FFF6E4; color: #3A2416; border: 5px solid #3A2416;
+  border-radius: 44px; padding: 26px 38px 22px; font-family: Tiro, serif; font-size: 56px; line-height: 1.25; box-shadow: 0 12px 0 rgba(58,36,22,.25); transform-origin: 18% 100%; }
+#bubble::after { content: ''; position: absolute; left: 90px; bottom: -46px; border: 24px solid transparent; border-top: 26px solid #3A2416; border-left-width: 12px; }
+#bubble::before { content: ''; position: absolute; left: 95px; bottom: -32px; border: 18px solid transparent; border-top: 20px solid #FFF6E4; border-left-width: 9px; z-index: 1; }
+#endcard { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 300px 90px 420px; }
+#endcard .t1 { font-family: Tiro, serif; color: #7A1E14; font-size: 92px; line-height: 1.15; margin-top: 40px; }
 #endcard .t2 { font-family: Mukta, sans-serif; font-weight: 500; color: #6B3A1E; font-size: 40px; margin-top: 34px; }
-#endcard .q { font-family: Mukta, sans-serif; font-weight: 700; color: #B4521A; font-size: 44px; margin-top: 46px; }
-#endcard .brand { font-family: Tiro, serif; color: #C2410C; font-size: 76px; margin-top: 70px; }
-#endcard .src { font-family: Mukta, sans-serif; font-weight: 500; color: #8A6A55; font-size: 28px; margin-top: 10px; }
+#endcard .q { font-family: Mukta, sans-serif; font-weight: 700; color: #A8461A; font-size: 42px; margin-top: 40px; }
+#endcard .src { font-family: Mukta, sans-serif; font-weight: 500; color: #8A6A55; font-size: 27px; margin-top: 46px; line-height: 1.4; }
 </style>
 </head>
 <body>
 <svg id="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
 <div class="layer" id="grain"></div>
 <div class="layer" id="vignette"></div>
+<div class="layer" id="leak"></div>
 <div class="layer" id="endcard" style="opacity:0">
   <div class="t1">आज रात ये कहानी<br>अपने बच्चे को सुनाइए</div>
   <div class="t2">मकर संक्रांति · शुक्रवार, 15 जनवरी 2027</div>
-  <div class="q">पूछिए: तुम्हारा भगीरथ प्रयास क्या होगा?</div>
-  <div class="src">कहानी: वाल्मीकि रामायण, बालकाण्ड</div>
+  <div class="q">पूछिए: तुम किसमें हार नहीं मानोगे?</div>
+  <div class="src">कथा: वाल्मीकि रामायण, बालकाण्ड<br>संक्रांति पर गंगासागर स्नान: लोक मान्यता</div>
 </div>
-<div class="layer" id="hook"><div class="a">गंगा धरती पर<br>कैसे आईं?</div><div class="b">मकर संक्रांति की कहानी · बच्चों के लिए</div></div>
-<div class="layer"><div id="cap"><span></span></div></div>
+<div class="layer"><div id="cap"></div></div>
+<div class="layer"><div id="bubble" style="opacity:0"></div></div>
 
 <script>
-// ---------------- story ----------------
-const LINES = [
-  { scene: 'rishi', text: 'आओ बच्चों, आज तुम्हें मकर संक्रांति की एक कहानी सुनाता हूँ।', key: 'मकर संक्रांति' },
-  { scene: 'heaven', text: 'बहुत पुरानी बात है। तब गंगा धरती पर नहीं, स्वर्ग में बहती थीं।', key: 'स्वर्ग' },
-  { scene: 'king', text: 'राजा भगीरथ चाहते थे कि गंगा धरती पर आएँ, और सबका भला करें।', key: 'राजा भगीरथ' },
-  { scene: 'king', beat: 'seasons', text: 'उन्होंने बरसों तपस्या की — धूप में, बारिश में, बर्फ़ में।', key: 'तपस्या' },
-  { scene: 'descent', text: 'गंगा मान गईं! पर वो इतनी तेज़ थीं कि धरती डगमगा जाती।', key: 'डगमगा' },
-  { scene: 'mountain', text: 'तब भगवान शिव ने गंगा को अपनी जटाओं में थाम लिया, और धीरे-धीरे धरती पर उतारा।', key: 'जटाओं' },
-  { scene: 'journey', text: 'आगे-आगे भगीरथ का रथ, पीछे-पीछे गंगा — पहाड़ों से, जंगलों से, गाँवों से होकर…', key: 'रथ' },
-  { scene: 'sea', text: '…आखिर में गंगा सागर से जा मिलीं। उस जगह को आज गंगासागर कहते हैं।', key: 'गंगासागर' },
-  { scene: 'sea', beat: 'mela', text: 'और हर मकर संक्रांति पर वहाँ बड़ा मेला लगता है।', key: 'मेला' },
-  { scene: 'rishi', text: 'भगीरथ ने हार नहीं मानी। इसीलिए बहुत मेहनत वाले काम को कहते हैं — भगीरथ प्रयास!', key: 'भगीरथ प्रयास!' },
-  { scene: 'rishi', text: 'बताओ, तुम्हारा भगीरथ प्रयास क्या होगा?', key: 'भगीरथ प्रयास' },
+// ---------------- story: one short phrase per beat ----------------
+// text: what the narrator says and the caption shows (at most 5 words). key: the word in gold.
+// bubble: a child's line shown in a speech bubble, not spoken. sfx: a sound on the action.
+const BEATS = [
+  { scene: 'morning', bubble: 'ऋषि दादा, आज सब गंगासागर क्यों जाते हैं?', text: '', sfx: 'pop' },
+  { scene: 'morning', text: 'आज के दिन ही,', key: 'आज' },
+  { scene: 'morning', text: 'गंगा सागर से मिली थीं।', key: 'सागर' },
+  { scene: 'morning', beat: 'dive', text: 'सुनो, कैसे…', key: 'सुनो', sfx: 'bell' },
+  { scene: 'heaven', text: 'बहुत पहले, गंगा', key: 'गंगा' },
+  { scene: 'heaven', text: 'स्वर्ग में बहती थीं।', key: 'स्वर्ग' },
+  { scene: 'tapas', text: 'राजा भगीरथ ने', key: 'भगीरथ' },
+  { scene: 'tapas', beat: 'call', text: 'उन्हें धरती पर बुलाया।', key: 'बुलाया' },
+  { scene: 'tapas', beat: 'sun', text: 'धूप में तप किया,', key: 'धूप' },
+  { scene: 'tapas', beat: 'rain', text: 'बारिश में तप किया,', key: 'बारिश', sfx: 'rain' },
+  { scene: 'tapas', beat: 'snow', text: 'बर्फ़ में भी!', key: 'बर्फ़' },
+  { scene: 'descent', text: 'गंगा मान गईं।', key: 'मान', sfx: 'whoosh' },
+  { scene: 'descent', beat: 'roar', text: 'पर इतनी तेज़!', key: 'तेज़' },
+  { scene: 'descent', beat: 'quake', text: 'धरती काँप उठी!', key: 'काँप', sfx: 'rumble' },
+  { scene: 'shiva', text: 'तब भगवान शिव ने', key: 'शिव', sfx: 'gong' },
+  { scene: 'shiva', beat: 'spread', text: 'अपनी जटाएँ फैलाईं,', key: 'जटाएँ' },
+  { scene: 'shiva', beat: 'catch', text: 'और गंगा को थाम लिया।', key: 'थाम', sfx: 'shimmer' },
+  { scene: 'shiva', beat: 'release', text: 'फिर धीरे-धीरे छोड़ा।', key: 'धीरे-धीरे', sfx: 'water' },
+  { scene: 'journey', text: 'आगे-आगे भगीरथ का रथ,', key: 'रथ' },
+  { scene: 'journey', text: 'पीछे-पीछे गंगा।', key: 'गंगा', sfx: 'water' },
+  { scene: 'journey', text: 'पहाड़, जंगल, गाँव…', key: 'गाँव' },
+  { scene: 'sea', text: 'और आखिर में', key: 'आखिर' },
+  { scene: 'sea', beat: 'meet', text: 'गंगा सागर से मिलीं।', key: 'सागर', sfx: 'waves' },
+  { scene: 'makara', text: 'मान्यता है, वो दिन', key: 'मान्यता' },
+  { scene: 'makara', beat: 'enter', text: 'मकर संक्रांति था,', key: 'मकर संक्रांति', sfx: 'gong' },
+  { scene: 'makara', beat: 'enter', text: 'जब सूरज', key: 'सूरज' },
+  { scene: 'makara', beat: 'glow', text: 'मकर राशि में आते हैं।', key: 'मकर राशि', sfx: 'shimmer' },
+  { scene: 'today', text: 'इसीलिए आज भी', key: 'आज' },
+  { scene: 'today', beat: 'bath', text: 'लाखों लोग वहाँ नहाते हैं,', key: 'नहाते' },
+  { scene: 'today', beat: 'kites', text: 'हम पतंग उड़ाते हैं,', key: 'पतंग', sfx: 'flutter' },
+  { scene: 'today', beat: 'tilgud', text: 'तिल-गुड़ खाते हैं!', key: 'तिल-गुड़' },
+  { scene: 'morning', beat: 'lesson', text: 'भगीरथ ने हार नहीं मानी।', key: 'हार नहीं' },
+  { scene: 'morning', beat: 'ask', text: 'तुम किसमें हार नहीं मानोगे?', key: 'तुम' },
 ];
-const FPS = 30, LEAD = 0.9, END_LEN = 5;
-// Calm storytelling pace for small children: about 2.3 words a second, plus a breath.
-let cursor = LEAD;
-// With a recorded or synthesised narration, each line lasts as long as its audio plus a pause.
+// Where the caption sits in each scene: beside the action, inside Instagram's safe area.
+const CAP_Y = { morning: 360, heaven: 1240, tapas: 1430, descent: 1430, shiva: 1440, journey: 470, sea: 470, makara: 1330, today: 660 };
+const FPS = 30, LEAD = 0.5, END_LEN = 5;
 const SPOKEN = window.LINE_DURATIONS;
-const TL = LINES.map((l, i) => {
-  const words = l.text.split(/\s+/).filter((w) => /[\u0900-\u097F]/.test(w)).length;
-  const d = SPOKEN ? SPOKEN[i] + 0.75 : Math.max(3, words / 2.3 + 0.9);
-  const item = { ...l, words, start: +cursor.toFixed(2), end: +(cursor + d).toFixed(2) };
+let cursor = LEAD;
+const TL = BEATS.map((b, i) => {
+  const words = b.text.split(/\s+/).filter(Boolean).length;
+  const d = b.bubble ? 3.2 : SPOKEN ? SPOKEN[i] + 0.2 : Math.max(1.5, words * 0.45 + 0.5);
+  const item = { ...b, start: +cursor.toFixed(2), end: +(cursor + d).toFixed(2) };
   cursor += d;
   return item;
 });
-const END_START = cursor;
-const DURATION = +(cursor + END_LEN).toFixed(2);
-// Scene runs: consecutive lines that share a scene.
+const END_START = cursor + 0.6;
+const DURATION = +(END_START + END_LEN).toFixed(2);
 const RUNS = [];
 for (const l of TL) {
   const last = RUNS[RUNS.length - 1];
@@ -87,8 +109,11 @@ for (const l of TL) {
   else RUNS.push({ scene: l.scene, start: l.start, end: l.end });
 }
 RUNS[0].start = 0;
+RUNS[RUNS.length - 1].end = END_START;
 RUNS.push({ scene: 'end', start: END_START, end: DURATION + 1 });
 window.REEL = { fps: FPS, duration: DURATION, lines: TL, runs: RUNS };
+const beatAt = (t) => TL.find((l) => t >= l.start && t < l.end);
+const beatOf = (name) => TL.find((l) => l.beat === name);
 
 // ---------------- helpers ----------------
 const NS = 'http://www.w3.org/2000/svg';
@@ -101,22 +126,29 @@ function el(tag, attrs = {}, parent = svg) {
 }
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const ease = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
-let seed = 7;
+const lerp = (a, b, k) => a + (b - a) * k;
+let seed = 11;
 const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 const defs = el('defs');
-function grad(id, stops, x2 = 0, y2 = 1, type = 'linearGradient', extra = {}) {
-  const g = el(type, type === 'linearGradient' ? { id, x1: 0, y1: 0, x2, y2, ...extra } : { id, ...extra }, defs);
+function grad(id, stops, x2 = 0, y2 = 1) {
+  const g = el('linearGradient', { id, x1: 0, y1: 0, x2, y2 }, defs);
   stops.forEach(([o, c, op = 1]) => el('stop', { offset: o, 'stop-color': c, 'stop-opacity': op }, g));
   return `url(#${id})`;
 }
-const glow = el('filter', { id: 'glow', x: '-50%', y: '-50%', width: '200%', height: '200%' }, defs);
-el('feGaussianBlur', { stdDeviation: 14, result: 'b' }, glow);
-const gm = el('feMerge', {}, glow); el('feMergeNode', { in: 'b' }, gm); el('feMergeNode', { in: 'SourceGraphic' }, gm);
-const cutout = el('filter', { id: 'cutout', x: '-20%', y: '-20%', width: '140%', height: '140%' }, defs);
-el('feDropShadow', { dx: 0, dy: 7, stdDeviation: 6, 'flood-color': '#2A1408', 'flood-opacity': 0.38 }, cutout);
-const soft = el('filter', { id: 'soft', x: '-50%', y: '-50%', width: '200%', height: '200%' }, defs);
-el('feGaussianBlur', { stdDeviation: 30 }, soft);
-const SKIN = '#C68A5C', SKIN_D = '#A86F45';
+function filter(id, build) { const f = el('filter', { id, x: '-50%', y: '-50%', width: '200%', height: '200%' }, defs); build(f); return `url(#${id})`; }
+const GLOW = filter('glow', (f) => { el('feGaussianBlur', { stdDeviation: 14, result: 'b' }, f); const m = el('feMerge', {}, f); el('feMergeNode', { in: 'b' }, m); el('feMergeNode', { in: 'SourceGraphic' }, m); });
+const SOFT = filter('soft', (f) => el('feGaussianBlur', { stdDeviation: 28 }, f));
+const CUT = filter('cutout', (f) => el('feDropShadow', { dx: 0, dy: 8, stdDeviation: 6, 'flood-color': '#1E1208', 'flood-opacity': 0.42 }, f));
+// Dot-work, the folk texture laid over hills, ground and robes.
+const dotPat = (id, color, gap = 22, r = 2.6, op = 0.55) => {
+  const p = el('pattern', { id, width: gap, height: gap, patternUnits: 'userSpaceOnUse' }, defs);
+  el('circle', { cx: gap / 2, cy: gap / 2, r, fill: color, opacity: op }, p);
+  el('circle', { cx: 0, cy: 0, r: r * 0.7, fill: color, opacity: op * 0.7 }, p);
+  return `url(#${id})`;
+};
+const DOTS_CREAM = dotPat('dotsCream', '#F1E4C4');
+const DOTS_INK = dotPat('dotsInk', '#2E2218', 26, 2.2, 0.35);
+const SKIN = '#C9905F', SKIN_D = '#A9733F';
 
 const INK = '#3A2416';
 const ink = { stroke: INK, 'stroke-width': 3, 'stroke-linejoin': 'round' };
@@ -198,423 +230,666 @@ function kid(parent, kind, x, y, sc = 1) {
   return K;
 }
 
-const scenes = {};
-function scene(name) { scenes[name] = el('g', { id: name, opacity: 0 }); return scenes[name]; }
 
-// ---------------- scene: rishi under the banyan ----------------
-const R = {};
+
+const P = { leaf: '#4F6E43', leafL: '#7C9455', sand: '#C9A86A' };
+
+// ---------------- folk building blocks ----------------
+// A scalloped cloud with inner arches and a row of dots, hung from the top on a string.
+function folkCloud(parent, x, y, s = 1, fill = '#7E968C') {
+  const g = el('g', { 'data-cut': 1 }, parent);
+  el('line', { x1: 150, y1: -3000, x2: 150, y2: 10, stroke: '#EFE3C4', 'stroke-width': 2.5 / s, opacity: 0.6 }, g);
+  el('path', { d: 'M20,110 C0,105 0,80 22,74 C14,48 40,30 66,40 C70,12 110,0 134,18 C150,-4 200,-2 212,24 C238,14 270,30 264,56 C292,58 300,92 280,104 C276,116 258,118 250,110 L52,110 C44,120 26,118 20,110Z', fill, stroke: '#2E2218', 'stroke-width': 4 / s, 'stroke-linejoin': 'round' }, g);
+  el('path', { d: 'M62,86 C68,58 104,54 116,84 M116,84 C124,46 178,44 188,84 M188,84 C196,62 228,62 236,86', stroke: '#EFE3C4', 'stroke-width': 4 / s, fill: 'none', 'stroke-linecap': 'round' }, g);
+  for (let i = 0; i < 12; i++) el('circle', { cx: 60 + i * 16, cy: 100, r: 3.2 / s, fill: '#EFE3C4' }, g);
+  return { g, x, y, s, p: rnd() * 6 };
+}
+const placeCloud = (c, t, sway = 1) => c.g.setAttribute('transform', `translate(${c.x + Math.sin(t * 0.6 + c.p) * 10 * sway},${c.y + Math.sin(t * 0.9 + c.p) * 6}) scale(${c.s}) rotate(${Math.sin(t * 0.7 + c.p) * 1.2 * sway} 150 -3000)`);
+// A folk sun: alternating triangular rays, dotted rings.
+function folkSun(parent, r = 80) {
+  const g = el('g', { 'data-cut': 1 }, parent);
+  const rays = el('g', {}, g);
+  for (let k = 0; k < 18; k++) {
+    const a = (k / 18) * Math.PI * 2, w = Math.PI / 18;
+    const pt = (rr, aa) => `${Math.cos(aa) * rr},${Math.sin(aa) * rr}`;
+    el('polygon', { points: `${pt(r * 0.95, a - w)} ${pt(r * 1.5, a)} ${pt(r * 0.95, a + w)}`, fill: k % 2 ? '#B8562A' : '#DDA03A', stroke: '#2E2218', 'stroke-width': 2.5 }, rays);
+  }
+  el('circle', { r, fill: '#E8B24A', stroke: '#2E2218', 'stroke-width': 3.5 }, g);
+  el('circle', { r: r * 0.8, fill: 'none', stroke: '#B8562A', 'stroke-width': 5 }, g);
+  for (let k = 0; k < 28; k++) { const a = (k / 28) * Math.PI * 2; el('circle', { cx: Math.cos(a) * r * 0.66, cy: Math.sin(a) * r * 0.66, r: r * 0.045, fill: '#7A2E1A' }, g); }
+  el('circle', { r: r * 0.48, fill: '#F2CF7A', stroke: '#B8562A', 'stroke-width': 3 }, g);
+  for (let k = 0; k < 10; k++) { const a = (k / 10) * Math.PI * 2; el('circle', { cx: Math.cos(a) * r * 0.26, cy: Math.sin(a) * r * 0.26, r: r * 0.05, fill: '#B8562A' }, g); }
+  el('circle', { r: r * 0.09, fill: '#B8562A' }, g);
+  return { g, rays };
+}
+// A row of curled wave crests: a teal band with a scalloped top and cream curls on each scallop.
+function waveRow(parent, y, unit, amp, fill, phase = 0) {
+  const g = el('g', { 'data-cut': 1 }, parent);
+  let d = `M-300,${y}`;
+  for (let x = -300; x < 1400; x += unit) d += ` a${unit / 2},${amp} 0 0 1 ${unit},0`;
+  d += ` L1400,${y + 900} L-300,${y + 900}Z`;
+  el('path', { d, fill, stroke: '#2E2218', 'stroke-width': 3 }, g);
+  for (let x = -300; x < 1400; x += unit) {
+    el('path', { d: `M${x + unit * 0.18},${y - amp * 0.35} q${unit * 0.32},${-amp * 0.95} ${unit * 0.62},${-amp * 0.2} q${-unit * 0.16},${-amp * 0.15} ${-unit * 0.2},${amp * 0.28}`, stroke: '#EFE3C4', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' }, g);
+    el('circle', { cx: x + unit * 0.5, cy: y + amp * 0.6, r: 3, fill: '#EFE3C4', opacity: 0.7 }, g);
+  }
+  return { g, unit, phase };
+}
+const moveWave = (w, t, speed = 18, bob = 6) => w.g.setAttribute('transform', `translate(${((t * speed + w.phase) % w.unit) - w.unit / 2},${Math.sin(t * 1.2 + w.phase) * bob})`);
+// Banyan leaves hanging into the top corner: a foreground frame.
+function leafFrame(parent, side) {
+  const g = el('g', { 'data-cut': 1 }, parent);
+  for (let i = 0; i < 16; i++) {
+    const x = side < 0 ? -40 + (i % 6) * 56 + rnd() * 30 : 1120 - (i % 6) * 56 - rnd() * 30;
+    const y = -30 + Math.floor(i / 6) * 70 + rnd() * 40;
+    const a = (side < 0 ? 20 : -20) + rnd() * 50 - 25 + 90;
+    const l = el('g', { transform: `translate(${x},${y}) rotate(${a})` }, g);
+    el('path', { d: 'M0,0 C30,-40 90,-42 130,0 C90,42 30,40 0,0Z', fill: i % 3 ? P.leaf : '#3E5A36', stroke: '#2E2218', 'stroke-width': 3 }, l);
+    el('path', { d: 'M4,0 L122,0 M40,0 l20,-14 M70,0 l18,-13 M40,0 l20,14 M70,0 l18,13', stroke: P.leafL, 'stroke-width': 2.5, fill: 'none' }, l);
+  }
+  return g;
+}
+// A coconut-palm frond entering from a corner.
+function palmFrond(parent, x, y, rot, len = 620) {
+  const g = el('g', { transform: `translate(${x},${y}) rotate(${rot})`, 'data-cut': 1 }, parent);
+  el('path', { d: `M0,0 Q${len * 0.5},-60 ${len},40`, stroke: '#4A5A30', 'stroke-width': 10, fill: 'none' }, g);
+  for (let i = 1; i < 26; i++) {
+    const k = i / 26, px = len * k, py = -60 * 4 * k * (1 - k) + 40 * k * k;
+    const l = 150 * (1 - k * 0.6);
+    el('path', { d: `M${px},${py} q${l * 0.3},${-l * 0.6} ${l * 0.2},${-l}`, stroke: i % 2 ? '#56693A' : '#3F5130', 'stroke-width': 9, fill: 'none', 'stroke-linecap': 'round' }, g);
+    el('path', { d: `M${px},${py} q${l * 0.4},${l * 0.5} ${l * 0.35},${l * 0.95}`, stroke: i % 2 ? '#3F5130' : '#56693A', 'stroke-width': 9, fill: 'none', 'stroke-linecap': 'round' }, g);
+  }
+  return g;
+}
+// A folk kite with a dotted border and a wavy tail.
+function folkKite(parent, color) {
+  const g = el('g', { 'data-cut': 1 }, parent);
+  el('path', { d: 'M0,-66 L48,0 L0,76 L-48,0Z', fill: color, stroke: '#2E2218', 'stroke-width': 3.5 }, g);
+  el('path', { d: 'M0,-66 L0,76 M-48,0 L48,0', stroke: '#EFE3C4', 'stroke-width': 3 }, g);
+  for (let k = 0; k < 4; k++) el('circle', { cx: 0, cy: -40 + k * 30, r: 4, fill: '#EFE3C4' }, g);
+  const tail = el('path', { stroke: color, 'stroke-width': 5, fill: 'none' }, g);
+  return { g, tail };
+}
+const flyKite = (k, t, x, y, p) => {
+  k.g.setAttribute('transform', `translate(${x + Math.sin(t * 1.1 + p) * 24},${y + Math.cos(t * 0.9 + p) * 16}) rotate(${Math.sin(t * 1.4 + p) * 12})`);
+  let d = 'M0,76';
+  for (let i = 1; i <= 6; i++) d += ` Q${Math.sin(t * 3 + i + p) * 18},${76 + i * 24 - 12} 0,${76 + i * 24}`;
+  k.tail.setAttribute('d', d);
+};
+// The camera: each scene draws into a group the camera zooms and pans.
+function camera(scene, cx, cy) { const cam = el('g', {}, scene); cam.dataset.cx = cx; cam.dataset.cy = cy; return cam; }
+const shoot = (cam, zoom, dx = 0, dy = 0) => cam.setAttribute('transform', `translate(${+cam.dataset.cx + dx},${+cam.dataset.cy + dy}) scale(${zoom}) translate(${-cam.dataset.cx},${-cam.dataset.cy})`);
+
+const scenes = {};
+const scene = (name) => (scenes[name] = el('g', { id: `scene-${name}`, opacity: 0 }));
+
+// ---------------- scene: Sankranti morning under the banyan ----------------
+const MO = {};
 {
-  const g = scene('rishi');
-  el('rect', { width: 1080, height: 1920, fill: grad('dawn', [[0, '#7DB7E0'], [0.45, '#F8D3A6'], [0.62, '#F6A76E'], [1, '#F6A76E']]) }, g);
-  R.sun = el('circle', { cx: 820, cy: 980, r: 120, fill: '#FFE7A8', filter: 'url(#glow)' }, g);
-  el('path', { d: 'M0,1060 Q180,960 360,1030 T720,1000 T1080,1040 V1200 H0Z', fill: '#B59BB8', opacity: 0.7 }, g);
-  el('path', { d: 'M0,1100 Q240,1040 520,1090 T1080,1080 V1920 H0Z', fill: grad('grass', [[0, '#9CBF6E'], [1, '#4F7E3E']]) }, g);
-  R.birds = el('g', {}, g);
-  for (let i = 0; i < 4; i++) el('path', { d: 'M-18,0 Q-9,-10 0,0 Q9,-10 18,0', fill: 'none', stroke: '#5B4A5E', 'stroke-width': 4, 'stroke-linecap': 'round', transform: `translate(${640 + i * 60},${620 + (i % 2) * 40})` }, R.birds);
+  const g = scene('morning');
+  el('rect', { width: 1080, height: 1920, fill: grad('dawn', [[0, '#6F8F8A'], [0.42, '#C7B489'], [0.6, '#E2C496'], [1, '#E2C496']]) }, g);
+  MO.cam = camera(g, 600, 1150);
+  const c = MO.cam;
+  MO.sun = folkSun(c, 70);
+  MO.clouds = [folkCloud(c, 40, 260, 0.75), folkCloud(c, 700, 200, 0.6, '#8BA096'), folkCloud(c, 420, 400, 0.5)];
+  MO.kites = [folkKite(c, '#B8452F'), folkKite(c, '#3F6F8E'), folkKite(c, '#D9A23A')];
+  el('path', { d: 'M-60,1080 Q160,960 380,1030 T760,990 T1140,1040 V1300 H-60Z', fill: '#8E8A99', stroke: '#2E2218', 'stroke-width': 3 }, c);
+  el('path', { d: 'M-60,1080 Q160,960 380,1030 T760,990 T1140,1040 V1300 H-60Z', fill: DOTS_CREAM, opacity: 0.4 }, c);
+  el('path', { d: 'M-80,1120 Q240,1060 540,1100 T1160,1090 V1960 H-80Z', fill: '#8C9A62', stroke: '#2E2218', 'stroke-width': 3 }, c);
+  el('path', { d: 'M-80,1120 Q240,1060 540,1100 T1160,1090 V1960 H-80Z', fill: DOTS_CREAM, opacity: 0.35 }, c);
   // banyan
-  el('path', { d: 'M150,1180 C190,1000 170,820 230,700 L330,700 C360,830 330,1000 380,1180 Z', fill: '#6B4A2F' }, g);
-  for (let i = 0; i < 14; i++) { const x = -40 + i * 52; el('path', { d: `M${x},760 C${x + 8},900 ${x - 6},1020 ${x + 4},${1080 + (i % 3) * 30}`, stroke: '#5A3E27', 'stroke-width': 5, fill: 'none', opacity: 0.8 }, g); }
-  [[120, 560, 230, '#2A5C33'], [330, 470, 250, '#2F6B3A'], [560, 560, 210, '#2A5C33'], [-60, 690, 200, '#3D7F45'], [260, 680, 220, '#3D7F45'], [520, 720, 170, '#357540'], [700, 640, 140, '#2F6B3A']]
-    .forEach(([cx, cy, r, f]) => el('circle', { cx, cy, r, fill: f }, g));
-  for (let i = 0; i < 40; i++) el('circle', { cx: -60 + rnd() * 860, cy: 420 + rnd() * 380, r: 18 + rnd() * 26, fill: ['#4C8E4F', '#3F7F44', '#5AA05A'][i % 3], opacity: 0.9 }, g);
-  // rishi
-  const k = el('g', { transform: 'translate(600,-170)', 'data-cut': 1 }, g);
-  el('ellipse', { cx: 0, cy: 1440, rx: 280, ry: 44, fill: '#A0612A' }, k);
-  el('ellipse', { cx: 0, cy: 1400, rx: 232, ry: 86, fill: '#E57E27' }, k);
-  el('path', { d: 'M-190,1395 Q-60,1440 60,1400 M-40,1430 Q60,1455 190,1405', stroke: '#C9651B', 'stroke-width': 6, fill: 'none' }, k);
-  el('path', { d: 'M-150,1395 Q-172,1235 -112,1152 Q0,1112 112,1152 Q172,1235 150,1395 Z', fill: '#EE8B2E' }, k);
-  el('path', { d: 'M-112,1152 Q-20,1250 150,1385 L150,1300 Q40,1200 30,1125 Z', fill: '#F7A84E' }, k);
+  el('path', { d: 'M140,1200 C180,1010 160,830 220,700 L330,700 C360,830 330,1010 380,1200 Z', fill: '#6B4A2F', stroke: '#2E2218', 'stroke-width': 4 }, c);
+  for (let i = 0; i < 12; i++) { const x = -30 + i * 56; el('path', { d: `M${x},760 C${x + 8},900 ${x - 6},1020 ${x + 4},${1090 + (i % 3) * 30}`, stroke: '#4A3420', 'stroke-width': 5, fill: 'none' }, c); }
+  [[110, 560, 230, '#41603A'], [330, 470, 250, '#4A6B40'], [560, 590, 200, '#41603A'], [-60, 690, 200, '#557A48'], [260, 690, 220, '#557A48']]
+    .forEach(([cx, cy, r, f]) => { el('circle', { cx, cy, r, fill: f, stroke: '#2E2218', 'stroke-width': 4 }, c); el('circle', { cx, cy, r: r - 2, fill: DOTS_CREAM, opacity: 0.22 }, c); });
+  // the rishi
+  const k = el('g', { transform: 'translate(600,-170)', 'data-cut': 1 }, c);
+  const ink = { stroke: '#2E2218', 'stroke-width': 3.5, 'stroke-linejoin': 'round' };
+  el('ellipse', { cx: 0, cy: 1440, rx: 280, ry: 44, fill: '#8F5A2A', ...ink }, k);
+  el('ellipse', { cx: 0, cy: 1400, rx: 232, ry: 86, fill: '#D9772B', ...ink }, k);
+  el('ellipse', { cx: 0, cy: 1400, rx: 228, ry: 82, fill: DOTS_CREAM, opacity: 0.3 }, k);
+  el('path', { d: 'M-150,1395 Q-172,1235 -112,1152 Q0,1112 112,1152 Q172,1235 150,1395 Z', fill: '#E5862F', ...ink }, k);
+  el('path', { d: 'M-112,1152 Q-20,1250 150,1385 L150,1300 Q40,1200 30,1125 Z', fill: '#F0A04A', ...ink }, k);
+  el('path', { d: 'M-112,1152 Q-20,1250 150,1385', stroke: '#8E2A2A', 'stroke-width': 10, fill: 'none' }, k);
   el('rect', { x: -24, y: 1090, width: 48, height: 50, fill: SKIN_D }, k);
-  for (let i = 0; i <= 16; i++) { const a = Math.PI * (0.12 + 0.76 * i / 16); el('circle', { cx: Math.cos(a) * 70, cy: 1150 + Math.sin(a) * 80, r: 7, fill: '#5B3A20' }, k); }
-  R.armR = el('path', { d: 'M108,1172 Q196,1262 168,1188', stroke: SKIN, 'stroke-width': 36, 'stroke-linecap': 'round', fill: 'none' }, k);
-  R.handR = el('circle', { cx: 168, cy: 1184, r: 25, fill: SKIN }, k);
+  for (let i = 0; i <= 16; i++) { const a = Math.PI * (0.12 + 0.76 * i / 16); el('circle', { cx: Math.cos(a) * 70, cy: 1150 + Math.sin(a) * 80, r: 7, fill: '#5B3A20', stroke: '#2E2218', 'stroke-width': 1.5 }, k); }
+  MO.armR = el('path', { stroke: SKIN, 'stroke-width': 36, 'stroke-linecap': 'round', fill: 'none' }, k);
+  MO.handR = el('circle', { r: 25, fill: SKIN, ...ink }, k);
   el('path', { d: 'M-108,1172 Q-178,1290 -122,1366', stroke: SKIN, 'stroke-width': 36, 'stroke-linecap': 'round', fill: 'none' }, k);
-  el('circle', { cx: -122, cy: 1368, r: 23, fill: SKIN }, k);
-  R.head = el('g', {}, k);
-  el('path', { d: 'M-66,1040 Q-70,960 0,955 Q70,960 66,1040 L74,1080 Q0,1060 -74,1080Z', fill: '#EDEAE2' }, R.head);
-  el('circle', { cx: 0, cy: 1040, r: 63, fill: SKIN, ...ink }, R.head);
-  el('circle', { cx: 0, cy: 962, r: 36, fill: '#F2F0EA' }, R.head);
-  el('rect', { x: -30, y: 984, width: 60, height: 10, rx: 5, fill: '#D9D4C8' }, R.head);
-  el('path', { d: 'M-40,1016 Q-26,1008 -12,1016 M12,1016 Q26,1008 40,1016', stroke: '#F4F1EA', 'stroke-width': 6, fill: 'none', 'stroke-linecap': 'round' }, R.head);
-  R.eyes = el('path', { d: 'M-38,1036 Q-26,1046 -14,1036 M14,1036 Q26,1046 38,1036', stroke: '#3A2416', 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round' }, R.head);
-  el('rect', { x: -4, y: 990, width: 8, height: 26, rx: 4, fill: '#D8572A' }, R.head);
-  R.beard = el('path', { d: 'M-58,1058 Q-72,1170 0,1238 Q72,1170 58,1058 Q32,1092 0,1090 Q-32,1092 -58,1058Z', fill: '#F6F3EC' }, R.head);
-  el('path', { d: 'M-36,1072 Q-18,1060 0,1070 Q18,1060 36,1072 Q18,1084 0,1078 Q-18,1084 -36,1072Z', fill: '#E6E1D6' }, R.head);
-  el('path', { d: 'M-330,1425 q-40,-6 -44,-50 q-2,-40 44,-48 l0,-22 h22 v22 q46,8 44,48 q-4,44 -44,50Z', fill: '#8B5A2B' }, k);
-  // diya
-  el('circle', { cx: 0, cy: 1290, r: 70, fill: '#FFD27A', opacity: 0.35, filter: 'url(#soft)' }, k);
-  el('path', { d: 'M-46,1300 Q0,1350 46,1300 Q40,1290 -40,1290Z', fill: '#B8642F' }, k);
-  R.flame = el('path', { d: 'M0,1250 Q16,1275 0,1292 Q-16,1275 0,1250Z', fill: '#FFB43A' }, k);
-  // The two children sit either side of the diya, listening.
-  R.girl = kid(g, 'girl', 200, 1318, 0.9);
-  R.boy = kid(g, 'boy', 900, 1318, 0.9);
+  el('circle', { cx: -122, cy: 1368, r: 23, fill: SKIN, ...ink }, k);
+  MO.head = el('g', {}, k);
+  el('path', { d: 'M-66,1040 Q-70,960 0,955 Q70,960 66,1040 L74,1080 Q0,1060 -74,1080Z', fill: '#EDEAE2', ...ink }, MO.head);
+  el('circle', { cx: 0, cy: 1040, r: 63, fill: SKIN, ...ink }, MO.head);
+  el('circle', { cx: 0, cy: 962, r: 36, fill: '#F2F0EA', ...ink }, MO.head);
+  el('rect', { x: -30, y: 984, width: 60, height: 10, rx: 5, fill: '#D9D4C8' }, MO.head);
+  el('path', { d: 'M-40,1016 Q-26,1008 -12,1016 M12,1016 Q26,1008 40,1016', stroke: '#F4F1EA', 'stroke-width': 6, fill: 'none', 'stroke-linecap': 'round' }, MO.head);
+  MO.eyes = el('path', { stroke: '#2E2218', 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round' }, MO.head);
+  el('rect', { x: -4, y: 990, width: 8, height: 26, rx: 4, fill: '#C8503A' }, MO.head);
+  el('path', { d: 'M-58,1058 Q-72,1170 0,1238 Q72,1170 58,1058 Q32,1092 0,1090 Q-32,1092 -58,1058Z', fill: '#F6F3EC', ...ink }, MO.head);
+  el('path', { d: 'M-30,1120 q30,20 60,0 M-24,1160 q24,16 48,0', stroke: '#D9D2C2', 'stroke-width': 3, fill: 'none' }, MO.head);
+  el('path', { d: 'M-36,1072 Q-18,1060 0,1070 Q18,1060 36,1072 Q18,1084 0,1078 Q-18,1084 -36,1072Z', fill: '#E6E1D6', ...ink, 'stroke-width': 2 }, MO.head);
+  el('circle', { cx: 0, cy: 1290, r: 80, fill: '#FFD27A', opacity: 0.4, filter: SOFT }, k);
+  el('path', { d: 'M-46,1300 Q0,1350 46,1300 Q40,1290 -40,1290Z', fill: '#B8642F', ...ink }, k);
+  MO.flame = el('path', { d: 'M0,1250 Q16,1275 0,1292 Q-16,1275 0,1250Z', fill: '#FFB43A' }, k);
+  MO.girl = kid(c, 'girl', 200, 1318, 0.9);
+  MO.boy = kid(c, 'boy', 900, 1318, 0.9);
+  // a plate of til laddoos beside the girl: it's Sankranti
+  el('ellipse', { cx: 360, cy: 1300, rx: 62, ry: 18, fill: '#C9A24A', stroke: '#2E2218', 'stroke-width': 3 }, c);
+  [[335, 1286], [362, 1280], [388, 1288], [350, 1266], [376, 1264]].forEach(([x, y]) => { el('circle', { cx: x, cy: y, r: 15, fill: '#B0773A', stroke: '#2E2218', 'stroke-width': 2.5 }, c); el('circle', { cx: x, cy: y, r: 13, fill: DOTS_CREAM, opacity: 0.7 }, c); });
+  MO.leaves = leafFrame(g, -1);
+  MO.glow = el('circle', { cx: 600, cy: 1080, r: 0, fill: '#FFE3A0', opacity: 0, filter: SOFT }, g);
 }
 
-// ---------------- scene: heaven ----------------
-const H = {};
+// ---------------- scene: the Ganga in heaven ----------------
+const HE = {};
 {
   const g = scene('heaven');
-  el('rect', { width: 1080, height: 1920, fill: grad('night', [[0, '#0E0930'], [0.5, '#2B1B5E'], [1, '#5A2F80']]) }, g);
-  H.stars = [];
-  for (let i = 0; i < 90; i++) H.stars.push(el('circle', { cx: rnd() * 1080, cy: rnd() * 1300, r: 1.5 + rnd() * 3, fill: '#FFF8E0' }, g));
-  H.clouds = [];
-  const cloud = (x, y, s, o) => {
-    const c = el('g', { opacity: o, 'data-cut': 1 }, g);
-    el('line', { x1: 90 * s, y1: -2400, x2: 90 * s, y2: -100 * s, stroke: '#E9E2F7', 'stroke-width': 2, opacity: 0.55 }, c);
-    [[0, 0, 90], [80, -30, 110], [180, 0, 90], [90, 30, 100]].forEach(([dx, dy, r]) => el('circle', { cx: dx * s, cy: dy * s, r: r * s, fill: '#F3EEFF' }, c));
-    H.clouds.push({ c, x, y, s });
-  };
-  cloud(-60, 600, 1.1, 0.9); cloud(700, 520, 0.9, 0.85);
-  const river = 'M-120,760 C220,640 420,980 700,880 S1080,760 1220,900';
-  el('path', { d: river, stroke: '#8FEAFF', 'stroke-width': 170, fill: 'none', filter: 'url(#glow)', opacity: 0.9, 'stroke-linecap': 'round' }, g);
-  el('path', { d: river, stroke: '#E9FDFF', 'stroke-width': 80, fill: 'none', 'stroke-linecap': 'round' }, g);
-  H.spark = el('path', { d: river, stroke: '#FFFFFF', 'stroke-width': 9, fill: 'none', 'stroke-dasharray': '3 46', 'stroke-linecap': 'round' }, g);
-  H.spark2 = el('path', { d: river, stroke: '#BDF6FF', 'stroke-width': 6, fill: 'none', 'stroke-dasharray': '2 70', 'stroke-linecap': 'round', transform: 'translate(0,28)' }, g);
-  cloud(140, 1060, 1.3, 0.95); cloud(760, 1120, 1.2, 0.95); cloud(420, 1240, 1.0, 0.9);
+  el('rect', { width: 1080, height: 1920, fill: grad('heavenSky', [[0, '#1B2440'], [0.5, '#2D4558'], [1, '#56706A']]) }, g);
+  HE.cam = camera(g, 540, 900);
+  const c = HE.cam;
+  HE.stars = [];
+  for (let i = 0; i < 70; i++) HE.stars.push(el('circle', { cx: rnd() * 1080, cy: rnd() * 1400, r: 2 + rnd() * 3, fill: '#F1E4C4' }, c));
+  HE.back = [folkCloud(c, -60, 420, 0.8, '#5E7A78'), folkCloud(c, 640, 330, 0.7, '#5E7A78'), folkCloud(c, 300, 560, 0.55, '#5E7A78')];
+  const river = 'M-200,980 C120,840 360,1140 620,1000 S980,860 1300,1000';
+  el('path', { d: river, stroke: '#9FD3D0', 'stroke-width': 220, fill: 'none', filter: GLOW, opacity: 0.55, 'stroke-linecap': 'round' }, c);
+  el('path', { d: river, stroke: '#2E2218', 'stroke-width': 154, fill: 'none', opacity: 0.35, 'stroke-linecap': 'round' }, c);
+  el('path', { d: river, stroke: '#E8F6F0', 'stroke-width': 144, fill: 'none', 'stroke-linecap': 'round' }, c);
+  HE.curls = el('path', { d: river, stroke: '#7FA39B', 'stroke-width': 9, fill: 'none', 'stroke-dasharray': '1 30', 'stroke-linecap': 'round' }, c);
+  HE.spark = el('path', { d: river, stroke: '#FFFFFF', 'stroke-width': 10, fill: 'none', 'stroke-dasharray': '2 52', 'stroke-linecap': 'round', transform: 'translate(0,-34)' }, c);
+  HE.spark2 = el('path', { d: river, stroke: '#7FA39B', 'stroke-width': 8, fill: 'none', 'stroke-dasharray': '2 70', 'stroke-linecap': 'round', transform: 'translate(0,34)' }, c);
+  HE.front = [folkCloud(c, -40, 1140, 1.1), folkCloud(c, 640, 1200, 1.0), folkCloud(c, 280, 1330, 0.8, '#8BA096')];
 }
 
-// ---------------- scene: King Bhagiratha's tapasya ----------------
-const K = {};
+// ---------------- scene: Bhagiratha's tapasya ----------------
+const TA = {};
 {
-  const g = scene('king');
-  K.sky = el('rect', { width: 1080, height: 1920, fill: grad('dry', [[0, '#F7E6BD'], [0.55, '#EDC07A'], [1, '#EDC07A']]) }, g);
-  K.rainSky = el('rect', { width: 1080, height: 1920, fill: '#5E6B7D', opacity: 0 }, g);
-  K.snowSky = el('rect', { width: 1080, height: 1920, fill: '#D9E1EA', opacity: 0 }, g);
-  K.sun = el('circle', { cx: 820, cy: 560, r: 130, fill: '#FFD45C', filter: 'url(#glow)' }, g);
-  el('rect', { y: 1080, width: 1080, height: 840, fill: '#C9955A' }, g);
-  for (let i = 0; i < 14; i++) { const x = rnd() * 1080, y = 1120 + rnd() * 700; el('path', { d: `M${x},${y} l${20 + rnd() * 30},${10 + rnd() * 20} l${-10 + rnd() * 30},${20 + rnd() * 20} m${-20},-30 l${-30},${10}`, stroke: '#946634', 'stroke-width': 4, fill: 'none' }, g); }
-  el('path', { d: 'M900,1100 L905,880 M905,960 L960,900 M905,1000 L850,940 M960,900 L990,890', stroke: '#6B4A2F', 'stroke-width': 12, 'stroke-linecap': 'round', fill: 'none' }, g);
-  el('path', { d: 'M300,1300 Q330,1160 540,1150 Q750,1160 780,1300 Q540,1340 300,1300Z', fill: '#8D827A' }, g);
-  K.heat = el('g', { opacity: 0 }, g);
-  for (let i = 0; i < 6; i++) el('path', { d: `M${120 + i * 160},1050 q20,-30 0,-60 q-20,-30 0,-60`, stroke: '#FFF3D0', 'stroke-width': 5, fill: 'none', opacity: 0.7 }, K.heat);
-  // the king
-  const k = el('g', { transform: 'translate(540,0)', 'data-cut': 1 }, g);
-  el('ellipse', { cx: 0, cy: 1150, rx: 175, ry: 62, fill: '#F2EAD8' }, k);
-  el('path', { d: 'M-110,1150 Q-125,1010 -80,950 Q0,920 80,950 Q125,1010 110,1150Z', fill: SKIN }, k);
-  el('path', { d: 'M-80,950 Q0,1050 110,1120 L110,1080 Q30,1010 40,935Z', fill: '#C2352B' }, k);
-  el('path', { d: 'M-40,990 Q0,960 40,990', stroke: '#E8B33C', 'stroke-width': 10, fill: 'none' }, k);
+  const g = scene('tapas');
+  TA.sky = el('rect', { width: 1080, height: 1920, fill: grad('drySky', [[0, '#D8BC86'], [0.6, '#C99A5A'], [1, '#C99A5A']]) }, g);
+  TA.rainSky = el('rect', { width: 1080, height: 1920, fill: '#4F6670', opacity: 0 }, g);
+  TA.snowSky = el('rect', { width: 1080, height: 1920, fill: '#C9D2D4', opacity: 0 }, g);
+  TA.cam = camera(g, 540, 1000);
+  const c = TA.cam;
+  TA.sun = folkSun(c, 95);
+  TA.heavenRiver = el('path', { d: 'M-100,330 C200,250 500,420 800,320 S1100,260 1200,300', stroke: '#E8F6F0', 'stroke-width': 46, fill: 'none', filter: GLOW, opacity: 0, 'stroke-linecap': 'round' }, c);
+  TA.clouds = [folkCloud(c, -20, 320, 0.7, '#6E7F80'), folkCloud(c, 640, 260, 0.65, '#6E7F80')];
+  el('path', { d: 'M-60,1080 L1140,1060 V1960 H-60Z', fill: '#9C7448', stroke: '#2E2218', 'stroke-width': 3 }, c);
+  el('path', { d: 'M-60,1080 L1140,1060 V1960 H-60Z', fill: DOTS_INK }, c);
+  TA.snowGround = el('path', { d: 'M-60,1080 L1140,1060 V1960 H-60Z', fill: '#EEF1F0', opacity: 0 }, c);
+  el('path', { d: 'M900,1080 L905,860 M905,940 L960,880 M905,980 L850,920', stroke: '#4A3420', 'stroke-width': 12, 'stroke-linecap': 'round', fill: 'none' }, c);
+  el('path', { d: 'M290,1310 Q320,1160 540,1150 Q760,1160 790,1310 Q540,1350 290,1310Z', fill: '#8D827A', stroke: '#2E2218', 'stroke-width': 4 }, c);
+  el('path', { d: 'M290,1310 Q320,1160 540,1150 Q760,1160 790,1310 Q540,1350 290,1310Z', fill: DOTS_CREAM, opacity: 0.35 }, c);
+  TA.heat = el('g', { opacity: 0 }, c);
+  for (let i = 0; i < 6; i++) el('path', { d: `M${120 + i * 160},1040 q20,-30 0,-60 q-20,-30 0,-60`, stroke: '#FFF3D0', 'stroke-width': 5, fill: 'none', opacity: 0.7 }, TA.heat);
+  const k = el('g', { transform: 'translate(540,0)', 'data-cut': 1 }, c);
+  const ink = { stroke: '#2E2218', 'stroke-width': 3.5, 'stroke-linejoin': 'round' };
+  el('ellipse', { cx: 0, cy: 1150, rx: 175, ry: 62, fill: '#EFE4CC', ...ink }, k);
+  el('ellipse', { cx: 0, cy: 1150, rx: 170, ry: 58, fill: DOTS_INK }, k);
+  el('path', { d: 'M-110,1150 Q-125,1010 -80,950 Q0,920 80,950 Q125,1010 110,1150Z', fill: SKIN, ...ink }, k);
+  el('path', { d: 'M-80,950 Q0,1050 110,1120 L110,1080 Q30,1010 40,935Z', fill: '#A3362B', ...ink }, k);
+  for (let i = 0; i < 7; i++) el('circle', { cx: -40 + i * 13.3, cy: 990 + Math.sin((i / 6) * Math.PI) * 14, r: 5, fill: '#E0B03C', stroke: '#2E2218', 'stroke-width': 1.5 }, k);
   el('path', { d: 'M-70,1010 Q-40,1060 -8,1000 M70,1010 Q40,1060 8,1000', stroke: SKIN_D, 'stroke-width': 30, 'stroke-linecap': 'round', fill: 'none' }, k);
-  el('path', { d: 'M-14,1004 L0,940 L14,1004Z', fill: SKIN_D }, k);
-  el('circle', { cx: 0, cy: 860, r: 58, fill: SKIN }, k);
-  el('path', { d: 'M-58,850 Q-60,800 0,796 Q60,800 58,850 Q30,830 0,832 Q-30,830 -58,850Z', fill: '#2A1A12' }, k);
-  el('path', { d: 'M-52,812 L-44,748 L-22,790 L0,728 L22,790 L44,748 L52,812Z', fill: '#E8B33C', stroke: '#B8841C', 'stroke-width': 3 }, k);
-  el('circle', { cx: 0, cy: 770, r: 9, fill: '#D93A3A' }, k);
-  el('path', { d: 'M-30,862 Q-20,870 -10,862 M10,862 Q20,870 30,862', stroke: '#2A1A12', 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round' }, k);
-  el('circle', { cx: -58, cy: 878, r: 8, fill: '#E8B33C' }, k); el('circle', { cx: 58, cy: 878, r: 8, fill: '#E8B33C' }, k);
-  K.snowCap = el('path', { d: 'M-52,812 Q0,770 52,812 L52,800 Q0,760 -52,800Z M-80,950 Q-100,930 -110,960 M80,950 Q100,930 110,960', fill: '#FFFFFF', stroke: '#FFFFFF', 'stroke-width': 10, opacity: 0 }, k);
-  K.rain = el('g', { opacity: 0 }, g);
-  K.drops = [];
-  for (let i = 0; i < 120; i++) K.drops.push({ e: el('line', { stroke: '#DDEBFF', 'stroke-width': 3, opacity: 0.8 }, K.rain), x: rnd() * 1180, y: rnd() * 1920, v: 1400 + rnd() * 600 });
-  K.snow = el('g', { opacity: 0 }, g);
-  K.flakes = [];
-  for (let i = 0; i < 110; i++) K.flakes.push({ e: el('circle', { r: 4 + rnd() * 6, fill: '#FFFFFF' }, K.snow), x: rnd() * 1080, y: rnd() * 1920, v: 90 + rnd() * 90, w: rnd() * 6 });
-  K.ground = el('rect', { y: 1080, width: 1080, height: 840, fill: '#F4F7FB', opacity: 0 }, g);
-  g.insertBefore(K.ground, K.heat);
+  el('path', { d: 'M-14,1004 L0,940 L14,1004Z', fill: SKIN_D, ...ink, 'stroke-width': 2 }, k);
+  TA.head = el('g', {}, k);
+  el('circle', { cx: 0, cy: 860, r: 58, fill: SKIN, ...ink }, TA.head);
+  el('path', { d: 'M-58,850 Q-60,800 0,796 Q60,800 58,850 Q30,830 0,832 Q-30,830 -58,850Z', fill: '#2A1A12' }, TA.head);
+  el('path', { d: 'M-54,812 L-46,744 L-24,788 L0,722 L24,788 L46,744 L54,812Z', fill: '#E0B03C', ...ink }, TA.head);
+  for (let i = 0; i < 5; i++) el('circle', { cx: -40 + i * 20, cy: 800, r: 4, fill: '#A3362B' }, TA.head);
+  el('circle', { cx: 0, cy: 766, r: 9, fill: '#C8283A', stroke: '#2E2218', 'stroke-width': 2 }, TA.head);
+  el('path', { d: 'M-30,862 Q-20,870 -10,862 M10,862 Q20,870 30,862', stroke: '#2A1A12', 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round' }, TA.head);
+  el('circle', { cx: -58, cy: 878, r: 9, fill: '#E0B03C', stroke: '#2E2218', 'stroke-width': 2 }, TA.head);
+  el('circle', { cx: 58, cy: 878, r: 9, fill: '#E0B03C', stroke: '#2E2218', 'stroke-width': 2 }, TA.head);
+  TA.snowCap = el('path', { d: 'M-54,812 Q0,770 54,812 L54,798 Q0,756 -54,798Z M-80,950 Q-100,930 -110,960 M80,950 Q100,930 110,960', fill: '#FFFFFF', stroke: '#FFFFFF', 'stroke-width': 10, opacity: 0 }, k);
+  TA.rain = el('g', { opacity: 0 }, c);
+  TA.drops = [];
+  for (let i = 0; i < 110; i++) TA.drops.push({ e: el('line', { stroke: '#DCEBEF', 'stroke-width': 4, 'stroke-linecap': 'round', opacity: 0.85 }, TA.rain), x: rnd() * 1200, y: rnd() * 1920, v: 1300 + rnd() * 500 });
+  TA.snow = el('g', { opacity: 0 }, c);
+  TA.flakes = [];
+  for (let i = 0; i < 100; i++) TA.flakes.push({ e: el('circle', { r: 5 + rnd() * 6, fill: '#FFFFFF', stroke: '#2E2218', 'stroke-width': 1 }, TA.snow), x: rnd() * 1080, y: rnd() * 1920, v: 90 + rnd() * 90, w: rnd() * 6 });
 }
 
 // ---------------- scene: the descent ----------------
-const D = {};
+const DE = {};
 {
   const g = scene('descent');
-  el('rect', { width: 1080, height: 1920, fill: grad('storm', [[0, '#0C1730'], [1, '#22457A']]) }, g);
-  D.clip = el('clipPath', { id: 'beamclip' }, defs);
-  D.clipRect = el('rect', { x: 0, y: 0, width: 1080, height: 0 }, D.clip);
-  const beam = el('g', { 'clip-path': 'url(#beamclip)' }, g);
-  el('path', { d: 'M470,0 L610,0 L860,1260 L220,1260Z', fill: '#9DEBFF', opacity: 0.55, filter: 'url(#glow)' }, beam);
-  el('path', { d: 'M500,0 L580,0 L700,1260 L380,1260Z', fill: '#EFFFFF', opacity: 0.95 }, beam);
-  D.streaks = [];
-  for (let i = 0; i < 26; i++) D.streaks.push({ e: el('line', { stroke: '#FFFFFF', 'stroke-width': 4, opacity: 0.8 }, beam), x: 470 + rnd() * 140, s: 0.25 + rnd() * 0.75, v: 900 + rnd() * 700, y: rnd() * 1260 });
-  D.ground = el('g', {}, g);
-  el('path', { d: 'M0,1250 Q270,1190 540,1240 T1080,1230 V1920 H0Z', fill: '#2E4636' }, D.ground);
-  D.cracks = el('path', { d: 'M540,1260 l-60,90 l40,40 l-90,120 M540,1260 l70,80 l-30,60 l110,100 M540,1260 l0,140 l-30,80', stroke: '#BDF6FF', 'stroke-width': 7, fill: 'none', filter: 'url(#glow)', opacity: 0 }, D.ground);
-  D.react = el('g', { opacity: 0 }, g);
+  el('rect', { width: 1080, height: 1920, fill: grad('storm', [[0, '#17223A'], [1, '#2C4A5A']]) }, g);
+  DE.cam = camera(g, 540, 1100);
+  const c = DE.cam;
+  DE.clouds = [folkCloud(c, -80, 250, 0.9, '#4E6470'), folkCloud(c, 640, 210, 0.85, '#4E6470')];
+  const clip = el('clipPath', { id: 'torrentClip' }, defs);
+  DE.clipRect = el('rect', { x: 0, y: 0, width: 1080, height: 0 }, clip);
+  const beam = el('g', { 'clip-path': 'url(#torrentClip)' }, c);
+  el('path', { d: 'M430,0 L650,0 L900,1250 L180,1250Z', fill: '#9FD3D0', opacity: 0.5, filter: GLOW }, beam);
+  el('path', { d: 'M470,0 L610,0 L760,1250 L320,1250Z', fill: '#E8F6F0', stroke: '#2E2218', 'stroke-width': 3 }, beam);
+  DE.curls = el('g', {}, beam);
+  for (let i = 0; i < 40; i++) {
+    const y = i * 64, x = 540 + ((i % 3) - 1) * 70 * (y / 1250 + 0.3);
+    el('path', { d: `M${x - 30},${y} q20,-26 46,-8 q-10,-4 -14,8`, stroke: '#3F6F6E', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' }, DE.curls);
+  }
+  DE.ground = el('g', {}, c);
+  el('path', { d: 'M-60,1250 Q270,1180 540,1240 T1140,1230 V1960 H-60Z', fill: '#4F6E43', stroke: '#2E2218', 'stroke-width': 4 }, DE.ground);
+  el('path', { d: 'M-60,1250 Q270,1180 540,1240 T1140,1230 V1960 H-60Z', fill: DOTS_CREAM, opacity: 0.3 }, DE.ground);
+  [[120, 1250], [880, 1240]].forEach(([x, y]) => el('path', { d: `M${x - 90},${y + 10} L${x},${y - 150} L${x + 90},${y + 10}Z`, fill: '#6F7C86', stroke: '#2E2218', 'stroke-width': 4 }, DE.ground));
+  DE.cracks = el('path', { d: 'M540,1260 l-60,90 l40,40 l-90,120 M540,1260 l70,80 l-30,60 l110,100 M540,1260 l0,140 l-30,80', stroke: '#E8F6F0', 'stroke-width': 8, fill: 'none', filter: GLOW, opacity: 0 }, DE.ground);
+  DE.splash = el('ellipse', { cx: 540, cy: 1250, rx: 0, ry: 0, fill: '#E8F6F0', opacity: 0.85, filter: GLOW }, c);
+  DE.react = el('g', { opacity: 0 }, g);
   const rc = el('clipPath', { id: 'reactclip' }, defs);
-  el('circle', { cx: 830, cy: 470, r: 190 }, rc);
-  el('circle', { cx: 830, cy: 478, r: 198, fill: '#2A1408', opacity: 0.35 }, D.react);
-  const inner = el('g', { 'clip-path': 'url(#reactclip)' }, D.react);
-  el('rect', { x: 600, y: 240, width: 460, height: 460, fill: '#F1CF97' }, inner);
-  el('circle', { cx: 830, cy: 380, r: 220, fill: '#F8E2B4' }, inner);
-  D.rGirl = kid(inner, 'girl', 748, 770, 1.12);
-  D.rBoy = kid(inner, 'boy', 918, 770, 1.12);
-  el('circle', { cx: 830, cy: 470, r: 190, fill: 'none', stroke: '#F3E6C8', 'stroke-width': 10 }, D.react);
-  D.splash = el('ellipse', { cx: 540, cy: 1250, rx: 0, ry: 0, fill: '#E9FDFF', opacity: 0.8, filter: 'url(#glow)' }, g);
+  el('circle', { cx: 830, cy: 560, r: 180 }, rc);
+  el('circle', { cx: 830, cy: 568, r: 188, fill: '#1E1208', opacity: 0.35 }, DE.react);
+  const inner = el('g', { 'clip-path': 'url(#reactclip)' }, DE.react);
+  el('rect', { x: 600, y: 330, width: 460, height: 460, fill: '#E9D3A4' }, inner);
+  el('rect', { x: 600, y: 330, width: 460, height: 460, fill: DOTS_INK }, inner);
+  DE.rGirl = kid(inner, 'girl', 750, 860, 1.12);
+  DE.rBoy = kid(inner, 'boy', 918, 860, 1.12);
+  el('circle', { cx: 830, cy: 560, r: 180, fill: 'none', stroke: '#EFE3C4', 'stroke-width': 10 }, DE.react);
+  el('circle', { cx: 830, cy: 560, r: 186, fill: 'none', stroke: '#2E2218', 'stroke-width': 3 }, DE.react);
 }
 
-// ---------------- scene: the mountain and the crescent moon ----------------
-const M = {};
+// ---------------- scene: Shiva catches the Ganga ----------------
+const SH = {};
 {
-  const g = scene('mountain');
-  el('rect', { width: 1080, height: 1920, fill: grad('predawn', [[0, '#141C46'], [0.55, '#43518F'], [0.8, '#D99AA0'], [1, '#F2C29A']]) }, g);
-  for (let i = 0; i < 40; i++) el('circle', { cx: rnd() * 1080, cy: rnd() * 700, r: 1.5 + rnd() * 2.5, fill: '#FFF8E0', opacity: 0.8 }, g);
-  const mask = el('mask', { id: 'crescent' }, defs);
-  el('rect', { width: 1080, height: 1920, fill: '#fff' }, mask);
-  el('circle', { cx: 302, cy: 404, r: 66, fill: '#000' }, mask);
-  M.moon = el('circle', { cx: 270, cy: 430, r: 72, fill: '#FFF4CF', mask: 'url(#crescent)', filter: 'url(#glow)' }, g);
-  el('path', { d: 'M-80,1420 L200,1040 L330,1160 L540,760 L760,1150 L880,1020 L1160,1420Z', fill: '#59679F' }, g);
-  el('path', { d: 'M540,760 L470,890 L510,870 L540,910 L575,868 L615,890Z M200,1040 L160,1095 L210,1080 L240,1092Z M880,1020 L845,1070 L890,1060 L915,1068Z', fill: '#F4F6FF' }, g);
-  el('path', { d: 'M-80,1500 Q300,1380 540,1460 T1160,1440 V1920 H-80Z', fill: '#3C466F' }, g);
-  const spiral = 'M540,0 C540,220 700,560 640,660 C560,800 380,700 430,600 C480,510 650,560 620,720 C600,800 560,830 540,850';
-  M.spiralGlow = el('path', { d: spiral, stroke: '#A6F0FF', 'stroke-width': 70, fill: 'none', 'stroke-linecap': 'round', filter: 'url(#glow)', opacity: 0.85 }, g);
-  M.spiral = el('path', { d: spiral, stroke: '#F0FFFF', 'stroke-width': 26, fill: 'none', 'stroke-linecap': 'round' }, g);
-  M.streams = ['M540,850 C470,980 330,1050 210,1250 S120,1450 60,1560', 'M540,850 C560,1000 520,1200 540,1450 S560,1560 540,1640', 'M540,850 C620,980 760,1060 860,1240 S960,1450 1020,1560']
-    .map((d) => [el('path', { d, stroke: '#A6F0FF', 'stroke-width': 30, fill: 'none', 'stroke-linecap': 'round', filter: 'url(#glow)', opacity: 0.8 }, g), el('path', { d, stroke: '#F0FFFF', 'stroke-width': 10, fill: 'none', 'stroke-linecap': 'round' }, g)]);
-  el('rect', { y: 1380, width: 1080, height: 300, fill: '#E8D8F0', opacity: 0.18, filter: 'url(#soft)' }, g);
-  [M.spiral, M.spiralGlow, ...M.streams.flat()].forEach((p) => { const L = p.getTotalLength(); p.dataset.len = L; p.setAttribute('stroke-dasharray', `${L} ${L}`); p.setAttribute('stroke-dashoffset', L); });
+  const g = scene('shiva');
+  el('rect', { width: 1080, height: 1920, fill: grad('kailashSky', [[0, '#141C34'], [0.55, '#2B4256'], [1, '#5E7470']]) }, g);
+  SH.cam = camera(g, 540, 700);
+  const c = SH.cam;
+  for (let i = 0; i < 50; i++) el('circle', { cx: rnd() * 1080, cy: rnd() * 900, r: 1.5 + rnd() * 2.5, fill: '#F1E4C4', opacity: 0.8 }, c);
+  SH.fall = el('path', { d: 'M540,-40 C560,120 520,260 560,360', stroke: '#E8F6F0', 'stroke-width': 70, fill: 'none', filter: GLOW, 'stroke-linecap': 'round' }, c);
+  SH.locks = [];
+  const lockG = el('g', { 'data-cut': 1 }, c);
+  for (let i = 0; i < 16; i++) SH.locks.push({ e: el('path', { stroke: i % 2 ? '#3B2A22' : '#4A3528', 'stroke-width': 26 - (i % 3) * 4, fill: 'none', 'stroke-linecap': 'round' }, lockG), s: el('path', { stroke: '#6E5240', 'stroke-width': 3, fill: 'none' }, lockG), i });
+  const body = el('g', { 'data-cut': 1 }, c);
+  const ink = { stroke: '#2E2218', 'stroke-width': 4, 'stroke-linejoin': 'round' };
+  const BLUE = '#7E9BB2', BLUE_D = '#5F7D96';
+  el('path', { d: 'M150,1500 C170,1120 300,980 440,940 L640,940 C780,980 910,1120 930,1500Z', fill: BLUE, ...ink }, body);
+  el('path', { d: 'M300,1120 C400,1180 680,1180 780,1120 M360,1080 C420,1120 660,1120 720,1080', stroke: BLUE_D, 'stroke-width': 4, fill: 'none' }, body);
+  for (let i = 0; i <= 18; i++) { const a = Math.PI * (0.12 + 0.76 * i / 18); el('circle', { cx: 540 + Math.cos(a) * 150, cy: 960 + Math.sin(a) * 170, r: 9, fill: '#5B3A20', stroke: '#2E2218', 'stroke-width': 2 }, body); }
+  el('rect', { x: 500, y: 860, width: 80, height: 90, fill: '#4F6F9A', stroke: '#2E2218', 'stroke-width': 3 }, body);
+  el('path', { d: 'M420,950 C460,1010 620,1010 660,950 C700,900 760,900 770,860', stroke: '#2E2218', 'stroke-width': 32, fill: 'none', 'stroke-linecap': 'round' }, body);
+  el('path', { d: 'M420,950 C460,1010 620,1010 660,950 C700,900 760,900 770,860', stroke: '#4E7A5A', 'stroke-width': 25, fill: 'none', 'stroke-linecap': 'round' }, body);
+  el('path', { d: 'M748,860 C740,800 800,790 806,840 C812,880 780,890 770,880Z', fill: '#4E7A5A', ...ink, 'stroke-width': 3 }, body);
+  el('circle', { cx: 786, cy: 836, r: 3, fill: '#F4C452' }, body);
+  SH.head = el('g', {}, c);
+  el('path', { d: 'M420,600 Q405,420 540,400 Q675,420 660,600 Q660,780 540,820 Q420,780 420,600Z', fill: BLUE, ...ink }, SH.head);
+  el('circle', { cx: 414, cy: 650, r: 30, fill: 'none', stroke: '#E0B03C', 'stroke-width': 10 }, SH.head);
+  el('circle', { cx: 666, cy: 650, r: 30, fill: 'none', stroke: '#E0B03C', 'stroke-width': 10 }, SH.head);
+  el('path', { d: 'M470,520 L610,520 M468,540 L612,540 M472,560 L608,560', stroke: '#F1EBDD', 'stroke-width': 7, 'stroke-linecap': 'round' }, SH.head);
+  el('path', { d: 'M540,500 Q552,530 540,566 Q528,530 540,500Z', fill: '#C8503A', stroke: '#2E2218', 'stroke-width': 2.5 }, SH.head);
+  el('path', { d: 'M462,600 Q490,588 520,600 M560,600 Q590,588 618,600', stroke: '#2E2218', 'stroke-width': 6, fill: 'none', 'stroke-linecap': 'round' }, SH.head);
+  el('path', { d: 'M470,630 Q492,646 516,630 M564,630 Q588,646 610,630', stroke: '#2E2218', 'stroke-width': 6, fill: 'none', 'stroke-linecap': 'round' }, SH.head);
+  el('path', { d: 'M540,640 Q530,690 544,700', stroke: '#4F6F86', 'stroke-width': 4, fill: 'none' }, SH.head);
+  el('path', { d: 'M512,736 Q540,756 568,736', stroke: '#6E2E2A', 'stroke-width': 6, fill: 'none', 'stroke-linecap': 'round' }, SH.head);
+  el('path', { d: 'M440,470 Q430,300 540,250 Q650,300 640,470 Q590,420 540,430 Q490,420 440,470Z', fill: '#3B2A22', ...ink }, SH.head);
+  for (let i = 0; i < 5; i++) el('path', { d: `M${470 + i * 18},${450 - i * 4} Q540,${300 + i * 26} ${610 - i * 18},${450 - i * 4}`, stroke: '#6E5240', 'stroke-width': 3, fill: 'none' }, SH.head);
+  el('path', { d: 'M600,300 A46,46 0 1 1 640,370 A36,36 0 1 0 600,300Z', fill: '#F6EAC6', stroke: '#2E2218', 'stroke-width': 3 }, SH.head);
+  SH.swirl = el('path', { d: 'M560,360 C700,330 760,470 650,520 C540,570 380,520 400,430 C420,340 560,330 600,420 C630,500 520,520 500,470', stroke: '#E8F6F0', 'stroke-width': 36, fill: 'none', filter: GLOW, 'stroke-linecap': 'round' }, c);
+  SH.streams = ['M500,480 C420,700 260,900 160,1200 S80,1500 40,1700', 'M540,500 C540,800 560,1100 540,1500 S540,1700 540,1800', 'M580,480 C660,700 820,900 920,1200 S1000,1500 1040,1700']
+    .map((d) => el('path', { d, stroke: '#E8F6F0', 'stroke-width': 22, fill: 'none', filter: GLOW, 'stroke-linecap': 'round' }, c));
+  [SH.swirl, ...SH.streams].forEach((p) => { const L = p.getTotalLength(); p.dataset.len = L; p.setAttribute('stroke-dasharray', `${L} ${L}`); p.setAttribute('stroke-dashoffset', L); });
+  el('path', { d: 'M-100,1520 L180,1260 L300,1340 L540,1080 L780,1340 L900,1250 L1180,1520 V1960 H-100Z', fill: '#61708F', stroke: '#2E2218', 'stroke-width': 4 }, c);
+  el('path', { d: 'M540,1080 L450,1180 L500,1166 L540,1210 L585,1164 L630,1180Z M180,1260 L140,1310 L190,1300 L220,1312Z', fill: '#F1EEE6', stroke: '#2E2218', 'stroke-width': 3 }, c);
+  el('path', { d: 'M-100,1520 L180,1260 L300,1340 L540,1080 L780,1340 L900,1250 L1180,1520 V1960 H-100Z', fill: DOTS_CREAM, opacity: 0.35 }, c);
 }
 
-// ---------------- scene: the journey ----------------
-const J = {};
+// ---------------- scene: the journey behind the chariot ----------------
+const JO = {};
 {
   const g = scene('journey');
-  el('rect', { width: 1080, height: 1920, fill: grad('day', [[0, '#8FCBEE'], [0.7, '#E2F2F8'], [1, '#E2F2F8']]) }, g);
-  el('circle', { cx: 860, cy: 420, r: 80, fill: '#FFF1B0', filter: 'url(#glow)' }, g);
-  const lift = el('g', { transform: 'translate(0,-150)' }, g);
-  J.far = el('g', {}, lift);
-  for (let i = 0; i < 6; i++) el('path', { d: `M${i * 520 - 100},1000 L${i * 520 + 160},640 L${i * 520 + 420},1000Z`, fill: '#9DB3CF' }, J.far);
-  for (let i = 0; i < 6; i++) el('path', { d: `M${i * 520 + 160},640 L${i * 520 + 110},710 L${i * 520 + 210},710Z`, fill: '#F2F6FB' }, J.far);
-  J.mid = el('g', {}, lift);
-  el('rect', { x: -200, y: 980, width: 4400, height: 260, fill: '#8DBF6A' }, J.mid);
-  for (let x = 0; x < 900; x += 150) el('path', { d: `M${x},1000 l60,-120 l80,120Z`, fill: '#8C8A86' }, J.mid);
-  for (let x = 900; x < 2200; x += 70) {
-    const h = 150 + (x % 3) * 40;
-    el('rect', { x: x + 26, y: 1000 - 20, width: 16, height: 40, fill: '#6B4A2F' }, J.mid);
-    el('path', { d: `M${x},${990} l34,${-h} l34,${h}Z`, fill: x % 140 ? '#2F7A43' : '#3C8E4E' }, J.mid);
+  el('rect', { width: 1080, height: 1920, fill: grad('daySky', [[0, '#7FA39B'], [0.65, '#E2CFA2'], [1, '#E2CFA2']]) }, g);
+  JO.cam = camera(g, 540, 1200);
+  const c = JO.cam;
+  JO.sun = folkSun(c, 60);
+  JO.clouds = [folkCloud(c, 60, 300, 0.6), folkCloud(c, 640, 240, 0.55, '#8BA096')];
+  JO.far = el('g', {}, c);
+  for (let i = 0; i < 7; i++) {
+    el('path', { d: `M${i * 480 - 100},1040 L${i * 480 + 150},690 L${i * 480 + 400},1040Z`, fill: '#8796A6', stroke: '#2E2218', 'stroke-width': 3 }, JO.far);
+    el('path', { d: `M${i * 480 + 150},690 L${i * 480 + 100},760 L${i * 480 + 130},752 L${i * 480 + 150},780 L${i * 480 + 172},752 L${i * 480 + 200},760Z`, fill: '#F1EEE6', stroke: '#2E2218', 'stroke-width': 2 }, JO.far);
   }
-  for (let x = 2250; x < 3600; x += 230) {
-    el('rect', { x, y: 900, width: 150, height: 100, fill: '#E9C99A' }, J.mid);
-    el('path', { d: `M${x - 20},905 L${x + 75},830 L${x + 170},905Z`, fill: '#A0552B' }, J.mid);
-    el('rect', { x: x + 56, y: 940, width: 38, height: 60, fill: '#7A4A2A' }, J.mid);
-    el('circle', { cx: x + 200, cy: 960, r: 30, fill: '#4F9A55' }, J.mid);
+  JO.mid = el('g', {}, c);
+  el('rect', { x: -200, y: 1020, width: 4800, height: 260, fill: '#8C9A62', stroke: '#2E2218', 'stroke-width': 3 }, JO.mid);
+  el('rect', { x: -200, y: 1020, width: 4800, height: 260, fill: DOTS_CREAM, opacity: 0.3 }, JO.mid);
+  for (let x = 0; x < 900; x += 160) el('path', { d: `M${x},1040 l60,-110 l80,110Z`, fill: '#8A8580', stroke: '#2E2218', 'stroke-width': 3 }, JO.mid);
+  for (let x = 900; x < 2300; x += 110) {
+    const h = 170 + (x % 3) * 30;
+    el('rect', { x: x + 34, y: 1000, width: 16, height: 40, fill: '#6B4A2F', stroke: '#2E2218', 'stroke-width': 2 }, JO.mid);
+    el('ellipse', { cx: x + 42, cy: 1010 - h / 2, rx: 48, ry: h / 2, fill: x % 220 ? '#4F6E43' : '#5E7D4C', stroke: '#2E2218', 'stroke-width': 3 }, JO.mid);
+    el('ellipse', { cx: x + 42, cy: 1010 - h / 2, rx: 44, ry: h / 2 - 4, fill: DOTS_CREAM, opacity: 0.35 }, JO.mid);
   }
-  el('rect', { y: 1240, width: 1080, height: 840, fill: '#B98A55' }, lift);
-  el('rect', { y: 1230, width: 1080, height: 26, fill: '#A2743F' }, lift);
-  J.river = el('path', { fill: '#7FD8F5' }, lift);
-  J.riverLine = el('path', { stroke: '#F0FFFF', 'stroke-width': 6, fill: 'none', 'stroke-dasharray': '30 50' }, lift);
-  J.riverGlow = el('ellipse', { cx: 540, cy: 1325, rx: 50, ry: 30, fill: '#E9FDFF', filter: 'url(#glow)' }, lift);
-  // chariot
-  J.ch = el('g', { 'data-cut': 1 }, lift);
-  el('rect', { x: -140, y: -150, width: 220, height: 110, rx: 14, fill: '#C2352B' }, J.ch);
-  el('rect', { x: -140, y: -150, width: 220, height: 22, fill: '#E8B33C' }, J.ch);
-  el('line', { x1: -120, y1: -150, x2: -120, y2: -380, stroke: '#7A4A2A', 'stroke-width': 8 }, J.ch);
-  J.flag = el('path', { fill: '#F28C28' }, J.ch);
-  el('circle', { cx: -20, cy: -235, r: 38, fill: SKIN }, J.ch);
-  el('path', { d: 'M-54,-246 L-48,-292 L-32,-262 L-20,-305 L-8,-262 L8,-292 L14,-246Z', fill: '#E8B33C' }, J.ch);
-  el('path', { d: 'M-70,-150 Q-70,-200 -20,-200 Q30,-200 30,-150Z', fill: '#F2EAD8' }, J.ch);
-  J.wheel = el('g', {}, J.ch);
-  el('circle', { r: 72, fill: 'none', stroke: '#6B3E1E', 'stroke-width': 14 }, J.wheel);
-  for (let i = 0; i < 8; i++) el('line', { x1: 0, y1: 0, x2: Math.cos(i * Math.PI / 4) * 70, y2: Math.sin(i * Math.PI / 4) * 70, stroke: '#6B3E1E', 'stroke-width': 8 }, J.wheel);
-  el('circle', { r: 14, fill: '#E8B33C' }, J.wheel);
-  el('line', { x1: 80, y1: -80, x2: 200, y2: -110, stroke: '#7A4A2A', 'stroke-width': 8 }, J.ch);
-  J.horse = el('g', { transform: 'translate(300,0)' }, J.ch);
-  J.legs = [];
-  for (let i = 0; i < 4; i++) J.legs.push(el('line', { x1: -70 + i * 45, y1: -70, x2: -70 + i * 45, y2: 0, stroke: '#F4F1EA', 'stroke-width': 18, 'stroke-linecap': 'round' }, J.horse));
-  el('ellipse', { cx: -2, cy: -100, rx: 110, ry: 52, fill: '#FBF8F2' }, J.horse);
-  el('path', { d: 'M70,-120 Q100,-200 140,-215 L170,-190 Q130,-170 110,-100Z', fill: '#FBF8F2' }, J.horse);
-  el('path', { d: 'M86,-170 Q110,-230 140,-222', stroke: '#C9651B', 'stroke-width': 16, fill: 'none', 'stroke-linecap': 'round' }, J.horse);
-  el('path', { d: 'M-110,-110 q-40,10 -50,60', stroke: '#E8E2D4', 'stroke-width': 16, fill: 'none', 'stroke-linecap': 'round' }, J.horse);
-  el('circle', { cx: 150, cy: -205, r: 5, fill: '#2A1A12' }, J.horse);
+  for (let x = 2350; x < 3900; x += 240) {
+    el('rect', { x, y: 920, width: 150, height: 110, fill: '#E2C79A', stroke: '#2E2218', 'stroke-width': 3 }, JO.mid);
+    el('path', { d: `M${x - 22},925 L${x + 75},842 L${x + 172},925Z`, fill: '#A0552B', stroke: '#2E2218', 'stroke-width': 3 }, JO.mid);
+    el('rect', { x: x + 56, y: 960, width: 38, height: 70, fill: '#7A4A2A', stroke: '#2E2218', 'stroke-width': 2 }, JO.mid);
+    for (let k = 0; k < 6; k++) el('circle', { cx: x + 12 + k * 25, cy: 940, r: 4, fill: '#A3362B' }, JO.mid);
+  }
+  el('rect', { y: 1270, width: 1080, height: 800, fill: '#B48A56', stroke: '#2E2218', 'stroke-width': 3 }, c);
+  el('rect', { y: 1270, width: 1080, height: 800, fill: DOTS_INK }, c);
+  JO.river = el('path', { fill: '#9FCFCB', stroke: '#2E2218', 'stroke-width': 3 }, c);
+  JO.riverCurls = el('g', {}, c);
+  JO.ch = el('g', { 'data-cut': 1 }, c);
+  const ink = { stroke: '#2E2218', 'stroke-width': 3.5 };
+  el('rect', { x: -140, y: -150, width: 220, height: 110, rx: 14, fill: '#A3362B', ...ink }, JO.ch);
+  el('rect', { x: -140, y: -150, width: 220, height: 24, fill: '#E0B03C', ...ink }, JO.ch);
+  for (let k = 0; k < 7; k++) el('circle', { cx: -122 + k * 30, cy: -90, r: 6, fill: '#E0B03C' }, JO.ch);
+  el('line', { x1: -120, y1: -150, x2: -120, y2: -390, stroke: '#5A3A22', 'stroke-width': 9 }, JO.ch);
+  JO.flag = el('path', { fill: '#D9772B', ...ink, 'stroke-width': 2.5 }, JO.ch);
+  el('path', { d: 'M-70,-150 Q-70,-205 -20,-205 Q30,-205 30,-150Z', fill: '#EFE4CC', ...ink }, JO.ch);
+  el('circle', { cx: -20, cy: -240, r: 38, fill: SKIN, ...ink }, JO.ch);
+  el('path', { d: 'M-54,-252 L-48,-298 L-32,-268 L-20,-310 L-8,-268 L8,-298 L14,-252Z', fill: '#E0B03C', ...ink, 'stroke-width': 2.5 }, JO.ch);
+  el('path', { d: 'M-40,-240 Q-30,-232 -22,-240 M-4,-240 Q4,-232 12,-240', stroke: '#2A1A12', 'stroke-width': 4, fill: 'none' }, JO.ch);
+  JO.wheel = el('g', {}, JO.ch);
+  el('circle', { r: 74, fill: 'none', stroke: '#5A3A22', 'stroke-width': 15 }, JO.wheel);
+  el('circle', { r: 82, fill: 'none', stroke: '#2E2218', 'stroke-width': 3 }, JO.wheel);
+  for (let i = 0; i < 8; i++) el('line', { x1: 0, y1: 0, x2: Math.cos(i * Math.PI / 4) * 72, y2: Math.sin(i * Math.PI / 4) * 72, stroke: '#5A3A22', 'stroke-width': 8 }, JO.wheel);
+  el('circle', { r: 15, fill: '#E0B03C', ...ink, 'stroke-width': 2.5 }, JO.wheel);
+  el('line', { x1: 80, y1: -80, x2: 200, y2: -110, stroke: '#5A3A22', 'stroke-width': 8 }, JO.ch);
+  JO.horse = el('g', { transform: 'translate(300,0)' }, JO.ch);
+  JO.legs = [];
+  for (let i = 0; i < 4; i++) JO.legs.push(el('line', { x1: -70 + i * 45, y1: -70, x2: -70 + i * 45, y2: 0, stroke: '#EFE9DC', 'stroke-width': 18, 'stroke-linecap': 'round' }, JO.horse));
+  el('ellipse', { cx: -2, cy: -100, rx: 110, ry: 52, fill: '#F6F1E6', ...ink }, JO.horse);
+  el('path', { d: 'M-80,-120 Q-40,-150 0,-120 Q40,-150 80,-120', stroke: '#A3362B', 'stroke-width': 8, fill: 'none' }, JO.horse);
+  el('path', { d: 'M70,-120 Q100,-200 140,-215 L170,-190 Q130,-170 110,-100Z', fill: '#F6F1E6', ...ink }, JO.horse);
+  el('path', { d: 'M86,-170 Q110,-230 140,-222', stroke: '#B8562A', 'stroke-width': 16, fill: 'none', 'stroke-linecap': 'round' }, JO.horse);
+  el('circle', { cx: 150, cy: -205, r: 5, fill: '#2A1A12' }, JO.horse);
+  JO.reeds = el('g', {}, c);
+  for (let i = 0; i < 40; i++) { const x = i * 70; el('path', { d: `M${x},1960 Q${x + 10},1700 ${x + 30},1600`, stroke: i % 2 ? '#56693A' : '#3F5130', 'stroke-width': 12, fill: 'none', 'stroke-linecap': 'round' }, JO.reeds); }
 }
 
-// ---------------- scene: the sea, and the mela ----------------
-const S = {};
+// ---------------- scene: the Ganga meets the sea at Gangasagar ----------------
+const SE = {};
 {
   const g = scene('sea');
-  el('rect', { width: 1080, height: 1920, fill: grad('sunrise', [[0, '#6C78C8'], [0.35, '#F3A27A'], [0.52, '#FFC98A'], [1, '#FFC98A']]) }, g);
-  S.sunClip = el('clipPath', { id: 'horizon' }, defs);
-  el('rect', { width: 1080, height: 1000 }, S.sunClip);
-  S.sun = el('circle', { cx: 540, cy: 1120, r: 140, fill: '#FFE08A', filter: 'url(#glow)', 'clip-path': 'url(#horizon)' }, g);
-  el('rect', { y: 1000, width: 1080, height: 920, fill: grad('seaG', [[0, '#3A7DB5'], [1, '#173E6B']]) }, g);
-  S.glint = el('g', {}, g);
-  for (let i = 0; i < 16; i++) el('rect', { x: 480 + rnd() * 120 - 40, y: 1010 + i * 24, width: 60 + rnd() * 60, height: 6, rx: 3, fill: '#FFE7A8', opacity: 0.7 }, S.glint);
-  S.waves = el('g', {}, g);
-  for (let i = 0; i < 9; i++) el('path', { d: `M-200,${1060 + i * 70} q50,-14 100,0 t100,0 t100,0 t100,0 t100,0 t100,0 t100,0 t100,0 t100,0 t100,0 t100,0 t100,0 t100,0 t100,0`, stroke: '#CFE9FF', 'stroke-width': 4, fill: 'none', opacity: 0.35 }, S.waves);
-  const shore = el('g', { transform: 'translate(0,-150)' }, g);
-  el('path', { d: 'M0,1380 Q160,1330 330,1400 Q360,1600 300,2080 H0Z', fill: '#D9B27C' }, shore);
-  el('path', { d: 'M1080,1360 Q900,1320 760,1400 Q700,1600 760,2080 H1080Z', fill: '#D9B27C' }, shore);
-  S.river = el('path', { d: 'M330,2080 Q360,1600 420,1430 Q540,1300 700,1430 Q740,1600 760,2080Z', fill: '#8FDDF5', opacity: 0.95 }, shore);
-  S.riverFlow = el('path', { d: 'M545,2080 Q540,1600 545,1360', stroke: '#F0FFFF', 'stroke-width': 8, fill: 'none', 'stroke-dasharray': '24 44' }, shore);
-  S.birds = el('g', {}, g);
-  for (let i = 0; i < 5; i++) el('path', { d: 'M-16,0 Q-8,-9 0,0 Q8,-9 16,0', fill: 'none', stroke: '#4A3550', 'stroke-width': 4, 'stroke-linecap': 'round', transform: `translate(${160 + i * 70},${640 + (i % 2) * 36})` }, S.birds);
-  S.mela = el('g', { opacity: 0 }, g);
-  const melaShore = el('g', { transform: 'translate(0,-150)' }, S.mela);
-  [['#E2452F', 860, 1370], ['#F5B52E', 960, 1390], ['#3E8EDB', 80, 1395], ['#8C4FC9', 190, 1375]].forEach(([c, x, y]) => {
-    el('path', { d: `M${x - 70},${y + 70} L${x},${y - 40} L${x + 70},${y + 70}Z`, fill: c }, melaShore);
-    el('line', { x1: x, y1: y - 40, x2: x, y2: y - 90, stroke: '#5A3E27', 'stroke-width': 5 }, melaShore);
-    el('path', { d: `M${x},${y - 90} l40,12 l-40,12Z`, fill: '#F28C28' }, melaShore);
-  });
-  for (let i = 0; i < 9; i++) { const x = 380 + i * 40; el('circle', { cx: x, cy: 1420 + (i % 2) * 10, r: 12, fill: '#4A2F38' }, melaShore); }
-  S.kites = [];
-  [['#E2452F', 260, 420], ['#2FA3E2', 520, 300], ['#F5B52E', 790, 470], ['#3DBB6A', 380, 640], ['#C94FA8', 900, 260]].forEach(([c, x, y], i) => {
-    const kg = el('g', { 'data-cut': 1 }, S.mela);
-    el('path', { d: 'M0,-60 L44,0 L0,70 L-44,0Z', fill: c }, kg);
-    el('path', { d: 'M0,-60 L0,70 M-44,0 L44,0', stroke: 'rgba(255,255,255,.6)', 'stroke-width': 3 }, kg);
-    const tail = el('path', { stroke: c, 'stroke-width': 5, fill: 'none' }, kg);
-    S.kites.push({ kg, tail, x, y, p: i * 1.3 });
+  el('rect', { width: 1080, height: 1920, fill: grad('seaSky', [[0, '#5E7E7A'], [0.5, '#C2B08A'], [1, '#C2B08A']]) }, g);
+  SE.cam = camera(g, 540, 1100);
+  const c = SE.cam;
+  SE.sun = folkSun(c, 70);
+  SE.clouds = [folkCloud(c, 20, 280, 0.75), folkCloud(c, 600, 200, 0.7, '#8BA096'), folkCloud(c, 360, 450, 0.5)];
+  SE.waves = [waveRow(c, 1000, 150, 26, '#5E8C88', 0), waveRow(c, 1090, 170, 30, '#4A7A78', 60), waveRow(c, 1200, 190, 34, '#3F6F6E', 30)];
+  el('path', { d: 'M-80,1340 Q200,1260 470,1330 Q520,1600 440,1960 H-80Z', fill: P.sand, stroke: '#2E2218', 'stroke-width': 4 }, c);
+  el('path', { d: 'M-80,1340 Q200,1260 470,1330 Q520,1600 440,1960 H-80Z', fill: DOTS_INK }, c);
+  el('path', { d: 'M1160,1320 Q900,1270 700,1340 Q640,1600 720,1960 H1160Z', fill: P.sand, stroke: '#2E2218', 'stroke-width': 4 }, c);
+  el('path', { d: 'M1160,1320 Q900,1270 700,1340 Q640,1600 720,1960 H1160Z', fill: DOTS_INK }, c);
+  const sh = el('g', { 'data-cut': 1, transform: 'translate(170,1150)' }, c);
+  el('rect', { x: -60, y: 60, width: 120, height: 110, fill: '#EFE4CC', stroke: '#2E2218', 'stroke-width': 3.5 }, sh);
+  el('path', { d: 'M-72,64 L0,-40 L72,64Z', fill: '#B8562A', stroke: '#2E2218', 'stroke-width': 3.5 }, sh);
+  el('path', { d: 'M0,-40 L0,-110', stroke: '#2E2218', 'stroke-width': 4 }, sh);
+  SE.flag = el('path', { fill: '#D9772B', stroke: '#2E2218', 'stroke-width': 2.5 }, sh);
+  el('path', { d: 'M-22,170 L-22,110 Q0,86 22,110 L22,170Z', fill: '#5A3A22' }, sh);
+  SE.river = el('path', { d: 'M470,1960 Q520,1600 530,1400 Q560,1330 600,1300 Q660,1340 680,1400 Q700,1600 720,1960Z', fill: '#9FCFCB', stroke: '#2E2218', 'stroke-width': 3.5 }, c);
+  SE.riverFlow = el('path', { d: 'M595,1960 Q600,1600 600,1320', stroke: '#EFE3C4', 'stroke-width': 9, fill: 'none', 'stroke-dasharray': '1 28', 'stroke-linecap': 'round' }, c);
+  SE.meet = el('ellipse', { cx: 600, cy: 1290, rx: 0, ry: 0, fill: '#F6EED6', filter: GLOW, opacity: 0 }, c);
+  SE.palm = palmFrond(g, 1180, -60, 128, 700);
+}
+
+// ---------------- scene: the Sun enters Makara ----------------
+const MK = {};
+{
+  const g = scene('makara');
+  el('rect', { width: 1080, height: 1920, fill: grad('dusk', [[0, '#1D2944'], [0.5, '#3D5662'], [0.72, '#B9946A'], [1, '#B9946A']]) }, g);
+  MK.cam = camera(g, 540, 760);
+  const c = MK.cam;
+  for (let i = 0; i < 60; i++) el('circle', { cx: rnd() * 1080, cy: rnd() * 1100, r: 1.5 + rnd() * 2.5, fill: '#F1E4C4', opacity: 0.7 }, c);
+  // the makara: a sea creature with a curled snout and a fish tail, drawn like a star sign in folk outline
+  MK.beast = el('g', { transform: 'translate(150,560) scale(1.55)', 'data-cut': 1 }, c);
+  const body = 'M60,10 C30,0 6,-30 24,-60 C38,-82 68,-72 60,-50 C54,-36 40,-40 44,-50 C80,-70 150,-70 220,-40 C280,-14 330,-6 380,-30 C410,-46 440,-40 446,-14 C470,-30 500,-20 494,6 C512,24 498,52 470,44 C454,62 420,58 420,34 C380,50 320,62 250,60 C170,58 110,46 60,10Z';
+  MK.body = el('path', { d: body, fill: '#2C4651', stroke: '#EFE3C4', 'stroke-width': 4 }, MK.beast);
+  el('path', { d: body, fill: DOTS_CREAM, opacity: 0.35 }, MK.beast);
+  for (let i = 0; i < 8; i++) el('path', { d: `M${120 + i * 36},${-30 + Math.abs(i - 3.5) * 3} q18,20 0,44`, stroke: '#EFE3C4', 'stroke-width': 3, fill: 'none' }, MK.beast);
+  el('circle', { cx: 74, cy: -30, r: 7, fill: '#EFE3C4' }, MK.beast);
+  el('path', { d: 'M150,54 l-10,34 l24,-8 M240,60 l-6,34 l24,-10', stroke: '#EFE3C4', 'stroke-width': 4, fill: 'none', 'stroke-linejoin': 'round' }, MK.beast);
+  MK.outline = el('path', { d: body, fill: 'none', stroke: '#F4C452', 'stroke-width': 7, filter: GLOW, opacity: 0 }, MK.beast);
+  MK.sun = folkSun(c, 62);
+  MK.waves = [waveRow(c, 1230, 160, 26, '#4A7A78', 20), waveRow(c, 1330, 190, 30, '#3F6F6E', 70)];
+}
+
+// ---------------- scene: today at Gangasagar ----------------
+const TO = {};
+{
+  const g = scene('today');
+  el('rect', { width: 1080, height: 1920, fill: grad('todaySky', [[0, '#7FA39B'], [0.55, '#E2C79A'], [1, '#E2C79A']]) }, g);
+  TO.cam = camera(g, 540, 1100);
+  const c = TO.cam;
+  TO.sun = folkSun(c, 66);
+  TO.clouds = [folkCloud(c, 40, 300, 0.6), folkCloud(c, 680, 240, 0.55, '#8BA096')];
+  TO.kites = [folkKite(c, '#B8452F'), folkKite(c, '#3F6F8E'), folkKite(c, '#D9A23A'), folkKite(c, '#6E8A4A')];
+  TO.waves = [waveRow(c, 1020, 150, 24, '#5E8C88', 10), waveRow(c, 1110, 170, 28, '#4A7A78', 50)];
+  TO.crowd = el('g', { 'data-cut': 1 }, c);
+  for (let i = 0; i < 26; i++) {
+    const x = 40 + (i % 13) * 80 + (i > 12 ? 40 : 0), y = 1130 + (i > 12 ? 70 : 0);
+    const col = ['#A3362B', '#D9A23A', '#EFE4CC', '#3F6F8E', '#D9772B'][i % 5];
+    el('path', { d: `M${x - 22},${y + 60} Q${x - 24},${y + 4} ${x},${y} Q${x + 24},${y + 4} ${x + 22},${y + 60}Z`, fill: col, stroke: '#2E2218', 'stroke-width': 2.5 }, TO.crowd);
+    el('circle', { cx: x, cy: y - 16, r: 16, fill: i % 3 ? SKIN : SKIN_D, stroke: '#2E2218', 'stroke-width': 2.5 }, TO.crowd);
+    el('path', { d: `M${x - 6},${y + 14} L${x},${y - 6} L${x + 6},${y + 14}Z`, fill: i % 3 ? SKIN : SKIN_D, stroke: '#2E2218', 'stroke-width': 1.5 }, TO.crowd);
+  }
+  TO.front = waveRow(c, 1230, 200, 34, '#3F6F6E', 80);
+  TO.plate = el('g', { 'data-cut': 1 }, c);
+  el('ellipse', { cx: 0, cy: 40, rx: 250, ry: 70, fill: '#C9A24A', stroke: '#2E2218', 'stroke-width': 4 }, TO.plate);
+  el('ellipse', { cx: 0, cy: 30, rx: 222, ry: 56, fill: '#E0B858', stroke: '#9A7426', 'stroke-width': 3 }, TO.plate);
+  for (let k = 0; k < 18; k++) { const a = (k / 18) * Math.PI * 2; el('circle', { cx: Math.cos(a) * 236, cy: 40 + Math.sin(a) * 62, r: 4, fill: '#9A7426' }, TO.plate); }
+  [[-120, 0], [-40, -10], [40, -6], [120, 4], [-80, -60], [0, -66], [80, -58], [-30, -112], [40, -110]].forEach(([x, y]) => {
+    el('circle', { cx: x, cy: y, r: 44, fill: '#B0773A', stroke: '#2E2218', 'stroke-width': 3.5 }, TO.plate);
+    el('circle', { cx: x, cy: y, r: 41, fill: DOTS_CREAM, opacity: 0.85 }, TO.plate);
   });
 }
 
-// ---------------- scene: end card ----------------
+// ---------------- end card ----------------
 {
   const g = scene('end');
-  el('rect', { width: 1080, height: 1920, fill: grad('paper', [[0, '#FFF7E6'], [1, '#FCE6C2']]) }, g);
-  el('circle', { cx: 540, cy: 960, r: 600, fill: '#FFD9A0', opacity: 0.35, filter: 'url(#soft)' }, g);
-  el('rect', { x: 40, y: 40, width: 1000, height: 1840, rx: 36, fill: 'none', stroke: '#E0A45A', 'stroke-width': 4 }, g);
-  el('rect', { x: 56, y: 56, width: 968, height: 1808, rx: 28, fill: 'none', stroke: '#E0A45A', 'stroke-width': 1.5, opacity: 0.6 }, g);
-  el('path', { d: 'M480,520 Q540,580 600,520 Q596,508 484,508Z', fill: '#B8642F' }, g);
-  el('path', { d: 'M540,430 Q566,470 540,504 Q514,470 540,430Z', fill: '#FFB43A' }, g);
-  el('circle', { cx: 540, cy: 470, r: 70, fill: '#FFD27A', opacity: 0.4, filter: 'url(#soft)' }, g);
+  el('rect', { width: 1080, height: 1920, fill: grad('paper', [[0, '#F6EAD0'], [1, '#EAD6AE']]) }, g);
+  el('rect', { width: 1080, height: 1920, fill: DOTS_INK, opacity: 0.25 }, g);
+  el('rect', { x: 44, y: 44, width: 992, height: 1832, rx: 30, fill: 'none', stroke: '#8E2A2A', 'stroke-width': 5 }, g);
+  for (let i = 0; i < 60; i++) { el('circle', { cx: 70 + i * 15.8, cy: 70, r: 4, fill: '#C9923F' }, g); el('circle', { cx: 70 + i * 15.8, cy: 1850, r: 4, fill: '#C9923F' }, g); }
+  const s = folkSun(g, 80); s.g.setAttribute('transform', 'translate(540,470)');
 }
 
+// ---------------- paper grain, drawn once ----------------
+{
+  const cv = document.createElement('canvas'); cv.width = 540; cv.height = 960;
+  const x = cv.getContext('2d'); const img = x.createImageData(540, 960);
+  for (let i = 0; i < img.data.length; i += 4) { const v = 220 + rnd() * 35 - (rnd() < 0.025 ? 34 : 0); img.data[i] = v; img.data[i + 1] = v - 5; img.data[i + 2] = v - 14; img.data[i + 3] = 255; }
+  x.putImageData(img, 0, 0);
+  const gr = document.getElementById('grain');
+  gr.style.backgroundImage = `url(${cv.toDataURL()})`; gr.style.backgroundSize = '1080px 1920px'; gr.style.filter = 'blur(0.6px)';
+}
+document.querySelectorAll('[data-cut]').forEach((n) => n.setAttribute('filter', CUT));
+
 // ---------------- render ----------------
-const cap = document.querySelector('#cap > span');
-const capBox = document.getElementById('cap');
-const hook = document.getElementById('hook');
+const cap = document.getElementById('cap');
+const bubble = document.getElementById('bubble');
 const endCard = document.getElementById('endcard');
-const runOf = (name, t) => RUNS.filter((r) => r.scene === name).find((r) => t >= r.start - 0.35 && t < r.end + 0.35);
+const leak = document.getElementById('leak');
+const runOf = (name, t) => RUNS.filter((r) => r.scene === name).find((r) => t >= r.start - 0.3 && t < r.end + 0.3);
+const progress = (name, t) => { const b = TL.filter((l) => l.beat === name); if (!b.length) return 0; if (t >= b[b.length - 1].end) return 1; const l = b.find((x) => t >= x.start && t < x.end); return l ? clamp((t - b[0].start) / (b[b.length - 1].end - b[0].start)) : 0; };
+const after = (name, t) => { const b = beatOf(name); return b ? t >= b.start : false; };
+
+function setCaption(line, t) {
+  if (!line || !line.text) { cap.style.opacity = 0; return; }
+  if (cap.dataset.line !== String(line.start)) {
+    cap.dataset.line = String(line.start);
+    cap.replaceChildren();
+    let at = -1;
+    if (line.key) for (let i = line.text.indexOf(line.key); i >= 0; i = line.text.indexOf(line.key, i + 1)) if (i === 0 || line.text[i - 1] === ' ') { at = i; break; }
+    cap.append(at < 0 ? line.text : line.text.slice(0, at));
+    if (at >= 0) { const k = document.createElement('span'); k.className = 'k'; k.textContent = line.key; cap.append(k, line.text.slice(at + line.key.length)); }
+  }
+  const a = Math.min(clamp((t - line.start) / 0.22), clamp((line.end - t) / 0.12));
+  cap.style.opacity = a.toFixed(3);
+  cap.style.top = `${(CAP_Y[line.scene] ?? 1300) - 46 + (1 - ease(a)) * 14}px`;
+}
 
 window.render = function (t) {
   for (const [name, g] of Object.entries(scenes)) {
     const r = runOf(name, t);
-    const o = r ? Math.min(r.start === 0 ? 1 : clamp((t - r.start + 0.35) / 0.7), clamp((r.end + 0.35 - t) / 0.7)) : 0;
+    const o = r ? Math.min(r.start === 0 ? 1 : clamp((t - r.start + 0.3) / 0.6), clamp((r.end + 0.3 - t) / 0.6)) : 0;
     g.setAttribute('opacity', o.toFixed(3));
     g.style.display = o > 0 ? '' : 'none';
     if (o > 0) draw[name](t - r.start, r.end - r.start, t);
   }
-  const line = TL.find((l) => t >= l.start && t < l.end);
-  if (line) {
-    if (cap.dataset.line !== String(line.start)) {
-      cap.dataset.line = String(line.start);
-      // The key word as a whole word: रथ must not match inside भगीरथ.
-      let at = -1;
-      for (let i = line.text.indexOf(line.key ?? '\u0000'); i >= 0; i = line.text.indexOf(line.key, i + 1)) {
-        if (i === 0 || line.text[i - 1] === ' ') { at = i; break; }
-      }
-      cap.replaceChildren(at < 0 ? line.text : line.text.slice(0, at));
-      if (at >= 0) {
-        const k = document.createElement('span'); k.className = 'k'; k.textContent = line.key;
-        cap.append(k, line.text.slice(at + line.key.length));
-      }
-    }
-    capBox.style.opacity = Math.min(clamp((t - line.start) / 0.2), clamp((line.end - t) / 0.15)).toFixed(3);
-  } else capBox.style.opacity = 0;
-  hook.style.opacity = clamp((3.6 - t) / 0.5).toFixed(3);
-  hook.style.transform = `translateY(${(1 - ease(t / 0.6)) * -30}px)`;
+  const line = beatAt(t);
+  setCaption(line, t);
+  if (line && line.bubble) {
+    if (bubble.textContent !== line.bubble) bubble.textContent = line.bubble;
+    const p = clamp((t - line.start) / 0.25), q = clamp((line.end - t) / 0.2);
+    bubble.style.opacity = Math.min(p, q).toFixed(3);
+    bubble.style.transform = `scale(${0.6 + 0.4 * ease(p) + Math.sin(clamp((t - line.start) / 0.45) * Math.PI) * 0.06})`;
+  } else bubble.style.opacity = 0;
   const e = clamp((t - END_START + 0.2) / 0.7);
   endCard.style.opacity = e.toFixed(3);
+  leak.style.opacity = (0.55 + 0.45 * Math.sin(t * 0.35)).toFixed(3);
 };
 
 const draw = {
-  rishi(lt, len, t) {
-    const speaking = TL.some((l) => l.scene === 'rishi' && t >= l.start && t < l.end);
-    R.head.setAttribute('transform', `rotate(${speaking ? Math.sin(t * 3.1) * 2.2 : 0} 0 1080)`);
-    const wave = speaking ? Math.sin(t * 2.4) * 10 : 0;
-    R.armR.setAttribute('d', `M108,1172 Q${196 + wave},1262 ${168 + wave},${1188 - wave * 0.5}`);
-    R.handR.setAttribute('cx', 168 + wave); R.handR.setAttribute('cy', 1184 - wave * 0.5);
+  morning(lt, len, t) {
+    const dive = beatOf('dive');
+    const back = beatOf('lesson');
+    const second = t >= back.start - 0.4;
+    const local = second ? t - back.start + 0.4 : lt;
+    let zoom = 1 + 0.05 * ease(local / 8);
+    const d = !second && t >= dive.start ? ease((t - dive.start) / (dive.end - dive.start + 0.3)) : 0;
+    shoot(MO.cam, zoom + 1.6 * d, 0, 0);
+    MO.glow.setAttribute('r', 900 * d);
+    MO.glow.setAttribute('opacity', 0.9 * d);
+    MO.sun.g.setAttribute('transform', `translate(830,${760 - local * 6})`);
+    MO.sun.rays.setAttribute('transform', `rotate(${t * 6})`);
+    MO.clouds.forEach((c) => placeCloud(c, t));
+    MO.kites.forEach((k, i) => flyKite(k, t, [560, 790, 960][i], [330, 520, 300][i], i * 1.7));
+    MO.leaves.setAttribute('transform', `rotate(${Math.sin(t * 0.8) * 1.2} 0 0)`);
+    const speaking = TL.some((l) => l.scene === 'morning' && l.text && t >= l.start && t < l.end);
+    MO.head.setAttribute('transform', `rotate(${speaking ? Math.sin(t * 3.1) * 2.2 : 0} 0 1080)`);
+    const w = speaking ? Math.sin(t * 2.4) * 10 : 0;
+    MO.armR.setAttribute('d', `M108,1172 Q${196 + w},1262 ${168 + w},${1188 - w * 0.5}`);
+    MO.handR.setAttribute('cx', 168 + w); MO.handR.setAttribute('cy', 1184 - w * 0.5);
     const f = 1 + Math.sin(t * 13) * 0.08 + Math.sin(t * 7.3) * 0.05;
-    R.flame.setAttribute('transform', `translate(0,1292) scale(${2 - f},${f}) translate(0,-1292)`);
-    const blink = (t % 4.2) < 0.12;
-    R.eyes.setAttribute('d', blink ? 'M-38,1038 L-14,1038 M14,1038 L38,1038' : 'M-38,1036 Q-26,1046 -14,1036 M14,1036 Q26,1046 38,1036');
-    const last = TL[TL.length - 1];
-    const asking = t >= last.start - 0.2;
-    const toRishi = asking ? 0 : 1;
-    R.girl.pose(t, { gaze: toRishi * 1, mouth: 'smile', sway: 2.5, blinkOffset: 0.9 });
-    R.boy.pose(t, { gaze: toRishi * -1, mouth: asking ? 'oh' : 'smile', hand: asking ? ease((t - last.start) / 0.6) : 0, blinkOffset: 2.1 });
-    R.birds.setAttribute('transform', `translate(${-80 + lt * 22},${Math.sin(lt) * 8})`);
-    R.sun.setAttribute('cy', 980 - lt * 4);
+    MO.flame.setAttribute('transform', `translate(0,1292) scale(${2 - f},${f}) translate(0,-1292)`);
+    MO.eyes.setAttribute('d', (t % 4.2) < 0.12 ? 'M-38,1038 L-14,1038 M14,1038 L38,1038' : 'M-38,1036 Q-26,1046 -14,1036 M14,1036 Q26,1046 38,1036');
+    const ask = TL[TL.length - 1];
+    const asking = t >= ask.start - 0.2;
+    const q = TL[0];
+    const girlAsks = t >= q.start && t < q.end;
+    MO.girl.pose(t, { gaze: asking || girlAsks ? 0.6 : 1, mouth: girlAsks ? 'oh' : 'smile', sway: 2.5, blinkOffset: 0.9 });
+    MO.boy.pose(t, { gaze: asking ? 0 : -1, mouth: asking ? 'oh' : 'smile', hand: asking ? ease((t - ask.start) / 0.6) : 0, blinkOffset: 2.1 });
   },
-  heaven(lt) {
-    H.stars.forEach((s, i) => s.setAttribute('opacity', (0.45 + 0.55 * Math.abs(Math.sin(lt * 1.7 + i))).toFixed(2)));
-    H.clouds.forEach((c, i) => c.c.setAttribute('transform', `translate(${c.x + Math.sin(lt * 0.7 + i) * 14},${c.y + Math.sin(lt * 1.1 + i * 2) * 8}) rotate(${Math.sin(lt * 0.9 + i) * 1.6} ${90 * c.s} ${-2400})`));
-    H.spark.setAttribute('stroke-dashoffset', -lt * 180);
-    H.spark2.setAttribute('stroke-dashoffset', -lt * 240);
+  heaven(lt, len, t) {
+    shoot(HE.cam, 1.04 + 0.06 * ease(lt / len), -30 * ease(lt / len), 0);
+    HE.stars.forEach((s, i) => s.setAttribute('opacity', (0.4 + 0.6 * Math.abs(Math.sin(t * 1.5 + i))).toFixed(2)));
+    HE.back.forEach((c) => placeCloud(c, t, 0.6));
+    HE.front.forEach((c) => placeCloud(c, t * 1.3, 1.2));
+    HE.curls.setAttribute('stroke-dashoffset', -t * 120);
+    HE.spark.setAttribute('stroke-dashoffset', -t * 200);
+    HE.spark2.setAttribute('stroke-dashoffset', -t * 260);
   },
-  king(lt, len, t) {
-    const line = TL.find((l) => l.scene === 'king' && t >= l.start - 0.4 && t < l.end + 0.4);
-    const seasons = line && line.beat === 'seasons';
-    const p = seasons ? clamp((t - line.start) / (line.end - line.start)) : 0;
-    const sunPhase = seasons ? clamp(1 - (p - 0.28) / 0.06) : 1;
-    const rainPhase = seasons ? Math.min(clamp((p - 0.3) / 0.06), clamp((0.64 - p) / 0.06)) : 0;
-    const snowPhase = seasons ? clamp((p - 0.62) / 0.06) : 0;
-    K.heat.setAttribute('opacity', (sunPhase * (seasons ? 1 : 0.6)).toFixed(2));
-    K.heat.setAttribute('transform', `translate(0,${-(lt * 40) % 60})`);
-    K.sun.setAttribute('opacity', sunPhase.toFixed(2));
-    K.rainSky.setAttribute('opacity', (rainPhase * 0.85).toFixed(2));
-    K.snowSky.setAttribute('opacity', snowPhase.toFixed(2));
-    K.rain.setAttribute('opacity', rainPhase.toFixed(2));
-    K.drops.forEach((d) => { const y = (d.y + lt * d.v) % 2000 - 80; d.e.setAttribute('x1', d.x - y * 0.08); d.e.setAttribute('y1', y); d.e.setAttribute('x2', d.x - y * 0.08 - 6); d.e.setAttribute('y2', y + 46); });
-    K.snow.setAttribute('opacity', snowPhase.toFixed(2));
-    K.flakes.forEach((f) => { const y = (f.y + lt * f.v) % 1960 - 20; f.e.setAttribute('cx', f.x + Math.sin(lt + f.w) * 20); f.e.setAttribute('cy', y); });
-    K.ground.setAttribute('opacity', (snowPhase * 0.85).toFixed(2));
-    K.snowCap.setAttribute('opacity', snowPhase.toFixed(2));
+  tapas(lt, len, t) {
+    shoot(TA.cam, 1.0 + 0.08 * ease(lt / len), 0, 30 * ease(lt / len));
+    const call = progress('call', t), rain = progress('rain', t), snow = progress('snow', t);
+    const inSun = after('sun', t) && !after('rain', t), inRain = after('rain', t) && !after('snow', t), inSnow = after('snow', t);
+    TA.heavenRiver.setAttribute('opacity', (after('call', t) && !after('sun', t) ? 0.9 * ease(call * 2) : 0).toFixed(2));
+    TA.sun.g.setAttribute('transform', `translate(820,${inSun ? 520 : 560}) scale(${inSun ? 1.25 : 1})`);
+    TA.sun.rays.setAttribute('transform', `rotate(${t * 10})`);
+    TA.sun.g.setAttribute('opacity', inRain || inSnow ? 0 : 1);
+    TA.heat.setAttribute('opacity', inSun ? 1 : 0);
+    TA.heat.setAttribute('transform', `translate(0,${-(t * 40) % 60})`);
+    TA.rainSky.setAttribute('opacity', inRain ? 0.85 * ease(rain * 4) : 0);
+    TA.rain.setAttribute('opacity', inRain ? 1 : 0);
+    TA.drops.forEach((d) => { const y = (d.y + t * d.v) % 2000 - 80; d.e.setAttribute('x1', d.x - y * 0.1); d.e.setAttribute('y1', y); d.e.setAttribute('x2', d.x - y * 0.1 - 8); d.e.setAttribute('y2', y + 34); });
+    TA.snowSky.setAttribute('opacity', inSnow ? ease(snow * 4) : 0);
+    TA.snow.setAttribute('opacity', inSnow ? 1 : 0);
+    TA.flakes.forEach((f) => { f.e.setAttribute('cx', f.x + Math.sin(t + f.w) * 20); f.e.setAttribute('cy', (f.y + t * f.v) % 1960 - 20); });
+    TA.snowGround.setAttribute('opacity', inSnow ? 0.9 * ease(snow * 3) : 0);
+    TA.snowCap.setAttribute('opacity', inSnow ? ease(snow * 3) : 0);
+    TA.clouds.forEach((c) => placeCloud(c, t));
+    TA.head.setAttribute('transform', `rotate(${after('call', t) && !after('sun', t) ? -4 : 0} 0 900)`);
   },
   descent(lt, len, t) {
-    const fall = ease(lt / 1.6);
-    D.clipRect.setAttribute('height', fall * 1270);
-    D.streaks.forEach((s) => { const y = (s.y + lt * s.v) % 1260; const x = s.x + (y / 1260) * (s.x - 540) * 1.4; s.e.setAttribute('x1', x); s.e.setAttribute('y1', y); s.e.setAttribute('x2', x + (s.x - 540) * 0.08); s.e.setAttribute('y2', y + 60 * s.s); });
-    const hit = clamp((lt - 1.5) / 0.4);
-    const shake = hit * (1 - clamp((lt - 4) / 1.5)) * 9;
-    D.ground.setAttribute('transform', `translate(${Math.sin(lt * 61) * shake},${Math.cos(lt * 53) * shake})`);
-    D.cracks.setAttribute('opacity', (hit * (0.6 + 0.4 * Math.sin(lt * 9))).toFixed(2));
-    const pop = clamp((lt - 1.7) / 0.35) * (1 - clamp((lt - 4.4) / 0.4));
-    D.react.setAttribute('opacity', pop.toFixed(2));
-    D.react.setAttribute('transform', `translate(830,470) scale(${0.85 + 0.15 * ease(pop)}) translate(-830,-470)`);
-    D.rGirl.pose(t, { gaze: 0.4, mouth: 'oh', blinkOffset: 1.5 });
-    D.rBoy.pose(t, { gaze: -0.4, mouth: 'oh', blinkOffset: 0.3 });
-    D.splash.setAttribute('rx', hit * (260 + Math.sin(lt * 5) * 20)); D.splash.setAttribute('ry', hit * 60);
+    const roar = beatOf('roar'), quake = beatOf('quake');
+    shoot(DE.cam, 1.02 + 0.06 * ease(lt / len), 0, 0);
+    DE.clipRect.setAttribute('height', ease(lt / 1.4) * 1260);
+    DE.curls.setAttribute('transform', `translate(0,${(t * 420) % 64})`);
+    DE.clouds.forEach((c) => placeCloud(c, t, 1.6));
+    const hit = clamp((t - quake.start) / 0.3);
+    const shake = hit * (1 - clamp((t - quake.end) / 0.6)) * 12 + (t >= roar.start ? 3 : 0);
+    DE.ground.setAttribute('transform', `translate(${Math.sin(t * 61) * shake},${Math.cos(t * 53) * shake})`);
+    DE.cracks.setAttribute('opacity', (hit * (0.6 + 0.4 * Math.sin(t * 9))).toFixed(2));
+    DE.splash.setAttribute('rx', clamp((lt - 1.2) / 0.4) * (280 + Math.sin(t * 5) * 24)); DE.splash.setAttribute('ry', clamp((lt - 1.2) / 0.4) * 64);
+    const pop = clamp((t - quake.start - 0.15) / 0.3) * (1 - clamp((t - quake.end - 0.1) / 0.3));
+    DE.react.setAttribute('opacity', pop.toFixed(2));
+    DE.react.setAttribute('transform', `translate(830,560) scale(${0.85 + 0.15 * ease(pop)}) translate(-830,-560)`);
+    DE.rGirl.pose(t, { gaze: 0.4, mouth: 'oh', blinkOffset: 1.5 });
+    DE.rBoy.pose(t, { gaze: -0.4, mouth: 'oh', blinkOffset: 0.3 });
   },
-  mountain(lt, len) {
-    const a = ease(lt / (len * 0.45));
-    const b = ease((lt - len * 0.42) / (len * 0.45));
-    [M.spiral, M.spiralGlow].forEach((p) => p.setAttribute('stroke-dashoffset', p.dataset.len * (1 - a)));
-    M.streams.flat().forEach((p) => p.setAttribute('stroke-dashoffset', p.dataset.len * (1 - b)));
-    M.moon.setAttribute('opacity', (0.85 + 0.15 * Math.sin(lt * 1.5)).toFixed(2));
+  shiva(lt, len, t) {
+    const spread = progress('spread', t), caught = progress('catch', t), rel = progress('release', t);
+    const sp = after('spread', t) ? ease(spread * 1.3) : 0;
+    shoot(SH.cam, 1.0 + 0.07 * ease(lt / len) + (after('catch', t) && !after('release', t) ? 0.05 * ease(caught) : 0), 0, -20 * ease(lt / len));
+    SH.locks.forEach(({ e, s, i }) => {
+      const side = i % 2 ? 1 : -1, k = Math.floor(i / 2) / 7;
+      const a0 = (90 + side * (10 + k * 25)) * Math.PI / 180, a1 = (90 + side * (40 + k * 70)) * Math.PI / 180;
+      const a = lerp(a0, a1, sp), L = lerp(230, 480 + k * 120, sp), wv = Math.sin(t * 1.6 + i) * 18;
+      const x0 = 540 + side * 40, y0 = 420;
+      const x2 = x0 - Math.cos(a) * L, y2 = y0 - Math.sin(a) * L * 0.55 + L * 0.5;
+      const d = `M${x0},${y0} Q${(x0 + x2) / 2 + wv},${(y0 + y2) / 2 - 80 * sp} ${x2},${y2} q${side * 24},14 ${side * 6},34`;
+      e.setAttribute('d', d); s.setAttribute('d', d); s.setAttribute('transform', 'translate(4,-4)');
+    });
+    SH.fall.setAttribute('opacity', after('release', t) ? 0.3 : after('catch', t) ? 1 - caught * 0.6 : 1);
+    SH.swirl.setAttribute('stroke-dashoffset', SH.swirl.dataset.len * (1 - (after('catch', t) ? ease(caught * 1.4) : 0)));
+    SH.streams.forEach((p) => p.setAttribute('stroke-dashoffset', p.dataset.len * (1 - (after('release', t) ? ease(rel * 1.2) : 0))));
   },
-  journey(lt, len) {
+  journey(lt, len, t) {
     const k = ease(lt / len);
-    J.far.setAttribute('transform', `translate(${-lt * 24},0)`);
-    J.mid.setAttribute('transform', `translate(${-k * 2600},0)`);
-    const bob = Math.abs(Math.sin(lt * 9)) * -6;
-    J.ch.setAttribute('transform', `translate(560,${1300 + bob}) scale(1.15)`);
-    J.wheel.setAttribute('transform', `rotate(${lt * 260})`);
-    J.flag.setAttribute('d', `M-120,-380 q40,${-8 + Math.sin(lt * 8) * 8} 80,${Math.sin(lt * 8 + 1) * 10} l0,40 q-40,${Math.sin(lt * 8) * 10} -80,0Z`);
-    J.legs.forEach((l, i) => { const s = Math.sin(lt * 14 + i * 1.6) * 22; l.setAttribute('x2', -70 + i * 45 + s); });
-    let d = 'M-60,1300';
-    for (let x = -60; x <= 470; x += 30) d += ` L${x},${1300 + Math.sin(x / 40 + lt * 5) * 6}`;
-    d += ' L470,1350';
-    for (let x = 470; x >= -60; x -= 30) d += ` L${x},${1350 + Math.sin(x / 50 + lt * 4) * 6}`;
-    J.river.setAttribute('d', d + 'Z');
-    J.riverLine.setAttribute('d', 'M-60,1325 L470,1325');
-    J.riverLine.setAttribute('stroke-dashoffset', -lt * 160);
-    J.riverGlow.setAttribute('cx', 480 + Math.sin(lt * 6) * 6);
+    shoot(JO.cam, 1.02 + 0.04 * k, 0, 0);
+    JO.sun.g.setAttribute('transform', `translate(880,${430 - lt * 4})`);
+    JO.sun.rays.setAttribute('transform', `rotate(${t * 8})`);
+    JO.clouds.forEach((c) => placeCloud(c, t));
+    JO.far.setAttribute('transform', `translate(${-lt * 26},0)`);
+    JO.mid.setAttribute('transform', `translate(${-k * 2900},0)`);
+    JO.reeds.setAttribute('transform', `translate(${-((t * 380) % 140)},0)`);
+    const bob = Math.abs(Math.sin(t * 9)) * -6;
+    JO.ch.setAttribute('transform', `translate(560,${1350 + bob}) scale(1.15)`);
+    JO.wheel.setAttribute('transform', `rotate(${t * 260})`);
+    JO.flag.setAttribute('d', `M-120,-390 q40,${-8 + Math.sin(t * 8) * 8} 80,${Math.sin(t * 8 + 1) * 10} l0,40 q-40,${Math.sin(t * 8) * 10} -80,0Z`);
+    JO.legs.forEach((l, i) => l.setAttribute('x2', -70 + i * 45 + Math.sin(t * 14 + i * 1.6) * 22));
+    let d = 'M-60,1356';
+    for (let x = -60; x <= 450; x += 30) d += ` L${x},${1356 + Math.sin(x / 40 + t * 5) * 6}`;
+    d += ' L450,1420';
+    for (let x = 450; x >= -60; x -= 30) d += ` L${x},${1420 + Math.sin(x / 50 + t * 4) * 6}`;
+    JO.river.setAttribute('d', d + 'Z');
+    JO.riverCurls.replaceChildren();
+    for (let x = -60 + ((t * 160) % 90); x < 440; x += 90) el('path', { d: `M${x},1394 q16,-18 34,-6 q-8,-2 -10,6`, stroke: '#EFE3C4', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' }, JO.riverCurls);
   },
   sea(lt, len, t) {
-    S.sun.setAttribute('cy', 1120 - ease(lt / 4) * 190);
-    S.waves.setAttribute('transform', `translate(${-(lt * 40) % 200},0)`);
-    S.glint.setAttribute('opacity', (0.6 + 0.4 * Math.sin(lt * 4)).toFixed(2));
-    S.riverFlow.setAttribute('stroke-dashoffset', lt * 120);
-    S.birds.setAttribute('transform', `translate(${lt * 30},${Math.sin(lt * 1.3) * 10})`);
-    const line = TL.find((l) => l.beat === 'mela');
-    S.mela.setAttribute('opacity', clamp((t - line.start + 0.2) / 0.8).toFixed(2));
-    S.kites.forEach((k) => {
-      const dx = Math.sin(t * 1.1 + k.p) * 26, dy = Math.cos(t * 0.9 + k.p) * 18, rot = Math.sin(t * 1.4 + k.p) * 12;
-      k.kg.setAttribute('transform', `translate(${k.x + dx},${k.y + dy}) rotate(${rot})`);
-      let d = 'M0,70';
-      for (let i = 1; i <= 6; i++) d += ` Q${Math.sin(t * 3 + i + k.p) * 18},${70 + i * 24 - 12} 0,${70 + i * 24}`;
-      k.tail.setAttribute('d', d);
-    });
+    shoot(SE.cam, 1.0 + 0.08 * ease(lt / len), 0, 20 * ease(lt / len));
+    SE.sun.g.setAttribute('transform', `translate(760,${900 - ease(lt / 4) * 120})`);
+    SE.sun.rays.setAttribute('transform', `rotate(${t * 6})`);
+    SE.clouds.forEach((c) => placeCloud(c, t));
+    SE.waves.forEach((w, i) => moveWave(w, t, 14 + i * 8, 5 + i * 2));
+    SE.riverFlow.setAttribute('stroke-dashoffset', t * 120);
+    SE.flag.setAttribute('d', `M0,-110 q30,${Math.sin(t * 7) * 6} 56,${Math.sin(t * 7 + 1) * 8} l0,28 q-26,${Math.sin(t * 7) * 6} -56,0Z`);
+    const m = progress('meet', t);
+    SE.meet.setAttribute('opacity', after('meet', t) ? 0.9 * Math.sin(Math.min(1, m * 1.3) * Math.PI * 0.9) + 0.25 : 0);
+    SE.meet.setAttribute('rx', after('meet', t) ? 80 + 260 * ease(m) : 0); SE.meet.setAttribute('ry', after('meet', t) ? 30 + 60 * ease(m) : 0);
+    SE.palm.setAttribute('transform', `translate(1180,-60) rotate(${128 + Math.sin(t * 0.9) * 2.5})`);
+  },
+  makara(lt, len, t) {
+    shoot(MK.cam, 1.0 + 0.06 * ease(lt / len), 0, 0);
+    const k = progress('enter', t);
+    MK.sun.g.setAttribute('transform', `translate(${lerp(1000, 520, ease(k))},${lerp(260, 560, ease(k))}) scale(${lerp(1, 0.9, k)})`);
+    MK.sun.rays.setAttribute('transform', `rotate(${t * 8})`);
+    const gl = progress('glow', t);
+    MK.outline.setAttribute('opacity', after('glow', t) ? ease(gl * 2) * (0.85 + 0.15 * Math.sin(t * 6)) : 0.25 * k);
+    MK.body.setAttribute('fill', after('glow', t) ? '#3A5A62' : '#2C4651');
+    MK.waves.forEach((w, i) => moveWave(w, t, 12 + i * 8));
+  },
+  today(lt, len, t) {
+    shoot(TO.cam, 1.0 + 0.06 * ease(lt / len), 0, 0);
+    TO.sun.g.setAttribute('transform', `translate(930,${330 - lt * 4}) scale(0.85)`);
+    TO.sun.rays.setAttribute('transform', `rotate(${t * 8})`);
+    TO.clouds.forEach((c) => placeCloud(c, t));
+    TO.waves.forEach((w, i) => moveWave(w, t, 14 + i * 8));
+    moveWave(TO.front, t, 30, 8);
+    TO.crowd.setAttribute('transform', `translate(540,1150) scale(1.55) translate(-540,-1150) translate(0,${Math.sin(t * 2) * 3})`);
+    const kites = after('kites', t);
+    TO.kites.forEach((k, i) => { flyKite(k, t, [180, 420, 680, 900][i], [440, 330, 520, 380][i] + (kites ? 0 : 900), i * 1.5); k.g.setAttribute('opacity', kites ? ease(progress('kites', t) * 3) : 0); });
+    const p = after('tilgud', t) ? ease(progress('tilgud', t) * 2.5) : 0;
+    TO.plate.setAttribute('transform', `translate(540,${lerp(2100, 1270, p)})`);
   },
   end() {},
 };
-{
-  const c = document.createElement('canvas'); c.width = 540; c.height = 960;
-  const x = c.getContext('2d'); const img = x.createImageData(540, 960);
-  for (let i = 0; i < img.data.length; i += 4) { const v = 222 + rnd() * 33 - (rnd() < 0.02 ? 30 : 0); img.data[i] = v; img.data[i + 1] = v - 4; img.data[i + 2] = v - 12; img.data[i + 3] = 255; }
-  x.putImageData(img, 0, 0);
-  const gr = document.getElementById('grain');
-  gr.style.backgroundImage = `url(${c.toDataURL()})`; gr.style.backgroundSize = '1080px 1920px'; gr.style.filter = 'blur(0.6px)';
-}
-// Cut-out shadows on the figures and props, as if each were a paper piece on a stage.
-document.querySelectorAll('[data-cut]').forEach((n) => n.setAttribute('filter', 'url(#cutout)'));
 window.render(0);
 </script>
 </body>

@@ -22,7 +22,24 @@ import wave
 
 import numpy as np
 
-LEAD = 0.15  # seconds of breath before each line starts
+LEAD = 0.1  # seconds of breath before each line starts
+
+# Words eSpeak's Hindi rules get wrong, respelled for the voice only (captions keep the real
+# spelling). Each was checked with `espeak-ng -v hi --ipa`: e.g. बहती came out "ba-ha-tī",
+# जटाएँ as "jaṭāj", संक्रांति lost its n. Add to this as new words turn up.
+RESPELL = {
+    "बहती": "बह्ती", "पहले": "पह्ले", "मेहनत": "मेह्नत", "डगमगा": "डग्मगा",
+    "जटाएँ": "जटाएं", "जटाओं": "जटाओ", "काँप": "कांप", "गाँव": "गांव", "गाँवों": "गांवों",
+    "गईं": "गयीं", "फैलाईं": "फैलायीं", "संक्रांति": "संक्रान्ति",
+}
+
+
+def speakable(text):
+    """The text as the voice should read it: respelled words, and dashes or ellipses as pauses."""
+    import re
+    words = re.split(r"(\s+|[,।!?…—])", text)
+    out = "".join(RESPELL.get(w, w) for w in words)
+    return out.replace("—", ",").replace("…", ",").strip(" ,")
 
 
 def write_wav(path, samples, sr):
@@ -56,10 +73,15 @@ def synth(model_dir, lines_path, out_dir, voice="33", speed="0.8", semitones="2"
         dict_dir=f"{d}/dict", lexicon=f"{d}/lexicon-us-en.txt,{d}/lexicon-zh.txt", lang="hi"), num_threads=4)))
     os.makedirs(out_dir, exist_ok=True)
     durations = []
+    sr = 24000
     for i, text in enumerate(json.load(open(lines_path))):
-        # Dashes and ellipses are for the eye; the voice reads them as a pause.
-        spoken = text.replace("—", ",").replace("…", ",").strip(" ,")
-        a = tts.generate(spoken, sid=int(voice), speed=float(speed))
+        if not text.strip():  # a silent beat, such as a child's speech bubble
+            write_wav(f"{out_dir}/line-{i:02d}.wav", np.zeros(1, dtype=np.float32), sr)
+            durations.append(0)
+            print(f"line {i}: silent")
+            continue
+        a = tts.generate(speakable(text), sid=int(voice), speed=float(speed))
+        sr = a.sample_rate
         x = np.asarray(a.samples, dtype=np.float32)
         if float(semitones):
             x = storyteller(x, a.sample_rate, semitones)
@@ -71,7 +93,7 @@ def synth(model_dir, lines_path, out_dir, voice="33", speed="0.8", semitones="2"
         write_wav(f"{out_dir}/line-{i:02d}.wav", x, a.sample_rate)
         durations.append(round(LEAD + len(x) / a.sample_rate, 3))
         print(f"line {i}: {durations[-1]:.2f} s")
-    json.dump({"durations": durations, "sample_rate": a.sample_rate, "voice": int(voice)}, open(f"{out_dir}/durations.json", "w"))
+    json.dump({"durations": durations, "sample_rate": sr, "voice": int(voice)}, open(f"{out_dir}/durations.json", "w"))
 
 
 def assemble(timeline_path, out_dir, out_path):

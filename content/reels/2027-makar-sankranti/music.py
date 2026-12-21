@@ -73,13 +73,11 @@ def bell(f0=880.0, length=5.0):
 
 runs = timeline["runs"]
 add(bell(880), 0.05)
-for r in runs[1:]:
-    add(bell(784 if r["scene"] != "end" else 988), max(0, r["start"] - 0.25), 0.8, 1.0)
 
 
 def shaped_noise(length, lo, hi):
     """Band-limited noise via FFT shaping: water between lo and hi Hz."""
-    m = int(length * SR)
+    m = max(1, int(length * SR))
     spec = np.fft.rfft(rng.standard_normal(m))
     freqs = np.fft.rfftfreq(m, 1 / SR)
     spec *= ((freqs > lo) & (freqs < hi)) / np.maximum(1, freqs / lo) ** 0.5
@@ -87,7 +85,12 @@ def shaped_noise(length, lo, hi):
     return s / (np.abs(s).max() + 1e-9)
 
 
-WATER = {"heaven": 0.05, "descent": 0.12, "mountain": 0.07, "journey": 0.06, "sea": 0.08}
+def env(n, attack, release):
+    tt = np.arange(n) / SR
+    return np.minimum(1, tt / attack) * np.minimum(1, (n / SR - tt) / release)
+
+
+WATER = {"heaven": 0.04, "descent": 0.12, "shiva": 0.06, "journey": 0.05, "sea": 0.08, "makara": 0.04, "today": 0.07}
 for r in runs:
     g = WATER.get(r["scene"])
     if not g:
@@ -95,12 +98,51 @@ for r in runs:
     length = r["end"] - r["start"]
     w = shaped_noise(length, 300, 3500)
     tt = np.arange(len(w)) / SR
-    env = np.minimum(1, tt / 0.8) * np.minimum(1, (length - tt) / 0.8) * (0.7 + 0.3 * np.sin(2 * np.pi * 0.3 * tt))
-    add(w * env * g, r["start"], 0.9, 1.0)
-    if r["scene"] == "descent":
-        rum = shaped_noise(3.5, 25, 140)
-        tt = np.arange(len(rum)) / SR
-        add(rum * np.exp(-tt * 0.9) * np.minimum(1, tt / 0.05) * 0.5, r["start"] + 1.5)
+    add(w * env(len(w), 0.8, 0.8) * (0.7 + 0.3 * np.sin(2 * np.pi * 0.3 * tt)) * g, r["start"], 0.9, 1.0)
+
+
+def sfx(kind):
+    """One short effect, synthesised: each is tied to the action on screen."""
+    if kind == "pop":
+        tt = np.arange(int(0.12 * SR)) / SR
+        return np.sin(2 * np.pi * (700 + 900 * tt / 0.12) * tt) * np.exp(-tt * 30) * 0.35
+    if kind == "bell":
+        return bell(784)
+    if kind == "gong":
+        tt = np.arange(int(6 * SR)) / SR
+        f0 = 98.0
+        s = sum(a * np.sin(2 * np.pi * f0 * p * tt) * np.exp(-tt * d) for p, a, d in [(1, 1, 0.5), (2.02, 0.6, 0.8), (2.98, 0.4, 1.2), (4.2, 0.25, 1.8), (5.6, 0.15, 2.5)])
+        return s * np.minimum(1, tt / 0.01) * 0.3
+    if kind == "whoosh":
+        n = int(1.6 * SR)
+        w = shaped_noise(1.6, 200, 6000)
+        tt = np.arange(n) / SR
+        return w * np.sin(np.pi * tt / 1.6) ** 2 * 0.45
+    if kind == "rumble":
+        n = int(3.2 * SR)
+        w = shaped_noise(3.2, 25, 160)
+        return w * env(n, 0.05, 2.2) * 0.75
+    if kind == "shimmer":
+        tt = np.arange(int(2.4 * SR)) / SR
+        s = sum(np.sin(2 * np.pi * f * tt) * np.exp(-tt * (1.5 + i * 0.3)) * np.minimum(1, np.maximum(0, tt - i * 0.07) / 0.01) for i, f in enumerate([1760, 2217, 2637, 3136, 3520, 4186]))
+        return s * 0.06
+    if kind in ("water", "rain", "waves"):
+        lo, hi, n_s = {"water": (300, 2500, 2.6), "rain": (1500, 9000, 3.0), "waves": (120, 1500, 3.4)}[kind]
+        w = shaped_noise(n_s, lo, hi)
+        tt = np.arange(len(w)) / SR
+        swell = np.sin(np.pi * tt / n_s) ** (1 if kind != "waves" else 2)
+        return w * swell * (0.22 if kind != "rain" else 0.16)
+    if kind == "flutter":
+        n = int(1.4 * SR)
+        w = shaped_noise(1.4, 800, 5000)
+        tt = np.arange(n) / SR
+        return w * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 14 * tt))) * env(n, 0.05, 0.6) * 0.2
+    return np.zeros(1)
+
+
+for line in timeline["lines"]:
+    if line.get("sfx"):
+        add(sfx(line["sfx"]), max(0, line["start"] - 0.05), 0.9, 1.0)
 
 # Master: fades, gentle limiting, headroom for a voiceover.
 fade = np.minimum(1, t / 1.0) * np.minimum(1, (dur - t) / 2.5)
