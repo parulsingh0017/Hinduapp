@@ -2,7 +2,7 @@
 <html lang="hi">
 <head>
 <meta charset="utf-8">
-<title>गंगा धरती पर कैसे आईं · फिर क्या हुआ?</title>
+<title>गंगा धरती पर कैसे आईं</title>
 <!--
   A 9:16 story reel, drawn in code. No deity is depicted: a rishi tells the story, King
   Bhagiratha is human, the Ganga is a river of light, and Shiva is suggested by a Himalayan
@@ -15,17 +15,20 @@
 @font-face { font-family: Mukta; font-weight: 700; src: url(../../../node_modules/@expo-google-fonts/mukta/700Bold/Mukta_700Bold.ttf); }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { width: 1080px; height: 1920px; overflow: hidden; background: #1b1030; }
-svg { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+svg { position: absolute; inset: 0; width: 1080px; height: 1920px; filter: saturate(.86) sepia(.08); }
 .layer { position: absolute; inset: 0; pointer-events: none; }
 #cap { position: absolute; left: 64px; right: 64px; bottom: 392px; display: flex; justify-content: center; }
-#cap span { background: rgba(24, 12, 30, .74); color: #FFF7E6; font-family: Mukta, sans-serif; font-weight: 700; font-size: 54px;
-  line-height: 1.32; padding: 18px 36px 16px; border-radius: 30px; text-align: center; box-shadow: 0 10px 34px rgba(0,0,0,.35); }
+#cap > span { background: rgba(38, 20, 10, .76); color: #FFF4E2; font-family: Tiro, serif; font-size: 58px;
+  line-height: 1.34; padding: 16px 38px 14px; border-radius: 26px; border: 2px solid rgba(232,179,60,.45); text-align: center; box-shadow: 0 10px 34px rgba(0,0,0,.35); }
+#cap .k { color: #FFC94A; }
 #hook { position: absolute; top: 300px; left: 60px; right: 60px; text-align: center; color: #fff; text-shadow: 0 4px 24px rgba(60,20,0,.55); }
 #hook .a { font-family: Tiro, serif; font-size: 86px; line-height: 1.15; }
 #hook .b { font-family: Mukta, sans-serif; font-weight: 700; font-size: 40px; margin-top: 10px; display: inline-block;
   background: #FFC94A; color: #5A2A00; padding: 4px 26px; border-radius: 999px; text-shadow: none; }
 #mark { position: absolute; top: 252px; left: 58px; font-family: Tiro, serif; font-size: 38px; color: rgba(255,255,255,.88);
   text-shadow: 0 2px 10px rgba(0,0,0,.45); }
+#grain { mix-blend-mode: multiply; opacity: .5; }
+#vignette { background: radial-gradient(ellipse 75% 62% at 50% 45%, rgba(0,0,0,0) 55%, rgba(48,22,8,.42) 100%); }
 #endcard { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 260px 90px 420px; }
 #endcard .t1 { font-family: Tiro, serif; color: #7A1E14; font-size: 92px; line-height: 1.15; }
 #endcard .t2 { font-family: Mukta, sans-serif; font-weight: 500; color: #6B3A1E; font-size: 40px; margin-top: 34px; }
@@ -36,31 +39,31 @@ svg { position: absolute; inset: 0; width: 1080px; height: 1920px; }
 </head>
 <body>
 <svg id="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="layer" id="grain"></div>
+<div class="layer" id="vignette"></div>
 <div class="layer" id="endcard" style="opacity:0">
   <div class="t1">आज रात ये कहानी<br>अपने बच्चे को सुनाइए</div>
   <div class="t2">मकर संक्रांति · शुक्रवार, 15 जनवरी 2027</div>
   <div class="q">पूछिए: तुम्हारा भगीरथ प्रयास क्या होगा?</div>
-  <div class="brand">फिर क्या हुआ?</div>
   <div class="src">कहानी: वाल्मीकि रामायण, बालकाण्ड</div>
 </div>
-<div class="layer"><div id="mark">फिर क्या हुआ?</div></div>
 <div class="layer" id="hook"><div class="a">गंगा धरती पर<br>कैसे आईं?</div><div class="b">मकर संक्रांति की कहानी · बच्चों के लिए</div></div>
 <div class="layer"><div id="cap"><span></span></div></div>
 
 <script>
 // ---------------- story ----------------
 const LINES = [
-  { scene: 'rishi', text: 'आओ बच्चों, आज तुम्हें मकर संक्रांति की एक कहानी सुनाता हूँ।' },
-  { scene: 'heaven', text: 'बहुत पुरानी बात है। तब गंगा धरती पर नहीं, स्वर्ग में बहती थीं।' },
-  { scene: 'king', text: 'राजा भगीरथ चाहते थे कि गंगा धरती पर आएँ, और सबका भला करें।' },
-  { scene: 'king', beat: 'seasons', text: 'उन्होंने बरसों तपस्या की — धूप में, बारिश में, बर्फ़ में।' },
-  { scene: 'descent', text: 'गंगा मान गईं! पर वो इतनी तेज़ थीं कि धरती डगमगा जाती।' },
-  { scene: 'mountain', text: 'तब भगवान शिव ने गंगा को अपनी जटाओं में थाम लिया, और धीरे-धीरे धरती पर उतारा।' },
-  { scene: 'journey', text: 'आगे-आगे भगीरथ का रथ, पीछे-पीछे गंगा — पहाड़ों से, जंगलों से, गाँवों से होकर…' },
-  { scene: 'sea', text: '…आखिर में गंगा सागर से जा मिलीं। उस जगह को आज गंगासागर कहते हैं।' },
-  { scene: 'sea', beat: 'mela', text: 'और हर मकर संक्रांति पर वहाँ बड़ा मेला लगता है।' },
-  { scene: 'rishi', text: 'भगीरथ ने हार नहीं मानी। इसीलिए बहुत मेहनत वाले काम को कहते हैं — भगीरथ प्रयास!' },
-  { scene: 'rishi', text: 'बताओ, तुम्हारा भगीरथ प्रयास क्या होगा?' },
+  { scene: 'rishi', text: 'आओ बच्चों, आज तुम्हें मकर संक्रांति की एक कहानी सुनाता हूँ।', key: 'मकर संक्रांति' },
+  { scene: 'heaven', text: 'बहुत पुरानी बात है। तब गंगा धरती पर नहीं, स्वर्ग में बहती थीं।', key: 'स्वर्ग' },
+  { scene: 'king', text: 'राजा भगीरथ चाहते थे कि गंगा धरती पर आएँ, और सबका भला करें।', key: 'राजा भगीरथ' },
+  { scene: 'king', beat: 'seasons', text: 'उन्होंने बरसों तपस्या की — धूप में, बारिश में, बर्फ़ में।', key: 'तपस्या' },
+  { scene: 'descent', text: 'गंगा मान गईं! पर वो इतनी तेज़ थीं कि धरती डगमगा जाती।', key: 'डगमगा' },
+  { scene: 'mountain', text: 'तब भगवान शिव ने गंगा को अपनी जटाओं में थाम लिया, और धीरे-धीरे धरती पर उतारा।', key: 'जटाओं' },
+  { scene: 'journey', text: 'आगे-आगे भगीरथ का रथ, पीछे-पीछे गंगा — पहाड़ों से, जंगलों से, गाँवों से होकर…', key: 'रथ' },
+  { scene: 'sea', text: '…आखिर में गंगा सागर से जा मिलीं। उस जगह को आज गंगासागर कहते हैं।', key: 'गंगासागर' },
+  { scene: 'sea', beat: 'mela', text: 'और हर मकर संक्रांति पर वहाँ बड़ा मेला लगता है।', key: 'मेला' },
+  { scene: 'rishi', text: 'भगीरथ ने हार नहीं मानी। इसीलिए बहुत मेहनत वाले काम को कहते हैं — भगीरथ प्रयास!', key: 'भगीरथ प्रयास!' },
+  { scene: 'rishi', text: 'बताओ, तुम्हारा भगीरथ प्रयास क्या होगा?', key: 'भगीरथ प्रयास' },
 ];
 const FPS = 30, LEAD = 0.9, END_LEN = 5;
 // Calm storytelling pace for small children: about 2.3 words a second, plus a breath.
@@ -109,9 +112,91 @@ function grad(id, stops, x2 = 0, y2 = 1, type = 'linearGradient', extra = {}) {
 const glow = el('filter', { id: 'glow', x: '-50%', y: '-50%', width: '200%', height: '200%' }, defs);
 el('feGaussianBlur', { stdDeviation: 14, result: 'b' }, glow);
 const gm = el('feMerge', {}, glow); el('feMergeNode', { in: 'b' }, gm); el('feMergeNode', { in: 'SourceGraphic' }, gm);
+const cutout = el('filter', { id: 'cutout', x: '-20%', y: '-20%', width: '140%', height: '140%' }, defs);
+el('feDropShadow', { dx: 0, dy: 7, stdDeviation: 6, 'flood-color': '#2A1408', 'flood-opacity': 0.38 }, cutout);
 const soft = el('filter', { id: 'soft', x: '-50%', y: '-50%', width: '200%', height: '200%' }, defs);
 el('feGaussianBlur', { stdDeviation: 30 }, soft);
 const SKIN = '#C68A5C', SKIN_D = '#A86F45';
+
+const INK = '#3A2416';
+const ink = { stroke: INK, 'stroke-width': 3, 'stroke-linejoin': 'round' };
+// One of the two children, drawn front-on so the face reads. kind: 'girl' | 'boy'.
+function kid(parent, kind, x, y, sc = 1) {
+  const g = el('g', { transform: `translate(${x},${y}) scale(${sc})`, 'data-cut': 1 }, parent);
+  const girl = kind === 'girl';
+  const skin = girl ? '#D9A06E' : '#BE7F4E';
+  const K = { g };
+  if (girl) {
+    el('path', { d: 'M-118,0 Q-112,-112 0,-120 Q112,-112 118,0Z', fill: '#D9A23A', ...ink }, g);
+    el('path', { d: 'M-118,0 Q0,12 118,0 L114,-16 Q0,-4 -114,-16Z', fill: '#8E2A2A' }, g);
+    el('path', { d: 'M-58,-118 Q-62,-205 0,-212 Q62,-205 58,-118Z', fill: '#8E2A2A', ...ink }, g);
+    el('path', { d: 'M-52,-150 Q-70,-100 -30,-86 M52,-150 Q70,-100 30,-86', stroke: skin, 'stroke-width': 24, 'stroke-linecap': 'round', fill: 'none' }, g);
+    el('ellipse', { cx: -26, cy: -84, rx: 22, ry: 18, fill: skin, ...ink }, g);
+    el('ellipse', { cx: 26, cy: -84, rx: 22, ry: 18, fill: skin, ...ink }, g);
+  } else {
+    el('ellipse', { cx: 0, cy: -14, rx: 122, ry: 38, fill: '#F2EBDC', ...ink }, g);
+    el('ellipse', { cx: -70, cy: 6, rx: 26, ry: 12, fill: skin, ...ink }, g);
+    el('ellipse', { cx: 70, cy: 6, rx: 26, ry: 12, fill: skin, ...ink }, g);
+    el('path', { d: 'M-64,-24 Q-70,-140 -46,-198 Q0,-214 46,-198 Q70,-140 64,-24Z', fill: '#3E6FB0', ...ink }, g);
+    el('path', { d: 'M0,-204 L0,-140', stroke: '#2C5288', 'stroke-width': 4 }, g);
+    for (let i = 0; i < 3; i++) el('circle', { cx: 0, cy: -190 + i * 20, r: 3.5, fill: '#F2EBDC' }, g);
+    el('path', { d: 'M-50,-180 Q-96,-110 -74,-36', stroke: '#3E6FB0', 'stroke-width': 28, 'stroke-linecap': 'round', fill: 'none' }, g);
+    el('circle', { cx: -74, cy: -34, r: 15, fill: skin, ...ink }, g);
+    K.arm = el('path', { stroke: '#3E6FB0', 'stroke-width': 28, 'stroke-linecap': 'round', fill: 'none' }, g);
+    K.hand = el('circle', { r: 15, fill: skin, ...ink }, g);
+  }
+  K.head = el('g', {}, g);
+  const hy = girl ? -270 : -262;
+  if (girl) {
+    el('path', { d: `M-50,${hy - 10} Q-78,${hy + 60} -60,${hy + 120}`, stroke: '#2A1A12', 'stroke-width': 18, 'stroke-linecap': 'round', fill: 'none' }, K.head);
+    el('path', { d: `M50,${hy - 10} Q78,${hy + 60} 60,${hy + 120}`, stroke: '#2A1A12', 'stroke-width': 18, 'stroke-linecap': 'round', fill: 'none' }, K.head);
+    [-60, 60].forEach((bx) => el('path', { d: `M${bx - 14},${hy + 112} l14,8 l14,-8 l0,18 l-14,-8 l-14,8Z`, fill: '#D93A3A' }, K.head));
+  }
+  el('rect', { x: -14, y: hy + 40, width: 28, height: 30, fill: skin }, K.head);
+  el('circle', { cx: 0, cy: hy, r: 56, fill: skin, ...ink }, K.head);
+  el('circle', { cx: -56, cy: hy + 6, r: 11, fill: skin, ...ink }, K.head);
+  el('circle', { cx: 56, cy: hy + 6, r: 11, fill: skin, ...ink }, K.head);
+  if (girl) {
+    el('path', { d: `M-58,${hy + 2} Q-62,${hy - 62} 0,${hy - 64} Q62,${hy - 62} 58,${hy + 2} Q40,${hy - 34} 4,${hy - 40} Q-30,${hy - 30} -58,${hy + 2}Z`, fill: '#2A1A12' }, K.head);
+    el('circle', { cx: 0, cy: hy - 26, r: 5, fill: '#C8283A' }, K.head);
+  } else {
+    el('path', { d: `M-58,${hy - 4} Q-60,${hy - 60} 0,${hy - 62} Q60,${hy - 60} 58,${hy - 4} Q30,${hy - 40} 0,${hy - 36} Q-34,${hy - 40} -58,${hy - 4}Z`, fill: '#1E140E' }, K.head);
+    el('path', { d: `M-6,${hy - 58} q-6,-28 10,-34 q-2,16 8,26Z`, fill: '#1E140E' }, K.head);
+  }
+  el('path', { d: `M-34,${hy - 16} q12,-8 22,0 M12,${hy - 16} q12,-8 22,0`, stroke: '#2A1A12', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' }, K.head);
+  K.eyes = el('g', {}, K.head);
+  K.pupils = [];
+  [-22, 22].forEach((ex) => {
+    el('ellipse', { cx: ex, cy: hy + 2, rx: 12, ry: 14, fill: '#FFFFFF', stroke: INK, 'stroke-width': 2 }, K.eyes);
+    const p = el('g', {}, K.eyes);
+    el('circle', { cx: ex, cy: hy + 4, r: 8, fill: '#2A1A12' }, p);
+    el('circle', { cx: ex + 3, cy: hy, r: 2.6, fill: '#FFFFFF' }, p);
+    K.pupils.push(p);
+  });
+  K.lids = el('path', { d: `M-34,${hy + 2} q12,6 24,0 M10,${hy + 2} q12,6 24,0`, stroke: INK, 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round', opacity: 0 }, K.head);
+  el('circle', { cx: -34, cy: hy + 22, r: 10, fill: '#E8746A', opacity: 0.45 }, K.head);
+  el('circle', { cx: 34, cy: hy + 22, r: 10, fill: '#E8746A', opacity: 0.45 }, K.head);
+  el('path', { d: `M-3,${hy + 12} q3,8 6,0`, stroke: '#8A5434', 'stroke-width': 3, fill: 'none', 'stroke-linecap': 'round' }, K.head);
+  K.smile = el('path', { d: `M-16,${hy + 30} Q0,${hy + 44} 16,${hy + 30}`, stroke: '#7A2E22', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' }, K.head);
+  K.oh = el('ellipse', { cx: 0, cy: hy + 36, rx: 9, ry: 12, fill: '#7A2E22', opacity: 0 }, K.head);
+  K.hy = hy;
+  // gaze: -1 left … 1 right, 0 at the viewer. mouth: 'smile' | 'oh'. hand: 0 down … 1 raised.
+  K.pose = (t, { gaze = 0, mouth = 'smile', hand = 0, sway = 0, blinkOffset = 0 }) => {
+    K.pupils.forEach((p) => p.setAttribute('transform', `translate(${gaze * 5},${Math.abs(gaze) * 1})`));
+    const blink = ((t + blinkOffset) % 3.7) < 0.13;
+    K.eyes.setAttribute('opacity', blink ? 0 : 1);
+    K.lids.setAttribute('opacity', blink ? 1 : 0);
+    K.smile.setAttribute('opacity', mouth === 'smile' ? 1 : 0);
+    K.oh.setAttribute('opacity', mouth === 'oh' ? 1 : 0);
+    K.head.setAttribute('transform', `rotate(${gaze * 6 + Math.sin(t * 1.3) * sway} 0 ${hy + 60})`);
+    if (K.arm) {
+      const hx = 74 + hand * 6, hyy = -34 - hand * 250;
+      K.arm.setAttribute('d', `M50,-180 Q${96 + hand * 10},${-110 - hand * 120} ${hx},${hyy}`);
+      K.hand.setAttribute('cx', hx); K.hand.setAttribute('cy', hyy - 2);
+    }
+  };
+  return K;
+}
 
 const scenes = {};
 function scene(name) { scenes[name] = el('g', { id: name, opacity: 0 }); return scenes[name]; }
@@ -133,7 +218,7 @@ const R = {};
     .forEach(([cx, cy, r, f]) => el('circle', { cx, cy, r, fill: f }, g));
   for (let i = 0; i < 40; i++) el('circle', { cx: -60 + rnd() * 860, cy: 420 + rnd() * 380, r: 18 + rnd() * 26, fill: ['#4C8E4F', '#3F7F44', '#5AA05A'][i % 3], opacity: 0.9 }, g);
   // rishi
-  const k = el('g', { transform: 'translate(600,-170)' }, g);
+  const k = el('g', { transform: 'translate(600,-170)', 'data-cut': 1 }, g);
   el('ellipse', { cx: 0, cy: 1440, rx: 280, ry: 44, fill: '#A0612A' }, k);
   el('ellipse', { cx: 0, cy: 1400, rx: 232, ry: 86, fill: '#E57E27' }, k);
   el('path', { d: 'M-190,1395 Q-60,1440 60,1400 M-40,1430 Q60,1455 190,1405', stroke: '#C9651B', 'stroke-width': 6, fill: 'none' }, k);
@@ -147,7 +232,7 @@ const R = {};
   el('circle', { cx: -122, cy: 1368, r: 23, fill: SKIN }, k);
   R.head = el('g', {}, k);
   el('path', { d: 'M-66,1040 Q-70,960 0,955 Q70,960 66,1040 L74,1080 Q0,1060 -74,1080Z', fill: '#EDEAE2' }, R.head);
-  el('circle', { cx: 0, cy: 1040, r: 63, fill: SKIN }, R.head);
+  el('circle', { cx: 0, cy: 1040, r: 63, fill: SKIN, ...ink }, R.head);
   el('circle', { cx: 0, cy: 962, r: 36, fill: '#F2F0EA' }, R.head);
   el('rect', { x: -30, y: 984, width: 60, height: 10, rx: 5, fill: '#D9D4C8' }, R.head);
   el('path', { d: 'M-40,1016 Q-26,1008 -12,1016 M12,1016 Q26,1008 40,1016', stroke: '#F4F1EA', 'stroke-width': 6, fill: 'none', 'stroke-linecap': 'round' }, R.head);
@@ -160,12 +245,9 @@ const R = {};
   el('circle', { cx: 0, cy: 1290, r: 70, fill: '#FFD27A', opacity: 0.35, filter: 'url(#soft)' }, k);
   el('path', { d: 'M-46,1300 Q0,1350 46,1300 Q40,1290 -40,1290Z', fill: '#B8642F' }, k);
   R.flame = el('path', { d: 'M0,1250 Q16,1275 0,1292 Q-16,1275 0,1250Z', fill: '#FFB43A' }, k);
-  // children, seen from behind
-  [[300, '#3B2A40', true], [800, '#4A2F38', false]].forEach(([x, c, tail]) => {
-    el('path', { d: `M${x - 120},1920 Q${x - 110},1720 ${x},1700 Q${x + 110},1720 ${x + 120},1920Z`, fill: c }, g);
-    el('circle', { cx: x, cy: 1640, r: 62, fill: '#2A1A20' }, g);
-    if (tail) el('path', { d: `M${x + 30},1600 q60,10 50,90`, stroke: '#2A1A20', 'stroke-width': 26, fill: 'none', 'stroke-linecap': 'round' }, g);
-  });
+  // The two children sit either side of the diya, listening.
+  R.girl = kid(g, 'girl', 200, 1318, 0.9);
+  R.boy = kid(g, 'boy', 900, 1318, 0.9);
 }
 
 // ---------------- scene: heaven ----------------
@@ -177,7 +259,8 @@ const H = {};
   for (let i = 0; i < 90; i++) H.stars.push(el('circle', { cx: rnd() * 1080, cy: rnd() * 1300, r: 1.5 + rnd() * 3, fill: '#FFF8E0' }, g));
   H.clouds = [];
   const cloud = (x, y, s, o) => {
-    const c = el('g', { opacity: o }, g);
+    const c = el('g', { opacity: o, 'data-cut': 1 }, g);
+    el('line', { x1: 90 * s, y1: -2400, x2: 90 * s, y2: -100 * s, stroke: '#E9E2F7', 'stroke-width': 2, opacity: 0.55 }, c);
     [[0, 0, 90], [80, -30, 110], [180, 0, 90], [90, 30, 100]].forEach(([dx, dy, r]) => el('circle', { cx: dx * s, cy: dy * s, r: r * s, fill: '#F3EEFF' }, c));
     H.clouds.push({ c, x, y, s });
   };
@@ -205,7 +288,7 @@ const K = {};
   K.heat = el('g', { opacity: 0 }, g);
   for (let i = 0; i < 6; i++) el('path', { d: `M${120 + i * 160},1050 q20,-30 0,-60 q-20,-30 0,-60`, stroke: '#FFF3D0', 'stroke-width': 5, fill: 'none', opacity: 0.7 }, K.heat);
   // the king
-  const k = el('g', { transform: 'translate(540,0)' }, g);
+  const k = el('g', { transform: 'translate(540,0)', 'data-cut': 1 }, g);
   el('ellipse', { cx: 0, cy: 1150, rx: 175, ry: 62, fill: '#F2EAD8' }, k);
   el('path', { d: 'M-110,1150 Q-125,1010 -80,950 Q0,920 80,950 Q125,1010 110,1150Z', fill: SKIN }, k);
   el('path', { d: 'M-80,950 Q0,1050 110,1120 L110,1080 Q30,1010 40,935Z', fill: '#C2352B' }, k);
@@ -244,6 +327,16 @@ const D = {};
   D.ground = el('g', {}, g);
   el('path', { d: 'M0,1250 Q270,1190 540,1240 T1080,1230 V1920 H0Z', fill: '#2E4636' }, D.ground);
   D.cracks = el('path', { d: 'M540,1260 l-60,90 l40,40 l-90,120 M540,1260 l70,80 l-30,60 l110,100 M540,1260 l0,140 l-30,80', stroke: '#BDF6FF', 'stroke-width': 7, fill: 'none', filter: 'url(#glow)', opacity: 0 }, D.ground);
+  D.react = el('g', { opacity: 0 }, g);
+  const rc = el('clipPath', { id: 'reactclip' }, defs);
+  el('circle', { cx: 830, cy: 470, r: 190 }, rc);
+  el('circle', { cx: 830, cy: 478, r: 198, fill: '#2A1408', opacity: 0.35 }, D.react);
+  const inner = el('g', { 'clip-path': 'url(#reactclip)' }, D.react);
+  el('rect', { x: 600, y: 240, width: 460, height: 460, fill: '#F1CF97' }, inner);
+  el('circle', { cx: 830, cy: 380, r: 220, fill: '#F8E2B4' }, inner);
+  D.rGirl = kid(inner, 'girl', 748, 770, 1.12);
+  D.rBoy = kid(inner, 'boy', 918, 770, 1.12);
+  el('circle', { cx: 830, cy: 470, r: 190, fill: 'none', stroke: '#F3E6C8', 'stroke-width': 10 }, D.react);
   D.splash = el('ellipse', { cx: 540, cy: 1250, rx: 0, ry: 0, fill: '#E9FDFF', opacity: 0.8, filter: 'url(#glow)' }, g);
 }
 
@@ -299,7 +392,7 @@ const J = {};
   J.riverLine = el('path', { stroke: '#F0FFFF', 'stroke-width': 6, fill: 'none', 'stroke-dasharray': '30 50' }, lift);
   J.riverGlow = el('ellipse', { cx: 540, cy: 1325, rx: 50, ry: 30, fill: '#E9FDFF', filter: 'url(#glow)' }, lift);
   // chariot
-  J.ch = el('g', {}, lift);
+  J.ch = el('g', { 'data-cut': 1 }, lift);
   el('rect', { x: -140, y: -150, width: 220, height: 110, rx: 14, fill: '#C2352B' }, J.ch);
   el('rect', { x: -140, y: -150, width: 220, height: 22, fill: '#E8B33C' }, J.ch);
   el('line', { x1: -120, y1: -150, x2: -120, y2: -380, stroke: '#7A4A2A', 'stroke-width': 8 }, J.ch);
@@ -352,7 +445,7 @@ const S = {};
   for (let i = 0; i < 9; i++) { const x = 380 + i * 40; el('circle', { cx: x, cy: 1420 + (i % 2) * 10, r: 12, fill: '#4A2F38' }, melaShore); }
   S.kites = [];
   [['#E2452F', 260, 420], ['#2FA3E2', 520, 300], ['#F5B52E', 790, 470], ['#3DBB6A', 380, 640], ['#C94FA8', 900, 260]].forEach(([c, x, y], i) => {
-    const kg = el('g', {}, S.mela);
+    const kg = el('g', { 'data-cut': 1 }, S.mela);
     el('path', { d: 'M0,-60 L44,0 L0,70 L-44,0Z', fill: c }, kg);
     el('path', { d: 'M0,-60 L0,70 M-44,0 L44,0', stroke: 'rgba(255,255,255,.6)', 'stroke-width': 3 }, kg);
     const tail = el('path', { stroke: c, 'stroke-width': 5, fill: 'none' }, kg);
@@ -373,10 +466,9 @@ const S = {};
 }
 
 // ---------------- render ----------------
-const cap = document.querySelector('#cap span');
+const cap = document.querySelector('#cap > span');
 const capBox = document.getElementById('cap');
 const hook = document.getElementById('hook');
-const mark = document.getElementById('mark');
 const endCard = document.getElementById('endcard');
 const runOf = (name, t) => RUNS.filter((r) => r.scene === name).find((r) => t >= r.start - 0.35 && t < r.end + 0.35);
 
@@ -390,14 +482,25 @@ window.render = function (t) {
   }
   const line = TL.find((l) => t >= l.start && t < l.end);
   if (line) {
-    if (cap.textContent !== line.text) cap.textContent = line.text;
+    if (cap.dataset.line !== String(line.start)) {
+      cap.dataset.line = String(line.start);
+      // The key word as a whole word: रथ must not match inside भगीरथ.
+      let at = -1;
+      for (let i = line.text.indexOf(line.key ?? '\u0000'); i >= 0; i = line.text.indexOf(line.key, i + 1)) {
+        if (i === 0 || line.text[i - 1] === ' ') { at = i; break; }
+      }
+      cap.replaceChildren(at < 0 ? line.text : line.text.slice(0, at));
+      if (at >= 0) {
+        const k = document.createElement('span'); k.className = 'k'; k.textContent = line.key;
+        cap.append(k, line.text.slice(at + line.key.length));
+      }
+    }
     capBox.style.opacity = Math.min(clamp((t - line.start) / 0.2), clamp((line.end - t) / 0.15)).toFixed(3);
   } else capBox.style.opacity = 0;
   hook.style.opacity = clamp((3.6 - t) / 0.5).toFixed(3);
   hook.style.transform = `translateY(${(1 - ease(t / 0.6)) * -30}px)`;
   const e = clamp((t - END_START + 0.2) / 0.7);
   endCard.style.opacity = e.toFixed(3);
-  mark.style.opacity = (1 - e).toFixed(3);
 };
 
 const draw = {
@@ -411,12 +514,17 @@ const draw = {
     R.flame.setAttribute('transform', `translate(0,1292) scale(${2 - f},${f}) translate(0,-1292)`);
     const blink = (t % 4.2) < 0.12;
     R.eyes.setAttribute('d', blink ? 'M-38,1038 L-14,1038 M14,1038 L38,1038' : 'M-38,1036 Q-26,1046 -14,1036 M14,1036 Q26,1046 38,1036');
+    const last = TL[TL.length - 1];
+    const asking = t >= last.start - 0.2;
+    const toRishi = asking ? 0 : 1;
+    R.girl.pose(t, { gaze: toRishi * 1, mouth: 'smile', sway: 2.5, blinkOffset: 0.9 });
+    R.boy.pose(t, { gaze: toRishi * -1, mouth: asking ? 'oh' : 'smile', hand: asking ? ease((t - last.start) / 0.6) : 0, blinkOffset: 2.1 });
     R.birds.setAttribute('transform', `translate(${-80 + lt * 22},${Math.sin(lt) * 8})`);
     R.sun.setAttribute('cy', 980 - lt * 4);
   },
   heaven(lt) {
     H.stars.forEach((s, i) => s.setAttribute('opacity', (0.45 + 0.55 * Math.abs(Math.sin(lt * 1.7 + i))).toFixed(2)));
-    H.clouds.forEach((c, i) => c.c.setAttribute('transform', `translate(${c.x + lt * (i % 2 ? -14 : 12)},${c.y})`));
+    H.clouds.forEach((c, i) => c.c.setAttribute('transform', `translate(${c.x + Math.sin(lt * 0.7 + i) * 14},${c.y + Math.sin(lt * 1.1 + i * 2) * 8}) rotate(${Math.sin(lt * 0.9 + i) * 1.6} ${90 * c.s} ${-2400})`));
     H.spark.setAttribute('stroke-dashoffset', -lt * 180);
     H.spark2.setAttribute('stroke-dashoffset', -lt * 240);
   },
@@ -439,7 +547,7 @@ const draw = {
     K.ground.setAttribute('opacity', (snowPhase * 0.85).toFixed(2));
     K.snowCap.setAttribute('opacity', snowPhase.toFixed(2));
   },
-  descent(lt) {
+  descent(lt, len, t) {
     const fall = ease(lt / 1.6);
     D.clipRect.setAttribute('height', fall * 1270);
     D.streaks.forEach((s) => { const y = (s.y + lt * s.v) % 1260; const x = s.x + (y / 1260) * (s.x - 540) * 1.4; s.e.setAttribute('x1', x); s.e.setAttribute('y1', y); s.e.setAttribute('x2', x + (s.x - 540) * 0.08); s.e.setAttribute('y2', y + 60 * s.s); });
@@ -447,6 +555,11 @@ const draw = {
     const shake = hit * (1 - clamp((lt - 4) / 1.5)) * 9;
     D.ground.setAttribute('transform', `translate(${Math.sin(lt * 61) * shake},${Math.cos(lt * 53) * shake})`);
     D.cracks.setAttribute('opacity', (hit * (0.6 + 0.4 * Math.sin(lt * 9))).toFixed(2));
+    const pop = clamp((lt - 1.7) / 0.35) * (1 - clamp((lt - 4.4) / 0.4));
+    D.react.setAttribute('opacity', pop.toFixed(2));
+    D.react.setAttribute('transform', `translate(830,470) scale(${0.85 + 0.15 * ease(pop)}) translate(-830,-470)`);
+    D.rGirl.pose(t, { gaze: 0.4, mouth: 'oh', blinkOffset: 1.5 });
+    D.rBoy.pose(t, { gaze: -0.4, mouth: 'oh', blinkOffset: 0.3 });
     D.splash.setAttribute('rx', hit * (260 + Math.sin(lt * 5) * 20)); D.splash.setAttribute('ry', hit * 60);
   },
   mountain(lt, len) {
@@ -492,6 +605,16 @@ const draw = {
   },
   end() {},
 };
+{
+  const c = document.createElement('canvas'); c.width = 540; c.height = 960;
+  const x = c.getContext('2d'); const img = x.createImageData(540, 960);
+  for (let i = 0; i < img.data.length; i += 4) { const v = 222 + rnd() * 33 - (rnd() < 0.02 ? 30 : 0); img.data[i] = v; img.data[i + 1] = v - 4; img.data[i + 2] = v - 12; img.data[i + 3] = 255; }
+  x.putImageData(img, 0, 0);
+  const gr = document.getElementById('grain');
+  gr.style.backgroundImage = `url(${c.toDataURL()})`; gr.style.backgroundSize = '1080px 1920px'; gr.style.filter = 'blur(0.6px)';
+}
+// Cut-out shadows on the figures and props, as if each were a paper piece on a stage.
+document.querySelectorAll('[data-cut]').forEach((n) => n.setAttribute('filter', 'url(#cutout)'));
 window.render(0);
 </script>
 </body>

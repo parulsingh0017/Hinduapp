@@ -1,8 +1,10 @@
 """
 Narration for story reels with Kokoro (Apache-2.0), offline. Used by `npm run social:reel -- <dir> --narrate`.
 
-    python3 narrate.py synth <model_dir> <lines.json> <out_dir> [voice] [speed]
-        Writes out_dir/line-NN.wav per line and out_dir/durations.json.
+    python3 narrate.py synth <model_dir> <lines.json> <out_dir> [voice] [speed] [semitones]
+        Writes out_dir/line-NN.wav per line and out_dir/durations.json. The voice is lowered by
+        `semitones` (default 2) without changing its pace, warmed and given a little room, so it
+        sounds like an old storyteller rather than an announcer. Needs ffmpeg.
     python3 narrate.py assemble <timeline.json> <out_dir> <narration.wav>
         Places each line's audio at its start time in one track.
 
@@ -13,7 +15,9 @@ Kokoro and its weights are Apache-2.0, so output can be used commercially.
 """
 import json
 import os
+import subprocess
 import sys
+import tempfile
 import wave
 
 import numpy as np
@@ -30,7 +34,20 @@ def write_wav(path, samples, sr):
         w.writeframes(pcm.tobytes())
 
 
-def synth(model_dir, lines_path, out_dir, voice="33", speed="0.85"):
+def storyteller(samples, sr, semitones):
+    """Lower the pitch, keep the pace, add warmth and a small room."""
+    ratio = 2 ** (-float(semitones) / 12)
+    with tempfile.TemporaryDirectory() as tmp:
+        raw, done = os.path.join(tmp, "raw.wav"), os.path.join(tmp, "done.wav")
+        write_wav(raw, samples, sr)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-af",
+                        f"asetrate={sr * ratio:.0f},aresample={sr},atempo={1 / ratio:.5f},"
+                        "equalizer=f=160:t=q:w=1:g=3,equalizer=f=3500:t=q:w=1.5:g=-2,aecho=0.8:0.5:32|57:0.10|0.06", done], check=True)
+        with wave.open(done) as w:
+            return np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
+
+
+def synth(model_dir, lines_path, out_dir, voice="33", speed="0.8", semitones="2"):
     import sherpa_onnx as so
 
     d = model_dir
@@ -44,6 +61,8 @@ def synth(model_dir, lines_path, out_dir, voice="33", speed="0.85"):
         spoken = text.replace("—", ",").replace("…", ",").strip(" ,")
         a = tts.generate(spoken, sid=int(voice), speed=float(speed))
         x = np.asarray(a.samples, dtype=np.float32)
+        if float(semitones):
+            x = storyteller(x, a.sample_rate, semitones)
         nz = np.flatnonzero(np.abs(x) > 0.01)
         if len(nz):
             x = x[max(0, nz[0] - 600): nz[-1] + 2400]  # trim silence, keep a short tail
