@@ -9,6 +9,7 @@ import { deityImages } from '@/data/visuals';
 import type { Bi } from './astro/names';
 import { setRate } from './audio';
 import { useApp } from './store';
+import { track as trackEvent } from './backend';
 
 const ARTWORK_FALLBACK = require('../../assets/icons3d/card-aarti.png') as number;
 
@@ -90,6 +91,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
         player.play();
         return;
       }
+      trackEvent('track_played', { id: trackIds[startIndex] ?? '' });
       setQueue({ title, trackIds });
       setIndex(startIndex);
       listened.current = 0;

@@ -16,6 +16,7 @@ import { CITIES } from '@/data/cities';
 import { deityImages, MANDIR_DEITIES, WEEKDAY_DEITY } from '@/data/visuals';
 import { feel } from '@/lib/sfx';
 import { useApp, type MandirGod } from '@/lib/store';
+import { track } from '@/lib/backend';
 
 const L = (lang: string, hi: string, en: string) => (lang === 'hi' ? hi : en);
 
@@ -42,6 +43,7 @@ export default function Gods() {
 
   const commit = (g: MandirGod) => {
     feel.blessing();
+    track('god_added', { kind: g.kind, mode: String(mode) });
     update((s) => {
       const gods = s.mandir.gods;
       if (mode === 'add') return { mandir: { ...s.mandir, gods: [...gods, g], current: gods.length } };

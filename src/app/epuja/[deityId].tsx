@@ -14,6 +14,7 @@ import { enableDailyReminder } from '@/lib/reminders';
 import { feel, playSfx } from '@/lib/sfx';
 import { useApp } from '@/lib/store';
 import { C, F, R } from '@/theme';
+import { track } from '@/lib/backend';
 
 const ICON = {
   diya: require('../../../assets/icons3d/diya-lit.png'),
@@ -105,6 +106,7 @@ export default function EPuja() {
       if (next.length === ACTS.length) {
         setTimeout(() => {
           const r = checkIn();
+          track('puja_complete', { where: 'epuja', deity: deityId ?? '' });
           feel.blessing();
           setToast(r.count);
           setPhase('done');

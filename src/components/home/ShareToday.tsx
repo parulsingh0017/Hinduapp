@@ -18,6 +18,7 @@ import { formatTime, weekdayOfKey } from '@/lib/astro/time';
 import { useApp } from '@/lib/store';
 import { useTodayPanchang } from '@/lib/usePanchang';
 import { BRAND, R, shadow } from '@/theme';
+import { track } from '@/lib/backend';
 
 const FALLBACK = require('../../../assets/icons3d/card-aarti.png');
 
@@ -41,6 +42,7 @@ export function ShareToday() {
 
   const share = async () => {
     if (busy) return;
+    track('card_shared', { day: key });
     if (Platform.OS === 'web') {
       shareText();
       return;
