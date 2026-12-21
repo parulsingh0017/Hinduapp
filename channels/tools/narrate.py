@@ -113,7 +113,8 @@ def main():
             pieces.append((t, np.zeros(1, np.float32)))
             t += dur
             continue
-        key = hashlib.sha1(json.dumps([ref_sig, text, ex, cfg, temp, 2]).encode()).hexdigest()[:16]
+        retake = int(beat.get("retake", 0))  # bump to force a fresh take of just this beat
+        key = hashlib.sha1(json.dumps([ref_sig, text, ex, cfg, temp, 2] + ([retake] if retake else [])).encode()).hexdigest()[:16]
         hit = os.path.join(cache, key + ".npz")
         if os.path.exists(hit):
             c = np.load(hit)
@@ -122,7 +123,7 @@ def main():
         else:
             best = None
             for attempt in range(3):
-                raw = take(text, 101 + attempt * 17 + i)
+                raw = take(text, 101 + attempt * 17 + i + 1000 * retake)
                 score, heard, end = check(raw, text)
                 cut = raw
                 if end is not None:

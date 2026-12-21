@@ -187,6 +187,7 @@ const scenes = {
 await setupReel({
   scenes, bgm: "minimal_pad", bgmGain: 0.16, bg: C.deep,
   theme: { bigColor: C.cream, subHi: C.gold, bigStroke: "rgba(74,23,48,0.65)" },
+  bigStyle: (b) => b.scene === "calendar" ? { color: C.rose, stroke: "rgba(255,244,230,0.9)" } : {},
   overlay(ctx, { t, W, H, script: sc }) {
     channelMark(ctx, W, sc);
     endCard(ctx, W, H, t, sc, "स्रोत: Moore, The Developing Human, अध्याय 4, 17 · WHO 2016");

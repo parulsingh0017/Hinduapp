@@ -239,3 +239,19 @@ export function endCard(ctx, W, H, t, sc, source) {
 export function channelMark(ctx, W, sc) {
   label(ctx, "नौ महीने · हफ़्ता " + sc.week, W - 90, 270, { size: 34, color: "rgba(255,244,230,0.8)", align: "right" });
 }
+
+/* ---------- conception (drawn as a biology diagram) ---------- */
+export function egg(ctx, x, y, r, t, { zona = 0 } = {}) {
+  glow(ctx, x, y, r * 1.8, "rgba(255,220,180,0.55)");
+  ctx.fillStyle = "#FFE3C2"; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = zona > 0 ? `rgba(255,211,73,${0.5 + 0.5 * zona})` : "rgba(255,200,150,0.6)"; ctx.lineWidth = r * 0.12;
+  ctx.beginPath(); ctx.arc(x, y, r * 1.12, 0, Math.PI * 2); ctx.stroke();
+  ctx.fillStyle = "rgba(220,150,120,0.55)"; ctx.beginPath(); ctx.arc(x - r * 0.15, y - r * 0.1, r * 0.28, 0, Math.PI * 2); ctx.fill();
+}
+export function sperm(ctx, x, y, ang, s, t, seed = 0, color = "#F2F2F2") {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(s, s);
+  ctx.fillStyle = color; ctx.beginPath(); ctx.ellipse(0, 0, 18, 12, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = color; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-18, 0);
+  for (let q = 1; q <= 10; q++) ctx.lineTo(-18 - q * 9, Math.sin(q * 0.9 + t * 12 + seed) * 8);
+  ctx.stroke(); ctx.restore();
+}

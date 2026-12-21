@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><title>नौ महीने · शुरुआत</title></head>
+<body>
+<script type="module">
+import { setupReel, ramp, lerp, hash, backOut, cl, rr, glow, label, ease } from "/channels/tools/reel-lib.js";
+import { C, womb, cellBg, camera, embryo10, card, sparkles, endCard, channelMark, egg, sperm } from "/channels/nau-mahine/lib.js";
+
+function paperBg(ctx, W, H) { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#FFF1E6"); g.addColorStop(1, "#F6CDBF"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+// the fallopian tube and uterus, as a soft diagram (left tube from the ovary, down into the uterus)
+const tubePt = (u) => [lerp(170, 560, u) + Math.sin(u * Math.PI) * -60, lerp(620, 1060, u) - Math.sin(u * Math.PI) * 180];
+function anatomy(ctx, t) {
+  ctx.strokeStyle = "#E9A0A8"; ctx.lineWidth = 70; ctx.lineCap = "round"; ctx.beginPath();
+  for (let i = 0; i <= 40; i++) { const [x, y] = tubePt(i / 40); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke();
+  ctx.strokeStyle = "#F7C4C9"; ctx.lineWidth = 40; ctx.stroke();
+  ctx.fillStyle = "#E9A0A8"; ctx.beginPath(); ctx.moveTo(470, 980); ctx.bezierCurveTo(470, 900, 830, 900, 830, 980); ctx.bezierCurveTo(830, 1200, 700, 1300, 650, 1340); ctx.bezierCurveTo(600, 1300, 470, 1200, 470, 980); ctx.fill();
+  ctx.fillStyle = "#F7C4C9"; ctx.beginPath(); ctx.moveTo(510, 990); ctx.bezierCurveTo(510, 940, 790, 940, 790, 990); ctx.bezierCurveTo(790, 1170, 690, 1250, 650, 1290); ctx.bezierCurveTo(610, 1250, 510, 1170, 510, 990); ctx.fill();
+  ctx.fillStyle = "#D98A94"; ctx.beginPath(); ctx.ellipse(150, 560, 90, 60, -0.4, 0, Math.PI * 2); ctx.fill(); // ovary
+  for (let i = 0; i < 5; i++) { ctx.fillStyle = "rgba(255,230,220,0.7)"; ctx.beginPath(); ctx.arc(120 + i * 18, 550 + (i % 2) * 20, 12, 0, Math.PI * 2); ctx.fill(); }
+}
+function morula(ctx, x, y, n, r) {
+  const pts = n <= 1 ? [[0, 0]] : n === 2 ? [[-0.5, 0], [0.5, 0]] : n === 4 ? [[-0.5, -0.5], [0.5, -0.5], [-0.5, 0.5], [0.5, 0.5]] : Array.from({ length: n }, (_, i) => [Math.cos(i * 2.4) * Math.sqrt(i / n) * 1.1, Math.sin(i * 2.4) * Math.sqrt(i / n) * 1.1]);
+  const cr = n <= 1 ? r : r / Math.sqrt(n) * 1.25;
+  ctx.strokeStyle = "rgba(255,211,73,0.7)"; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(x, y, r * 1.25, 0, Math.PI * 2); ctx.stroke();
+  for (const [px, py] of pts) { ctx.fillStyle = "#FFE3C2"; ctx.beginPath(); ctx.arc(x + px * r * 0.8, y + py * r * 0.8, cr, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = "rgba(200,120,100,0.4)"; ctx.lineWidth = 2; ctx.stroke(); }
+}
+
+const scenes = {
+  hook(ctx, s) {
+    const { W, H, t, lt, k, bt } = s;
+    paperBg(ctx, W, H);
+    // a 28-day cycle: day 1 = the last period, about day 14 = the egg; pregnancy is counted from day 1
+    for (let d = 0; d < 28; d++) {
+      const x = 155 + (d % 7) * 128, y = 560 + Math.floor(d / 7) * 140;
+      const a = ramp(lt, 0.1 + d * 0.03, 0.3 + d * 0.03);
+      const isP = d === 0, isO = d === 13;
+      ctx.globalAlpha = a; ctx.fillStyle = isP ? C.coral : isO ? C.gold : "#fff"; rr(ctx, x - 54, y - 54, 108, 108, 22); ctx.fill();
+      label(ctx, String(d + 1), x, y - (isO ? 14 : 0), { size: 40, color: isP ? "#fff" : C.rose, weight: 600 });
+      if (isO) { egg(ctx, x, y + 26, 12, t); }
+      ctx.globalAlpha = 1;
+    }
+    if (k >= 1) {
+      const hl = ramp(bt, 0.2, 0.7);
+      ctx.save(); ctx.globalAlpha = hl; ctx.strokeStyle = C.coral; ctx.lineWidth = 10; rr(ctx, 155 - 66, 560 - 66, 132, 132, 28); ctx.stroke(); ctx.restore();
+      label(ctx, "गिनती यहाँ से ↑", 290, 1150, { size: 44, color: C.coral, alpha: hl, align: "left" });
+    } else label(ctx, "बच्चा यहाँ से ↑", 760, 1150, { size: 44, color: "#B07A00", alpha: ramp(lt, 1.6, 2.0) });
+  },
+  ovulate(ctx, s) {
+    const { W, H, t, lt, k, bt } = s;
+    paperBg(ctx, W, H); anatomy(ctx, t);
+    const out = ease.easeInOutCubic(ramp(lt, 0.4, 2.0));
+    const [x, y] = tubePt(lerp(-0.05, 0.12, out));
+    egg(ctx, lerp(150, x, out), lerp(560, y, out), 34, t);
+    if (k >= 1) { // a one-day clock around the egg
+      const left = 1 - ramp(bt, 0.2, 2.6, (q) => q);
+      ctx.strokeStyle = C.gold; ctx.lineWidth = 12; ctx.beginPath(); ctx.arc(x, y, 70, -Math.PI / 2, -Math.PI / 2 + left * Math.PI * 2); ctx.stroke();
+      label(ctx, "~24 घंटे", x + 160, y - 60, { size: 42, color: "#B07A00" });
+    }
+  },
+  window(ctx, s) {
+    const { W, H, t, lt, k } = s;
+    paperBg(ctx, W, H);
+    // days −5 … 0 around the egg's day
+    for (let d = -6; d <= 1; d++) {
+      const x = 110 + (d + 6) * 123, y = 900, inW = d >= -5 && d <= 0 && (k >= 1 || d === 0);
+      ctx.fillStyle = inW ? (d === 0 ? C.gold : "#FFC2CF") : "#fff"; rr(ctx, x - 52, y - 90, 104, 180, 24); ctx.fill();
+      label(ctx, d === 0 ? "अंडाणु" : (d > 0 ? "+" : "") + d, x, y + 50, { size: d === 0 ? 30 : 38, color: C.rose, weight: 600 });
+      if (d < 0 && d >= -5) sperm(ctx, x + 10, y - 30, -0.3, 0.9 * ramp(lt, 0.3 + (d + 5) * 0.12, 0.6 + (d + 5) * 0.12), t, d, "#C45A6E");
+      if (d === 0) egg(ctx, x, y - 30, 26, t);
+    }
+    if (k >= 1) { ctx.save(); ctx.globalAlpha = ramp(s.bt, 0.2, 0.6); ctx.strokeStyle = C.coral; ctx.lineWidth = 8; rr(ctx, 110 + 123 - 70, 790, 123 * 5 + 140, 220, 30); ctx.stroke(); ctx.restore(); }
+  },
+  race(ctx, s) {
+    const { W, H, t, lt, k, bt } = s;
+    cellBg(ctx, W, H);
+    egg(ctx, W / 2, 620, 150, t);
+    const n = k === 0 ? 70 : 12;
+    for (let i = 0; i < n; i++) {
+      const p = ((t * (0.12 + hash(i) * 0.1) + hash(i + 7)) % 1);
+      const x = 160 + hash(i + 3) * 760 + Math.sin(t * 2 + i) * 20, y = lerp(1500, 820, p);
+      ctx.globalAlpha = k === 0 ? 0.8 * (1 - p * 0.6) : 0.9;
+      sperm(ctx, x, y, -Math.PI / 2 + Math.sin(t * 3 + i) * 0.2, 0.7, t, i);
+    }
+    ctx.globalAlpha = 1;
+    if (k >= 1) { const e = ease.easeInOutCubic(ramp(bt, 0.2, 1.4)); sperm(ctx, W / 2, lerp(880, 760, e), -Math.PI / 2, 0.9, t, 99, C.gold); }
+  },
+  seal(ctx, s) {
+    const { W, H, t, lt } = s;
+    cellBg(ctx, W, H);
+    const z = ramp(lt, 0.2, 0.8);
+    egg(ctx, W / 2, 900, 220, t, { zona: z });
+    for (let i = 0; i < 3; i++) { const q = ((lt * 0.8 + i / 3) % 1); ctx.strokeStyle = `rgba(255,211,73,${0.6 * (1 - q) * z})`; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(W / 2, 900, 250 + q * 220, 0, Math.PI * 2); ctx.stroke(); }
+    for (let i = 0; i < 6; i++) { // late arrivals bounce off
+      const a = i * 1.05 + 0.4, b = Math.abs(Math.sin(lt * 2.2 + i)) * 50;
+      sperm(ctx, W / 2 + Math.cos(a) * (300 + b), 900 + Math.sin(a) * (300 + b), a + Math.PI, 0.8, t, i);
+    }
+  },
+  merge(ctx, s) {
+    const { W, H, t, lt, dur } = s;
+    cellBg(ctx, W, H);
+    egg(ctx, W / 2, 900, 300, t, { zona: 1 });
+    const m = ease.easeInOutCubic(ramp(lt, 0.3, dur - 0.6));
+    for (const [side, col, lab] of [[-1, C.lilac, "माँ"], [1, "#7FC8F8", "पिता"]]) {
+      const cx = W / 2 + side * lerp(140, 0, m);
+      for (let i = 0; i < 8; i++) { const a = i * 0.8 + side, rx = Math.cos(a) * 46, ry = Math.sin(a) * 46; ctx.save(); ctx.translate(cx + rx, 900 + ry); ctx.rotate(a); ctx.fillStyle = col; rr(ctx, -6, -22, 12, 44, 6); ctx.fill(); ctx.restore(); }
+      label(ctx, lab, W / 2 + side * 140, 1040, { size: 42, color: col, alpha: 1 - m });
+    }
+    glow(ctx, W / 2, 900, 160, "rgba(255,240,200,0.8)", ramp(m, 0.8, 1, (q) => q));
+  },
+  journey(ctx, s) {
+    const { W, H, t, lt, k, bt, dur } = s;
+    paperBg(ctx, W, H); anatomy(ctx, t);
+    const u = k === 0 ? ease.easeInOutCubic(ramp(lt, 0.2, s.beatAt(1))) : 1;
+    const [x, y] = u < 1 ? tubePt(lerp(0.12, 0.98, u)) : [650, 1040 + 30 * ramp(bt, 0, 0.8)];
+    const n = u < 0.25 ? 1 : u < 0.5 ? 2 : u < 0.75 ? 4 : 12;
+    morula(ctx, x, y, n, 34);
+    if (k >= 1) { glow(ctx, 650, 1070, 130, "rgba(255,180,120,0.6)", ramp(bt, 0.3, 1.0)); label(ctx, "गर्भाशय", 650, 1380, { size: 40, color: C.rose }); }
+    label(ctx, "नली", 330, 640, { size: 40, color: C.rose, alpha: k === 0 ? 1 : 0.4 });
+  },
+  test(ctx, s) {
+    const { W, H, t, lt, k, bt } = s;
+    paperBg(ctx, W, H);
+    // two tests: too early (one line) and after a missed period (two lines)
+    const drawTest = (x, two, lab, a) => {
+      ctx.save(); ctx.globalAlpha = a; ctx.translate(x, 840); ctx.scale(0.82, 0.82);
+      ctx.fillStyle = "#fff"; rr(ctx, -70, -330, 140, 660, 60); ctx.fill(); ctx.fillStyle = "#7FB7E8"; rr(ctx, -70, 160, 140, 170, 50); ctx.fill();
+      ctx.fillStyle = "#EEE"; rr(ctx, -40, -200, 80, 200, 14); ctx.fill();
+      ctx.fillStyle = "#D0455A"; rr(ctx, -30, -160, 60, 10, 4); ctx.fill();
+      if (two) { ctx.globalAlpha *= two; rr(ctx, -30, -90, 60, 10, 4); ctx.fill(); }
+      ctx.restore(); label(ctx, lab, x, 1170, { size: 38, color: C.rose, alpha: a });
+    };
+    drawTest(330, 0, "बहुत जल्दी", ramp(lt, 0.2, 0.6));
+    drawTest(750, k >= 1 ? ramp(bt, 1.2, 2.2) : 0, "पीरियड मिस होने के बाद", k >= 1 ? ramp(bt, 0.6, 1.0) : 0);
+  },
+  close(ctx, s) {
+    const { W, H, t, lt } = s;
+    cellBg(ctx, W, H);
+    egg(ctx, W / 2, 900, 200, t, { zona: 1 });
+    for (let i = 0; i < 40; i++) { const a = hash(i) * Math.PI * 2, d = 380 + hash(i + 1) * 300; ctx.globalAlpha = 0.25; sperm(ctx, W / 2 + Math.cos(a) * d, 900 + Math.sin(a) * d, a + Math.PI, 0.5, t, i); }
+    ctx.globalAlpha = 1; sperm(ctx, W / 2, 660, -Math.PI / 2, 0.9, t, 99, C.gold);
+  },
+  next(ctx, s) {
+    const { W, H, t, lt } = s;
+    womb(ctx, W, H, t, 1);
+    for (let i = 0; i < 26; i++) { const y = 1300 - ((t * 60 + hash(i) * 800) % 800), x = 240 + hash(i + 4) * 600; ctx.strokeStyle = "rgba(255,240,230,0.6)"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, y, 6 + hash(i + 2) * 14, 0, Math.PI * 2); ctx.stroke(); }
+    embryo10(ctx, W / 2, 900, 1.3, t);
+  },
+};
+
+await setupReel({
+  scenes, bgm: "minimal_pad", bgmGain: 0.16, bg: C.deep,
+  theme: { bigColor: C.cream, subHi: C.gold, bigStroke: "rgba(74,23,48,0.65)" },
+  bigStyle: (b) => ["hook", "ovulate", "window", "journey", "test"].includes(b.scene) ? { color: C.rose, stroke: "rgba(255,244,230,0.9)" } : {},
+  overlay(ctx, { t, W, H, script: sc }) {
+    channelMark(ctx, W, sc);
+    endCard(ctx, W, H, t, sc, "स्रोत: Wilcox et al., NEJM 1995, 1999 · Moore, अध्याय 2 · NHS");
+  },
+});
+</script>
+</body></html>

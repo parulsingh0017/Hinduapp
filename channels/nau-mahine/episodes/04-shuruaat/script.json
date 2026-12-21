@@ -1,0 +1,32 @@
+{
+ "id": "nau-mahine-04-shuruaat",
+ "title": "प्रेग्नेंसी होती कैसे है?",
+ "week": "0–4",
+ "reviewed_by": null,
+ "voice": { "exaggeration": 0.5, "cfg_weight": 0.4, "temperature": 0.7, "tempo": 1.1 },
+ "sources": [
+  "Pregnancy is dated from the first day of the last menstrual period, about two weeks before conception: ACOG Committee Opinion 700 (Methods for estimating the due date).",
+  "Fertile window of six days ending on the day of ovulation; the egg survives about a day, sperm up to five days: Wilcox, Weinberg & Baird, NEJM 1995.",
+  "Hundreds of millions of sperm per ejaculate, a few hundred reach the egg in the ampulla; after one enters, the zona reaction blocks others; the zygote reaches the uterus in 3–4 days: Moore, The Developing Human, 11th ed., ch. 2.",
+  "Implantation most often 8–10 days after ovulation: Wilcox, Baird & Weinberg, NEJM 1999. hCG rises only after implantation; a home test is most reliable from the first day of a missed period: NHS, Pregnancy tests."
+ ],
+ "beats": [
+  { "scene": "hook", "text": "जिस दिन बच्चा बनता है, उस दिन तक, डॉक्टर की गिनती में, आप दो हफ़्ते प्रेग्नेंट हो चुकी होती हैं।", "big": "2 हफ़्ते पहले से" },
+  { "scene": "hook", "text": "क्योंकि गिनती शुरू होती है, आख़िरी पीरियड के पहले दिन से।", "big": "आख़िरी पीरियड" },
+  { "scene": "ovulate", "text": "फिर अक्सर लगभग दो हफ़्ते बाद, एक अंडाणु बाहर आता है।", "big": "एक अंडाणु" },
+  { "scene": "ovulate", "text": "ये अंडाणु, बस लगभग एक दिन तक इंतज़ार करता है।", "big": "लगभग 1 दिन" },
+  { "scene": "window", "text": "पर शुक्राणु, शरीर के अंदर, पाँच दिन तक ज़िंदा रह सकते हैं।", "big": "5 दिन" },
+  { "scene": "window", "text": "इसीलिए हर महीने, बस लगभग छह दिन की खिड़की होती है।", "big": "6 दिन" },
+  { "scene": "race", "text": "करोड़ों शुक्राणु चलते हैं। अंडाणु तक पहुँचते हैं, बस कुछ सौ।", "big": "कुछ सौ" },
+  { "scene": "race", "text": "और अंदर जाता है, सिर्फ़ एक।", "big": "सिर्फ़ एक", "pause": 0.7 },
+  { "scene": "seal", "text": "उसके जाते ही, अंडाणु की दीवार बदल जाती है, ताकि कोई दूसरा अंदर न आ सके।" },
+  { "scene": "merge", "text": "और माँ और पिता की, आधी आधी जानकारी मिलकर, एक नई कोशिका बनती है।", "big": "एक नई कोशिका" },
+  { "scene": "journey", "text": "ये कोशिका बँटती है, और तीन चार दिन में, नली से गर्भाशय तक पहुँचती है।" },
+  { "scene": "journey", "text": "वहाँ जाकर, दीवार में बस जाती है।", "big": "बस जाती है" },
+  { "scene": "test", "text": "इसके बाद ही, शरीर वो हॉर्मोन बनाता है, जिसे प्रेग्नेंसी टेस्ट पकड़ता है।" },
+  { "scene": "test", "text": "इसीलिए बहुत जल्दी किया टेस्ट, नेगेटिव आ सकता है। पीरियड मिस होने के बाद का टेस्ट, ज़्यादा भरोसेमंद है।", "big": "थोड़ा रुकिए" },
+  { "scene": "close", "text": "तो आपके बच्चे की कहानी, करोड़ों में से, एक से शुरू हुई।", "big": "करोड़ों में एक", "pause": 0.8 },
+  { "scene": "next", "text": "अगले वीडियो में: बच्चा पेट में, क्या पीता है?", "big": "क्या पीता है?" }
+ ],
+ "tail": 3.0
+}
