@@ -1,12 +1,25 @@
+import { Asset } from 'expo-asset';
 import { setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Platform } from 'react-native';
 
 import { trackById, type Track } from '@/data/tracks';
+import { deityImages } from '@/data/visuals';
 
 import type { Bi } from './astro/names';
 import { setRate } from './audio';
 import { useApp } from './store';
+
+const ARTWORK_FALLBACK = require('../../assets/icons3d/card-aarti.png') as number;
+
+/** A file URL for the God's picture, for the notification and lock screen. */
+async function artworkUrl(t: Track): Promise<string | undefined> {
+  const src = deityImages(t.deityId)[0]?.src ?? ARTWORK_FALLBACK;
+  if (typeof src !== 'number') return undefined;
+  const asset = Asset.fromModule(src);
+  await asset.downloadAsync();
+  return asset.localUri ?? asset.uri;
+}
 
 type Queue = { title: Bi | null; trackIds: string[] };
 
@@ -45,7 +58,8 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   const listened = useRef(0);
 
   useEffect(() => {
-    setAudioModeAsync({ playsInSilentMode: true, shouldPlayInBackground: true }).catch(() => {});
+    // doNotMix is required for the lock-screen / notification controls to appear.
+    setAudioModeAsync({ playsInSilentMode: true, shouldPlayInBackground: true, interruptionMode: 'doNotMix' }).catch(() => {});
   }, []);
 
   const track = queue.trackIds[index] ? (trackById(queue.trackIds[index]) ?? null) : null;
@@ -58,7 +72,11 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
       player.play();
       if (Platform.OS !== 'web') {
         try {
-          player.setActiveForLockScreen(true, { title: t.title.hi, artist: t.credit ?? t.title.en });
+          const meta = { title: t.title.hi, artist: t.credit ?? t.title.en, albumTitle: 'संकल्प' };
+          player.setActiveForLockScreen(true, meta, { showSeekForward: true, showSeekBackward: true });
+          artworkUrl(t)
+            .then((url) => url && player.updateLockScreenMetadata({ ...meta, artworkUrl: url }))
+            .catch(() => {});
         } catch {}
       }
     },
