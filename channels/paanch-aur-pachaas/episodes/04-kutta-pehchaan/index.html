@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><title>पाँच और पचास · कुत्ता कैसे पहचानता है</title></head>
+<body>
+<script type="module">
+import { setupReel, ramp, lerp, hash, backOut, cl, rr, glow, label, ease } from "/channels/tools/reel-lib.js";
+import { K, R, kidWorld, realWorld, night, chintu, bubble, tile, block, shared, overlay, bigStyle, dog } from "/channels/paanch-aur-pachaas/lib.js";
+
+// A photo frame with the dog in a park.
+function photo(ctx, x, y, w, h, t, { wolf = false, snow = false } = {}) {
+  ctx.save(); ctx.beginPath(); rr(ctx, x - w / 2, y - h / 2, w, h, 24); ctx.clip();
+  const g = ctx.createLinearGradient(0, y - h / 2, 0, y + h / 2); g.addColorStop(0, snow ? "#DCE8F5" : "#9EE3F7"); g.addColorStop(1, snow ? "#FFFFFF" : "#BFEFC5"); ctx.fillStyle = g; ctx.fillRect(x - w / 2, y - h / 2, w, h);
+  ctx.fillStyle = snow ? "#F4F8FC" : "#7BD389"; ctx.fillRect(x - w / 2, y + h * 0.15, w, h);
+  if (snow) for (let i = 0; i < 40; i++) { ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(x - w / 2 + hash(i) * w, y - h / 2 + ((hash(i + 3) * h + t * 40) % h), 4, 0, Math.PI * 2); ctx.fill(); }
+  dog(ctx, x + w * 0.05, y + h * 0.02, w / 900, t, { wolf });
+  ctx.restore(); ctx.strokeStyle = "#fff"; ctx.lineWidth = 10; rr(ctx, x - w / 2, y - h / 2, w, h, 24); ctx.stroke();
+}
+
+const scenes = {
+  ...shared,
+  pixels(ctx, s) {
+    const { W, H, t, lt, k, bt } = s;
+    realWorld(ctx, W, H, t, 0.5);
+    const px = k >= 1 ? ease.easeInOutCubic(ramp(bt, 0.0, 1.0)) : 0;
+    photo(ctx, W / 2, 880, 760, 640, t);
+    if (px > 0) { // the same picture, as the computer gets it: a grid of numbers
+      const cols = 12, rows = 10, cw = 760 / cols, ch = 640 / rows;
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        const show = hash(r * cols + c) < px * 1.2;
+        if (!show) continue;
+        const x = W / 2 - 380 + c * cw, y = 560 + r * ch;
+        ctx.fillStyle = "rgba(11,16,32,0.92)"; ctx.fillRect(x, y, cw, ch);
+        label(ctx, String(Math.floor(hash(r * 31 + c * 7) * 255)), x + cw / 2, y + ch / 2, { size: 22, font: "Tiro", weight: 400, color: [R.teal, R.gold, R.coral][((r + c) % 3)] });
+      }
+    }
+  },
+  lens(ctx, s) {
+    const { W, H, t, lt } = s;
+    kidWorld(ctx, W, H, t);
+    photo(ctx, W / 2, 820, 700, 560, t);
+    // a magnifying glass sweeps over small patches
+    const a = lt * 1.3, mx = W / 2 + Math.cos(a) * 220, my = 820 + Math.sin(a * 1.3) * 160;
+    ctx.save(); ctx.beginPath(); ctx.rect(W / 2 - 350, 540, 700, 560); ctx.clip(); ctx.fillStyle = "rgba(0,0,0,0.35)"; ctx.fillRect(0, 0, W, H); ctx.restore();
+    ctx.save(); ctx.beginPath(); ctx.arc(mx, my, 95, 0, Math.PI * 2); ctx.clip(); photo(ctx, W / 2, 820, 700, 560, t); ctx.restore();
+    ctx.strokeStyle = K.ink; ctx.lineWidth = 16; ctx.beginPath(); ctx.arc(mx, my, 100, 0, Math.PI * 2); ctx.stroke();
+    ctx.lineCap = "round"; ctx.lineWidth = 26; ctx.beginPath(); ctx.moveTo(mx + 72, my + 72); ctx.lineTo(mx + 150, my + 150); ctx.stroke();
+    chintu(ctx, 200, 1300, 0.6, t, { look: Math.cos(a) });
+  },
+  parts(ctx, s) {
+    const { W, H, t, lt, k, bt } = s;
+    kidWorld(ctx, W, H, t);
+    // lines → parts → dog
+    const p1 = ramp(lt, 0.2, 0.8), p2 = ramp(lt, 1.2, 1.8), p3 = k >= 1 ? ramp(bt, 1.6, 2.2) : 0;
+    ctx.strokeStyle = K.ink; ctx.lineWidth = 10; ctx.lineCap = "round"; ctx.globalAlpha = p1 * (1 - p3);
+    [[160, 600, 260, 560], [160, 640, 270, 660], [180, 720, 240, 780], [120, 760, 220, 700]].forEach(([a, b, c, d]) => { ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(c, d); ctx.stroke(); });
+    ctx.globalAlpha = 1;
+    const parts = [["कान", 470, 640], ["नाक", 690, 640], ["पूँछ", 910, 640]];
+    parts.forEach(([w, x, y], i) => { const a = ramp(lt, 1.2 + i * 0.25, 1.6 + i * 0.25) * (1 - p3); block(ctx, x, y, w, ["#5B8CFF", K.coral, K.grass2][i], 0, a); });
+    if (p3 > 0) { dog(ctx, W / 2 + 40, 900, 1.25 * backOut(p3), t, { alpha: p3 }); }
+    chintu(ctx, 220, 1330, 0.6, t, { wave: p3 });
+  },
+  rgb(ctx, s) {
+    const { W, H, t, lt, k, bt } = s;
+    realWorld(ctx, W, H, t);
+    // zoom into one pixel
+    const z = ease.easeInOutCubic(ramp(lt, 0.4, 2.2));
+    const cell = lerp(30, 360, z);
+    ctx.save(); ctx.beginPath(); rr(ctx, 120, 500, 840, 760, 30); ctx.clip();
+    for (let r = -6; r <= 6; r++) for (let c = -6; c <= 6; c++) {
+      const x = W / 2 + c * cell, y = 880 + r * cell; if (x < -cell || x > W + cell || y < 420 || y > 1350) continue;
+      const hh = hash(r * 13 + c * 7 + 50); ctx.fillStyle = `rgb(${150 + hh * 80 | 0},${100 + hh * 60 | 0},${60 + hh * 30 | 0})`; ctx.fillRect(x - cell / 2 + 2, y - cell / 2 + 2, cell - 4, cell - 4);
+    }
+    ctx.restore(); ctx.strokeStyle = R.dim; ctx.lineWidth = 4; rr(ctx, 120, 500, 840, 760, 30); ctx.stroke();
+    if (k >= 1) {
+      const a = ramp(bt, 0.2, 0.6);
+      [["लाल", 201, "#E5484D"], ["हरा", 142, "#30A46C"], ["नीला", 78, "#3E63DD"]].forEach(([w, v, c], i) => { const x = W / 2 + (i - 1) * 300; ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = R.bg2; ctx.strokeStyle = c; ctx.lineWidth = 6; rr(ctx, x - 120, 1130, 240, 150, 20); ctx.fill(); ctx.stroke(); ctx.restore(); label(ctx, String(v), x, 1185, { size: 60, font: "Tiro", weight: 400, color: c, alpha: a }); label(ctx, w, x, 1250, { size: 36, color: R.chalk, alpha: a }); });
+    }
+  },
+  layers(ctx, s) {
+    const { W, H, t, lt } = s;
+    realWorld(ctx, W, H, t);
+    // three stacked planes: lines, shapes, the dog
+    const items = [["लकीरें", R.teal], ["आकार", R.gold], ["कुत्ता", R.coral]];
+    items.forEach(([w, c], i) => {
+      const a = ramp(lt, 0.4 + i * 1.2, 0.9 + i * 1.2), y = 1200 - i * 260;
+      ctx.save(); ctx.globalAlpha = a; ctx.translate(W / 2, y); ctx.transform(1, 0, -0.5, 0.45, 0, 0);
+      ctx.fillStyle = "rgba(20,27,51,0.92)"; ctx.strokeStyle = c; ctx.lineWidth = 6; rr(ctx, -330, -220, 660, 440, 30); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = c; ctx.lineWidth = 8;
+      if (i === 0) for (let q = 0; q < 8; q++) { ctx.beginPath(); ctx.moveTo(-260 + q * 70, -150); ctx.lineTo(-220 + q * 70, 150); ctx.stroke(); }
+      if (i === 1) { ctx.beginPath(); ctx.arc(-150, 0, 80, 0, Math.PI * 2); ctx.stroke(); ctx.beginPath(); ctx.moveTo(40, 100); ctx.lineTo(110, -120); ctx.lineTo(180, 100); ctx.closePath(); ctx.stroke(); }
+      ctx.restore();
+      if (i === 2) dog(ctx, W / 2 + 10, y - 10, 0.45, t, { alpha: a });
+      label(ctx, w, 920, y, { size: 44, font: "Tiro", weight: 400, color: c, alpha: a, align: "right" });
+    });
+  },
+  labels(ctx, s) {
+    const { W, H, t, lt } = s;
+    realWorld(ctx, W, H, t);
+    const names = ["कुत्ता", "बिल्ली", "कार", "आम", "कुत्ता", "पेड़", "गाय", "कुत्ता", "बस"];
+    names.forEach((w, i) => {
+      const x = 220 + (i % 3) * 320, y = 600 + Math.floor(i / 3) * 290, a = ramp(lt, 0.2 + i * 0.15, 0.5 + i * 0.15);
+      ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = R.bg2; rr(ctx, x - 130, y - 110, 260, 200, 18); ctx.fill(); ctx.restore();
+      if (w === "कुत्ता") dog(ctx, x + 10, y - 20, 0.28, t, { alpha: a }); else { ctx.globalAlpha = a; ctx.fillStyle = [R.violet, R.teal, R.gold][i % 3]; ctx.beginPath(); ctx.arc(x, y - 20, 50, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1; }
+      tile(ctx, x, y + 95, w, R.chalk, { size: 30, a });
+    });
+  },
+  score(ctx, s) {
+    const { W, H, t, lt } = s;
+    realWorld(ctx, W, H, t);
+    photo(ctx, W / 2, 700, 520, 400, t);
+    const rows = [["कुत्ता", 0.97, R.gold], ["भेड़िया", 0.02, R.teal], ["बिल्ली", 0.01, R.coral]];
+    rows.forEach(([w, p, c], i) => {
+      const y = 1010 + i * 100, g = ease.easeOutCubic(ramp(lt, 0.5 + i * 0.1, 1.6 + i * 0.1));
+      label(ctx, w, 300, y, { size: 44, font: "Tiro", weight: 400, color: R.chalk, align: "right" });
+      ctx.fillStyle = "rgba(242,242,242,0.08)"; rr(ctx, 330, y - 26, 560, 52, 10); ctx.fill();
+      ctx.fillStyle = c; rr(ctx, 330, y - 26, Math.max(10, 560 * p * g), 52, 10); ctx.fill();
+      label(ctx, Math.round(p * 100 * g) + "%", p > 0.5 ? 330 + 560 * p * g - 60 : 330 + 560 * p * g + 50, y, { size: 38, color: p > 0.5 ? R.bg : R.chalk });
+    });
+    label(ctx, "उदाहरण", 890, 1300, { size: 32, color: R.dim, align: "right" });
+  },
+  snow(ctx, s) {
+    const { W, H, t, lt, k, bt } = s;
+    realWorld(ctx, W, H, t);
+    photo(ctx, 290, 780, 420, 380, t, { wolf: true, snow: true });
+    photo(ctx, 790, 780, 420, 380, t, { wolf: false, snow: true });
+    tile(ctx, 290, 1040, "भेड़िया ✓", R.teal, { size: 40 });
+    tile(ctx, 790, 1040, k >= 1 ? "भेड़िया ✗" : "?", k >= 1 ? R.coral : R.dim, { size: 40 });
+    if (k >= 1) { // the snow, highlighted, is what it really learned
+      const a = ramp(bt, 0.4, 0.9);
+      ctx.save(); ctx.globalAlpha = a * 0.55; ctx.fillStyle = R.gold; ctx.fillRect(80, 820, 420, 150); ctx.fillRect(580, 820, 420, 150); ctx.restore();
+      label(ctx, "बर्फ़", W / 2, 1180, { size: 64, font: "Tiro", weight: 400, color: R.gold, alpha: a });
+    }
+  },
+  next(ctx, s) {
+    const { W, H, t, lt } = s;
+    kidWorld(ctx, W, H, t);
+    // a foggy canvas slowly clears into a picture
+    const clear = ramp(lt, 0.2, s.dur);
+    ctx.fillStyle = "#fff"; rr(ctx, 220, 560, 640, 540, 24); ctx.fill();
+    dog(ctx, W / 2 + 30, 840, 0.9, t, { alpha: clear });
+    for (let i = 0; i < 500 * (1 - clear); i++) { ctx.fillStyle = `rgba(150,160,180,${0.5 * (1 - clear)})`; ctx.fillRect(220 + hash(i) * 630, 560 + hash(i + 1) * 530, 12, 12); }
+    ctx.strokeStyle = K.wood; ctx.lineWidth = 16; rr(ctx, 220, 560, 640, 540, 24); ctx.stroke();
+    chintu(ctx, 820, 1330, 0.6, t, { wave: 1 });
+  },
+};
+
+await setupReel({
+  scenes, bgm: "bento_warm", bgmGain: 0.14, bg: R.bg,
+  theme: { bigColor: "#FFFFFF", bigStroke: "rgba(34,48,74,0.75)", subHi: "#FFD349" },
+  bigStyle, ...overlay("AI तस्वीर बनाता कैसे है?", "भेड़िया प्रयोग: Ribeiro et al. (2016) · 97% उदाहरण है"),
+});
+</script>
+</body></html>

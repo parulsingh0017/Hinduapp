@@ -1,0 +1,31 @@
+{
+ "id": "paanch-aur-pachaas-04-kutta-pehchaan",
+ "title": "AI फ़ोटो में कुत्ता कैसे पहचानता है?",
+ "voice": { "exaggeration": 0.55, "cfg_weight": 0.4, "temperature": 0.7, "tempo": 1.1 },
+ "sources": [
+  "A 12-megapixel phone photo has about 1.2 crore pixels, each stored as red, green and blue values: standard RGB image representation.",
+  "Layers that learn edges, then parts, then whole objects: Zeiler & Fergus, Visualizing and Understanding Convolutional Networks, ECCV 2014.",
+  "Learning from labelled photos: ImageNet (ILSVRC), about 12 lakh labelled training images in 1,000 classes: Russakovsky et al., IJCV 2015.",
+  "The wolf-versus-husky experiment, where the model was really detecting snow: Ribeiro, Singh & Guestrin, Why Should I Trust You?, KDD 2016. It was a deliberately built demonstration, so the script says 'एक प्रयोग में'.",
+  "97% is an illustrative confidence score and is labelled as an example on screen."
+ ],
+ "beats": [
+  { "world": "hook", "scene": "pixels", "text": "आपको ये फ़ोटो, एक पल में कुत्ता दिखती है।" },
+  { "world": "hook", "scene": "pixels", "text": "पर कंप्यूटर को, ये दिखती है।", "big": "बस नंबर", "sfx": "glitch", "sfxGain": 0.35 },
+  { "world": "kid", "scene": "five", "text": "पहले, पाँच साल वालों के लिए।", "say": "सबसे पहले, पाँच साल वालों के लिए।", "big": "5" },
+  { "world": "kid", "scene": "lens", "text": "चिंटू पूरी फ़ोटो एक साथ नहीं देखता। वो छोटे छोटे टुकड़े देखता है।", "big": "छोटे टुकड़े" },
+  { "world": "kid", "scene": "parts", "text": "पहले लकीरें। फिर लकीरों से, कान, नाक, पूँछ।", "big": "लकीर → कान" },
+  { "world": "kid", "scene": "parts", "text": "और कान, नाक, पूँछ, सब साथ हों, तो, कुत्ता!", "big": "कुत्ता!", "sfx": "chime", "sfxGain": 0.4 },
+  { "world": "switch", "scene": "fifty", "text": "अब वही बात, पचास साल वालों के लिए।", "big": "50", "cut": true, "sfx": "sub_drop", "sfxGain": 0.6, "pause": 0.6 },
+  { "world": "real", "scene": "rgb", "text": "फ़ोन की एक फ़ोटो में, एक करोड़ से ज़्यादा बिंदु होते हैं। पिक्सल।", "big": "1 करोड़+ पिक्सल" },
+  { "world": "real", "scene": "rgb", "text": "हर पिक्सल, तीन नंबर। कितना लाल, कितना हरा, कितना नीला।", "big": "लाल · हरा · नीला" },
+  { "world": "real", "scene": "layers", "text": "AI के अंदर परतें होती हैं। पहली परत लकीरें ढूँढती है, अगली आकार, और आख़िरी, पूरी चीज़।", "say": "ए आई के अंदर परतें होती हैं। पहली परत लकीरें ढूँढती है, अगली आकार, और आख़िरी, पूरी चीज़।", "big": "परत दर परत" },
+  { "world": "real", "scene": "labels", "text": "ये उसने सीखा, लाखों ऐसी फ़ोटो देखकर, जिन पर इंसानों ने नाम लिखे थे।", "big": "लाखों फ़ोटो" },
+  { "world": "real", "scene": "score", "text": "और जवाब में वो ये नहीं कहता, कि ये कुत्ता है। वो कहता है: कुत्ता, सत्तानवे प्रतिशत।", "big": "97%" },
+  { "world": "real", "scene": "snow", "text": "पर एक प्रयोग में, AI ने भेड़िया और कुत्ता, अलग करना सीखा।", "say": "पर एक प्रयोग में, ए आई ने भेड़िया और कुत्ता, अलग करना सीखा।" },
+  { "world": "real", "scene": "snow", "text": "असल में वो जानवर नहीं, बर्फ़ देख रहा था। बर्फ़ दिखी, तो भेड़िया।", "big": "बर्फ़!", "sfx": "stamp", "sfxGain": 0.5, "sfxAt": 0.4 },
+  { "world": "real", "scene": "snow", "text": "यानी AI सही जवाब, ग़लत वजह से भी दे सकता है।", "say": "यानी ए आई सही जवाब, ग़लत वजह से भी दे सकता है।", "big": "ग़लत वजह" },
+  { "world": "kid", "scene": "next", "text": "अगले वीडियो में: AI तस्वीर बनाता कैसे है?", "say": "अगले वीडियो में: ए आई तस्वीर बनाता कैसे है?", "big": "तस्वीर कैसे?" }
+ ],
+ "tail": 3.0
+}

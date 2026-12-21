@@ -169,3 +169,22 @@ export function parrot(ctx, x, y, s, t, { talk = 0 } = {}) {
 export function wave(ctx, x0, y, n, t, { color = "#FF5770", amp = 90, gap = 20, w = 12, seed = 0 } = {}) {
   for (let i = 0; i < n; i++) { const h = 20 + Math.abs(Math.sin(i * 0.7 + seed + t * 6) * Math.sin(i * 0.23 + seed)) * amp; ctx.fillStyle = color; rr(ctx, x0 + i * gap, y - h / 2, w, h, w / 2); ctx.fill(); }
 }
+
+// A flat dog (or, grey and pointier, a wolf), sitting, facing left.
+export function dog(ctx, x, y, s, t, { wolf = false, alpha = 1 } = {}) {
+  const fur = wolf ? "#8D939E" : "#C98A4B", dark = wolf ? "#5E636D" : "#8A5A2E", light = wolf ? "#D9DCE2" : "#F1D2A8";
+  ctx.save(); ctx.globalAlpha *= alpha; ctx.translate(x, y); ctx.scale(s, s);
+  const wag = Math.sin(t * 8) * 0.3;
+  ctx.save(); ctx.translate(120, 60); ctx.rotate(-0.9 + wag); ctx.fillStyle = fur; rr(ctx, -14, -110, 28, 120, 14); ctx.fill(); ctx.restore(); // tail
+  ctx.fillStyle = fur; ctx.beginPath(); ctx.ellipse(40, 60, 120, 100, 0, 0, Math.PI * 2); ctx.fill();                                     // body
+  ctx.fillStyle = light; ctx.beginPath(); ctx.ellipse(-30, 80, 50, 70, 0, 0, Math.PI * 2); ctx.fill();                                     // chest
+  ctx.fillStyle = fur; rr(ctx, -50, 120, 44, 90, 20); ctx.fill(); rr(ctx, 10, 120, 44, 90, 20); ctx.fill();                                // legs
+  ctx.beginPath(); ctx.arc(-60, -70, 80, 0, Math.PI * 2); ctx.fill();                                                                       // head
+  ctx.fillStyle = dark;
+  if (wolf) { ctx.beginPath(); ctx.moveTo(-110, -120); ctx.lineTo(-90, -200); ctx.lineTo(-60, -130); ctx.fill(); ctx.beginPath(); ctx.moveTo(-40, -130); ctx.lineTo(-10, -205); ctx.lineTo(10, -120); ctx.fill(); }
+  else { ctx.beginPath(); ctx.ellipse(-130, -60, 30, 70, 0.3, 0, Math.PI * 2); ctx.fill(); ctx.beginPath(); ctx.ellipse(10, -60, 30, 70, -0.3, 0, Math.PI * 2); ctx.fill(); }
+  ctx.fillStyle = light; ctx.beginPath(); ctx.ellipse(-110, -40, wolf ? 64 : 52, 36, -0.1, 0, Math.PI * 2); ctx.fill();                  // snout
+  ctx.fillStyle = "#22304A"; ctx.beginPath(); ctx.ellipse(-160, -52, 16, 12, 0, 0, Math.PI * 2); ctx.fill();                               // nose
+  ctx.beginPath(); ctx.arc(-80, -95, 10, 0, Math.PI * 2); ctx.fill(); ctx.beginPath(); ctx.arc(-30, -95, 10, 0, Math.PI * 2); ctx.fill(); // eyes
+  ctx.restore();
+}
