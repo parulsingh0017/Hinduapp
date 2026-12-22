@@ -1,0 +1,50 @@
+{
+ "id": "nau-mahine-25b-maa-ka-hissa-B",
+ "title": "माँ, आपका एक हिस्सा आज भी मेरे अंदर है",
+ "hook": [
+  "क्या आपकी माँ का एक हिस्सा…",
+  "आज भी आपके अंदर है?"
+ ],
+ "reviewed_by": null,
+ "bgm": "minimal_pad",
+ "voice": {
+  "note": "The founder's own recording (consent given 22 Dec), not a clone. Kept out of git."
+ },
+ "sources": [
+  "Fetal cells cross into the mother in pregnancy and persist for decades; male fetal cells were found in mothers' blood up to 27 years after birth: Bianchi et al., PNAS 1996 (PMID 8570620).",
+  "Cells also pass from mother to child (maternal microchimerism): Kinder et al., Cell 2017.",
+  "Images are AI-generated illustrations."
+ ],
+ "beats": [
+  {
+   "scene": "pregnant",
+   "text": "माँ, आपका एक हिस्सा आज भी मेरे अंदर है,",
+   "sfx": "sub_drop",
+   "sfxGain": 0.4
+  },
+  {
+   "scene": "infant",
+   "text": "और मेरा एक हिस्सा आज भी आपके अंदर है।"
+  },
+  {
+   "scene": "toddler",
+   "text": "उनमें कुछ कोशिकाएँ हैं, हमारी आपस में आदान-प्रदान हो गई थीं।"
+  },
+  {
+   "scene": "teen",
+   "text": "अगर आप भी अपनी माँ को मिस कर रहे हैं,"
+  },
+  {
+   "scene": "bride",
+   "text": "तो ये न भूलें, कि आज भी उनका एक हिस्सा आपके अंदर, और आपका एक हिस्सा उनके अंदर।"
+  }
+ ],
+ "tail": 3.0,
+ "advice": false,
+ "ab_test": {
+  "pair": "25b",
+  "variable": "hook: claim vs question",
+  "A": "आपकी माँ का एक हिस्सा… आज भी आपके अंदर है!",
+  "B": "क्या आपकी माँ का एक हिस्सा… आज भी आपके अंदर है?"
+ }
+}

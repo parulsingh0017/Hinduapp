@@ -43,3 +43,13 @@ One a day, same time (7–9 pm IST is when mothers in tier 2–3 towns are on th
 ## Before going public
 - A written OK (WhatsApp is fine) from the woman whose voice is cloned, and from the child's parent: "मेरी आवाज़ AI से बनाई गई रील्स में इस्तेमाल हो सकती है।"
 - The reels show "नौ महीने" in the corner and on the end card. If the page is called something else, re-render them with the new name (about 4 minutes per reel; the voices are cached).
+
+## A/B tests (shared protocol: docs/reels/TESTING.md on branch claude/lucid-ptolemy-d4y34x)
+Post A and B as Instagram Trial Reels about 30 minutes apart, 7–9 pm IST. Log at 24 h and 72 h: reach, plays,
+skip rate, average watch time, sends, saves, comments, follows. Call a winner only if each version reached 500+
+accounts, the primary metric is at least 30% better, and sends per reach is not worse. Add the row to that branch's
+docs/reels/experiments.csv so every channel's results add up.
+
+| Pair | Variable | A | B | Primary metric | Result |
+|---|---|---|---|---|---|
+| 25b | Hook: claim vs question | "आपकी माँ का एक हिस्सा… आज भी आपके अंदर है!" | "क्या आपकी माँ का एक हिस्सा… आज भी आपके अंदर है?" | Skip rate (first 3 s) | — |
