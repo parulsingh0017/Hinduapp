@@ -23,52 +23,42 @@ Talk down to no one.
 </audience>
 
 <format>
-- **Each episode is a short "why" journey, complete on its own.**
-  - It starts from something everyone has or has seen (a belly button, a soft spot on a baby's head, a hiccup) and walks back to the womb to explain why.
-  - It isn't tied to a week of pregnancy; the week is mentioned only when it's part of the story.
-- **Address the viewer as the person who was once that baby:** "जब आप पेट में थे…" ("when you were in the womb…"). Address an expecting mother only when the tip is for her.
-- **Fun first, then wonder:**
-  - a surprising hook;
-  - a light joke or callback in the middle;
-  - one line that makes the viewer look at their own body.
-- **Structure (55–75 s):**
-  1. **Hook, 0–3 s:** a true, surprising "you" fact ("आपके जन्म के वक़्त आपकी हड्डियाँ, आज से क़रीब सौ ज़्यादा थीं", "when you were born, you had about a hundred more bones than you do today").
-  2. **The everyday thing, 3–10 s:** where the viewer sees it today.
-  3. **The why, 10–45 s:** back to the womb or newborn days in 3–4 picture beats.
-  4. **The twist or fun fact, 45–55 s.**
-  5. **Close, 55–65 s:** one warm line about the viewer, then the next episode's question.
-- **End card:** "जानकारी के लिए है, इलाज के लिए नहीं" (for information, not treatment), plus the source. An episode with any health advice keeps the doctor-review DRAFT stamp.
+From episode 18 (22 Dec, after the founder's review: the old voice and the flat cartoon baby were "very bad";
+the reference was an English reel where the baby itself says "Mommy, I'm five weeks now…").
+
+- **The baby tells it, in first person, to "मम्मी".** "मम्मी! आज मुझे चार हफ़्ते हो गए…" ("Mommy! I'm four
+  weeks old today…"). Everyone watching was once that baby, so it still works for people who aren't expecting.
+  End on one line to the viewer: "और सुनिए, आप भी, बिल्कुल ऐसे ही बने थे" ("and listen, you were made just like this too").
+- **Keep the baby's Hindi gender-neutral:** avoid था/थी, करता/करती and similar about the baby itself ("मुझे … हो गए",
+  "मेरा दिल … लगा", "मुझे … सुनाई देने लगी"). The mother's verbs are feminine as normal ("आप खाती हैं").
+- **One question per episode, 50–65 s:** what happens and why, in 8–11 short spoken lines. Fun facts and one
+  practical tip only if it is safe and sourced.
+- **On screen:** a lifelike, glowing womb image per beat with a slow push-in; an orange badge
+  (the week, or the topic) at the top; **one big word at a time** near the bottom, timed to the voice.
+- **End card:** "जानकारी के लिए है, इलाज के लिए नहीं" (for information, not treatment), plus the source.
+  An episode with any health advice keeps the doctor-review DRAFT stamp.
 </format>
 
 <voice>
-- Narrated by the founder's cloned voice, lifted one semitone (`"pitch": 1` in script.json): warm, female, playful, like a didi who loves biology. Use `channels/tools/narrate.py`.
-- Hindi as people speak it. English only where it's what people actually say: ultrasound, scan,
-  folic acid, cells → कोशिकाएँ (say "cells" once in brackets if the word is unfamiliar).
-- Short sentences, 6–12 words. About 130 words a minute. One idea per sentence.
-- Address the viewer as **आप**, the person who was once that baby. Never say "the fetus".
-- **Words the cloned voice breaks:** learned from Whisper checks on the first episodes.
-  - **Avoid:**
-    - "लगभग": comes out "लबबग", so write "क़रीब";
-    - long spoken numbers ("पंद्रह लाख करोड़", "एक सौ सत्तर"): show the number on screen and say something simple ("बहुत ज़्यादा", "दोगुनी");
-    - a beat of one or two words: the model babbles, so give it a full sentence.
-  - **Respell with `say`:** "ChatGPT" → "चैट जी पी टी", "AI" → "ए आई".
-  - **Openings:** the model sometimes drops a beat's first word, so start the hook with a word that can afford to be soft.
+- **A small child:** the founder's cloned voice made child-like with `"child": {"pitch": 320, "formant": 1.17,
+  "range": 1.3}` in script.json (narrate.py, Praat Change Gender). Delivery `exaggeration` 0.6, tempo 1.05.
+- Short sentences, 6–12 words; a full sentence per line (the model babbles on one- or two-word lines).
+- **Words the cloned voice breaks:**
+  - "लगभग" comes out "लबबग", so write "क़रीब";
+  - long spoken numbers: show the number, say something simple;
+  - "ChatGPT" → `say` "चैट जी पी टी", "AI" → "ए आई".
+- The model sometimes drops a line's first word: start with one that can afford to be soft.
 </voice>
 
 <visual_style>
-The base is the engine's `kurzgesagt-cosmos` style (flat vector, rounded Bézier shapes, no black
-outlines, soft radial light), **re-coloured for the womb**:
-- **Womb world:** deep rose `#7A2E4A` to peach `#FFB38A` gradient, amniotic glow `#FFD9C2`, floating
-  particles. The baby is drawn in warm apricot `#F7A072` with a soft highlight. The cord is lilac `#C692C6`.
-- **Cell world** (for close-ups of cells): plum `#3D1A3A` background, cells as glossy circles in coral
-  `#FF5770` and gold `#FFD349`, after the engine's `cellular-bio-3d` style.
-- **Size scale:** the Indian object sits beside the baby on a cream `#FFF4E6` card, with a hand-lettered size.
-- **Type:** Baloo 2 (Devanagari) 800 for the one big word per beat, Mukta 600 for the captions. At most
-  1 big word and 1 caption on screen.
-- **Camera:** always moving slowly. Push in to go from the whole baby to the hand to the cells, and pull
-  back for scale. No cuts faster than 2.5 s.
-- **Taste line:** cute, never cartoonish. The baby is beautiful and anatomically plausible for the week
-  (at week 7 there's a tail, a big head and paddle hands; show them).
+- **Images:** `tools/imagine.py` (SDXL-Turbo on the CPU, about 22 s per image) from `images.json`; 4 takes per shot,
+  pick the best, then refine to 768×1344. Style suffix: "soft glowing medical 3D illustration, translucent
+  amniotic sac, warm pink womb wall with fine red blood vessels, cinematic warm light".
+- **What the model can't draw:** embryos before about week 10 come out as organ blobs. Draw those weeks in code
+  instead (a glowing seed, a heartbeat light), or paint over a sketch from `sketch.mjs`. Late-pregnancy babies
+  come out looking like newborns: fine as illustration, never as a measurement.
+- Label every episode on screen "AI से बनी तस्वीरें" (AI-made images).
+- **Type:** Baloo 2 800 for the one word on screen and the badge.
 </visual_style>
 
 <safety: these override everything above>

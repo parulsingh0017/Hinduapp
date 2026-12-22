@@ -1,0 +1,27 @@
+{
+ "id": "nau-mahine-19-khana",
+ "title": "पेट में बच्चे का खाना कहाँ से आता है?",
+ "week": "पूरे नौ महीने",
+ "reviewed_by": null,
+ "voice": { "exaggeration": 0.6, "cfg_weight": 0.4, "temperature": 0.7, "tempo": 1.05, "child": { "pitch": 320, "formant": 1.17, "range": 1.3 } },
+ "sources": [
+  "The placenta passes nutrients and oxygen from the mother's blood to the baby's through a thin barrier; the two bloodstreams do not normally mix: Moore, The Developing Human, 11th ed., ch. 7.",
+  "Flavours from the mother's diet reach the amniotic fluid, and babies whose mothers drank carrot juice in pregnancy liked carrot-flavoured cereal more: Mennella, Jagnow & Beauchamp, Pediatrics 2001.",
+  "There is no need to 'eat for two'; extra energy is needed only in the last 3 months (about 200 kcal a day): NHS, Have a healthy diet in pregnancy.",
+  "Daily iron and folic acid supplements are recommended in pregnancy: WHO antenatal care recommendations, 2016.",
+  "Images are AI-generated illustrations, not medical images."
+ ],
+ "beats": [
+  { "scene": "hungry", "text": "मम्मी, पेट में मेरे पास, न थाली है, न चम्मच। तो मेरा खाना, आता कहाँ से है?", "week": "खाना?" },
+  { "scene": "thali", "text": "आप जो खाती हैं, वो पचकर, आपके ख़ून में घुल जाता है।" },
+  { "scene": "placenta", "text": "फिर वो पहुँचता है, प्लेसेंटा तक। ये है, मेरी छोटी सी रसोई!", "week": "प्लेसेंटा" },
+  { "scene": "cord", "text": "वहाँ से, एक नली मेरे पेट तक आती है। गर्भनाल। इसी से मुझे खाना, और ऑक्सीजन मिलती है।", "week": "गर्भनाल" },
+  { "scene": "placenta", "text": "और मज़ेदार बात: आपका ख़ून और मेरा ख़ून, आपस में मिलते नहीं। बस एक पतली दीवार के आरपार, खाना आ जाता है।" },
+  { "scene": "taste", "text": "आप जो खाती हैं, उसका स्वाद, मेरे आसपास के पानी में भी आता है। तो मेरी पहली दावत, आपकी थाली से थी!", "week": "पहला स्वाद" },
+  { "scene": "plate", "text": "दाल, हरी सब्ज़ी, फल, दूध। ये सब, मुझे बढ़ने में मदद करते हैं।" },
+  { "scene": "plate", "text": "और आयरन, फ़ॉलिक एसिड की गोलियाँ, डॉक्टर के कहने पर, रोज़ लीजिए।", "week": "आयरन + फ़ॉलिक एसिड" },
+  { "scene": "thali", "text": "और हाँ, दो लोगों के लिए खाना, ज़रूरी नहीं। ज़्यादा नहीं, अच्छा खाइए!", "week": "ज़्यादा नहीं, अच्छा", "pause": 0.8 },
+  { "scene": "hungry", "text": "अगले वीडियो में: पेट में, मुझे क्या क्या सुनाई देता है?" }
+ ],
+ "tail": 3.0
+}
