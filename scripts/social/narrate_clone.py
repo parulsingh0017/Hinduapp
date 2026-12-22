@@ -9,6 +9,7 @@ Narration in a cloned human voice, with F5-Hindi (SPRINGLab/F5-Hindi-24KHz, CC-B
 <voice_dir> holds the speakers' samples, which stay out of git because they are real people's voices:
     rishi.wav + rishi.txt      about 10 s of the narrator speaking Hindi, and exactly what he says
     girl.wav  + girl.txt       a sample of the girl's voice, and what she says
+    boy.wav   + boy.txt        a sample of the boy's voice (may be the same child as the girl: he is lowered)
     lines/*.wav                optional real recordings of whole lines, used as they are; the file
                                lines/index.json maps each line's text to its file
 
@@ -38,8 +39,17 @@ SR = 24000
 TAKES = 4
 # Set CLONE_SEED to draw a fresh set of takes for lines that are still wrong (the cache keeps each set).
 SEED = int(os.environ.get("CLONE_SEED", "0"))
-# Children's lines recorded by an adult are raised this much (0 to play them as recorded).
-CHILD_SEMITONES = 4
+# Children's lines, recorded by an adult or cloned (the model pulls a child's voice down toward an adult's), are
+# moved to a 6-7 year old's pitch, pitch and formants together. The boy sits a little lower than the girl.
+CHILD_PITCH = {"girl": 310, "boy": 265}
+
+
+def to_child(x, who, tempo=1.0):
+    import librosa
+    f0, _, _ = librosa.pyin(x, fmin=120, fmax=700, sr=SR)
+    now = float(np.nanmedian(f0)) if np.isfinite(f0).any() else CHILD_PITCH[who]
+    st = 12 * np.log2(CHILD_PITCH[who] / now)
+    return child(x, SR, st, tempo=tempo) if abs(st) > 0.3 or tempo != 1.0 else x
 
 
 def spoken(text):
@@ -51,7 +61,7 @@ def spoken(text):
 def norm(text):
     """Compare words, not spelling details Whisper itself gets wrong (nasal marks, nukta, vowel length)."""
     t = re.sub(r"[^\u0900-\u0963\u0966-\u097F ]", " ", text)  # Devanagari letters only: drop । and ॥
-    for a, b in [("ँ", "ं"), ("़", ""), ("ी", "ि"), ("ू", "ु"), ("ं", ""), ("ॉ", "ा")]:
+    for a, b in [("ऋ", "रि"), ("ृ", "्रि"), ("ँ", "ं"), ("़", ""), ("ी", "ि"), ("ू", "ु"), ("ं", ""), ("ॉ", "ा")]:
         t = t.replace(a, b)
     return re.sub(r"\s+", " ", t).strip()
 
@@ -92,7 +102,7 @@ def synth(voice_dir, lines_path, out_dir):
         want = [u for w in re.sub(r"[^\u0900-\u097F\s]", " ", text).split() for u in units(ipa(w), pvocab)]
         return difflib.SequenceMatcher(None, [simplify(p) for p in want], [simplify(p) for p in heard], autojunk=False).ratio(), "".join(heard)
     ref = {who: (os.path.join(voice_dir, f"{who}.wav"), open(os.path.join(voice_dir, f"{who}.txt")).read().strip())
-           for who in ("rishi", "girl") if os.path.exists(os.path.join(voice_dir, f"{who}.wav"))}
+           for who in ("rishi", "girl", "boy") if os.path.exists(os.path.join(voice_dir, f"{who}.wav"))}
     recorded = {}
     idx = os.path.join(voice_dir, "lines", "index.json")
     if os.path.exists(idx):
@@ -158,12 +168,14 @@ def synth(voice_dir, lines_path, out_dir):
             if norm(text0) in recorded:  # a real recording of this exact line: use it as it is
                 x = trim(load(recorded[norm(text0)]), SR)
                 # An adult reading the child's line: raise pitch and formants together, and quicken it a little.
-                if who in ("girl", "boy") and CHILD_SEMITONES:
-                    x = child(x, SR, CHILD_SEMITONES, tempo=1.06)
-                print(f"line {grp[0]}: {who}, real recording" + (f", raised {CHILD_SEMITONES} semitones" if who in ("girl", "boy") else ""))
+                if who in CHILD_PITCH:
+                    x = to_child(x, who, tempo=1.06)
+                print(f"line {grp[0]}: {who}, real recording" + (", moved to a child's pitch" if who in CHILD_PITCH else ""))
             else:
                 print(f"line {grp[0]}: {who}, cloned: {text0}")
                 x, score = take(who if who in ref else "rishi", text0, 1.0)
+                if who in CHILD_PITCH:
+                    x = to_child(x, who)
                 x = trim(x, SR); report.append((text0, score))
             pieces[grp[0]] = x / (np.abs(x).max() or 1) * 0.89
             leads[grp[0]] = LEAD

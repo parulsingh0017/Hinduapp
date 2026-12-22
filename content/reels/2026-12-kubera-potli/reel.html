@@ -28,6 +28,9 @@ svg { position: absolute; inset: 0; width: 1080px; height: 1920px; filter: satur
 #bubble { position: absolute; left: 50px; top: 800px; max-width: 760px; background: #FFF6E4; color: #3A2416; border: 5px solid #3A2416;
   border-radius: 44px; padding: 26px 38px 22px; font-family: Tiro, serif; font-size: 56px; line-height: 1.25; box-shadow: 0 12px 0 rgba(58,36,22,.25); transform-origin: 18% 100%; }
 #bubble::after { content: ''; position: absolute; left: 90px; bottom: -46px; border: 24px solid transparent; border-top: 26px solid #3A2416; border-left-width: 12px; }
+#bubble.right { left: auto; right: 50px; transform-origin: 82% 100%; }
+#bubble.right::after { left: auto; right: 90px; border-left-width: 24px; border-right-width: 12px; }
+#bubble.right::before { left: auto; right: 95px; border-left-width: 18px; border-right-width: 9px; }
 #bubble::before { content: ''; position: absolute; left: 95px; bottom: -32px; border: 18px solid transparent; border-top: 20px solid #FFF6E4; border-left-width: 9px; z-index: 1; }
 #endcard { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; padding: 690px 90px 380px; }
 #endcard .t1 { font-family: Tiro, serif; color: #7A1E14; font-size: 80px; line-height: 1.15; }
@@ -100,6 +103,8 @@ const BEATS = [
   { scene: 'morning', text: 'माँ-पापा के प्यार से भरता है।', key: 'प्यार' },
   { scene: 'morning', beat: 'ask', text: 'बताओ, माँ के हाथ का', key: 'माँ' },
   { scene: 'morning', beat: 'ask', text: 'क्या सबसे अच्छा लगता है?', key: 'सबसे' },
+  // The boy answers: an example answer gets the child watching to answer out loud.
+  { scene: 'morning', beat: 'answer', bubble: 'मुझे तो माँ के हाथ के लड्डू सबसे अच्छे लगते हैं!', text: '', voice: 'boy' },
 ];
 // Where the caption sits in each scene: beside the action, inside Instagram's safe area.
 const CAP_Y = { morning: 360, palace: 330, kailash: 330, feast: 330 };
@@ -810,6 +815,7 @@ window.render = function (t) {
   setCaption(line, t);
   if (line && line.bubble && !line.flash) {
     if (bubble.textContent !== line.bubble) bubble.textContent = line.bubble;
+    bubble.className = line.voice === 'boy' ? 'right' : '';
     const p = clamp((t - line.start) / 0.25), q = clamp((line.end - t) / 0.2);
     bubble.style.opacity = Math.min(p, q).toFixed(3);
     bubble.style.transform = `scale(${0.6 + 0.4 * ease(p) + Math.sin(clamp((t - line.start) / 0.45) * Math.PI) * 0.06})`;
@@ -884,7 +890,8 @@ const draw = {
     const q = TL[0];
     const girlAsks = t >= q.start && t < q.end;
     MO.girl.pose(t, { gaze: asking || girlAsks ? 0.6 : 1, mouth: girlAsks ? 'oh' : 'smile', sway: 2.5, blinkOffset: 0.9 });
-    MO.boy.pose(t, { gaze: asking ? 0 : -1, mouth: asking ? 'oh' : 'smile', hand: asking ? swing((t - ask.start) / 0.7) : 0, blinkOffset: 2.1 });
+    const ans = beatOf('answer'), answering = ans && t >= ans.start && t < ans.end - 0.3;
+    MO.boy.pose(t, { gaze: asking ? 0 : -1, mouth: answering ? (Math.sin(t * 15) > -0.2 ? 'oh' : 'smile') : asking ? 'oh' : 'smile', hand: asking ? swing((t - ask.start) / 0.7) : 0, blinkOffset: 2.1 });
     // Light: the girl while she asks, the diya as we dive, the rishi while he speaks, all three at the question.
     if (girlAsks) return scr(MO.cam, 200, 1060, 330);
     if (d > 0) return scr(MO.cam, 600, 1100, 300);
@@ -1048,6 +1055,7 @@ const cue = (t, s, db = 0, why = '') => isFinite(t) && CUES.push({ t: +Math.max(
   cue(at('remember') + 1.0 * 0.22 + 0.4, 'pat', -10, 'the bundle settles in his hands, in the silence');
   cue(at('lesson'), 'bell', -6, 'back under the banyan');
   cue(at('ask') + 0.25, 'pop', -4, 'the boy puts his hand up');
+  cue(at('answer'), 'pop', -2, 'his answer pops up');
 }
 window.REEL.cues = CUES.sort((a, b) => a.t - b.t);
 window.REEL.capY = CAP_Y;
