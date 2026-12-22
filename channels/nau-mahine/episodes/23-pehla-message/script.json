@@ -8,15 +8,7 @@
  "week": "पहले 4 हफ़्ते",
  "reviewed_by": null,
  "voice": {
-  "exaggeration": 0.65,
-  "cfg_weight": 0.4,
-  "temperature": 0.7,
-  "tempo": 1.08,
-  "child": {
-   "pitch": 320,
-   "formant": 1.17,
-   "range": 1.3
-  }
+  "tempo": 1.0
  },
  "sources": [
   "hCG is made by the trophoblast, the embryo's outer cells that become the placenta; it keeps the corpus luteum making progesterone, so the uterine lining stays and no period comes. Early on it roughly doubles every 2–3 days: Moore, The Developing Human, 11th ed., ch. 2–3; Cole, Reproductive Biology and Endocrinology 2010.",
@@ -28,58 +20,85 @@
  "beats": [
   {
    "scene": "test",
-   "text": "मम्मी, टेस्ट पर जो दो लाइनें आईं ना? वो, मैंने भेजी थीं!",
+   "who": "baby",
+   "text": "मम्मी, टेस्ट पर जो दो लाइनें आईं ना? वो मैंने भेजी थीं!",
    "sfx": "sub_drop",
    "sfxGain": 0.5
   },
   {
    "scene": "cells",
-   "text": "शुरू के कुछ दिनों में, मेरी बाहर वाली कोशिकाएँ, एक हार्मोन बनाने लगीं। एच सी जी।",
+   "who": "maa",
+   "text": "शुरू के कुछ दिनों में, बच्चे की बाहर वाली कोशिकाएँ, एक हार्मोन बनाने लगती हैं। एच सी जी।",
    "week": "hCG"
   },
   {
    "scene": "cells",
-   "text": "ये मेरा पहला मैसेज था: मम्मी, इस बार पीरियड मत आने देना। मैं यहाँ हूँ!",
+   "who": "baby",
+   "text": "मम्मी, इस बार पीरियड मत आने देना। मैं यहाँ हूँ!",
    "week": "मैं यहाँ हूँ!"
   },
   {
    "scene": "cells",
-   "text": "और ये हार्मोन, हर दो तीन दिन में, क़रीब दोगुना हो जाता है।",
+   "who": "maa",
+   "text": "यही बच्चे का पहला मैसेज है। और ये हार्मोन, हर दो तीन दिन में, क़रीब दोगुना हो जाता है।",
    "week": "हर 2–3 दिन में ×2"
   },
   {
    "scene": "test",
+   "who": "maa",
    "text": "टेस्ट की पट्टी, पेशाब में, बस यही हार्मोन ढूँढती है। मिला, तो दूसरी लाइन!",
    "week": "दूसरी लाइन"
   },
   {
    "scene": "frog",
+   "who": "maa",
    "text": "मज़ेदार बात: क़रीब सौ साल पहले, ये टेस्ट, एक मेंढक से होता था!",
    "week": "मेंढक टेस्ट"
   },
   {
    "scene": "frog",
+   "who": "maa",
    "text": "पेशाब का इंजेक्शन, एक मेंढकी को लगाते थे। अगर उसने अंडे दिए, तो पॉज़िटिव!"
   },
   {
    "scene": "egypt",
+   "who": "maa",
    "text": "और हज़ारों साल पहले, मिस्र में, गेहूँ और जौ के दानों पर, पेशाब डालकर देखते थे, कि दाने उगे या नहीं!",
    "week": "गेहूँ टेस्ट"
   },
   {
    "scene": "morning",
+   "who": "maa",
    "text": "आज का टेस्ट, पीरियड की तारीख़ निकलने के बाद, सुबह के पहले पेशाब से, सबसे भरोसेमंद होता है।",
    "week": "सुबह का पहला"
   },
   {
    "scene": "hug",
-   "text": "तो आपके आने की ख़बर, आपकी माँ को, सबसे पहले, आपने ही दी थी!",
+   "who": "maa",
+   "text": "तो आपके आने की ख़बर, आपकी माँ को, सबसे पहले किसने दी?",
+   "pause": 0.25
+  },
+  {
+   "scene": "hug",
+   "who": "baby",
+   "text": "मैंने ही दी थी, मम्मी!",
    "pause": 0.8
   },
   {
    "scene": "cells",
+   "who": "maa",
    "text": "अगले वीडियो में: माँ का शरीर, एक पूरा नया अंग बनाता है, और फिर, उसे बाहर फेंक देता है!"
   }
  ],
- "tail": 3.0
+ "tail": 3.0,
+ "voices": {
+  "baby": {
+   "ref": "bachcha_tight",
+   "speed": 1.1
+  },
+  "maa": {
+   "ref": "maa",
+   "speed": 0.85
+  }
+ }
 }
