@@ -101,7 +101,7 @@ def synth(voice_dir, lines_path, out_dir):
         # Whisper match that ends the retries early (default 0.88).
         for attempt in range(int(os.environ.get("CLONE_TRIES", "3"))):
             wav, sr, _ = tts.infer(ref_file=ref[who][0], ref_text=ref[who][1], gen_text=" " + spoken(text),
-                                   nfe_step=int(os.environ.get("CLONE_NFE", "32")), speed=speed, remove_silence=False, seed=(2000 if retake else 1000) + attempt)
+                                   nfe_step=int(os.environ.get("CLONE_NFE", "32")), speed=max(0.6, speed - 0.08 * attempt), remove_silence=False, seed=(2000 if retake else 1000) + attempt)
             heard = asr({"raw": np.asarray(wav, dtype=np.float32), "sampling_rate": sr},
                         generate_kwargs={"language": "hindi", "task": "transcribe"})["text"]
             score = difflib.SequenceMatcher(None, norm(text), norm(heard)).ratio()
@@ -109,7 +109,7 @@ def synth(voice_dir, lines_path, out_dir):
             want, got = norm(text).split(), norm(heard).split()
             near = lambda w, ws: any(difflib.SequenceMatcher(None, w, g).ratio() >= 0.6 for g in ws)  # Whisper misspells (सूरच, और for ओर)
             if want and got and (not near(want[0], got[:2]) or not near(want[-1], got[-2:])):
-                score = min(score, 0.8)
+                score = min(score, 0.55)
             print(f"   try {attempt + 1}: {score:.2f} heard «{heard.strip()}»")
             if score > best_score:
                 best, best_score = np.asarray(wav, dtype=np.float32), score
@@ -148,10 +148,14 @@ def synth(voice_dir, lines_path, out_dir):
                 print(f"line {grp[0]}: {who}, cloned: {text0}")
                 # A line with a mood uses that character's sample for the mood (chacha-excited.wav), when there is one.
                 speaker = f"{who}-{first['mood']}" if first.get("mood") and f"{who}-{first['mood']}" in ref else who
-                x, score = take(speaker if speaker in ref else "rishi", text0, 1.0)
+                # The model guesses each line's length from the sample's pace and comes up short on brief,
+                # exclamatory lines, swallowing the first words ("चल पिंकी" → "की"). Short lines get a slower pace.
+                nw = len(text0.split())
+                pace = 0.7 if nw <= 6 else 0.85 if nw <= 8 else 1.0
+                x, score = take(speaker if speaker in ref else "rishi", text0, pace)
                 # A mood sample that fails (words dropped) falls back to the character's main sample.
                 if speaker != who and score < 0.6 and who in ref:
-                    x2, score2 = take(who, text0, 1.0)
+                    x2, score2 = take(who, text0, pace)
                     if score2 > score:
                         x, score = x2, score2
                 x = trim(x, SR); report.append((text0, score))
