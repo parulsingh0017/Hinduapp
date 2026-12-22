@@ -357,7 +357,7 @@ window.chachaBubble = (l, t) => {
 // outfit: 'kurta' (white band-collar kurta, red checked gamchha) | 'sadri' (cream kurta, charcoal checked Nehru jacket
 // with a pen in the pocket, white pyjama) | 'dhoti' (cream kurta, brown Nehru jacket, white dhoti, white angocha).
 let CHACHA_N = 0;
-function chacha(parent, x, y, sc = 1, outfit = 'kurta') {
+function chacha(parent, x, y, sc = 1, outfit = window.CHACHA_OUTFIT || 'sadri') {
   const g = el('g', { 'data-cut': 1 }, parent);
   const n = CHACHA_N++;
   const skin = '#B07850', skinD = '#925A38';
@@ -365,23 +365,25 @@ function chacha(parent, x, y, sc = 1, outfit = 'kurta') {
   const ink = { stroke: INK, 'stroke-width': 4, 'stroke-linejoin': 'round' };
   if (outfit === 'dhoti') {
     // a white dhoti: full, draped legs with folds, brown juttis
-    el('path', { d: 'M-66,-110 C-90,-60 -78,-20 -60,-8 L-14,-8 L-4,-74 L4,-74 L14,-8 L60,-8 C78,-20 90,-60 66,-110Z', fill: '#FBF8F2', ...ink }, g);
-    el('path', { d: 'M-30,-100 C-40,-60 -34,-30 -40,-12 M30,-100 C40,-60 34,-30 40,-12 M0,-100 C-6,-80 6,-70 0,-60', stroke: '#DCD4C4', 'stroke-width': 4, fill: 'none' }, g);
+    el('path', { d: 'M-70,-110 C-90,-66 -80,-24 -62,-8 L-14,-8 L-4,-80 L4,-80 L14,-8 L62,-8 C80,-24 90,-66 70,-110Z', fill: '#FBF8F2', ...ink }, g);
+    el('path', { d: 'M-34,-92 C-44,-60 -38,-30 -42,-12 M34,-92 C44,-60 38,-30 42,-12', stroke: '#DCD4C4', 'stroke-width': 4, fill: 'none' }, g);
     el('path', { d: 'M-74,-8 L-12,-8 L-14,6 L-80,6 C-82,0 -80,-6 -74,-8Z M12,-8 L74,-8 C80,-6 82,0 80,6 L14,6Z', fill: '#7A3E1C', ...ink }, g);
   } else {
     // pyjama legs and chappals
-    el('path', { d: 'M-54,-80 L-60,-8 L-18,-8 L-10,-80Z M10,-80 L18,-8 L60,-8 L54,-80Z', fill: '#FBF8F2', ...ink }, g);
+    el('path', { d: 'M-60,-110 L-62,-8 L-16,-8 L-6,-100 L6,-100 L16,-8 L62,-8 L60,-110Z', fill: '#FBF8F2', ...ink }, g);
+    el('path', { d: 'M-40,-90 L-40,-14 M40,-90 L40,-14', stroke: '#E4DED2', 'stroke-width': 3 }, g);
     el('path', { d: 'M-76,-8 L-12,-8 L-12,6 L-80,6Z M12,-8 L76,-8 L80,6 L12,6Z', fill: '#6B3A1E', ...ink }, g);
   }
-  // the kurta, a band collar, a slight middle-age belly, buttons
-  el('path', { d: 'M-90,-312 C-118,-250 -122,-150 -102,-62 L-8,-62 L-6,-84 L6,-84 L8,-62 L102,-62 C122,-150 118,-250 90,-312 C56,-336 -56,-336 -90,-312Z', fill: kurta, ...ink }, g);
-  el('path', { d: 'M-98,-200 C-64,-162 64,-162 98,-200', stroke: kurtaD, 'stroke-width': 7, fill: 'none', opacity: 0.8 }, g);
+  // a knee-length kurta: straight sides, a straight hem with side slits, a band collar, buttons
+  el('path', { d: 'M-88,-318 C-104,-290 -108,-250 -106,-200 C-104,-160 -100,-130 -98,-96 L98,-96 C100,-130 104,-160 106,-200 C108,-250 104,-290 88,-318 C56,-336 -56,-336 -88,-318Z', fill: kurta, ...ink }, g);
+  el('path', { d: 'M-96,-98 L-100,-140 M96,-98 L100,-140', stroke: INK, 'stroke-width': 3.5, 'stroke-linecap': 'round' }, g);
+  el('path', { d: 'M-92,-190 C-60,-170 60,-170 92,-190', stroke: kurtaD, 'stroke-width': 6, fill: 'none', opacity: 0.6 }, g);
   el('path', { d: 'M0,-318 L0,-226', stroke: kurtaD, 'stroke-width': 5 }, g);
   el('path', { d: 'M-30,-336 L-28,-314 L28,-314 L30,-336', fill: kurta, ...ink }, g);
   [-298, -274, -250].forEach((yy) => el('circle', { cx: 0, cy: yy, r: 5, fill: '#C9A24A', stroke: INK, 'stroke-width': 2 }, g));
   if (outfit !== 'kurta') {
     // a sleeveless Nehru jacket over the kurta: band collar, five buttons, a pen in the chest pocket, hip pockets
-    const body = 'M-92,-314 C-112,-260 -116,-200 -108,-140 C-60,-128 60,-128 108,-140 C116,-200 112,-260 92,-314 C60,-334 -60,-334 -92,-314Z';
+    const body = 'M-92,-314 C-110,-260 -114,-200 -108,-150 C-60,-140 60,-140 108,-150 C114,-200 110,-260 92,-314 C60,-334 -60,-334 -92,-314Z';
     const jc = outfit === 'sadri' ? '#4E5058' : '#6A4630', jl = outfit === 'sadri' ? '#7A7C86' : '#8A6248';
     const clip = el('clipPath', { id: `chj${n}` }, g); el('path', { d: body }, clip);
     el('path', { d: body, fill: jc }, g);
@@ -389,14 +391,19 @@ function chacha(parent, x, y, sc = 1, outfit = 'kurta') {
     for (let k = -120; k <= 120; k += 16) el('path', { d: `M${k},-340 L${k},-120`, stroke: jl, 'stroke-width': 1.6 }, chk);
     for (let k = -330; k <= -120; k += 16) el('path', { d: `M-120,${k} L120,${k}`, stroke: jl, 'stroke-width': 1.6 }, chk);
     el('path', { d: body, fill: 'none', ...ink }, g);
-    el('path', { d: 'M0,-322 L0,-132', stroke: INK, 'stroke-width': 3 }, g);
+    el('path', { d: 'M0,-322 L0,-144', stroke: INK, 'stroke-width': 3 }, g);
     el('path', { d: 'M-32,-338 L-30,-318 L30,-318 L32,-338', fill: jc, ...ink }, g);
     [-300, -272, -244, -216, -188].forEach((yy) => el('circle', { cx: 0, cy: yy, r: 5.5, fill: '#D8C48A', stroke: INK, 'stroke-width': 2 }, g));
-    el('path', { d: 'M-74,-176 l34,-2 M40,-178 l34,2', stroke: INK, 'stroke-width': 3.5, 'stroke-linecap': 'round' }, g);
+    el('path', { d: 'M-74,-184 l34,-2 M40,-186 l34,2', stroke: INK, 'stroke-width': 3.5, 'stroke-linecap': 'round' }, g);
     el('rect', { x: -66, y: -274, width: 9, height: 34, rx: 3, fill: '#2B5FA8', stroke: INK, 'stroke-width': 2 }, g);
     el('rect', { x: -62, y: -276, width: 3, height: 16, fill: '#D8C48A' }, g);
     el('rect', { x: -78, y: -250, width: 42, height: 24, rx: 3, fill: jc, stroke: INK, 'stroke-width': 3 }, g);
   }
+  // the other arm, hanging relaxed at his side
+  el('path', { d: 'M-82,-302 Q-120,-240 -116,-162', stroke: INK, 'stroke-width': 46, 'stroke-linecap': 'round', fill: 'none' }, g);
+  el('path', { d: 'M-82,-302 Q-120,-240 -116,-162', stroke: kurta, 'stroke-width': 38, 'stroke-linecap': 'round', fill: 'none' }, g);
+  el('path', { d: 'M-134,-170 L-98,-168', stroke: kurtaD, 'stroke-width': 4 }, g);
+  el('circle', { cx: -116, cy: -144, r: 20, fill: skin, ...ink }, g);
   if (outfit === 'kurta') {
     // gamchha: red-and-white check over the left shoulder, hanging down the front
     const gm = el('g', {}, g);

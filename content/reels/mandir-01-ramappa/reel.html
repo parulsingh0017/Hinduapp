@@ -38,32 +38,32 @@ const VARIANT = location.hash === '#b' ? 'b' : 'a';
 const C = (bubble, key, extra = {}) => ({ text: '', voice: 'chacha', bubble, key, ...extra });
 const P = (bubble, key, extra = {}) => ({ text: '', voice: 'pinky', bubble, key, ...extra });
 const HOOK = {
-  a: C('पिंकी! 800 साल पुराने मंदिर की ईंटें पानी में तैरती हैं!', 'तैरती'),
-  b: C('पिंकी, बता: पत्थर की ईंट पानी में तैरेगी या डूबेगी?', 'तैरेगी'),
+  a: C('पिंकी! 800 साल पुराने मंदिर की ईंटें पानी में तैरती हैं!', 'तैरती', { mood: 'excited' }),
+  b: C('पिंकी, बता: पत्थर की ईंट पानी में तैरेगी या डूबेगी?', 'तैरेगी', { mood: 'excited' }),
 }[VARIANT];
 // Pinky: bubbly and quick, teases the forward, never Chacha; always "चाचा जी" and "आप".
 const ALL_BEATS = [
   { scene: 'aangan', beat: 'hook', ...HOOK, sfx: 'pop' },
   { scene: 'aangan', beat: 'roll', ...P('हीही! चाचा जी, फिर से व्हाट्सऐप यूनिवर्सिटी?', 'यूनिवर्सिटी') },
-  { scene: 'aangan', beat: 'bet', ...C('चल पिंकी, शर्त लगा ले!', 'शर्त', { sfx: 'stamp' }) },
+  { scene: 'aangan', beat: 'bet', ...C('चल पिंकी, शर्त लगा ले!', 'शर्त', { sfx: 'stamp' , mood: 'excited' }) },
   { scene: 'aangan', beat: 'pstake', ...P('डन! डूब गई, तो आपका एक हफ़्ता फ़ॉरवर्ड बंद!', 'बंद') },
-  { scene: 'aangan', beat: 'cstake', ...C('तैर गई, तो तू पूरे मोहल्ले को जलेबी खिलाएगी!', 'जलेबी') },
+  { scene: 'aangan', beat: 'cstake', ...C('तैर गई, तो तू पूरे मोहल्ले को जलेबी खिलाएगी!', 'जलेबी', { mood: 'proud' }) },
   { scene: 'card', beat: 'card', text: '', hold: 2.8, sfx: 'gong' },
   { scene: 'temple', beat: 'temple', ...P('चलो देखते हैं… रामप्पा मंदिर, तेलंगाना। काकतीय राजाओं का बनवाया।', 'रामप्पा', { sfx: 'bell' }) },
   { scene: 'lab', beat: 'unesco', ...P('यूनेस्को लिखता है: इसके शिखर में हल्की, छेदों वाली ईंटें हैं…', 'हल्की') },
   { scene: 'lab', beat: 'floating', ...P('…जिन्हें कहते हैं, तैरती ईंटें! अरे वाह!', 'तैरती') },
-  { scene: 'lab', beat: 'ha', ...C('हा! सुना? जलेबी तैयार रख!', 'जलेबी', { sfx: 'boing' }) },
+  { scene: 'lab', beat: 'ha', ...C('हा! सुना? जलेबी तैयार रख!', 'जलेबी', { sfx: 'boing' , mood: 'proud' }) },
   { scene: 'lab', beat: 'sink', ...P('रुकिए चाचा जी! आम ईंट तो पानी में डूब जाती है…', 'डूब', { sfx: ['splash', 'bubbles'] }) },
   { scene: 'lab', beat: 'float', ...P('पर शोधकर्ता कहते हैं, रामप्पा की ईंट पानी से हल्की है।', 'हल्की', { sfx: 'splash' }) },
   { scene: 'temple', beat: 'verdict', text: '', hold: 1.4, silence: true },
-  { scene: 'temple', beat: 'stamp', ...C('सच निकला! अब जलेबी लाओ, जलेबी!', 'सच', { sfx: ['stamp', 'tada'] }) },
+  { scene: 'temple', beat: 'stamp', ...C('सच निकला! अब जलेबी लाओ, जलेबी!', 'सच', { sfx: ['stamp', 'tada'] , mood: 'proud' }) },
   { scene: 'aangan', beat: 'concede', ...P('मान गए चाचा जी! जलेबी पक्की… पर एक बात बताऊँ?', 'मान गए') },
   { scene: 'quake', beat: 'eng', ...P('हल्की ईंटें ऊपर, और नींव में रेत का गद्दा…', 'रेत', { sfx: 'whoosh' }) },
   { scene: 'quake', beat: 'quake', ...P('…ताकि भूकंप में भी मंदिर टिका रहे। चमत्कार नहीं, 800 साल पुरानी इंजीनियरिंग!', 'इंजीनियरिंग', { sfx: 'rumble' }) },
-  { scene: 'aangan', beat: 'wah', ...C('वाह रे काकतीय इंजीनियर! और वाह मेरी पिंकी!', 'वाह', { sfx: 'tada' }) },
-  { scene: 'aangan', beat: 'next', ...C('अगला फ़ॉरवर्ड: भगवान राम को रोज़ पुलिस सलामी देती है!', 'भगवान राम') },
+  { scene: 'aangan', beat: 'wah', ...C('वाह रे काकतीय इंजीनियर! और वाह मेरी पिंकी!', 'वाह', { sfx: 'tada' , mood: 'proud' }) },
+  { scene: 'aangan', beat: 'next', ...C('अगला फ़ॉरवर्ड: भगवान राम को रोज़ पुलिस सलामी देती है!', 'भगवान राम', { mood: 'excited' }) },
   { scene: 'aangan', beat: 'rematch', ...P('अगली शर्त, चाचा जी?', 'शर्त') },
-  { scene: 'aangan', beat: 'deal', ...C('हाँ हाँ, पक्की शर्त!', 'शर्त', { sfx: 'stamp' }) },
+  { scene: 'aangan', beat: 'deal', ...C('हाँ हाँ, पक्की शर्त!', 'शर्त', { sfx: 'stamp' , mood: 'excited' }) },
 ];
 // The card shows both stakes in writing, so the short cut skips saying them.
 const SHORT_KEEP = ['hook', 'roll', 'bet', 'card', 'sink', 'float', 'verdict', 'stamp', 'next'];
@@ -201,7 +201,7 @@ const SCENES = {
     // Chacha bursts in from the left for the hook.
     const enter = ease(clamp(t / 0.5));
     const cm = t < at('roll') ? 'proud' : t < at('bet') ? 'shock' : t < at('card') ? 'proud' : t >= at('wah') && t < at('next') ? 'shock' : 'proud';
-    A.ch.pose(t, { mood: cm, phoneUp: t < at('roll') || (t >= at('next') && t < at('rematch')) ? 1 : 0.3, bob: (t < at('roll') || (t >= at('stamp') && t < at('wah'))) ? 1 : 0.2 });
+    A.ch.pose(t, { mood: cm, phoneUp: t < at('roll') || (t >= at('next') && t < at('rematch')) ? 1 : 0.3, bob: (t < at('roll') || (t >= at('stamp') && t < at('wah'))) ? 1 : 0.2, safa: t >= at('wah') ? 1 : 0 });
     A.ch.g.setAttribute('transform', `translate(${lerp(-200, 300, enter)},${1760 - (cm === 'proud' ? Math.abs(Math.sin(t * 5)) * 8 : 0)}) scale(1)`);
     // Pinky: on her phone, giggles at the forward, winks on the bet, "wow" at Chacha's stake; when she loses she
     // folds her hands ("मान गए चाचा जी!"), giggles when he praises her, winks for the rematch.
