@@ -61,6 +61,8 @@ export async function setupReel(cfg) {
   };
   const events = [];
   runs.forEach((r, i) => { if (i > 0) events.push({ t: +(r.start + 0.02).toFixed(3), sfx: cfg.cutSfx || "whoosh", gain: 0.32 }); });
+  // cfg.shotEvery: scenes cut to a new framing every N seconds (the scene draws the framing); mark each cut.
+  if (cfg.shotEvery) runs.forEach((r) => { for (let c = r.start + cfg.shotEvery; c < r.end - 0.6; c += cfg.shotEvery) events.push({ t: +c.toFixed(3), sfx: "click", gain: 0.14 }); });
   beats.forEach((b) => {
     if (b.sfx) events.push({ t: +(b.start + (b.sfxAt || 0)).toFixed(3), sfx: b.sfx, gain: b.sfxGain ?? 0.5 });
     else if (b.big) events.push({ t: +(b.start + 0.05).toFixed(3), sfx: "pop", gain: 0.28 });
@@ -123,9 +125,38 @@ export async function setupReel(cfg) {
     ctx.restore();
   }
 
+  // 2–3 words at a time (theme.subMode = "chunk"): the spoken word in yellow, the rest white, thick black outline.
+  function drawChunk(ctx, b, t) {
+    const words = b.text.split(/\s+/).filter(Boolean);
+    const tl = (b.words && b.words.length) ? b.words : null;
+    const startOf = (j) => tl ? tl[Math.round(j * (tl.length - 1) / Math.max(1, words.length - 1))] : b.start + (b.end - b.start) * j / words.length;
+    // group into chunks of up to 3 words / 16 letters, breaking after punctuation
+    const chunks = []; let cur = [];
+    words.forEach((w, j) => { cur.push(j); const len = cur.map((q) => words[q].length).reduce((x, y) => x + y, 0);
+      if (cur.length === 3 || len > 16 || /[,।!?:]$/.test(w)) { chunks.push(cur); cur = []; } });
+    if (cur.length) chunks.push(cur);
+    let j = -1; for (let q = 0; q < words.length; q++) if (t >= startOf(q) - 0.04) j = q;
+    if (j < 0 || t > b.end + 0.3) return;
+    const ch = chunks.find((c) => c.includes(j));
+    const cs = startOf(ch[0]), pop = backOut(ramp(t, cs - 0.04, cs + 0.14, (x) => x), 2);
+    ctx.save(); ctx.translate(W / 2, theme.subY); ctx.scale(0.85 + 0.15 * pop, 0.85 + 0.15 * pop);
+    ctx.font = `800 ${theme.wordSize || 92}px Baloo`; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
+    const space = ctx.measureText(" ").width, ws = ch.map((q) => ctx.measureText(words[q]).width);
+    const total = ws.reduce((x, y) => x + y, 0) + space * (ch.length - 1), fit = Math.min(1, 960 / total);
+    ctx.scale(fit, fit);
+    let x = -total / 2;
+    ch.forEach((q, i) => {
+      ctx.lineWidth = 16; ctx.strokeStyle = "#000000"; ctx.strokeText(words[q], x, 0);
+      ctx.fillStyle = q === j ? (theme.wordHi || "#F4C543") : "#FFFFFF"; ctx.fillText(words[q], x, 0);
+      x += ws[i] + space;
+    });
+    ctx.restore();
+  }
+
   function drawSubtitle(ctx, b, t) {
     if (!b.text || cfg.subtitles === false) return;
     if (theme.subMode === "word") return drawWord(ctx, b, t);
+    if (theme.subMode === "chunk") return drawChunk(ctx, b, t);
     const spoken = b.end - b.start;
     const a = Math.min(ramp(t, b.start - 0.05, b.start + 0.2), 1 - ramp(t, b.until - 0.12, b.until + 0.05));
     if (a <= 0) return;

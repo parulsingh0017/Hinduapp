@@ -36,6 +36,11 @@ tier-2 or tier-3 viewer stop?" So:
 </hook>
 
 <format>
+- **Script shape (from a reel on making cartoons with Claude):** open on the strangest true moment in the present tense; then who
+  we follow, what they want, what goes wrong, the twist; end on one short line. About 150 words for 60 s.
+- **Every claim checked on the web**, with the source on the end card. The first scripts cite real papers from memory and are
+  NOT yet web-verified (PubMed and journal sites are blocked in this environment).
+- **Write 3 hook options per episode** and post the best two as Instagram trial reels.
 From episode 18 (22 Dec, after the founder's review: the old voice and the flat cartoon baby were "very bad";
 the reference was an English reel where the baby itself says "Mommy, I'm five weeks now…").
 
@@ -53,17 +58,24 @@ the reference was an English reel where the baby itself says "Mommy, I'm five we
 </format>
 
 <voice>
-- **A small child:** the founder's cloned voice made child-like with `"child": {"pitch": 320, "formant": 1.17,
-  "range": 1.3}` in script.json (narrate.py, Praat Change Gender). Delivery `exaggeration` 0.6, tempo 1.05.
-- Short sentences, 6–12 words; a full sentence per line (the model babbles on one- or two-word lines).
-- **Words the cloned voice breaks:**
-  - "लगभग" comes out "लबबग", so write "क़रीब";
-  - long spoken numbers: show the number, say something simple;
-  - "ChatGPT" → `say` "चैट जी पी टी", "AI" → "ए आई".
-- The model sometimes drops a line's first word: start with one that can afford to be soft.
+- **Real voices only.** Founder, 22 Dec: "the voice is very AI… I've already given you 2–3 variations." The earlier
+  story channel learned the same thing: a cloned voice pitch-shifted into a child "sounded generated", so
+  **children's voices are real or absent**. Never pitch- or formant-shift a voice to fake a child again.
+- **Engine:** F5-Hindi (`"engine": "f5"`, `"ref": "<name>"` in script.json), cloned from a real person's 10–15 s
+  sample: `channels/voice/<name>.wav` plus `<name>.txt` (exactly what they say). The samples stay out of git.
+  Known samples from earlier sessions: the rishi's voice note (male, with his consent in it), "Pinky" (female,
+  11.5 s), and a real child. They are **not on this machine**: ask the founder to re-send them.
+- **The baby's lines:** a real child's recording or clone, unshifted. If there is none, the narrator is an adult
+  (Pinky) speaking *to* the viewer, and the baby's lines appear as speech bubbles.
+- A line needs at least 3–4 words (the cloner garbles one- and two-word lines). "लगभग" → "क़रीब"; long numbers on screen only.
 </voice>
 
 <visual_style>
+- **Cut every 2.6 s:** `still()` reframes the same image (wide, close, off-centre, closer) with a soft click on each cut;
+  the opening scene starts on a close-up. One long held image loses people.
+- **Captions:** 2–3 words at a time, the spoken word in yellow #F4C543, thick black outline, lower third (`subMode: "chunk"`).
+- **Lock the look:** one style suffix for every image ("soft glowing 3D illustration, Pixar-like…"); reject takes that drift
+  photoreal. A recurring cast (the same baby face, the same mother) would make episodes recognisable; not done yet.
 - **Images:** `tools/imagine.py` (SDXL-Turbo on the CPU, about 22 s per image) from `images.json`; 4 takes per shot,
   pick the best, then refine to 768×1344. Style suffix: "soft glowing medical 3D illustration, translucent
   amniotic sac, warm pink womb wall with fine red blood vessels, cinematic warm light".

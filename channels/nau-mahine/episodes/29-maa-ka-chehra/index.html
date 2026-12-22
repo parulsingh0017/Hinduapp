@@ -9,13 +9,19 @@ const KEYS = ["blur", "mother", "faces", "bw", "smell", "doctor"];
 const IMG = {};
 await Promise.all(KEYS.map((k) => new Promise((ok, bad) => { const im = new Image(); im.onload = ok; im.onerror = bad; im.src = `img/${k}.jpg`; IMG[k] = im; })));
 
-// An image filling the frame with a slow push-in and drift (Ken Burns), a warm vignette and floating specks.
+// An image filling the frame. It cuts to a new framing every SHOT seconds (wide, close, off-centre, closer;
+// the opening scene starts on a close-up), with a slow push-in inside each shot, a warm vignette and specks.
+const SHOT = 2.6;
+const FRAMES = [[1.0, 0.5, 0.5], [1.34, 0.5, 0.4], [1.16, 0.4, 0.55], [1.55, 0.5, 0.38], [1.16, 0.6, 0.5]];
 function still(ctx, s, k, { zoom = 0.08, dx = 0, beat = 0 } = {}) {
-  const { W, H, t, lt, dur } = s, im = IMG[k];
-  const q = cl(lt / Math.max(dur, 1)), z = 1 + zoom * ease.easeInOutCubic(q);
+  const { W, H, t, lt } = s, im = IMG[k];
+  const n = Math.floor(lt / SHOT), q = (lt % SHOT) / SHOT;
+  const [fz, fx, fy] = FRAMES[(n + (s.run && s.run.i === 0 ? 1 : 0)) % FRAMES.length];
   const pulse = beat ? 1 + 0.012 * Math.exp(-((t * beat / 60) % 1) * 7) : 1;
-  const sc = Math.max(W / im.width, H / im.height) * z * pulse;
-  ctx.drawImage(im, W / 2 - im.width * sc / 2 + dx * q, H / 2 - im.height * sc / 2, im.width * sc, im.height * sc);
+  const sc = Math.max(W / im.width, H / im.height) * fz * (1 + zoom * 0.7 * ease.easeInOutCubic(q)) * pulse;
+  const iw = im.width * sc, ih = im.height * sc;
+  const x = Math.min(0, Math.max(W - iw, W / 2 - fx * iw + dx * q)), y = Math.min(0, Math.max(H - ih, H / 2 - fy * ih));
+  ctx.drawImage(im, x, y, iw, ih);
   const v = ctx.createRadialGradient(W / 2, H * 0.46, H * 0.25, W / 2, H * 0.5, H * 0.75);
   v.addColorStop(0, "rgba(60,10,20,0)"); v.addColorStop(1, "rgba(60,10,20,0.55)");
   ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
@@ -86,7 +92,7 @@ const weeks = script.beats.map((b, i) => ({ week: b.week, start: tl.beats[i].sta
 
 await setupReel({
   scenes, bgm: "minimal_pad", bgmGain: 0.16, bg: "#3A0A14",
-  theme: { subMode: "word", subY: 1430, wordSize: 120 },
+  theme: { subMode: "chunk", subY: 1430, wordSize: 92 }, shotEvery: SHOT,
   overlay(ctx, { t, W, H, script: sc }) {
     let cur = null; for (const w of weeks) if (t >= w.start - 0.2) cur = w;
     const hookEnd = Math.max(3.0, tl.beats[0].end + 0.3);

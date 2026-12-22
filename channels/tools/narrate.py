@@ -87,7 +87,14 @@ def main():
     tempo = float(s.get("tempo", 1.0))  # faster delivery without changing pitch (ffmpeg atempo)
     lift = float(s.get("pitch", 0.0))   # a small lift in semitones: the same voice, a little brighter
     child = s.get("child")              # e.g. {"pitch": 320, "formant": 1.17}: the narrator is a small child
-    ref_sig = hashlib.sha1(open(ref, "rb").read()).hexdigest()[:12]
+    # engine "f5": clone a real recording with F5-Hindi instead of Chatterbox. "ref": "pinky" means
+    # channels/voice/pinky.wav (10–15 s of the person speaking Hindi) and pinky.txt (exactly what they say).
+    engine = s.get("engine", "chatterbox")
+    if engine == "f5":
+        name = s.get("ref", "pinky")
+        ref = os.path.join(HERE, "..", "voice", name + ".wav")
+        ref_text = open(os.path.join(HERE, "..", "voice", name + ".txt")).read().strip()
+    ref_sig = hashlib.sha1(open(ref, "rb").read()).hexdigest()[:12] + ("" if engine == "chatterbox" else ":" + engine)
 
     import torch
     from chatterbox.mtl_tts import ChatterboxMultilingualTTS
@@ -96,8 +103,28 @@ def main():
     tts = None
     asr = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8")
 
+    f5 = None
+
     def take(text, seed):
-        nonlocal tts
+        nonlocal tts, f5
+        if engine == "f5":
+            import subprocess, tempfile, librosa
+            if f5 is None:
+                py = os.environ.get("F5_PYTHON", "/home/user/f5-venv/bin/python")
+                f5 = subprocess.Popen([py, os.path.join(HERE, "f5_server.py")], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+                while f5.stdout.readline().strip() != "ready":
+                    pass
+            out = tempfile.mktemp(suffix=".wav")
+            f5.stdin.write(json.dumps({"ref_wav": ref, "ref_text": ref_text, "text": spoken(text), "seed": seed,
+                                       "speed": float(s.get("speed", 1.0)), "nfe": int(s.get("nfe", 32)), "out": out}) + "\n")
+            f5.stdin.flush()
+            ans = f5.stdout.readline().strip()
+            if ans != "ok":
+                raise RuntimeError("F5: " + ans)
+            y, sr = sf.read(out, dtype="float32"); os.remove(out)
+            if sr != SR:
+                y = librosa.resample(y, orig_sr=sr, target_sr=SR)
+            return y.astype(np.float32)
         if tts is None:
             tts = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
         torch.manual_seed(seed)
