@@ -51,7 +51,7 @@ svg { position: absolute; inset: 0; width: 1080px; height: 1920px; filter: satur
 <div class="layer" id="endcard" style="opacity:0">
   <div class="t1">आज रात ये कहानी<br>अपने बच्चे को सुनाइए</div>
   <div class="t2">कान्हा की शरारत · श्रीमद्भागवत</div>
-  <div class="share">अपने बच्चे की टोली के<br>मम्मी-पापा को भेजिए</div>
+  <div class="share">उस मम्मी को भेजिए, जिसका बच्चा भी<br>चॉकलेट खाकर कहता है: मैंने नहीं खाया!</div>
   <div class="ask">बच्चे से पूछिए: तुम्हारी टोली में<br>कौन-कौन है? नाम कमेंट में लिखिए</div>
   <div class="q">अगली कहानी: हनुमान अपनी शक्ति कैसे भूले?</div>
   <div class="src">कथा: श्रीमद्भागवत, दशम स्कंध 8 · सूरदास का पद</div>
@@ -471,7 +471,10 @@ function standingKid(parent, { skin, cloth, top, vest = null, capColor = '#D9772
   el('circle', { cx: -28, cy: -294, r: 8, fill: '#E8746A', opacity: 0.4 }, h); el('circle', { cx: 28, cy: -294, r: 8, fill: '#E8746A', opacity: 0.4 }, h);
   K.mouth = el('path', { stroke: '#7A2E22', 'stroke-width': 3.5, fill: 'none', 'stroke-linecap': 'round' }, h);
   K.butter = el('g', { opacity: 0 }, h);  // butter all over his face
-  [[-30, -298, 12], [26, -294, 10], [0, -306, 7], [-12, -282, 7], [30, -320, 6], [-6, -338, 8]].forEach(([x, y, r]) => el('path', { d: `M${x - r},${y} Q${x - r},${y - r} ${x},${y - r} Q${x + r},${y - r} ${x + r},${y} Q${x + r * 0.6},${y + r * 1.4} ${x},${y + r * 0.8} Q${x - r * 0.4},${y + r * 1.5} ${x - r},${y}Z`, fill: BUTTER, stroke: '#C9B48A', 'stroke-width': 1.5 }, K.butter));
+  el('path', { d: 'M-38,-300 Q-40,-284 -24,-279 Q-4,-275 14,-281 Q24,-285 22,-292 Q12,-286 -4,-287 Q-20,-288 -26,-296 Q-30,-302 -38,-300Z', fill: BUTTER, stroke: '#C9B48A', 'stroke-width': 1.5 }, K.butter);  // a lopsided smear round his mouth
+  el('ellipse', { cx: -24, cy: -287, rx: 6, ry: 2.5, fill: '#FFFFFF', opacity: 0.9 }, K.butter);
+  el('path', { d: 'M-6,-304 Q-6,-314 2,-314 Q10,-314 10,-304 Q10,-297 2,-296 Q-6,-297 -6,-304Z', fill: BUTTER, stroke: '#C9B48A', 'stroke-width': 1.5 }, K.butter);  // a dollop on his nose
+  el('circle', { cx: 0, cy: -309, r: 2, fill: '#FFFFFF' }, K.butter);
   // arms: [[shoulder, elbow] x 2] in degrees; mouth 'smile' | 'grin' | 'oh' | 'talk'; eyes 'open' | 'happy'
   K.pose = (t, { x = 0, y = 0, s = 1, arms = [[100, 80], [80, 100]], mouth = 'smile', eyes = 'open', butter = 0, hold = [0, 0], rot = 0, bob = 0, crouch = 0, look = 0, kick = 0, straddle = 0 }) => {
     g.setAttribute('transform', `translate(${x},${y - bob}) rotate(${rot}) scale(${s},${s * (1 - 0.1 * crouch)})`);
@@ -675,6 +678,8 @@ const DH = { g: el('g', { opacity: 0 }, scenes.morning) };
   DH.burst = el('g', { opacity: 0 }, inner);
   for (let i = 0; i < 10; i++) { const a = (i / 10) * Math.PI * 2; el('circle', { cx: 800 + Math.cos(a) * 30, cy: 566 + Math.sin(a) * 26, r: 6, fill: i % 2 ? BUTTER : '#F2A03A', stroke: '#2E2218', 'stroke-width': 1 }, DH.burst); }
   DH.kids = [standingKid(inner, { skin: '#A9733F', cloth: '#F2EBDC', top: 'cap', vest: '#3E6FB0' }), standingKid(inner, { skin: '#C08452', cloth: '#E8C25A', top: 'knot', vest: '#8E2A2A' }), standingKid(inner, { skin: '#B07A4A', cloth: '#F2EBDC', top: 'cap', vest: '#2E7D5B', capColor: '#E0B03C' })];
+  inner.appendChild(DH.pot); inner.appendChild(DH.burst);
+  DH.pot.setAttribute('transform', 'translate(0,-72)');
   el('circle', { cx: 800, cy: 600, r: 165, fill: 'none', stroke: '#EFE3C4', 'stroke-width': 10 }, DH.g);
   el('circle', { cx: 800, cy: 600, r: 171, fill: 'none', stroke: '#2E2218', 'stroke-width': 3 }, DH.g);
 }
@@ -855,7 +860,7 @@ const draw = {
     if (pop > 0) {
       const brk = t >= hb.start + 1.4;
       DH.pot.setAttribute('opacity', brk ? 0 : 1); DH.burst.setAttribute('opacity', brk ? clamp(1 - (t - hb.start - 1.4) / 0.8).toFixed(2) : 0);
-      DH.burst.setAttribute('transform', brk ? `translate(800,566) scale(${1 + (t - hb.start - 1.4) * 2}) translate(-800,-566)` : '');
+      DH.burst.setAttribute('transform', brk ? `translate(800,494) scale(${1 + (t - hb.start - 1.4) * 2}) translate(-800,-566)` : '');
       DH.kids.forEach((k, i) => k.pose(t, { x: 800, y: 770 - i * 73, s: 0.3, straddle: i < 2 ? 0 : 1, arms: i === 2 ? [[-110, -95], [-70, -85]] : [[-140, -60], [-40, -120]], mouth: brk ? 'grin' : 'smile', eyes: brk ? 'happy' : 'open' }));
     }
     if (d > 0) return scr(MO.cam, 600, 1100, 300);
@@ -875,7 +880,7 @@ const draw = {
     }
     // Camera: wide on the courtyard; up to the pot hung out of reach; back for the gang; up the tower as it grows;
     // in on the crack; wide for the sharing; across to Maiya; close on Kanha's buttery face; back to the two of them.
-    const [z, dx, dy] = keyed(t, [[0, [1.0, 0, 0]], [at('hang'), [1.25, 0, 230], 1.2], [at('gang'), [1.0, 0, 20], 1.0], [at('stack1'), [1.05, 0, 140], 1.2], [at('crack') + 0.15, [1.3, 0, 300], 0.4], [at('share'), [1.0, 0, 0], 1.0], [at('maiya'), [1.05, -60, 0], 0.9], [at('excuse'), [1.5, -170, -230], 1.0], [at('look'), [1.55, -190, -260], 1.2], [at('face'), [2.0, -200, -376], 0.9], [at('laugh'), [1.6, -220, -250], 1.0]]);
+    const [z, dx, dy] = keyed(t, [[0, [1.0, 0, 0]], [at('hang'), [1.25, 0, 230], 1.2], [at('gang'), [1.3, 0, -200], 1.0], [at('stack1'), [1.05, 0, 140], 1.2], [at('crack') + 0.15, [1.3, 0, 300], 0.4], [at('share'), [1.3, 30, -200], 1.0], [at('maiya'), [1.05, -60, 0], 0.9], [at('excuse'), [1.5, -170, -230], 1.0], [at('look'), [1.55, -190, -260], 1.2], [at('face'), [2.0, -200, -376], 0.9], [at('laugh'), [1.6, -220, -250], 1.0]]);
     if (flashCam) shoot(GO.cam, ...flashCam); else shoot(GO.cam, z, dx, dy);
     GO.sun.rays.setAttribute('transform', `rotate(${t * 6})`);
     // the churn turns back and forth while the narrator talks about butter, then rests
@@ -915,31 +920,32 @@ const draw = {
     const sh = at('share'), mk = at('monkeys'), my = at('maiya');
     const kHold = t >= tc + 0.2 ? [1, 1] : [0, 0];
     const f1Hold = t >= sh + 0.5 ? 1 : 0, f2Hold = t >= sh + 1.0 ? 1 : 0;
-    const shareArm = t >= sh && t < sh + 1.4 ? [[100, 80], [-10 + Math.sin(clamp((t - sh) / 1.4) * Math.PI) * -30, -10]] : null;
+    const giveMonkey = t >= mk + 0.9 && t < my ? [[100, 80], [-15, -5]] : null;
+    const shareArm = giveMonkey || (t >= sh && t < sh + 1.4) ? (giveMonkey || [[100, 80], [-10 + Math.sin(clamp((t - sh) / 1.4) * Math.PI) * -30, -10]]) : null;
     const scared = t >= my + 0.3 && t < at('laugh');
     const mon = GO.monkeys.map((m, i) => {
       const x0 = i ? 900 : 260, t0 = mk + i * 0.35;
-      let p = hopTo(t, t0, 0.9, [x0, 520], [x0 + (i ? -40 : 40), GROUND], 60);
+      let p = hopTo(t, t0, 0.9, [x0, 520], [i ? 740 : 300, GROUND], 60);
       if (t < t0) p = [x0, 520, 0];
-      if (t >= my + 0.4 + i * 0.15) p = hopTo(t, my + 0.4 + i * 0.15, 0.7, [x0 + (i ? -40 : 40), GROUND], [i ? 1350 : -300, 900], 220);  // they bolt when Maiya comes
+      if (t >= my + i * 0.1) p = hopTo(t, my + i * 0.1, 0.7, [i ? 740 : 300, GROUND], [i ? 1350 : -300, 900], 220);  // (from where they landed)  // they bolt when Maiya comes
       return p;
     });
     GO.monkeys.forEach((m, i) => m.pose(t, { x: mon[i][0], y: mon[i][1], s: 0.9, bob: Math.abs(Math.sin(t * 6 + i)) * 4, reach: t >= mk + i * 0.35 + 0.9 ? 1 : 0, butter: t >= mk + i * 0.35 + 1.1 ? 1 : 0, chew: t >= mk + i * 0.35 + 1.2 }));
     // Maiya walks in from the doorway and stands, hands on her hips; she peers, then laughs and reaches for his head.
     const yIn = clamp((t - my) / 1.0);
-    const yx = lerp(900, 790, ease(yIn)), ystep = yIn > 0 && yIn < 1 ? Math.abs(Math.sin((t - my) * 9)) * 8 : 0;
-    const HIPS = [[125, 70], [55, 110]], OPEN = [[160, 210], [20, -30]], PAT = [[125, 70], [-150, -170]], CALM = [[100, 70], [80, 110]];
+    const yx = lerp(900, 790, ease(yIn)) - 40 * ease(beatK('laugh', t, 0.5)), ystep = yIn > 0 && yIn < 1 ? Math.abs(Math.sin((t - my) * 9)) * 8 : 0;
+    const HIPS = [[125, 70], [55, 110]], OPEN = [[200, 243], [20, -30]], PAT = [[200, 243], [55, 110]], CALM = [[100, 70], [80, 110]];  // OPEN/PAT: her near hand on top of his head
     const yArms = keyed(t, [[0, CALM.flat()], [my + 0.8, HIPS.flat(), 0.5], [at('laugh'), OPEN.flat(), 0.5], [at('sorry2'), PAT.flat(), 0.6]]);
     const yMood = t >= at('laugh') ? 'laugh' : t >= my + 0.6 ? 'stern' : 'calm';
     const tapping = t >= at('excuse') && t < at('look') ? Math.max(0, Math.sin((t - at('excuse')) * Math.PI * 2)) : 0;
-    GO.y.g.setAttribute('opacity', clamp((t - my) / 0.3).toFixed(2));
+    GO.y.g.setAttribute('opacity', clamp((t - my - 0.2) / 0.15).toFixed(2));
     GO.y.pose(t, { tap: tapping, x: yx, y: GROUND + 10 - ystep, s: 1.0, arms: [[yArms[0], yArms[1]], [yArms[2], yArms[3]]], mood: yMood, tilt: t >= at('look') && t < at('laugh') ? -12 * ease(beatK('look', t, 0.8)) : 0, bob: t >= at('look') && t < at('laugh') ? -20 * ease(beatK('look', t, 0.8)) : 0 });
     // Kanha's excuses: arms out (not me!), then pointing at his friends; at the end, hands folded: sorry.
     const exArms = t >= at('excuse') && t < at('excuse2') ? [[150, 200 + Math.sin(t * 6) * 10], [30, -20 - Math.sin(t * 6) * 10]] : t >= at('excuse2') && t < at('look') ? [[100, 80], [180, 180]] : t >= at('sorry2') ? [[60, -30], [120, 210]] : null;
     const talking = (t >= at('excuse') && t < at('look') - 0.2) || (t >= at('sorry2') && t < at('sorry2') + 1.5);
     const butterFace = t >= tc + 0.15 ? 1 : 0;
-    const kMouth = talking ? 'talk' : t >= at('sorry') ? 'grin' : t >= at('look') ? 'oh' : t >= sh ? 'grin' : t >= at('gang2') ? 'smile' : 'oh';
-    const onF1 = t >= s1 + 0.85 && t < tc + 0.7, onF2 = t >= s2 + 0.85 && t < tc + 0.3;
+    const kMouth = talking ? 'talk' : t >= at('laugh') + 0.4 ? 'grin' : t >= at('look') ? 'oh' : t >= sh ? 'grin' : t >= at('gang2') ? 'smile' : 'oh';
+    const onF1 = Math.abs(F2[0] - F1[0]) < 30 && F2[1] < GROUND - SHOULDER + 60, onF2 = Math.abs(K[0] - F2[0]) < 30 && K[1] < F2[1] - SHOULDER + 60;  // from where the feet are
     GO.k.pose(t, { straddle: onF2 ? 1 : 0, x: K[0] + towerX(K[1]), y: K[1], s: 1, arms: exArms || shareArm || kArms || (t >= at('reach') && t < at('gang') ? [[-100, -90], [-80, -90]] : [[100, 80], [80, 100]]), mouth: kMouth, eyes: t >= at('sorry') && !talking ? 'happy' : 'open', butter: butterFace, hold: exArms ? [0, 0] : kHold, crouch: K[2], look: t >= my + 0.3 ? 1 : t >= at('gang') && t < at('stack1') ? -1 : 0 });
     GO.f2.pose(t, { straddle: onF1 ? 1 : 0, x: F2[0] + towerX(F2[1]), y: F2[1], s: 1, arms: t >= s1 + 0.9 && t < tc + 0.6 ? [[-150, -170], [-30, -10]] : [[100, 80], [80, 100]], mouth: scared ? 'oh' : t >= sh ? 'grin' : 'smile', eyes: t >= sh + 1.0 && !scared ? 'happy' : 'open', hold: [0, f2Hold], crouch: F2[2], kick: f2kick, look: scared ? 1 : 0 });
     GO.f1.pose(t, { x: F1[0], y: F1[1], s: 1, arms: t >= s1 + 0.7 && t < tc + 0.6 ? [[-140, -60], [-40, -120]] : [[100, 80], [80, 100]], mouth: scared ? 'oh' : t >= sh ? 'grin' : brace ? 'oh' : 'smile', eyes: t >= sh + 0.5 && !scared ? 'happy' : 'open', hold: [f1Hold, 0], crouch: brace, kick: f1kick, look: scared ? 1 : 0 });
