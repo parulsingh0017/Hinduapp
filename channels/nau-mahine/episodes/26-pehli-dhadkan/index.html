@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><title>नौ महीने · पहली धड़कन</title></head>
+<body>
+<script type="module">
+import { setupReel, ramp, lerp, hash, backOut, cl, rr, glow, label, ease } from "/channels/tools/reel-lib.js";
+import { C, endCard, heartTube } from "/channels/nau-mahine/lib.js";
+
+const KEYS = ["womb", "seed", "race", "scan", "chest"];
+const IMG = {};
+await Promise.all(KEYS.map((k) => new Promise((ok, bad) => { const im = new Image(); im.onload = ok; im.onerror = bad; im.src = `img/${k}.jpg`; IMG[k] = im; })));
+
+// An image filling the frame with a slow push-in and drift (Ken Burns), a warm vignette and floating specks.
+function still(ctx, s, k, { zoom = 0.08, dx = 0, beat = 0 } = {}) {
+  const { W, H, t, lt, dur } = s, im = IMG[k];
+  const q = cl(lt / Math.max(dur, 1)), z = 1 + zoom * ease.easeInOutCubic(q);
+  const pulse = beat ? 1 + 0.012 * Math.exp(-((t * beat / 60) % 1) * 7) : 1;
+  const sc = Math.max(W / im.width, H / im.height) * z * pulse;
+  ctx.drawImage(im, W / 2 - im.width * sc / 2 + dx * q, H / 2 - im.height * sc / 2, im.width * sc, im.height * sc);
+  const v = ctx.createRadialGradient(W / 2, H * 0.46, H * 0.25, W / 2, H * 0.5, H * 0.75);
+  v.addColorStop(0, "rgba(60,10,20,0)"); v.addColorStop(1, "rgba(60,10,20,0.55)");
+  ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  for (let i = 0; i < 26; i++) {
+    const x = (hash(i) * W + Math.sin(t * 0.3 + i) * 30) % W, y = (hash(i + 9) * H - t * (8 + hash(i + 3) * 14)) % H;
+    ctx.fillStyle = `rgba(255,230,210,${0.15 + 0.25 * hash(i + 5)})`; ctx.beginPath(); ctx.arc(x, (y + H) % H, 2 + 3 * hash(i + 7), 0, Math.PI * 2); ctx.fill();
+  }
+}
+
+// A soft, glowing early embryo drawn in code (image models can't draw one): a curled body tapering into
+// a tail. tail = 1 full tail, 0 gone. hi = how strongly the tail is highlighted.
+function embryo(ctx, x, y, sc, t, { tail = 1, hi = 0 } = {}) {
+  ctx.save(); ctx.translate(x, y + Math.sin(t * 1.2) * 8); ctx.scale(sc, sc);
+  const N = 70, end = lerp(0.72, 1, tail);
+  const pts = [];
+  for (let i = 0; i <= N; i++) { const u = i / N * end, a = lerp(-2.3, 3.6, u), rad = lerp(80, 34, u); pts.push([Math.cos(a) * rad * 1.15, Math.sin(a) * rad * 1.05 + 10, lerp(70, 6, Math.pow(u, 0.85)), u]); }
+  if (hi > 0) { ctx.save(); ctx.shadowColor = `rgba(255,220,120,${hi})`; ctx.shadowBlur = 40; pts.filter((p) => p[3] > 0.72).forEach(([px, py, r]) => { ctx.fillStyle = `rgba(255,220,140,${0.6 * hi})`; ctx.beginPath(); ctx.arc(px, py, r + 8, 0, Math.PI * 2); ctx.fill(); }); ctx.restore(); }
+  pts.forEach(([px, py, r]) => { const g = ctx.createRadialGradient(px - r * 0.3, py - r * 0.3, r * 0.1, px, py, r); g.addColorStop(0, "#FFD3BD"); g.addColorStop(1, "#E58C72"); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.fill(); });
+  // little vertebra marks along the tail
+  if (tail > 0.2) pts.filter((p, i) => p[3] > 0.74 && i % 4 === 0).forEach(([px, py, r]) => { ctx.fillStyle = "rgba(160,70,60,0.45)"; ctx.beginPath(); ctx.arc(px, py, Math.max(2, r * 0.35), 0, Math.PI * 2); ctx.fill(); });
+  const hg = ctx.createRadialGradient(-60, -110, 10, -40, -80, 95); hg.addColorStop(0, "#FFE0CF"); hg.addColorStop(1, "#E58C72");
+  ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(-40, -80, 92, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#5A2232"; ctx.beginPath(); ctx.arc(-78, -68, 13, 0, Math.PI * 2); ctx.fill();
+  glow(ctx, -20, 30, 46, "rgba(255,80,90,0.7)", 0.6 + 0.4 * Math.sin(t * 12));
+  ctx.fillStyle = "#E08A70"; ctx.beginPath(); ctx.ellipse(-92, 28, 24, 15, -0.8, 0, Math.PI * 2); ctx.fill(); ctx.beginPath(); ctx.ellipse(-36, 104, 22, 13, -0.2, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+function blurBg(ctx, s) {
+  const { W, H } = s, im = IMG.womb, sc = Math.max(W / im.width, H / im.height) * 1.1;
+  ctx.save(); ctx.filter = "blur(6px) brightness(0.9)"; ctx.drawImage(im, W / 2 - im.width * sc / 2, H / 2 - im.height * sc / 2, im.width * sc, im.height * sc); ctx.restore();
+  glow(ctx, W / 2, 900, 420, "rgba(255,210,190,0.35)");
+}
+function punch(s) { return 1 + 0.12 * Math.exp(-s.lt * 6); }
+
+const beatOf = (t, bpm) => { const ph = (t * bpm / 60) % 1; return Math.exp(-ph * 8) + 0.5 * (ph > 0.16 ? Math.exp(-(ph - 0.16) * 10) : 0); };
+// A heart-shaped glow pulsing over everything, to make the beat felt even on mute.
+function pulseFrame(ctx, s, bpm, a = 0.35) { const b = beatOf(s.t, bpm); ctx.fillStyle = `rgba(255,40,70,${a * b * 0.35})`; ctx.fillRect(0, 0, s.W, s.H); }
+
+const scenes = {
+  beat: (ctx, s) => { blurBg(ctx, s); const p = punch(s), b = beatOf(s.t, 110); embryo(ctx, s.W / 2 + 20, 900, 2.6 * p, s.t, { tail: 0.9 }); glow(ctx, s.W / 2 + 20 - 52, 900 + 78, 90 + 90 * b, `rgba(255,40,60,${0.5 + 0.45 * b})`); pulseFrame(ctx, s, 110); },
+  seed: (ctx, s) => still(ctx, s, "seed", { zoom: 0.15 }),
+  tube: (ctx, s) => { blurBg(ctx, s); heartTube(ctx, s.W / 2, 880, 1.9, s.t, { loop: ease.easeInOutCubic(ramp(s.lt, 0.6, Math.max(1, s.dur - 0.6))), bpm: 110 }); },
+  race: (ctx, s) => { still(ctx, s, "race", { beat: 170 }); pulseFrame(ctx, s, 170, 0.5); },
+  scan: (ctx, s) => { still(ctx, s, "scan", { zoom: 0.08 }); },
+  chest: (ctx, s) => { still(ctx, s, "chest", { beat: 72 }); pulseFrame(ctx, s, 72, 0.25); },
+};
+
+// The hook: two big lines on screen from the very first frame, so a muted scroller reads it.
+function hook(ctx, W, lines, t, until) {
+  if (!lines || t > until) return;
+  const a = 1 - ramp(t, until - 0.3, until, (x) => x);
+  ctx.save(); ctx.globalAlpha = a;
+  const g = ctx.createLinearGradient(0, 380, 0, 1020); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(0.3, "rgba(0,0,0,0.5)"); g.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = g; ctx.fillRect(0, 380, W, 640);
+  lines.forEach((ln, i) => {
+    const sc = 1 + 0.04 * Math.sin(t * 7 + i);   // both lines are there from frame 0 (it doubles as the thumbnail)
+    ctx.save(); ctx.translate(W / 2, 600 + i * 175); ctx.rotate(i ? 0.025 : -0.025); ctx.scale(sc, sc);
+    ctx.font = `800 ${i ? 150 : 118}px Baloo`; const m = ctx.measureText(ln).width, fit = Math.min(1, 980 / m); ctx.scale(fit, fit);
+    ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
+    ctx.lineWidth = 26; ctx.strokeStyle = "#1E0A06"; ctx.strokeText(ln, 0, 0);
+    ctx.fillStyle = i ? "#FFD23F" : "#FFFFFF"; ctx.fillText(ln, 0, 0); ctx.restore();
+  });
+  ctx.restore();
+}
+
+// The orange week badge, like a page tab, popping in when the week changes.
+function badge(ctx, W, text, since) {
+  const p = backOut(ramp(since, 0, 0.35, (x) => x), 2);
+  ctx.save(); ctx.translate(W / 2, 330); ctx.scale(p, p);
+  ctx.font = "800 92px Baloo"; const w = ctx.measureText(text).width + 90;
+  ctx.shadowColor = "rgba(0,0,0,0.35)"; ctx.shadowBlur = 20; ctx.shadowOffsetY = 8;
+  ctx.fillStyle = "#FF8A1F"; rr(ctx, -w / 2, -72, w, 144, 30); ctx.fill(); ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+  ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = "#2A1406"; ctx.fillText(text, 0, 6);
+  ctx.restore();
+}
+
+const script = await (await fetch("script.json")).json();
+const tl = await (await fetch("out/timeline.json")).json();
+const weeks = script.beats.map((b, i) => ({ week: b.week, start: tl.beats[i].start })).filter((x) => x.week);
+
+await setupReel({
+  scenes, bgm: "minimal_pad", bgmGain: 0.16, bg: "#3A0A14",
+  theme: { subMode: "word", subY: 1430, wordSize: 120 },
+  overlay(ctx, { t, W, H, script: sc }) {
+    let cur = null; for (const w of weeks) if (t >= w.start - 0.2) cur = w;
+    const hookEnd = Math.max(3.0, tl.beats[0].end + 0.3);
+    hook(ctx, W, sc.hook, t, hookEnd);
+    if (cur && t > hookEnd && t < Math.min(tl.duration - 2.6, cur.start + 4.5)) badge(ctx, W, cur.week, t - (cur.start - 0.2));
+    label(ctx, "नौ महीने", W - 90, 200, { size: 34, color: "rgba(255,240,230,0.8)", align: "right" });
+    label(ctx, "AI से बनी तस्वीरें", 90, 1800, { size: 28, color: "rgba(255,240,230,0.55)", align: "left" });
+    endCard(ctx, W, H, t, sc, "स्रोत: Moore, The Developing Human · ACOG · RCOG · NHS");
+  },
+});
+</script>
+</body></html>
