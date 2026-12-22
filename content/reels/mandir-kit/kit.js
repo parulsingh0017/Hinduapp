@@ -646,3 +646,117 @@ function pinky(parent, x, y, sc = 1) {
   };
 }
 SPEAKERS.pinky = ['पिंकी', '#D9477A', 'right'];
+
+// ---------------- Ram Raja (Orchha) and other royal pieces ----------------
+// Ram as king, shown through his royal symbols (no drawn face): a gold chhatra (royal umbrella) with a fringe,
+// a crown on a cushion, and his bow with an arrow, on a saffron field. Used for any deity-as-king moment.
+function ramRajaSymbols(parent) {
+  const g = el('g', {}, parent);
+  el('circle', { r: 300, fill: '#FFE7A8', opacity: 0.35, filter: SOFT }, g);
+  // chhatra
+  el('path', { d: 'M0,-300 L0,-40', stroke: '#8A5A12', 'stroke-width': 10 }, g);
+  el('path', { d: 'M-210,-200 Q0,-330 210,-200 Z', fill: '#E8B23A', stroke: INK, 'stroke-width': 5 }, g);
+  for (let i = 0; i < 15; i++) { const x = -200 + i * 28.5; el('path', { d: `M${x},-200 l14,26 l14,-26`, fill: '#C8283A', stroke: INK, 'stroke-width': 2 }, g); }
+  dotsAlong(g, 'M-190,-212 Q0,-318 190,-212', '#FFF4D6', 18, 4);
+  el('circle', { cx: 0, cy: -310, r: 14, fill: GOLD, stroke: INK, 'stroke-width': 3 }, g);
+  // crown on a cushion
+  el('ellipse', { cx: 0, cy: 70, rx: 120, ry: 34, fill: '#C8283A', stroke: INK, 'stroke-width': 4 }, g);
+  dotsAlong(g, 'M-110,74 Q0,104 110,74', '#F4C452', 14, 3);
+  el('path', { d: 'M-80,50 L-90,-50 L-45,-10 L0,-80 L45,-10 L90,-50 L80,50Z', fill: GOLD, stroke: INK, 'stroke-width': 5, 'stroke-linejoin': 'round' }, g);
+  [-45, 0, 45].forEach((x, i) => el('circle', { cx: x, cy: i === 1 ? 0 : 14, r: 11, fill: i === 1 ? '#C8283A' : '#3E6FB0', stroke: INK, 'stroke-width': 2 }, g));
+  dotsAlong(g, 'M-78,40 L78,40', '#FFF4D6', 14, 3);
+  // the bow and an arrow, crossed behind
+  el('path', { d: 'M-250,-60 Q-300,120 -200,270', stroke: '#8A5A22', 'stroke-width': 12, fill: 'none', 'stroke-linecap': 'round' }, g);
+  el('path', { d: 'M-250,-60 L-200,270', stroke: '#F2E2A0', 'stroke-width': 3 }, g);
+  el('path', { d: 'M-260,250 L240,-40', stroke: '#6B4220', 'stroke-width': 8, 'stroke-linecap': 'round' }, g);
+  el('path', { d: 'M240,-40 l-34,2 l14,-30Z', fill: '#C9C4BA', stroke: INK, 'stroke-width': 3 }, g);
+  return g;
+}
+// A policeman in khaki, front-on, at "present arms": rifle upright in front of him. salute(k): 0 at ease … 1 presenting.
+function policeman(parent, x, y, sc = 1) {
+  const g = el('g', { 'data-cut': 1 }, parent);
+  const kh = '#B89A5E', khD = '#8A7240', skin = '#B97A4F';
+  const ink = { stroke: INK, 'stroke-width': 4, 'stroke-linejoin': 'round' };
+  el('path', { d: 'M-44,-200 L-50,-12 L-12,-12 L-4,-170 L4,-170 L12,-12 L50,-12 L44,-200Z', fill: kh, ...ink }, g);
+  el('path', { d: 'M-58,-14 L-10,-14 L-10,4 L-62,4Z M10,-14 L58,-14 L62,4 L10,4Z', fill: '#1E1410', ...ink }, g);
+  el('path', { d: 'M-60,-340 C-76,-300 -78,-240 -62,-196 L62,-196 C78,-240 76,-300 60,-340 C30,-356 -30,-356 -60,-340Z', fill: kh, ...ink }, g);
+  el('rect', { x: -62, y: -214, width: 124, height: 18, fill: '#6B4A2A', stroke: INK, 'stroke-width': 3 }, g);
+  el('rect', { x: -10, y: -214, width: 20, height: 18, fill: '#C9A24A', stroke: INK, 'stroke-width': 2 }, g);
+  el('path', { d: 'M-40,-300 L-20,-300 M20,-300 L40,-300', stroke: khD, 'stroke-width': 6 }, g);
+  el('path', { d: 'M-60,-334 L-30,-334 M30,-334 L60,-334', stroke: '#C8283A', 'stroke-width': 8 }, g);
+  const head = el('g', {}, g);
+  el('rect', { x: -14, y: -368, width: 28, height: 26, fill: skin }, head);
+  el('ellipse', { cx: 0, cy: -408, rx: 50, ry: 56, fill: skin, ...ink }, head);
+  el('path', { d: 'M-38,-376 C-24,-388 -8,-388 0,-380 C8,-388 24,-388 38,-376 C24,-382 10,-378 0,-374 C-10,-378 -24,-382 -38,-376Z', fill: '#1E1612' }, head);
+  [-18, 18].forEach((ex) => el('circle', { cx: ex, cy: -410, r: 6, fill: '#1E1612' }, head));
+  el('path', { d: 'M-30,-428 q12,-6 22,0 M8,-428 q12,-6 22,0', stroke: '#1E1612', 'stroke-width': 5, fill: 'none' }, head);
+  // peaked khaki cap with a badge (never a round cap)
+  el('path', { d: 'M-54,-446 C-50,-490 50,-490 54,-446Z', fill: kh, ...ink }, head);
+  el('path', { d: 'M-58,-446 L58,-446 L64,-434 L-30,-434Z', fill: '#1E1410', ...ink }, head);
+  el('circle', { cx: 0, cy: -466, r: 10, fill: '#C9A24A', stroke: INK, 'stroke-width': 2 }, head);
+  const armL = el('path', { stroke: kh, 'stroke-width': 26, 'stroke-linecap': 'round', fill: 'none' }, g);
+  const armR = el('path', { stroke: kh, 'stroke-width': 26, 'stroke-linecap': 'round', fill: 'none' }, g);
+  const rifle = el('g', {}, g);
+  el('rect', { x: -8, y: -250, width: 16, height: 280, rx: 4, fill: '#5A3A22', stroke: INK, 'stroke-width': 3 }, rifle);
+  el('rect', { x: -5, y: -330, width: 10, height: 90, fill: '#4A4A52', stroke: INK, 'stroke-width': 2 }, rifle);
+  return {
+    g,
+    pose(t, salute = 1) {
+      g.setAttribute('transform', `translate(${x},${y}) scale(${sc})`);
+      const ry = lerp(-60, -250, ease(salute)), rx = lerp(70, 0, ease(salute));
+      rifle.setAttribute('transform', `translate(${rx},${ry + 160}) rotate(${lerp(8, 0, salute)})`);
+      armR.setAttribute('d', `M52,-330 Q${lerp(80, 50, salute)},${lerp(-260, -280, salute)} ${rx + 10},${ry + 20}`);
+      armL.setAttribute('d', `M-52,-330 Q${lerp(-80, -30, salute)},${lerp(-260, -240, salute)} ${lerp(-70, -12, salute)},${lerp(-150, ry + 110, salute)}`);
+    },
+  };
+}
+// Orchha's Ram Raja temple, which was a queen's palace: a wide two-storey palace front with arched windows and
+// chhatris (domed kiosks) on the roof, the tall spires of the Chaturbhuj temple behind it, the Betwa river in front.
+function orchhaTemple(parent) {
+  const g = el('g', {}, parent);
+  const back = nagaraTemple(g, 1, { flag: true });
+  back.g.setAttribute('transform', 'translate(700,1120) scale(0.95)');
+  const stone = { fill: '#E2C79A', stroke: INK, 'stroke-width': 4, 'stroke-linejoin': 'round' };
+  el('path', { d: 'M120,1500 L960,1500 L960,1120 L120,1120Z', ...stone }, g);
+  el('path', { d: 'M100,1120 L980,1120 L980,1096 L100,1096Z', fill: '#C9A878', stroke: INK, 'stroke-width': 4 }, g);
+  for (let r = 0; r < 2; r++) for (let c = 0; c < 7; c++) {
+    const x = 170 + c * 115, y = 1170 + r * 160;
+    el('path', { d: `M${x},${y + 110} L${x},${y + 40} C${x},${y} ${x + 60},${y} ${x + 60},${y + 40} L${x + 60},${y + 110}Z`, fill: c === 3 && r === 1 ? '#FFD27A' : '#5A3A22', stroke: INK, 'stroke-width': 3 }, g);
+  }
+  [180, 400, 680, 900].forEach((cx) => {
+    el('path', { d: `M${cx - 50},1096 L${cx - 50},1040 L${cx + 50},1040 L${cx + 50},1096Z`, ...stone }, g);
+    el('path', { d: `M${cx - 62},1040 C${cx - 60},980 ${cx + 60},980 ${cx + 62},1040Z`, fill: '#E8D2A8', stroke: INK, 'stroke-width': 4 }, g);
+    el('path', { d: `M${cx},986 L${cx},960`, stroke: INK, 'stroke-width': 4 }, g);
+    el('circle', { cx, cy: 956, r: 7, fill: GOLD, stroke: INK, 'stroke-width': 2 }, g);
+  });
+  dotsAlong(g, 'M120,1494 L960,1494', '#FFF4E2', 18, 3, 0.7);
+  el('path', { d: 'M480,1096 L480,960', stroke: INK, 'stroke-width': 5 }, g);
+  const flag = el('path', { fill: SAFFRON, stroke: INK, 'stroke-width': 3 }, g);
+  // the Betwa
+  const river = el('path', { fill: '#5A7AA8', opacity: 0.9 }, g);
+  return {
+    g,
+    animate(t) {
+      flag.setAttribute('d', `M480,960 Q${530},${968 + Math.sin(t * 6) * 8} ${580},${976 + Math.sin(t * 6 + 1) * 10} L480,1006Z`);
+      back.wave(t, 1);
+      let d = 'M-200,1560';
+      for (let x = -200; x <= 1300; x += 40) d += ` L${x},${1560 + Math.sin(x / 70 + t * 2) * 8}`;
+      river.setAttribute('d', d + ' L1300,1800 L-200,1800Z');
+    },
+  };
+}
+// A forwarded image on Chacha's phone, filling the screen: the hook's first frame. content: an SVG group to show.
+function forwardPhone(parent) {
+  const g = el('g', {}, parent);
+  el('rect', { x: 90, y: 300, width: 900, height: 1500, rx: 70, fill: '#1E1E26', stroke: '#000', 'stroke-width': 6 }, g);
+  el('rect', { x: 130, y: 380, width: 820, height: 1340, rx: 24, fill: '#EDE3D2' }, g);
+  const card = el('g', {}, g);
+  el('rect', { x: 170, y: 470, width: 740, height: 1050, rx: 26, fill: '#FFFDF6', stroke: '#C9C0B0', 'stroke-width': 3 }, card);
+  el('text', { x: 200, y: 520, 'font-family': 'Mukta', 'font-weight': 500, 'font-size': 32, fill: '#7A7268' }, card).textContent = '↪↪ कई बार फ़ॉरवर्ड किया गया';
+  el('rect', { x: 200, y: 545, width: 680, height: 700, rx: 16, fill: '#E8962E' }, card);
+  const art = el('g', {}, card);
+  const caption = el('text', { x: 540, y: 1320, 'text-anchor': 'middle', 'font-family': 'Tiro', 'font-size': 54, fill: '#1E1410' }, card);
+  const caption2 = el('text', { x: 540, y: 1390, 'text-anchor': 'middle', 'font-family': 'Tiro', 'font-size': 54, fill: '#B4362B' }, card);
+  el('text', { x: 870, y: 1490, 'text-anchor': 'end', 'font-family': 'Mukta', 'font-weight': 500, 'font-size': 28, fill: '#9A9288' }, card).textContent = 'सुबह 6:02 ✓✓';
+  return { g, art, setCaption(a, b) { caption.textContent = a; caption2.textContent = b; } };
+}

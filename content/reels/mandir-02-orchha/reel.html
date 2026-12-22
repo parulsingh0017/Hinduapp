@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>मंदिर का रहस्य, केस 2: भगवान राम को पुलिस की सलामी</title>
+<!--
+  Case 2 of "मंदिर का रहस्य" (docs/reels/mandir-rahasya). Opens on the forward itself: Lord Ram gets a police salute
+  every day. Pinky doubts the police part (never Ram); they bet (a week without forwards, or laddoos for the mohalla).
+  Verdict सच: at Orchha's Ram Raja temple (MP), Ram is worshipped as the king and police present a gun salute at the
+  aarti (Incredible India; Free Press Journal). Then the story, labelled कथा है: Queen Ganesh Kunwari brought the idol
+  from Ayodhya, set it down in her palace, and it would not move again; the palace became the temple, and Ram, Orchha's
+  king. Ram is shown only through his royal symbols (chhatra, crown, bow), never a drawn face. Score: चाचा 2 – 0 पिंकी.
+  Render: SOCIAL_CLONE_FOR=chacha,pinky ... npm run social:reel -- content/reels/mandir-02-orchha --narrate <kokoro dir> [--variant b]
+-->
+<link rel="stylesheet" href="../mandir-kit/kit.css">
+</head>
+<body>
+<svg id="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="layer" id="spot"></div>
+<div class="layer" id="grain"></div>
+<div class="layer" id="vignette"></div>
+<div class="layer" id="endcard" style="opacity:0">
+  <div class="t0">मंदिर का रहस्य · केस नं. 2</div>
+  <div class="t1">राम राजा मंदिर, ओरछा</div>
+  <div class="t2">फ़ैसला: <b style="color:#5FC48A">सच</b> · स्कोर: चाचा 2 – 0 पिंकी</div>
+  <div class="q">अगली शर्त: ज्वाला जी, जहाँ पत्थर से आग निकलती है?<br>आप किसकी तरफ़: चाचा या पिंकी? 👇</div>
+  <div class="src">स्रोत: Incredible India (भारत सरकार), राम राजा मंदिर, ओरछा · Free Press Journal (2024)<br>रानी गणेश कुंवरि की कथा: लोक-परंपरा</div>
+</div>
+<div class="layer"><div id="badge">केस नं. 2 · <b>राम राजा मंदिर, ओरछा</b></div></div>
+<div class="layer"><div id="cap"></div></div>
+
+<script>
+const VARIANT = location.hash === '#b' ? 'b' : 'a';
+const C = (bubble, key, extra = {}) => ({ text: '', voice: 'chacha', bubble, key, ...extra });
+const P = (bubble, key, extra = {}) => ({ text: '', voice: 'pinky', bubble, key, ...extra });
+// "भगवान राम" are the first words, over the forward itself.
+const HOOK = {
+  a: C('भगवान राम को रोज़ पुलिस सलामी देती है! पिंकी, सुना?', 'भगवान राम'),
+  b: C('भगवान राम राजा हैं… और राजा को रोज़ पुलिस की सलामी मिलती है!', 'भगवान राम'),
+}[VARIANT];
+const BEATS = [
+  { scene: 'fwd', beat: 'hook', ...HOOK, sfx: 'pop' },
+  { scene: 'aangan', beat: 'doubt', ...P('हीही! चाचा जी, राम जी तो सबके राजा हैं… पर पुलिस की सलामी? ये पक्का फ़ॉरवर्ड है!', 'पुलिस') },
+  { scene: 'aangan', beat: 'bet', ...C('शर्त लगा!', 'शर्त', { sfx: 'stamp' }) },
+  { scene: 'aangan', beat: 'pstake', ...P('डन! गलत निकला, तो आपका एक हफ़्ता फ़ॉरवर्ड बंद!', 'बंद') },
+  { scene: 'aangan', beat: 'cstake', ...C('सच निकला, तो तू पूरे मोहल्ले को लड्डू खिलाएगी!', 'लड्डू') },
+  { scene: 'card', beat: 'card', text: '', hold: 2.8, sfx: 'gong' },
+  { scene: 'temple', beat: 'place', ...P('चलो देखते हैं… मध्य प्रदेश, ओरछा। राम राजा मंदिर।', 'ओरछा', { sfx: 'bell' }) },
+  { scene: 'temple', beat: 'gov', ...P('भारत सरकार की पर्यटन साइट लिखती है: आरती में पुलिस बंदूक से सलामी देती है!', 'सलामी', { sfx: 'stamp' }) },
+  { scene: 'temple', beat: 'ha', ...C('हा! मैंने कहा था ना!', 'कहा था', { sfx: 'boing' }) },
+  { scene: 'temple', beat: 'why', ...P('पर रुकिए चाचा जी… भगवान को सलामी क्यों?', 'क्यों') },
+  { scene: 'temple', beat: 'verdict', text: '', hold: 1.4, silence: true },
+  { scene: 'temple', beat: 'stamp', ...C('सच! लड्डू लाओ, लड्डू!', 'सच', { sfx: ['stamp', 'tada'] }) },
+  { scene: 'aangan', beat: 'concede', ...P('मान गए चाचा जी! पर इसकी कहानी सुनिए…', 'मान गए') },
+  { scene: 'story', beat: 'queen', ...P('कथा है, रानी गणेश कुंवरि अयोध्या से राम जी की मूर्ति लाईं।', 'अयोध्या', { sfx: 'bell' }) },
+  { scene: 'story', beat: 'stuck', ...P('महल में रखी… और फिर मूर्ति वहाँ से हिली ही नहीं!', 'हिली', { sfx: 'boing' }) },
+  { scene: 'story', beat: 'king', ...P('तो महल बन गया मंदिर, और राम बन गए ओरछा के राजा!', 'राजा', { sfx: 'shimmer' }) },
+  { scene: 'story', beat: 'salute', ...P('और राजा को… रोज़ सलामी!', 'सलामी', { sfx: 'stamp' }) },
+  { scene: 'aangan', beat: 'jai', ...C('जय राजा राम! चाचा दो, पिंकी शून्य!', 'जय राजा राम', { sfx: 'tada' }) },
+  { scene: 'aangan', beat: 'next', ...C('अगला फ़ॉरवर्ड: ज्वाला जी, जहाँ पत्थर से आग निकलती है!', 'आग') },
+  { scene: 'aangan', beat: 'rematch', ...P('शर्त, चाचा जी?', 'शर्त') },
+  { scene: 'aangan', beat: 'deal', ...C('शर्त!', 'शर्त', { sfx: 'stamp' }) },
+];
+const CAP_Y = { fwd: 372, aangan: 372, card: 372, temple: 372, story: 372 };
+const EP = { endLen: 4.0 };
+</script>
+<script src="../mandir-kit/kit.js"></script>
+<script>
+// ---------------- the forward, full screen on Chacha's phone ----------------
+const F = { root: el('g') };
+F.cam = el('g', {}, F.root);
+el('rect', { x: -400, y: -400, width: 1900, height: 2700, fill: '#2A1E16' }, F.cam);
+F.phone = forwardPhone(F.cam);
+F.sym = ramRajaSymbols(F.phone.art);
+F.sym.setAttribute('transform', 'translate(400,880) scale(0.78)');
+F.cop = policeman(F.phone.art, 760, 1220, 0.72);
+F.phone.setCaption('🚩 जय श्री राम 🚩', 'भगवान राम को रोज़ पुलिस सलामी!');
+
+// ---------------- the courtyard ----------------
+const A = { root: el('g', { opacity: 0 }) };
+A.cam = el('g', {}, A.root);
+A.set = aangan(A.cam);
+A.ch = chacha(A.cam, 300, 1760, 1.0);
+A.pk = pinky(A.cam, 790, 1760, 1.08);
+A.score = scoreBoard(A.root);
+A.laddoo = el('g', { opacity: 0 }, A.cam);
+el('ellipse', { cx: 0, cy: 30, rx: 140, ry: 30, fill: '#C9C4BA', stroke: INK, 'stroke-width': 4 }, A.laddoo);
+el('ellipse', { cx: 0, cy: 26, rx: 118, ry: 22, fill: '#E8E4DC' }, A.laddoo);
+[[-60, 6], [0, 6], [60, 6], [-30, -24], [30, -24], [0, -52]].forEach(([dx, dy]) => { el('circle', { cx: dx, cy: dy, r: 26, fill: '#F2A93A', stroke: INK, 'stroke-width': 3 }, A.laddoo); for (let k = 0; k < 5; k++) el('circle', { cx: dx - 12 + (k * 7) % 24, cy: dy - 10 + (k * 11) % 20, r: 3, fill: '#D9772B' }, A.laddoo); });
+
+// ---------------- the bet card ----------------
+const Cd = { root: el('g', { opacity: 0 }) };
+Cd.cam = el('g', {}, Cd.root);
+Cd.card = betCard(Cd.cam, 'सच निकला तो\nपिंकी खिलाएगी लड्डू', 'गलत निकला तो\nचाचा का फ़ॉरवर्ड बंद');
+Cd.card.g.setAttribute('opacity', 1);
+Cd.head = el('text', { x: 540, y: 640, 'text-anchor': 'middle', 'font-family': 'Tiro', 'font-size': 104, fill: '#F4C452', stroke: '#1E1410', 'stroke-width': 8, 'paint-order': 'stroke' }, Cd.cam);
+Cd.head.textContent = 'शर्त लग गई!';
+Cd.ask = el('g', {}, Cd.cam);
+el('rect', { x: 120, y: 700, width: 840, height: 130, rx: 30, fill: '#F4C452', stroke: '#1E1410', 'stroke-width': 6 }, Cd.ask);
+el('text', { x: 540, y: 785, 'text-anchor': 'middle', 'font-family': 'Mukta', 'font-weight': 700, 'font-size': 50, fill: '#1E1410' }, Cd.ask).textContent = 'आप किसकी तरफ़? कमेंट करो 👇';
+
+// ---------------- Orchha at dusk: the temple, the salute, the meter, the stamp ----------------
+const T = { root: el('g', { opacity: 0 }) };
+T.cam = el('g', {}, T.root);
+T.sky = nightSky(T.cam, { horizon: 1560 });
+T.temple = orchhaTemple(T.cam);
+T.cops = [policeman(T.cam, 300, 1720, 0.62), policeman(T.cam, 420, 1720, 0.62), policeman(T.cam, 660, 1720, 0.62), policeman(T.cam, 780, 1720, 0.62)];
+T.flash = el('g', { opacity: 0 }, T.cam);
+[300, 420, 660, 780].forEach((x) => el('circle', { cx: x, cy: 1500, r: 26, fill: '#FFE7A8', filter: GLOW }, T.flash));
+T.sym = ramRajaSymbols(T.cam);
+T.meter = mysteryMeter(T.cam);
+T.stamp = verdictStamp(T.cam, 'sach');
+T.gov = tag(T.cam, 'भारत सरकार · पर्यटन', 540, 880);
+
+// ---------------- the story, as a mural: the queen, the idol that would not move, the king ----------------
+const St = { root: el('g', { opacity: 0 }) };
+St.cam = el('g', {}, St.root);
+el('rect', { x: -400, y: -400, width: 1900, height: 2700, fill: radial('mural', [[0, '#F7E2BE'], [0.6, '#E2B888'], [1, '#A86E48']], '50%', '48%', '65%') }, St.cam);
+dotsAlong(St.cam, 'M60,560 L1020,560 L1020,1640 L60,1640 Z', '#7A4A2A', 26, 4, 0.6);
+St.road = el('path', { d: 'M-100,1500 Q540,1400 1180,1500', stroke: '#C9A878', 'stroke-width': 60, fill: 'none', opacity: 0.6 }, St.cam);
+St.ayodhya = el('text', { x: 140, y: 1430, 'font-family': 'Tiro', 'font-size': 50, fill: '#6B3A1E' }, St.cam); St.ayodhya.textContent = 'अयोध्या';
+St.orchha = el('text', { x: 830, y: 1430, 'font-family': 'Tiro', 'font-size': 50, fill: '#6B3A1E' }, St.cam); St.orchha.textContent = 'ओरछा';
+St.palace = el('g', { opacity: 0 }, St.cam);
+el('path', { d: 'M560,1500 L1000,1500 L1000,1180 L560,1180Z', fill: '#E2C79A', stroke: INK, 'stroke-width': 5 }, St.palace);
+[620, 760, 900].forEach((x) => el('path', { d: `M${x},1500 L${x},1330 C${x},1290 ${x + 60},1290 ${x + 60},1330 L${x + 60},1500Z`, fill: '#5A3A22', stroke: INK, 'stroke-width': 3 }, St.palace));
+[640, 920].forEach((cx) => el('path', { d: `M${cx - 50},1180 C${cx - 48},1120 ${cx + 48},1120 ${cx + 50},1180Z`, fill: '#E8D2A8', stroke: INK, 'stroke-width': 4 }, St.palace));
+// the queen: a shadow figure in a saree with a small crown, carrying the idol (a golden glow with a tiny crown and bow)
+St.queen = el('g', { filter: SHADOWBLUR }, St.cam);
+const shQ = { fill: '#3A2416', opacity: 0.85 };
+el('path', { d: 'M-50,-420 C-66,-330 -78,-180 -96,0 L96,0 C86,-120 80,-200 70,-250 C66,-340 50,-410 -50,-420Z', ...shQ }, St.queen);
+el('circle', { cx: 0, cy: -470, r: 48, ...shQ }, St.queen);
+el('path', { d: 'M-30,-516 L-22,-546 L-8,-524 L0,-552 L8,-524 L22,-546 L30,-516Z', ...shQ }, St.queen);
+el('path', { d: 'M-56,-500 C-20,-540 50,-530 58,-488 L44,-484 C30,-512 -10,-516 -40,-494 C-80,-420 -100,-300 -100,-170 L-118,-170 C-120,-320 -96,-440 -56,-500Z', ...shQ }, St.queen);
+el('path', { d: 'M20,-400 Q100,-340 90,-300', stroke: '#3A2416', 'stroke-width': 24, fill: 'none', 'stroke-linecap': 'round', opacity: 0.85 }, St.queen);
+St.idol = el('g', {}, St.cam);
+el('circle', { r: 70, fill: '#FFE7A8', opacity: 0.6, filter: SOFT }, St.idol);
+el('path', { d: 'M-22,40 C-30,0 -20,-30 0,-34 C20,-30 30,0 22,40Z', fill: GOLD, stroke: '#8A5A12', 'stroke-width': 3 }, St.idol);
+el('circle', { cx: 0, cy: -46, r: 16, fill: GOLD, stroke: '#8A5A12', 'stroke-width': 3 }, St.idol);
+el('path', { d: 'M-14,-60 L-10,-76 L-4,-66 L0,-80 L4,-66 L10,-76 L14,-60Z', fill: '#F4C452', stroke: '#8A5A12', 'stroke-width': 2 }, St.idol);
+el('path', { d: 'M30,-40 Q50,0 30,40', stroke: '#8A5A12', 'stroke-width': 4, fill: 'none' }, St.idol);
+// two men straining at ropes: it won't move
+St.pullers = el('g', { opacity: 0, filter: SHADOWBLUR }, St.cam);
+[[480, 1], [1060, -1]].forEach(([px, dir]) => {
+  const p = el('g', { transform: `translate(${px},1500) scale(${0.8 * dir},0.8)` }, St.pullers);
+  el('path', { d: 'M-40,-300 C-60,-200 -40,-100 -50,0 L30,0 C20,-100 40,-200 20,-300Z', ...shQ }, p);
+  el('circle', { cx: -10, cy: -340, r: 40, ...shQ }, p);
+  el('path', { d: 'M10,-260 L120,-220', stroke: '#3A2416', 'stroke-width': 22, 'stroke-linecap': 'round', opacity: 0.85 }, p);
+});
+St.ropes = el('path', { stroke: '#8A6A3A', 'stroke-width': 6, fill: 'none', opacity: 0 }, St.cam);
+St.sweat = el('text', { 'font-family': 'Tiro', 'font-size': 80, fill: '#6B3A1E', opacity: 0 }, St.cam); St.sweat.textContent = 'हुँ…ह!';
+St.chhatra = el('g', { opacity: 0 }, St.cam);
+ramRajaSymbols(St.chhatra).setAttribute('transform', 'scale(0.55)');
+
+// ---------------- scenes ----------------
+const SHOT = { chacha: [1.75, 330, 1480], pinky: [1.75, 780, 1480], wide: [1.12, 540, 1430] };
+const CAM_KEYS = [[0, SHOT.chacha]].concat(TL.filter((l) => l.scene === 'aangan').map((l) => [l.start - 0.05, l.beat === 'deal' ? SHOT.wide : SHOT[l.voice] || SHOT.wide, 0.28]));
+const SCENES = {
+  fwd: { root: F.root, draw(t) {
+    // The forward fills the screen, then the camera pulls back a little as Chacha's thumb holds the phone.
+    const k = clamp(t / Math.max(1, endOf('hook')));
+    shoot(F.cam, lerp(1.08, 0.98, ease(k)), 540, 1000);
+    F.cop.pose(t, clamp((t - 0.5) / 0.6));
+    F.sym.setAttribute('transform', `translate(400,880) scale(${0.78 + 0.02 * Math.sin(t * 2)})`);
+    return [540, 900, 700];
+  } },
+  aangan: { root: A.root, draw(t) {
+    const [z, cx, cy] = keyed(t, CAM_KEYS);
+    shoot(A.cam, z, cx, cy);
+    A.set.flicker(t);
+    const cm = t < at('bet') ? 'shock' : t < at('card') ? 'proud' : t >= at('jai') && t < at('next') ? 'proud' : 'proud';
+    A.ch.pose(t, { mood: cm, phoneUp: t < at('bet') || (t >= at('next') && t < at('rematch')) ? 1 : 0.3, bob: (t >= at('jai') && t < at('next')) ? 1 : 0.2 });
+    A.ch.g.setAttribute('transform', `translate(300,${1760 - (cm === 'proud' ? Math.abs(Math.sin(t * 5)) * 6 : 0)}) scale(1)`);
+    const pm = t < at('bet') ? 'giggle' : t < at('cstake') ? 'tease' : t < at('card') ? 'wow' : t < at('jai') ? (t < at('concede') + 0.65 * (endOf('concede') - at('concede')) ? 'namaste' : 'tease') : t < at('next') ? 'giggle' : t < at('rematch') ? 'pout' : 'tease';
+    A.pk.pose(t, { mood: pm, phoneUp: 0, bob: 0 });
+    const ld = t >= at('concede') ? backOut(clamp((t - at('concede') - 0.6) / 0.6)) : 0;
+    A.laddoo.setAttribute('opacity', clamp(ld).toFixed(2));
+    A.laddoo.setAttribute('transform', `translate(560,1590) scale(${0.9 * ld})`);
+    A.score.set(t >= at('jai') ? 2 : 1, 0);
+    A.score.g.setAttribute('opacity', 1);
+    A.score.g.setAttribute('transform', `translate(860,300) scale(${t >= at('jai') && t < at('jai') + 0.6 ? 1 + 0.15 * Math.sin(((t - at('jai')) / 0.6) * Math.PI) : 1})`);
+    return [540, 1300, 680];
+  } },
+  card: { root: Cd.root, draw(t) {
+    const k = clamp((t - at('card')) / 0.35);
+    shoot(Cd.cam, 1.0 + 0.04 * (1 - k), 540, 960);
+    Cd.card.c.pose(t, { mood: 'proud', phoneUp: 1, bob: 1 });
+    Cd.card.b.pose(t, { mood: 'tease', phoneUp: 0.6, bob: 0 });
+    Cd.head.setAttribute('transform', `translate(540,640) scale(${backOut(k)}) translate(-540,-640)`);
+    Cd.ask.setAttribute('opacity', clamp((t - at('card') - 0.5) / 0.3).toFixed(2));
+    return [540, 1000, 900];
+  } },
+  temple: { root: T.root, draw(t) {
+    // Camera: the temple at dusk; in on the police line for the salute; up to the royal symbols; the meter and stamp.
+    const [z, cx, cy] = keyed(t, [[0, [0.95, 540, 1180]], [at('gov'), [1.25, 540, 1500], 0.8], [at('why'), [1.05, 540, 1100], 0.8], [at('verdict'), [1.0, 540, 1080], 0.8]]);
+    shoot(T.cam, z, cx, cy);
+    T.sky.twinkle(t);
+    T.temple.animate(t);
+    const sal = t >= at('gov') ? clamp((t - at('gov') - 0.6) / 0.5) : 0;
+    T.cops.forEach((c) => c.pose(t, sal));
+    T.cops.forEach((c) => c.g.setAttribute('opacity', (t >= at('gov') - 0.2 ? 1 : 0)));
+    T.flash.setAttribute('opacity', (t >= at('gov') + 1.1 && t < at('gov') + 1.35 ? 1 : 0));
+    placeTag(T.gov, t, t >= at('gov') ? beatK('gov', t, 0.5) * (1 - beatK('ha', t, 0.4)) : 0);
+    const why = Math.sin(clamp((t - at('why')) / Math.max(1.2, endOf('why') - at('why'))) * Math.PI);
+    T.sym.setAttribute('opacity', why.toFixed(2));
+    T.sym.setAttribute('transform', `translate(540,760) scale(${0.55 + 0.05 * why})`);
+    const mOn = t >= at('verdict') - 0.2 ? 1 : 0;
+    T.meter.g.setAttribute('opacity', mOn);
+    T.meter.g.setAttribute('transform', 'translate(540,860) scale(0.8)');
+    T.meter.set(t, 1, t >= at('stamp') ? clamp((t - at('stamp')) / 0.6) : 0);
+    T.stamp.at(540, 1250, t >= at('stamp') ? clamp((t - at('stamp')) / 0.7) : 0);
+    return t >= at('verdict') ? [540, 1000, 560] : t >= at('gov') && t < at('why') ? [540, 1500, 520] : [540, 1150, 660];
+  } },
+  story: { root: St.root, draw(t) {
+    shoot(St.cam, 1.0, 540, 1080);
+    // The queen walks from Ayodhya to Orchha carrying the idol; she sets it down in the palace; men pull, it won't
+    // move; then the chhatra appears over it: the king. On "salute", the stamp-thud and a glow.
+    const walk = ease(clamp((t - at('queen')) / Math.max(1.5, endOf('queen') - at('queen'))));
+    const qx = lerp(220, 700, walk);
+    St.queen.setAttribute('transform', `translate(${qx},${1500 - Math.abs(Math.sin(t * 5)) * 6 * (walk > 0 && walk < 1 ? 1 : 0)}) scale(0.8)`);
+    St.queen.setAttribute('opacity', (1 - clamp((t - at('stuck')) / 0.5) * 0.7).toFixed(2));
+    St.palace.setAttribute('opacity', clamp((t - at('queen') - 1.0) / 0.6).toFixed(2));
+    const placed = t >= at('stuck');
+    const ix = placed ? 780 : qx + 70, iy = placed ? 1420 : 1500 - 0.8 * 300;
+    St.idol.setAttribute('transform', `translate(${ix},${iy}) scale(${placed ? 1.2 : 0.9})`);
+    const pull = placed && t < at('king') ? 1 : 0;
+    St.pullers.setAttribute('opacity', pull);
+    St.ropes.setAttribute('opacity', pull);
+    const strain = Math.sin(t * 14) * 6;
+    St.ropes.setAttribute('d', `M${480 + 96},${1500 - 0.8 * 220} L${ix - 30},${iy} M${1060 - 96},${1500 - 0.8 * 220} L${ix + 30},${iy}`);
+    St.pullers.setAttribute('transform', `translate(${strain},0)`);
+    St.sweat.setAttribute('x', 360); St.sweat.setAttribute('y', 1080); St.sweat.setAttribute('opacity', pull ? 0.8 + 0.2 * Math.sin(t * 8) : 0);
+    const king = t >= at('king') ? backOut(clamp((t - at('king')) / 0.7)) : 0;
+    St.chhatra.setAttribute('opacity', clamp(king).toFixed(2));
+    St.chhatra.setAttribute('transform', `translate(780,${1290 - 20 * king}) scale(${king})`);
+    return [lerp(540, 780, placed ? 1 : 0), 1300, 620];
+  } },
+};
+runReel(SCENES);
+</script>
+</body>
+</html>
