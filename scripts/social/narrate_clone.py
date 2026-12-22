@@ -151,7 +151,7 @@ def synth(voice_dir, lines_path, out_dir):
                 # The model guesses each line's length from the sample's pace and comes up short on brief,
                 # exclamatory lines, swallowing the first words ("चल पिंकी" → "की"). Short lines get a slower pace.
                 nw = len(text0.split())
-                pace = 0.7 if nw <= 6 else 0.85 if nw <= 8 else 1.0
+                pace = 0.7 if nw <= 6 else 0.85 if nw <= 9 else 1.0
                 x, score = take(speaker if speaker in ref else "rishi", text0, pace)
                 # A mood sample that fails (words dropped) falls back to the character's main sample.
                 if speaker != who and score < 0.6 and who in ref:
