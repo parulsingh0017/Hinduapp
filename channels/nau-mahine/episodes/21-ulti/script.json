@@ -30,7 +30,8 @@
    "scene": "nausea",
    "text": "मम्मी की उल्टियों के पीछे, असल में, मेरा हाथ है!",
    "sfx": "sub_drop",
-   "sfxGain": 0.5
+   "sfxGain": 0.5,
+   "retake": 1
   },
   {
    "scene": "mischief",

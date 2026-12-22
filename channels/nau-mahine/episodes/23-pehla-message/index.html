@@ -61,14 +61,14 @@ function hook(ctx, W, lines, t, until) {
   if (!lines || t > until) return;
   const a = 1 - ramp(t, until - 0.3, until, (x) => x);
   ctx.save(); ctx.globalAlpha = a;
-  const g = ctx.createLinearGradient(0, 380, 0, 900); g.addColorStop(0, "rgba(0,0,0,0.55)"); g.addColorStop(1, "rgba(0,0,0,0)");
-  ctx.fillStyle = g; ctx.fillRect(0, 300, W, 600);
+  const g = ctx.createLinearGradient(0, 380, 0, 1020); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(0.3, "rgba(0,0,0,0.5)"); g.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = g; ctx.fillRect(0, 380, W, 640);
   lines.forEach((ln, i) => {
-    const d = i * 0.35, p = backOut(ramp(t, d - 0.01, d + 0.25, (x) => x), 2.4), sc = i === 0 && t < 0.01 ? 1 : p;
-    ctx.save(); ctx.translate(W / 2, 520 + i * 150); ctx.rotate(i ? 0.02 : -0.02); ctx.scale(sc, sc);
-    ctx.font = `800 ${i ? 118 : 96}px Baloo`; const m = ctx.measureText(ln).width, fit = Math.min(1, 980 / m); ctx.scale(fit, fit);
+    const sc = 1 + 0.04 * Math.sin(t * 7 + i);   // both lines are there from frame 0 (it doubles as the thumbnail)
+    ctx.save(); ctx.translate(W / 2, 600 + i * 175); ctx.rotate(i ? 0.025 : -0.025); ctx.scale(sc, sc);
+    ctx.font = `800 ${i ? 150 : 118}px Baloo`; const m = ctx.measureText(ln).width, fit = Math.min(1, 980 / m); ctx.scale(fit, fit);
     ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
-    ctx.lineWidth = 22; ctx.strokeStyle = "#1E0A06"; ctx.strokeText(ln, 0, 0);
+    ctx.lineWidth = 26; ctx.strokeStyle = "#1E0A06"; ctx.strokeText(ln, 0, 0);
     ctx.fillStyle = i ? "#FFD23F" : "#FFFFFF"; ctx.fillText(ln, 0, 0); ctx.restore();
   });
   ctx.restore();

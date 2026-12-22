@@ -1,0 +1,27 @@
+{
+ "id": "nau-mahine-24-naya-ang",
+ "title": "शरीर एक नया अंग बनाता है, और फिर फेंक देता है!",
+ "hook": ["शरीर एक नया अंग बनाता है…", "और फिर फेंक देता है!"],
+ "week": "पूरे नौ महीने",
+ "reviewed_by": null,
+ "voice": { "exaggeration": 0.65, "cfg_weight": 0.4, "temperature": 0.7, "tempo": 1.08, "child": { "pitch": 320, "formant": 1.17, "range": 1.3 } },
+ "sources": [
+  "The placenta is a temporary organ built mostly from the embryo's own trophoblast cells; it does the work of lungs, gut and kidneys for the baby, and weighs about 500 g or more at term: Burton & Jauniaux, What is the placenta?, AJOG 2015; Moore, The Developing Human, 11th ed., ch. 7.",
+  "The fetal capillaries in the placenta add up to about 550 km: Burton & Jauniaux, AJOG 2015.",
+  "The placenta is delivered after the baby, usually within an hour (the third stage of labour): NHS, The stages of labour.",
+  "Images are AI-generated illustrations."
+ ],
+ "beats": [
+  { "scene": "house", "text": "मम्मी के शरीर में, मेरे लिए, एक पूरा नया अंग बना। और मेरे बाद, वो बाहर आ गया!", "sfx": "sub_drop", "sfxGain": 0.5 },
+  { "scene": "placenta", "text": "इसका नाम है, प्लेसेंटा। हिंदी में, आँवल या नाल।", "week": "प्लेसेंटा" },
+  { "scene": "house", "text": "और मज़ेदार बात: इसे ज़्यादातर, मैंने ही बनाया था। अपनी कोशिकाओं से!", "week": "मैंने बनाया!" },
+  { "scene": "tree", "text": "ये मेरा फेफड़ा भी था, पेट भी, और किडनी भी। साँस, खाना, सफ़ाई, सब इसी से।", "week": "1 अंग, 3 काम" },
+  { "scene": "road", "text": "इसके अंदर इतनी पतली नसें हैं, कि सब जोड़ दें, तो दिल्ली से लखनऊ जितनी लंबी!", "week": "550 km" },
+  { "scene": "placenta", "text": "नौ महीने में, ये बढ़कर, आधे किलो से भी भारी हो जाता है।", "week": "½ किलो+" },
+  { "scene": "newborn", "text": "और मेरे पैदा होने के, थोड़ी देर बाद, ये भी बाहर आ जाता है। इसका काम ख़त्म!" },
+  { "scene": "plant", "text": "हमारे यहाँ, कई घरों में, नाल को, मिट्टी में दबाने की परंपरा भी है।", "week": "परंपरा" },
+  { "scene": "house", "text": "तो आपकी ज़िंदगी का पहला घर, आपने ख़ुद बनाया था!", "pause": 0.8 },
+  { "scene": "newborn", "text": "अगले वीडियो में: आप आज भी, अपनी माँ के अंदर हैं!" }
+ ],
+ "tail": 3.0
+}
