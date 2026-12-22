@@ -35,31 +35,31 @@ const C = (bubble, key, extra = {}) => ({ text: '', voice: 'chacha', bubble, key
 const P = (bubble, key, extra = {}) => ({ text: '', voice: 'pinky', bubble, key, ...extra });
 // "भगवान राम" are the first words, over the forward itself.
 const HOOK = {
-  a: C('भगवान राम को रोज़ पुलिस सलामी देती है! पिंकी, सुना?', 'भगवान राम'),
-  b: C('भगवान राम राजा हैं… और राजा को रोज़ पुलिस की सलामी मिलती है!', 'भगवान राम'),
+  a: C('भगवान राम को रोज़ पुलिस सलामी देती है! पिंकी, सुना?', 'भगवान राम', { mood: 'excited' }),
+  b: C('भगवान राम राजा हैं… और राजा को रोज़ पुलिस की सलामी मिलती है!', 'भगवान राम', { mood: 'excited' }),
 }[VARIANT];
 const BEATS = [
   { scene: 'temple', beat: 'hook', ...HOOK, hideBubble: true, sfx: 'pop' },
   { scene: 'aangan', beat: 'doubt', ...P('हीही! चाचा जी, राम जी तो सबके राजा हैं… पर पुलिस की सलामी? ये पक्का फ़ॉरवर्ड है!', 'पुलिस') },
-  { scene: 'aangan', beat: 'bet', ...C('चल पिंकी, शर्त लगा ले!', 'शर्त', { sfx: 'stamp' }) },
+  { scene: 'aangan', beat: 'bet', ...C('चल पिंकी, शर्त लगा ले!', 'शर्त', { sfx: 'stamp', mood: 'excited' }) },
   { scene: 'aangan', beat: 'pstake', ...P('डन! गलत निकला, तो आपका एक हफ़्ता फ़ॉरवर्ड बंद!', 'बंद') },
-  { scene: 'aangan', beat: 'cstake', ...C('सच निकला, तो तू पूरे मोहल्ले को लड्डू खिलाएगी!', 'लड्डू') },
+  { scene: 'aangan', beat: 'cstake', ...C('सच निकला, तो तू पूरे मोहल्ले को लड्डू खिलाएगी!', 'लड्डू', { mood: 'proud' }) },
   { scene: 'card', beat: 'card', text: '', hold: 2.8, sfx: 'gong' },
   { scene: 'temple', beat: 'place', ...P('चलो देखते हैं… मध्य प्रदेश, ओरछा। राम राजा मंदिर।', 'ओरछा', { sfx: 'bell' }) },
   { scene: 'temple', beat: 'gov', ...P('भारत सरकार की पर्यटन साइट लिखती है: आरती में पुलिस बंदूक से सलामी देती है!', 'सलामी', { sfx: 'stamp' }) },
-  { scene: 'temple', beat: 'ha', ...C('हा! मैंने कहा था ना!', 'कहा था', { sfx: 'boing' }) },
+  { scene: 'temple', beat: 'ha', ...C('हा! मैंने कहा था ना!', 'कहा था', { sfx: 'boing', mood: 'proud' }) },
   { scene: 'temple', beat: 'why', ...P('पर रुकिए चाचा जी… भगवान को सलामी क्यों?', 'क्यों') },
   { scene: 'temple', beat: 'verdict', text: '', hold: 1.4, silence: true },
-  { scene: 'temple', beat: 'stamp', ...C('सच निकला! अब लड्डू लाओ, लड्डू!', 'सच', { sfx: ['stamp', 'tada'] }) },
+  { scene: 'temple', beat: 'stamp', ...C('सच निकला! अब लड्डू लाओ, लड्डू!', 'सच', { sfx: ['stamp', 'tada'], mood: 'proud' }) },
   { scene: 'aangan', beat: 'concede', ...P('मान गए चाचा जी! पर इसकी कहानी सुनिए…', 'मान गए') },
   { scene: 'story', beat: 'queen', ...P('कथा है, रानी गणेश कुंवरि अयोध्या से राम जी की मूर्ति लाईं।', 'अयोध्या', { sfx: 'bell' }) },
   { scene: 'story', beat: 'stuck', ...P('महल में रखी… और फिर मूर्ति वहाँ से हिली ही नहीं!', 'हिली', { sfx: 'boing' }) },
   { scene: 'story', beat: 'king', ...P('तो महल बन गया मंदिर, और राम बन गए ओरछा के राजा!', 'राजा', { sfx: 'shimmer' }) },
   { scene: 'story', beat: 'salute', ...P('और राजा को… रोज़ सलामी!', 'सलामी', { sfx: 'stamp' }) },
-  { scene: 'aangan', beat: 'jai', ...C('जय राजा राम! चाचा दो, पिंकी शून्य!', 'जय राजा राम', { sfx: 'tada' }) },
-  { scene: 'aangan', beat: 'next', ...C('अगला फ़ॉरवर्ड: ज्वाला जी, जहाँ पत्थर से आग निकलती है!', 'आग') },
+  { scene: 'aangan', beat: 'jai', ...C('जय राजा राम! चाचा दो, पिंकी शून्य!', 'जय राजा राम', { sfx: 'tada', mood: 'proud' }) },
+  { scene: 'aangan', beat: 'next', ...C('अगला फ़ॉरवर्ड: ज्वाला जी, जहाँ पत्थर से आग निकलती है!', 'आग', { mood: 'excited' }) },
   { scene: 'aangan', beat: 'rematch', ...P('अगली शर्त, चाचा जी?', 'शर्त') },
-  { scene: 'aangan', beat: 'deal', ...C('हाँ हाँ, पक्की शर्त!', 'शर्त', { sfx: 'stamp' }) },
+  { scene: 'aangan', beat: 'deal', ...C('हाँ हाँ, पक्की शर्त!', 'शर्त', { sfx: 'stamp', mood: 'excited' }) },
 ];
 const CAP_Y = { aangan: 372, card: 372, temple: 372, story: 372 };
 const EP = { endLen: 4.0 };

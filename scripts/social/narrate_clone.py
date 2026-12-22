@@ -141,7 +141,9 @@ def synth(voice_dir, lines_path, out_dir):
                 print(f"line {grp[0]}: {who}, real recording")
             else:
                 print(f"line {grp[0]}: {who}, cloned: {text0}")
-                x, score = take(who if who in ref else "rishi", text0, 1.0)
+                # A line with a mood uses that character's sample for the mood (chacha-excited.wav), when there is one.
+                speaker = f"{who}-{first['mood']}" if first.get("mood") and f"{who}-{first['mood']}" in ref else who
+                x, score = take(speaker if speaker in ref else "rishi", text0, 1.0)
                 x = trim(x, SR); report.append((text0, score))
                 # CLONE_ANIMATE=chacha=1.8:1.5:1.07 livens a character cloned from a calm sample: wider pitch swings,
                 # a little higher and quicker (animate_voice.py). Applied after the cache, so no re-cloning is needed.

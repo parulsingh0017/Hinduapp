@@ -23,7 +23,7 @@ import { createRequire } from 'node:module';
 import { basename, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-type Line = { scene: string; text: string; start: number; end: number; bubble?: string; voice?: string };
+type Line = { scene: string; text: string; start: number; end: number; bubble?: string; voice?: string; mood?: string };
 type Reel = { fps: number; duration: number; lines: Line[]; runs: { scene: string; start: number; end: number }[] };
 
 const args = process.argv.slice(2);
@@ -80,7 +80,7 @@ async function main() {
       await page.goto(url);
       // A child's spoken line is its speech-bubble text in that child's voice; everything else is the narrator.
       const texts = await page.evaluate(() =>
-        (window as unknown as { REEL: Reel }).REEL.lines.map((l) => (l.voice && l.bubble ? { text: l.bubble, voice: l.voice } : l.text)),
+        (window as unknown as { REEL: Reel }).REEL.lines.map((l) => (l.voice && l.bubble ? { text: l.bubble, voice: l.voice, ...(l.mood ? { mood: l.mood } : {}) } : l.text)),
       );
       writeFileSync(join(out, 'lines.json'), JSON.stringify(texts));
       execFileSync(ttsPython, ['-I', narrateScript, 'synth', kokoro, join(out, 'lines.json'), join(out, 'narration')], { stdio: 'inherit' });

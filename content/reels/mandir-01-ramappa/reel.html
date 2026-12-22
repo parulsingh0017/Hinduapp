@@ -32,6 +32,8 @@
 <script>
 // Every line is Chacha's or Bunty's (voice), shown in his bubble. scene: aangan (their courtyard) | card (the bet) |
 // temple (the evidence: the temple, the meter, the stamp) | lab (Bunty's research) | quake (the twist).
+// #s: the 30-second cut (hook A, the bet, the tank test, the stamp, the teaser), for testing short against long.
+const SHORT = location.hash === '#s';
 const VARIANT = location.hash === '#b' ? 'b' : 'a';
 const C = (bubble, key, extra = {}) => ({ text: '', voice: 'chacha', bubble, key, ...extra });
 const P = (bubble, key, extra = {}) => ({ text: '', voice: 'pinky', bubble, key, ...extra });
@@ -40,7 +42,7 @@ const HOOK = {
   b: C('पिंकी, बता: पत्थर की ईंट पानी में तैरेगी या डूबेगी?', 'तैरेगी'),
 }[VARIANT];
 // Pinky: bubbly and quick, teases the forward, never Chacha; always "चाचा जी" and "आप".
-const BEATS = [
+const ALL_BEATS = [
   { scene: 'aangan', beat: 'hook', ...HOOK, sfx: 'pop' },
   { scene: 'aangan', beat: 'roll', ...P('हीही! चाचा जी, फिर से व्हाट्सऐप यूनिवर्सिटी?', 'यूनिवर्सिटी') },
   { scene: 'aangan', beat: 'bet', ...C('चल पिंकी, शर्त लगा ले!', 'शर्त', { sfx: 'stamp' }) },
@@ -63,6 +65,11 @@ const BEATS = [
   { scene: 'aangan', beat: 'rematch', ...P('अगली शर्त, चाचा जी?', 'शर्त') },
   { scene: 'aangan', beat: 'deal', ...C('हाँ हाँ, पक्की शर्त!', 'शर्त', { sfx: 'stamp' }) },
 ];
+// The card shows both stakes in writing, so the short cut skips saying them.
+const SHORT_KEEP = ['hook', 'roll', 'bet', 'card', 'sink', 'float', 'verdict', 'stamp', 'next'];
+const BEATS = SHORT
+  ? ALL_BEATS.filter((b) => SHORT_KEEP.includes(b.beat)).map((b) => (b.beat === 'card' ? { ...b, hold: 2.6 } : b.beat === 'verdict' ? { ...b, hold: 0.8 } : b))
+  : ALL_BEATS;
 const CAP_Y = { aangan: 372, card: 372, temple: 372, lab: 372, quake: 372 };
 const EP = { endLen: 4.0 };
 </script>
@@ -206,7 +213,7 @@ const SCENES = {
     A.jalebi.setAttribute('transform', `translate(560,1590) scale(${0.9 * jal})`);
     // The score: appears once the bet is settled.
     A.score.set(t >= at('stamp') ? 1 : 0, 0);
-    A.score.g.setAttribute('opacity', (t >= at('concede') ? clamp((t - at('concede')) / 0.4) : 0).toFixed(2));
+    A.score.g.setAttribute('opacity', (t >= Math.min(at('concede'), SHORT ? at('next') : 1e9) ? 1 : 0).toFixed(2));
     A.score.g.setAttribute('transform', `translate(860,300) scale(${t >= at('wah') && t < at('wah') + 0.6 ? 1 + 0.15 * Math.sin(((t - at('wah')) / 0.6) * Math.PI) : 1})`);
     return [540, 1300, 680];
   } },
