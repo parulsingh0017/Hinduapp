@@ -283,11 +283,11 @@ export const trackById = (id: string) => TRACKS.find((t) => t.id === id);
 
 /** Daily prayer sequence for each weekday (0 = Sunday). */
 export const DAILY_PRAYER: { title: Bi; trackIds: string[] }[] = [
-  { title: { hi: 'रविवार प्रार्थना', en: 'Sunday Prayer' }, trackIds: ['vakratunda', 'gayatri', 'surya-stuti', 'om-jai-jagdish'] },
-  { title: { hi: 'सोमवार प्रार्थना', en: 'Monday Prayer' }, trackIds: ['vakratunda', 'mahamrityunjaya', 'karpur-gauram'] },
-  { title: { hi: 'मंगलवार प्रार्थना', en: 'Tuesday Prayer' }, trackIds: ['vakratunda', 'om-hanumate-namah', 'hanuman-chalisa', 'skanda-gayatri'] },
-  { title: { hi: 'बुधवार प्रार्थना', en: 'Wednesday Prayer' }, trackIds: ['vakratunda', 'om-aim-saraswatyai', 'om-namo-bhagavate-vasudevaya', 'ya-kundendu'] },
-  { title: { hi: 'गुरुवार प्रार्थना', en: 'Thursday Prayer' }, trackIds: ['vakratunda', 'shri-hari-stotram', 'sai-namo-namah', 'om-jai-jagdish'] },
+  { title: { hi: 'रविवार प्रार्थना', en: 'Sunday Prayer' }, trackIds: ['vakratunda', 'shri-hari-stotram'] },
+  { title: { hi: 'सोमवार प्रार्थना', en: 'Monday Prayer' }, trackIds: ['vakratunda', 'mahamrityunjaya'] },
+  { title: { hi: 'मंगलवार प्रार्थना', en: 'Tuesday Prayer' }, trackIds: ['vakratunda', 'om-hanumate-namah'] },
+  { title: { hi: 'बुधवार प्रार्थना', en: 'Wednesday Prayer' }, trackIds: ['vakratunda', 'om-aim-saraswatyai', 'om-namo-bhagavate-vasudevaya'] },
+  { title: { hi: 'गुरुवार प्रार्थना', en: 'Thursday Prayer' }, trackIds: ['vakratunda', 'shri-hari-stotram', 'sai-namo-namah'] },
   { title: { hi: 'शुक्रवार प्रार्थना', en: 'Friday Prayer' }, trackIds: ['vakratunda', 'om-mahalakshmi-namo', 'sarva-mangala'] },
-  { title: { hi: 'शनिवार प्रार्थना', en: 'Saturday Prayer' }, trackIds: ['vakratunda', 'om-hanumate-namah', 'shani-mantra', 'hanuman-chalisa'] },
+  { title: { hi: 'शनिवार प्रार्थना', en: 'Saturday Prayer' }, trackIds: ['vakratunda', 'om-hanumate-namah'] },
 ];
