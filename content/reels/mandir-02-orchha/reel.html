@@ -41,7 +41,7 @@ const HOOK = {
 const BEATS = [
   { scene: 'fwd', beat: 'hook', ...HOOK, sfx: 'pop' },
   { scene: 'aangan', beat: 'doubt', ...P('हीही! चाचा जी, राम जी तो सबके राजा हैं… पर पुलिस की सलामी? ये पक्का फ़ॉरवर्ड है!', 'पुलिस') },
-  { scene: 'aangan', beat: 'bet', ...C('शर्त लगा!', 'शर्त', { sfx: 'stamp' }) },
+  { scene: 'aangan', beat: 'bet', ...C('चल पिंकी, शर्त लगा ले!', 'शर्त', { sfx: 'stamp' }) },
   { scene: 'aangan', beat: 'pstake', ...P('डन! गलत निकला, तो आपका एक हफ़्ता फ़ॉरवर्ड बंद!', 'बंद') },
   { scene: 'aangan', beat: 'cstake', ...C('सच निकला, तो तू पूरे मोहल्ले को लड्डू खिलाएगी!', 'लड्डू') },
   { scene: 'card', beat: 'card', text: '', hold: 2.8, sfx: 'gong' },
@@ -50,7 +50,7 @@ const BEATS = [
   { scene: 'temple', beat: 'ha', ...C('हा! मैंने कहा था ना!', 'कहा था', { sfx: 'boing' }) },
   { scene: 'temple', beat: 'why', ...P('पर रुकिए चाचा जी… भगवान को सलामी क्यों?', 'क्यों') },
   { scene: 'temple', beat: 'verdict', text: '', hold: 1.4, silence: true },
-  { scene: 'temple', beat: 'stamp', ...C('सच! लड्डू लाओ, लड्डू!', 'सच', { sfx: ['stamp', 'tada'] }) },
+  { scene: 'temple', beat: 'stamp', ...C('सच निकला! अब लड्डू लाओ, लड्डू!', 'सच', { sfx: ['stamp', 'tada'] }) },
   { scene: 'aangan', beat: 'concede', ...P('मान गए चाचा जी! पर इसकी कहानी सुनिए…', 'मान गए') },
   { scene: 'story', beat: 'queen', ...P('कथा है, रानी गणेश कुंवरि अयोध्या से राम जी की मूर्ति लाईं।', 'अयोध्या', { sfx: 'bell' }) },
   { scene: 'story', beat: 'stuck', ...P('महल में रखी… और फिर मूर्ति वहाँ से हिली ही नहीं!', 'हिली', { sfx: 'boing' }) },
@@ -58,8 +58,8 @@ const BEATS = [
   { scene: 'story', beat: 'salute', ...P('और राजा को… रोज़ सलामी!', 'सलामी', { sfx: 'stamp' }) },
   { scene: 'aangan', beat: 'jai', ...C('जय राजा राम! चाचा दो, पिंकी शून्य!', 'जय राजा राम', { sfx: 'tada' }) },
   { scene: 'aangan', beat: 'next', ...C('अगला फ़ॉरवर्ड: ज्वाला जी, जहाँ पत्थर से आग निकलती है!', 'आग') },
-  { scene: 'aangan', beat: 'rematch', ...P('शर्त, चाचा जी?', 'शर्त') },
-  { scene: 'aangan', beat: 'deal', ...C('शर्त!', 'शर्त', { sfx: 'stamp' }) },
+  { scene: 'aangan', beat: 'rematch', ...P('अगली शर्त, चाचा जी?', 'शर्त') },
+  { scene: 'aangan', beat: 'deal', ...C('हाँ हाँ, पक्की शर्त!', 'शर्त', { sfx: 'stamp' }) },
 ];
 const CAP_Y = { fwd: 372, aangan: 372, card: 372, temple: 372, story: 372 };
 const EP = { endLen: 4.0 };

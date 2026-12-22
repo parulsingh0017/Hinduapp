@@ -33,6 +33,7 @@ A claim with no one to argue with isn't a hook. Every case opens as a fight with
   ```sh
   SOCIAL_CLONE_FOR=chacha,pinky SOCIAL_CLONE_VOICES=<folder with the samples> SOCIAL_CLONE_PYTHON=<python with f5-tts> CLONE_NFE=16 CLONE_TRIES=2 CLONE_GOOD=0.8 SOCIAL_TTS_PYTHON=python3 npm run social:reel -- content/reels/mandir-01-ramappa --narrate <kokoro dir>
   ```
+- **Every cloned line needs at least 3–4 words.** The cloner garbles one- and two-word lines: "शर्त!" came out as "झाल". Write "हाँ हाँ, पक्की शर्त!" instead.
 - **On a CPU, each cloned line takes minutes.**
   - `CLONE_NFE=16` (half the default steps) and `CLONE_TRIES=2` keep it bearable.
   - Takes are cached by text and sample, so re-renders reuse them.
