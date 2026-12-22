@@ -269,3 +269,21 @@ export function tummy(ctx, x, y, s, { skin = "#C68863", shirt = "#2E7D8C", outie
   else { ctx.beginPath(); ctx.ellipse(0, 60, 12, 22, 0, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = "#A86E4C"; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(0, 50, 26, 0.3, Math.PI - 0.3); ctx.stroke(); }
   ctx.restore();
 }
+
+// Warm paper background used by the "for everyone" episodes (12+).
+export function paper(ctx, W, H) { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#FFF1E6"); g.addColorStop(1, "#F6CDBF"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+// A round cartoon baby face. mood: "happy" | "sleep" | "cry".
+export function babyFace(ctx, x, y, s, t, { mood = "happy" } = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.fillStyle = "#F7C79C"; ctx.beginPath(); ctx.arc(0, 0, 120, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#3A2A3A"; ctx.strokeStyle = "#3A2A3A"; ctx.lineWidth = 7; ctx.lineCap = "round";
+  if (mood === "sleep") { for (const sx of [-40, 40]) { ctx.beginPath(); ctx.arc(sx, -14, 18, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke(); } }
+  else if ((t % 3) < 0.15) { ctx.fillRect(-55, -15, 30, 6); ctx.fillRect(25, -15, 30, 6); }
+  else { ctx.beginPath(); ctx.arc(-40, -12, 14, 0, Math.PI * 2); ctx.arc(40, -12, 14, 0, Math.PI * 2); ctx.fill(); }
+  ctx.strokeStyle = "#8A4A2A";
+  if (mood === "sleep") { ctx.beginPath(); ctx.ellipse(0, 40, 12, 8 + Math.sin(t * 2) * 2, 0, 0, Math.PI * 2); ctx.stroke(); }
+  else { ctx.beginPath(); ctx.arc(0, 30, 24, 0.3, Math.PI - 0.3); ctx.stroke(); }
+  ctx.fillStyle = "rgba(255,120,120,0.35)"; ctx.beginPath(); ctx.arc(-72, 25, 18, 0, Math.PI * 2); ctx.arc(72, 25, 18, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#3A2A3A"; ctx.beginPath(); ctx.arc(0, -118, 14, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}

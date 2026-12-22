@@ -1,0 +1,27 @@
+{
+ "id": "nau-mahine-16-neend",
+ "title": "छोटे बच्चे इतना ज़्यादा क्यों सोते हैं?",
+ "week": "0–3 महीने",
+ "reviewed_by": null,
+ "voice": { "exaggeration": 0.5, "cfg_weight": 0.4, "temperature": 0.7, "tempo": 1.1, "pitch": 1 },
+ "sources": [
+  "Recommended sleep for newborns (0–3 months) is 14–17 hours a day: Hirshkowitz et al., National Sleep Foundation recommendations, Sleep Health 2015.",
+  "Newborns sleep in short stretches and wake every 2–3 hours to feed; day–night rhythm develops over the first months: American Academy of Pediatrics, HealthyChildren.org.",
+  "About half of a newborn's sleep is active (REM) sleep, compared with about a fifth to a quarter in adults: Grigg-Damberger, Sleep Medicine Clinics 2016.",
+  "Babies should sleep on their back, on a firm flat surface, for every sleep: AAP safe sleep policy, Pediatrics 2022."
+ ],
+ "beats": [
+  { "scene": "hook", "text": "आप आठ घंटे सोते हैं, फिर भी कम लगता है। नवजात बच्चा, दिन में चौदह से सत्रह घंटे सोता है।", "big": "14–17 घंटे" },
+  { "scene": "hook", "text": "तो फिर, बच्चे जैसी नींद, वाली कहावत सही है? बिल्कुल नहीं!", "big": "बच्चे जैसी नींद?" },
+  { "scene": "clock", "text": "नवजात एक बार में, बस दो तीन घंटे सोता है। फिर उठ जाता है।", "big": "2–3 घंटे" },
+  { "scene": "clock", "text": "क्योंकि उसका पेट, बहुत छोटा है। जल्दी भरता है, जल्दी ख़ाली।", "big": "छोटा पेट" },
+  { "scene": "daynight", "text": "और उसे दिन और रात का फ़र्क़ भी नहीं पता। पेट में तो हमेशा अँधेरा था।", "big": "दिन = रात" },
+  { "scene": "daynight", "text": "शरीर की ये घड़ी, पहले कुछ महीनों में, धीरे धीरे सेट होती है।", "big": "शरीर की घड़ी" },
+  { "scene": "brain", "text": "पर ये नींद बेकार नहीं। नवजात की क़रीब आधी नींद, सपनों वाली नींद होती है। बड़ों में, इसकी आधी भी नहीं।", "big": "आधी नींद = सपने वाली" },
+  { "scene": "brain", "text": "माना जाता है, इसी नींद में, दिमाग़ तेज़ी से जुड़ता और बढ़ता है।", "big": "सोते सोते बढ़ना" },
+  { "scene": "safe", "text": "और बच्चे को हमेशा, पीठ के बल, सख़्त सपाट बिस्तर पर सुलाइए।", "big": "पीठ के बल" },
+  { "scene": "close", "text": "तो जब आप छोटे थे, आप आलसी नहीं थे। आप सोते सोते, ख़ुद को बना रहे थे।", "big": "सोते सोते बने", "pause": 0.8 },
+  { "scene": "next", "text": "अगले वीडियो में: आपकी उँगलियों के निशान, पेट में कैसे बने?", "big": "उँगलियों के निशान" }
+ ],
+ "tail": 3.0
+}

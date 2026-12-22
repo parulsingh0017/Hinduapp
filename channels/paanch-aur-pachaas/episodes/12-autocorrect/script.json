@@ -1,26 +1,105 @@
 {
  "id": "paanch-aur-pachaas-12-autocorrect",
  "title": "Autocorrect आपको ग़लत क्यों करता है?",
- "voice": { "exaggeration": 0.55, "cfg_weight": 0.4, "temperature": 0.7, "tempo": 1.1, "pitch": 1 },
+ "voice": {
+  "exaggeration": 0.55,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "tempo": 1.1,
+  "pitch": 1
+ },
  "sources": [
   "Phone keyboards decode taps with a spatial model (which keys your finger landed near) plus a language model (which word fits the words around it), and pick the most probable word: Ouyang et al., Mobile Keyboard Input Decoding with Finite-State Transducers, 2017 (Google Gboard).",
   "Keyboards learn words you keep using, and you can add languages including Hinglish (Hindi in Latin script): Gboard Help, Add a language / Personal dictionary.",
   "'Kal mittens hain' is an illustrative example of an English-only correction, not a recorded case."
  ],
  "beats": [
-  { "world": "hook", "scene": "phone", "text": "आपने लिखा: kal milte hain. फ़ोन ने बना दिया: Kal mittens hain.", "say": "आपने लिखा: कल मिलते हैं। फ़ोन ने बना दिया: कल मिटन्स हैं।", "big": "mittens?!" },
-  { "world": "hook", "scene": "phone", "text": "फ़ोन आपसे मज़ाक नहीं कर रहा। वो अंदाज़ा लगा रहा है।", "big": "अंदाज़ा" },
-  { "world": "kid", "scene": "five", "text": "पहले, पाँच साल वालों के लिए।", "say": "सबसे पहले, पाँच साल वालों के लिए।", "big": "5" },
-  { "world": "kid", "scene": "dict", "text": "चिंटू के पास, अंग्रेज़ी की एक मोटी डिक्शनरी है।", "big": "मोटी डिक्शनरी" },
-  { "world": "kid", "scene": "dict", "text": "आप कोई ऐसा शब्द लिखते हैं, जो उसकी डिक्शनरी में नहीं। तो वो सोचता है, आपसे ग़लती हुई।" },
-  { "world": "kid", "scene": "dict", "text": "और डिक्शनरी का सबसे मिलता जुलता शब्द, लगा देता है।", "big": "मिलता जुलता" },
-  { "world": "switch", "scene": "fifty", "text": "अब वही बात, पचास साल वालों के लिए।", "big": "50", "cut": true, "sfx": "sub_drop", "sfxGain": 0.6, "pause": 0.6 },
-  { "world": "real", "scene": "keys", "text": "कीबोर्ड दो बातें देखता है। आपकी उँगली किन बटनों के पास पड़ी, और आसपास के शब्द क्या हैं।", "big": "बटन + आसपास" },
-  { "world": "real", "scene": "scores", "text": "फिर हर मुमकिन शब्द को एक नंबर देता है। बिल्कुल ChatGPT वाले खेल की तरह।", "say": "फिर हर मुमकिन शब्द को एक नंबर देता है। बिल्कुल चैट जी पी टी वाले खेल की तरह।", "big": "सबसे मुमकिन" },
-  { "world": "real", "scene": "scores", "text": "अगर कीबोर्ड सिर्फ़ अंग्रेज़ी में है, तो हिंग्लिश के शब्द, उसे ग़लतियाँ लगते हैं।", "big": "हिंग्लिश = ग़लती?" },
-  { "world": "real", "scene": "tip", "text": "उपाय: कीबोर्ड की सेटिंग में, हिंग्लिश भाषा भी जोड़िए।", "big": "भाषा जोड़िए" },
-  { "world": "real", "scene": "learn", "text": "और जब आप बार बार कोई सुधार हटाते हैं, तो फ़ोन, धीरे धीरे, आपके शब्द सीख लेता है।", "big": "आपसे सीखता है" },
-  { "world": "kid", "scene": "next", "text": "अगले वीडियो में: YouTube को कैसे पता, आप आगे क्या देखेंगे?", "say": "अगले वीडियो में: यूट्यूब को कैसे पता, आप आगे क्या देखेंगे?", "big": "अगला वीडियो?" }
+  {
+   "world": "hook",
+   "scene": "phone",
+   "text": "आपने लिखा: kal milte hain. फ़ोन ने बना दिया: Kal mittens hain.",
+   "say": "आपने लिखा: कल मिलते हैं। फ़ोन ने बना दिया: कल मिटन्स हैं।",
+   "big": "mittens?!"
+  },
+  {
+   "world": "hook",
+   "scene": "phone",
+   "text": "फ़ोन आपसे मज़ाक नहीं कर रहा। वो अंदाज़ा लगा रहा है।",
+   "big": "अंदाज़ा"
+  },
+  {
+   "world": "kid",
+   "scene": "five",
+   "text": "पहले, पाँच साल वालों के लिए।",
+   "say": "सबसे पहले, पाँच साल वालों के लिए।",
+   "big": "5"
+  },
+  {
+   "world": "kid",
+   "scene": "dict",
+   "text": "चिंटू के पास, अंग्रेज़ी की एक मोटी डिक्शनरी है।",
+   "big": "मोटी डिक्शनरी"
+  },
+  {
+   "world": "kid",
+   "scene": "dict",
+   "text": "आप कोई ऐसा शब्द लिखते हैं, जो उसकी डिक्शनरी में नहीं। तो वो सोचता है, आपसे ग़लती हुई।"
+  },
+  {
+   "world": "kid",
+   "scene": "dict",
+   "text": "और डिक्शनरी का सबसे मिलता जुलता शब्द, लगा देता है।",
+   "big": "मिलता जुलता",
+   "retake": 1
+  },
+  {
+   "world": "switch",
+   "scene": "fifty",
+   "text": "अब वही बात, पचास साल वालों के लिए।",
+   "big": "50",
+   "cut": true,
+   "sfx": "sub_drop",
+   "sfxGain": 0.6,
+   "pause": 0.6
+  },
+  {
+   "world": "real",
+   "scene": "keys",
+   "text": "कीबोर्ड दो बातें देखता है। आपकी उँगली किन बटनों के पास पड़ी, और आसपास के शब्द क्या हैं।",
+   "big": "बटन + आसपास"
+  },
+  {
+   "world": "real",
+   "scene": "scores",
+   "text": "फिर हर मुमकिन शब्द को एक नंबर देता है। बिल्कुल ChatGPT वाले खेल की तरह।",
+   "say": "फिर हर मुमकिन शब्द को एक नंबर देता है। बिल्कुल चैट जी पी टी वाले खेल की तरह।",
+   "big": "सबसे मुमकिन"
+  },
+  {
+   "world": "real",
+   "scene": "scores",
+   "text": "अगर कीबोर्ड सिर्फ़ अंग्रेज़ी में है, तो हिंग्लिश के शब्द, उसे ग़लतियाँ लगते हैं।",
+   "big": "हिंग्लिश = ग़लती?"
+  },
+  {
+   "world": "real",
+   "scene": "tip",
+   "text": "उपाय: कीबोर्ड की सेटिंग में, हिंग्लिश भाषा भी जोड़िए।",
+   "big": "भाषा जोड़िए"
+  },
+  {
+   "world": "real",
+   "scene": "learn",
+   "text": "और जब आप बार बार कोई सुधार हटाते हैं, तो फ़ोन, धीरे धीरे, आपके शब्द सीख लेता है।",
+   "big": "आपसे सीखता है"
+  },
+  {
+   "world": "kid",
+   "scene": "next",
+   "text": "अगले वीडियो में: YouTube को कैसे पता, आप आगे क्या देखेंगे?",
+   "say": "अगले वीडियो में: यूट्यूब को कैसे पता, आप आगे क्या देखेंगे?",
+   "big": "अगला वीडियो?"
+  }
  ],
  "tail": 3.0
 }

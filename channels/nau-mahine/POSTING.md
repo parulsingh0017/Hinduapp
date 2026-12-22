@@ -295,3 +295,22 @@ Post at 9–10 PM IST: first-time mothers search at night. Make the first commen
 स्रोत: American Academy of Ophthalmology · NHS · AAP
 #newborn #babyfacts #didyouknow #hindi #naumahine
 ```
+
+## 16 · छोटे बच्चे इतना ज़्यादा क्यों सोते हैं?
+
+**Caption**
+```
+आप 8 घंटे सोते हैं, फिर भी कम लगता है 😴 नवजात सोता है 14–17 घंटे!
+
+पर "बच्चे जैसी नींद" वाली कहावत ग़लत है: वो हर 2–3 घंटे में उठता है, क्योंकि पेट बहुत छोटा है 🍒
+दिन और रात का फ़र्क़ भी नहीं पता (पेट में हमेशा अँधेरा था) 🌙☀️
+और उसकी क़रीब आधी नींद सपनों वाली होती है, जब माना जाता है कि दिमाग़ तेज़ी से जुड़ता है 🧠
+
+आप आलसी नहीं थे, सोते-सोते ख़ुद को बना रहे थे ✨
+
+👶 बच्चे को हमेशा पीठ के बल, सख़्त सपाट बिस्तर पर सुलाइए।
+📤 उस दोस्त को भेजिए जो कहता है "मैं बच्चे जैसी नींद सोया"
+
+स्रोत: National Sleep Foundation 2015 · AAP · Grigg-Damberger 2016
+#sleep #newborn #didyouknow #hindi #naumahine
+```

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><title>पाँच और पचास · ट्रैफ़िक</title></head>
+<body>
+<script type="module">
+import { setupReel, ramp, lerp, hash, backOut, cl, rr, glow, label, ease } from "/channels/tools/reel-lib.js";
+import { K, R, kidWorld, realWorld, night, chintu, bubble, tile, block, shared, overlay, bigStyle } from "/channels/paanch-aur-pachaas/lib.js";
+
+const GREEN = "#3DBB6E", ORANGE = "#FFB020", RED = "#E5484D";
+const speedColor = (v) => v > 0.6 ? GREEN : v > 0.3 ? ORANGE : RED;
+// a city map: light blocks with roads; `slow(x)` returns speed 0–1 along the main road
+function cityMap(ctx, W, t, { slow = () => 1, dots = 0, light = true } = {}) {
+  ctx.fillStyle = light ? "#EDEBE4" : "#1A2236"; rr(ctx, 120, 520, 840, 760, 36); ctx.fill();
+  ctx.fillStyle = light ? "#DAD6CB" : "#232D47";
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) { rr(ctx, 170 + i * 270, 560 + j * 240, 200, 150, 16); ctx.fill(); }
+  // main road with colour segments
+  const y = 900, x0 = 140, x1 = 940, seg = 20;
+  for (let i = 0; i < seg; i++) { const a = x0 + (x1 - x0) * i / seg, b = x0 + (x1 - x0) * (i + 1) / seg; ctx.strokeStyle = speedColor(slow((a + b) / 2)); ctx.lineWidth = 34; ctx.lineCap = "butt"; ctx.beginPath(); ctx.moveTo(a, y); ctx.lineTo(b + 1, y); ctx.stroke(); }
+  // moving phones/cars along the road
+  for (let i = 0; i < dots; i++) { const sp = slow(x0 + (x1 - x0) * hash(i)); const x = x0 + ((hash(i) * (x1 - x0) + t * 90 * (0.15 + sp)) % (x1 - x0)); ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(x, y + (hash(i + 3) - 0.5) * 16, 7, 0, Math.PI * 2); ctx.fill(); }
+}
+const jam = (x) => x > 480 && x < 760 ? 0.15 : 0.9;
+
+const scenes = {
+  ...shared,
+  map(ctx, s) {
+    const { W, H, t, lt } = s;
+    night(ctx, W, H, t);
+    cityMap(ctx, W, t, { slow: jam, dots: 0 });
+    label(ctx, "📍", 160, 860, { size: 70 }); label(ctx, "🏁", 930, 860, { size: 70 });
+    const a = ramp(lt, 2.0, 2.4); label(ctx, "📷✗", 620, 680, { size: 90, alpha: a });
+  },
+  ants(ctx, s) {
+    const { W, H, t, lt, k, bt } = s;
+    kidWorld(ctx, W, H, t);
+    // a road with cars; each car has an ant riding on top saying its speed
+    const y = 900;
+    ctx.fillStyle = "#5A5F6B"; ctx.fillRect(0, y - 60, W, 120); ctx.strokeStyle = "#fff"; ctx.lineWidth = 6; ctx.setLineDash([30, 26]); ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); ctx.setLineDash([]);
+    const slowMode = k >= 1 && Math.sin(t * 1.3) > 0;
+    for (let i = 0; i < 4; i++) {
+      const sp = slowMode ? 20 : 160, x = ((i * 290 + t * sp) % (W + 200)) - 100;
+      label(ctx, "🚗", x, y - 10, { size: 90 }); label(ctx, "🐜", x, y - 90, { size: 44 });
+    }
+    if (k >= 1) { ctx.fillStyle = slowMode ? RED : GREEN; rr(ctx, 140, 1060, 800, 40, 20); ctx.fill(); }
+    chintu(ctx, 820, 600, 0.55, t, { look: -1 });
+    bubble(ctx, 400, 600, 320, 110, "धीरे…", { size: 48, tail: "right", a: k === 0 ? ramp(lt, 2.0, 2.4) : 0 });
+  },
+  phones(ctx, s) {
+    const { W, H, t, lt, k, bt } = s;
+    realWorld(ctx, W, H, t);
+    cityMap(ctx, W, t, { slow: k >= 1 ? jam : () => 0.9, dots: 26, light: false });
+    if (k === 0) { const a = ramp(lt, 0.6, 1.2); for (let i = 0; i < 6; i++) { const x = 200 + i * 130; ctx.globalAlpha = a; label(ctx, "📱", x, 1180, { size: 56 }); ctx.strokeStyle = "rgba(46,196,182,0.6)"; ctx.lineWidth = 3; ctx.setLineDash([6, 8]); ctx.beginPath(); ctx.moveTo(x, 1150); ctx.lineTo(x, 930); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1; } label(ctx, "नाम नहीं · बस रफ़्तार", W / 2, 1250, { size: 36, color: R.dim, alpha: a }); }
+  },
+  history(ctx, s) {
+    const { W, H, t, lt } = s;
+    realWorld(ctx, W, H, t);
+    // a weekly heat strip: Mon–Sun by hour, Monday 9 am highlighted, plus a live dot
+    const days = ["सोम", "मंगल", "बुध", "गुरु", "शुक्र", "शनि", "रवि"];
+    days.forEach((d, i) => {
+      label(ctx, d, 190, 640 + i * 80, { size: 32, color: R.chalk });
+      for (let h = 0; h < 12; h++) { const hr = 7 + h, rush = (hr >= 8 && hr <= 10) || (hr >= 17 && hr <= 19), wk = i < 5; const v = rush && wk ? 0.15 : wk ? 0.55 : 0.85; ctx.globalAlpha = ramp(lt, 0.2 + h * 0.06, 0.5 + h * 0.06); ctx.fillStyle = speedColor(v); rr(ctx, 260 + h * 56, 615 + i * 80, 48, 50, 8); ctx.fill(); ctx.globalAlpha = 1; }
+    });
+    const hx = 260 + 2 * 56 + 24, hy = 640, a = ramp(lt, 1.8, 2.2);
+    ctx.strokeStyle = R.gold; ctx.lineWidth = 6; ctx.globalAlpha = a; rr(ctx, hx - 32, hy - 32, 64, 64, 12); ctx.stroke(); ctx.globalAlpha = 1;
+    label(ctx, "सोमवार 9 बजे", hx + 230, hy - 70, { size: 36, color: R.gold, alpha: a });
+    label(ctx, "7 बजे → 6 बजे शाम", W / 2 + 60, 1210, { size: 30, color: R.dim });
+  },
+  wagon(ctx, s) {
+    const { W, H, t, lt, k, bt } = s;
+    realWorld(ctx, W, H, t);
+    const empty = (x) => k >= 1 ? jam(x) : 0.9;
+    cityMap(ctx, W, t, { slow: empty, dots: 0, light: false });
+    // a little cart full of phones walking slowly along the road
+    const x = 200 + ((lt * 40) % 640);
+    ctx.fillStyle = "#C98A4B"; rr(ctx, x - 60, 850, 120, 60, 10); ctx.fill();
+    for (let i = 0; i < 9; i++) label(ctx, "📱", x - 44 + (i % 3) * 44, 840 - Math.floor(i / 3) * 22, { size: 30 });
+    label(ctx, "🚶", x - 100, 860, { size: 70 });
+    label(ctx, k >= 1 ? "🛣️ ख़ाली सड़क → 🟥" : "बर्लिन · 2020", W / 2, 1210, { size: 40, color: R.chalk, alpha: k >= 1 ? ramp(bt, 0.6, 1.0) : 1 });
+  },
+  lesson(ctx, s) {
+    const { W, H, t, lt } = s;
+    realWorld(ctx, W, H, t);
+    // many small people icons forming the shape of a road
+    for (let i = 0; i < 60; i++) { const q = i / 59, x = lerp(160, 920, q), y = 900 + Math.sin(q * Math.PI * 2) * 140; label(ctx, "🧍", x, y, { size: 40, alpha: ramp(lt, 0.2 + q * 1.2, 0.4 + q * 1.2) }); }
+    label(ctx, "= 📊", W / 2, 1180, { size: 80, color: R.gold, alpha: ramp(lt, 1.8, 2.2) });
+  },
+  next(ctx, s) {
+    const { W, H, t, lt } = s;
+    kidWorld(ctx, W, H, t);
+    // a microphone with sound waves turning into letters
+    ctx.fillStyle = K.ink; rr(ctx, W / 2 - 60, 620, 120, 220, 60); ctx.fill(); ctx.fillRect(W / 2 - 8, 840, 16, 90); rr(ctx, W / 2 - 80, 930, 160, 20, 10); ctx.fill();
+    for (let i = 0; i < 3; i++) { const q = ((t * 0.8 + i / 3) % 1); ctx.strokeStyle = `rgba(255,87,112,${1 - q})`; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(W / 2, 730, 120 + q * 160, -0.6, 0.6); ctx.stroke(); }
+    ["क", "ख", "ग"].forEach((c, i) => label(ctx, c, W / 2 + 260 + i * 70, 730 + Math.sin(t * 3 + i) * 20, { size: 70, font: "Baloo", color: K.coral, alpha: ramp(lt, 0.4 + i * 0.3, 0.7 + i * 0.3) }));
+    chintu(ctx, 860, 1320, 0.5, t, { look: -1 });
+  },
+};
+
+await setupReel({
+  scenes, bgm: "bento_warm", bgmGain: 0.14, bg: R.bg,
+  theme: { bigColor: "#FFFFFF", bigStroke: "rgba(34,48,74,0.75)", subHi: "#FFD349" },
+  bigStyle, ...overlay("फ़ोन आपकी आवाज़ को शब्दों में कैसे बदलता है?", "स्रोत: Google (2009) · DeepMind (2020) · Simon Weckert (2020)"),
+});
+</script>
+</body></html>

@@ -1,0 +1,25 @@
+{
+ "id": "paanch-aur-pachaas-16-traffic",
+ "title": "Google Maps को ट्रैफ़िक कैसे पता चलता है?",
+ "voice": { "exaggeration": 0.55, "cfg_weight": 0.4, "temperature": 0.7, "tempo": 1.1, "pitch": 1 },
+ "sources": [
+  "Google Maps estimates live traffic from anonymised, aggregated speed data sent by phones with location turned on: Google, The bright side of sitting in traffic: crowdsourcing road congestion data (official blog, 2009).",
+  "Arrival times combine live conditions with historical traffic patterns, using graph neural networks; DeepMind reported improvements of up to 50% in some cities: DeepMind, Traffic prediction with advanced graph neural networks (2020).",
+  "Artist Simon Weckert created a fake traffic jam on Google Maps by pulling 99 phones in a handcart through Berlin streets: Simon Weckert, Google Maps Hacks (2020)."
+ ],
+ "beats": [
+  { "world": "hook", "scene": "map", "text": "रास्ता लाल दिख रहा है। पर Google Maps के पास, सड़क पर कोई कैमरा नहीं। तो उसे कैसे पता?", "say": "रास्ता लाल दिख रहा है। पर गूगल मैप्स के पास, सड़क पर कोई कैमरा नहीं। तो उसे कैसे पता?", "big": "कैसे पता?" },
+  { "world": "kid", "scene": "five", "text": "पहले, पाँच साल वालों के लिए।", "say": "सबसे पहले, पाँच साल वालों के लिए।", "big": "5" },
+  { "world": "kid", "scene": "ants", "text": "सोचो, सड़क पर चलती हर गाड़ी में, एक छोटी चींटी बैठी है। वो चिंटू को बताती है, मैं कितना तेज़ चल रही हूँ।", "big": "हर गाड़ी में चींटी" },
+  { "world": "kid", "scene": "ants", "text": "सारी चींटियाँ धीमी, तो सड़क लाल। सारी तेज़, तो हरी।", "big": "धीमी = लाल" },
+  { "world": "switch", "scene": "fifty", "text": "अब वही बात, पचास साल वालों के लिए।", "big": "50", "cut": true, "sfx": "sub_drop", "sfxGain": 0.6, "pause": 0.6 },
+  { "world": "real", "scene": "phones", "text": "वो चींटी है, आपका फ़ोन। जिन फ़ोन में लोकेशन चालू है, वो बिना नाम के, अपनी रफ़्तार भेजते हैं।", "big": "आपका फ़ोन = सेंसर" },
+  { "world": "real", "scene": "phones", "text": "एक सड़क पर, बहुत सारे फ़ोन धीमे चलें, तो Maps समझ जाता है, जाम है।", "say": "एक सड़क पर, बहुत सारे फ़ोन धीमे चलें, तो मैप्स समझ जाता है, जाम है।", "big": "धीमे फ़ोन = जाम" },
+  { "world": "real", "scene": "history", "text": "पहुँचने का समय बताने के लिए, AI पिछले हफ़्तों का ट्रैफ़िक भी देखता है। सोमवार सुबह नौ बजे, ये सड़क, आम तौर पर कैसी रहती है।", "say": "पहुँचने का समय बताने के लिए, ए आई पिछले हफ़्तों का ट्रैफ़िक भी देखता है। सोमवार सुबह नौ बजे, ये सड़क, आम तौर पर कैसी रहती है।", "big": "पुराना + अभी का" },
+  { "world": "real", "scene": "wagon", "text": "मज़ेदार बात: बर्लिन में एक कलाकार, निन्यानवे फ़ोन, एक ठेले में रखकर, ख़ाली सड़क पर धीरे धीरे चला।", "big": "99 फ़ोन 🛒" },
+  { "world": "real", "scene": "wagon", "text": "और Maps पर, ख़ाली सड़क, लाल हो गई।", "say": "और मैप्स पर, वो ख़ाली सड़क, लाल हो गई।", "big": "नक़ली जाम" },
+  { "world": "real", "scene": "lesson", "text": "सीख: AI वही देखता है, जो डेटा उसे दिखाता है। और ट्रैफ़िक का डेटा, हम सब ख़ुद हैं।", "say": "सीख: ए आई वही देखता है, जो डेटा उसे दिखाता है। और ट्रैफ़िक का डेटा, हम सब ख़ुद हैं।", "big": "डेटा = हम" },
+  { "world": "kid", "scene": "next", "text": "अगले वीडियो में: फ़ोन आपकी आवाज़ को, शब्दों में कैसे बदलता है?", "big": "आवाज़ → शब्द" }
+ ],
+ "tail": 3.0
+}
