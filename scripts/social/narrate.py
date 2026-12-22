@@ -86,7 +86,9 @@ CAST = {"girl": {"sid": 31, "speed": 1.0}, "boy": {"sid": 32, "speed": 1.05},
         # "Forward Chacha" in the temple-secrets series: the second male voice, quick and excited, at its own pitch.
         "chacha": {"sid": 34, "speed": 1.12, "semitones": 1},
         # Bunty, Chacha's 16-year-old nephew: the deeper male voice raised to sound young, quick and dry.
-        "bunty": {"sid": 33, "speed": 1.12, "semitones": 3}}
+        "bunty": {"sid": 33, "speed": 1.12, "semitones": 3},
+        # Pinky, Chacha's 17-year-old niece (temple series): cloned from a real voice; this is only the stand-in.
+        "pinky": {"sid": 32, "speed": 1.1, "semitones": 2}}
 
 
 def polish(samples, sr):
@@ -127,7 +129,9 @@ CAST = {"girl": {"sid": 31, "speed": 1.0}, "boy": {"sid": 32, "speed": 1.05},
         # "Forward Chacha" in the temple-secrets series: the second male voice, quick and excited, at its own pitch.
         "chacha": {"sid": 34, "speed": 1.12, "semitones": 1},
         # Bunty, Chacha's 16-year-old nephew: the deeper male voice raised to sound young, quick and dry.
-        "bunty": {"sid": 33, "speed": 1.12, "semitones": 3}}
+        "bunty": {"sid": 33, "speed": 1.12, "semitones": 3},
+        # Pinky, Chacha's 17-year-old niece (temple series): cloned from a real voice; this is only the stand-in.
+        "pinky": {"sid": 32, "speed": 1.1, "semitones": 2}}
 SENTENCE_END = ("।", "!", "?", "…")
 # SOCIAL_NARRATOR=baby: the narrator is a small child (Kokoro's hf_alpha, raised about 4 semitones), meant to
 # sound neither boy nor girl. Used by the baby-narrated pregnancy series.

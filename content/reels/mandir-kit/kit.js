@@ -522,7 +522,7 @@ function aangan(parent) {
   el('rect', { x: -170, y: -120, width: 340, height: 20, rx: 6, fill: '#8A5A2E', stroke: INK, 'stroke-width': 4 }, cp);
   for (let i = 0; i < 12; i++) el('path', { d: `M${-160 + i * 28},-118 l14,14`, stroke: '#D9C08A', 'stroke-width': 4 }, cp);
   [-160, 146].forEach((lx) => el('rect', { x: lx, y: -100, width: 16, height: 100, fill: '#6B4220', stroke: INK, 'stroke-width': 3 }, cp));
-  el('rect', { x: -600, y: 1560, width: 2300, height: 600, fill: '#C9A878' }, g);
+  el('rect', { x: -600, y: 1560, width: 2300, height: 1200, fill: '#C9A878' }, g);
   dotsAlong(g, 'M-600,1566 L1700,1566', '#8A6A45', 26, 3, 0.6);
   return { g, flicker(t) { flame.setAttribute('d', `M-6,-62 C-7,-78 ${-2 + Math.sin(t * 9) * 3},-90 0,-98 C${2 + Math.sin(t * 7) * 3},-90 7,-78 6,-62Z`); } };
 }
@@ -530,12 +530,12 @@ function aangan(parent) {
 function betCard(parent, chachaStake, buntyStake) {
   const g = el('g', { opacity: 0 }, parent);
   el('rect', { x: -400, y: -400, width: 940, height: 2700, fill: '#D9772B' }, g);
-  el('rect', { x: 540, y: -400, width: 940, height: 2700, fill: '#3E6FB0' }, g);
+  el('rect', { x: 540, y: -400, width: 940, height: 2700, fill: '#D9477A' }, g);
   el('path', { d: 'M470,-400 L610,-400 L610,2300 L470,2300Z', fill: '#1E1410', transform: 'skewX(-6)' }, g);
   const vs = el('g', { transform: 'translate(540,880)' }, g);
   el('circle', { r: 110, fill: '#F4C452', stroke: '#1E1410', 'stroke-width': 10 }, vs);
   el('text', { y: 30, 'text-anchor': 'middle', 'font-family': 'Mukta', 'font-weight': 700, 'font-size': 96, fill: '#1E1410' }, vs).textContent = 'VS';
-  const c = chacha(g, 270, 1450, 1.0), b = bunty(g, 810, 1450, 1.05);
+  const c = chacha(g, 270, 1450, 1.0), b = (window.RIVAL === 'bunty' ? bunty : pinky)(g, 810, 1450, 1.1);
   [[chachaStake, 270, '#FFF6E4'], [buntyStake, 810, '#FFF6E4']].forEach(([s, x, col]) => {
     const lines = s.split('\n');
     lines.forEach((ln, i) => { const tx = el('text', { x, y: 1540 + i * 62, 'text-anchor': 'middle', 'font-family': 'Mukta', 'font-weight': 700, 'font-size': 54, fill: col, stroke: '#1E1410', 'stroke-width': 1.5 }, g); tx.textContent = ln; });
@@ -547,5 +547,102 @@ function scoreBoard(parent) {
   const g = el('g', { opacity: 0 }, parent);
   el('rect', { x: -170, y: -44, width: 340, height: 88, rx: 20, fill: '#1E1410', stroke: '#F4C452', 'stroke-width': 5 }, g);
   const tx = el('text', { y: 16, 'text-anchor': 'middle', 'font-family': 'Mukta', 'font-weight': 700, 'font-size': 42, fill: '#FFF6E4' }, g);
-  return { g, set(c, b) { tx.innerHTML = `<tspan fill="#F2A65A">चाचा ${c}</tspan> : <tspan fill="#8FB4E8">${b} बंटी</tspan>`; } };
+  return { g, set(c, b) { tx.innerHTML = `<tspan fill="#F2A65A">चाचा ${c}</tspan> : <tspan fill="#F29AB8">${b} पिंकी</tspan>`; } };
 }
+
+// Pinky: Chacha's 17-year-old niece. Bubbly and quick, and always respectful ("चाचा जी", "आप"). A pink kurti over
+// white churidar, a yellow dupatta on one shoulder, a long plait with a red ribbon over the other, a small bindi, gold
+// jhumkas, a kalava and glass bangles, kolhapuri chappals, and a phone in a pink cover.
+// mood: 'phone' | 'giggle' (eyes squeezed shut, laughing) | 'tease' (a wink) | 'wow' | 'pout' | 'namaste' (hands folded).
+function pinky(parent, x, y, sc = 1) {
+  const g = el('g', { 'data-cut': 1 }, parent);
+  const skin = '#D29A6A', skinD = '#B07848', kurti = '#E8608E', kurtiD = '#C04470';
+  const ink = { stroke: INK, 'stroke-width': 4, 'stroke-linejoin': 'round' };
+  // churidar and chappals
+  el('path', { d: 'M-40,-150 L-46,-14 L-14,-14 L-6,-150Z M6,-150 L14,-14 L46,-14 L40,-150Z', fill: '#FBF8F2', ...ink }, g);
+  [-40, -30, -22, 22, 30, 40].forEach((lx) => el('path', { d: `M${lx < 0 ? lx - 4 : lx + 4},-60 q${lx < 0 ? 14 : -14},6 ${lx < 0 ? 28 : -28},0`, stroke: '#D8D0C4', 'stroke-width': 3, fill: 'none' }, g));
+  el('path', { d: 'M-58,-14 L-6,-14 L-6,2 L-62,2Z M6,-14 L58,-14 L62,2 L6,2Z', fill: '#A8642E', ...ink }, g);
+  // kurti, flared, with a border of dots and a neckline
+  el('path', { d: 'M-56,-330 C-74,-300 -80,-250 -70,-210 L-96,-110 L96,-110 L70,-210 C80,-250 74,-300 56,-330 C28,-346 -28,-346 -56,-330Z', fill: kurti, ...ink }, g);
+  dotsAlong(g, 'M-94,-118 L94,-118', '#FFF1DC', 14, 3.4);
+  el('path', { d: 'M-20,-338 Q0,-310 20,-338', stroke: kurtiD, 'stroke-width': 6, fill: 'none' }, g);
+  for (let i = 0; i < 8; i++) el('circle', { cx: -50 + (i % 4) * 33 + (i > 3 ? 16 : 0), cy: -270 + (i > 3 ? 60 : 0), r: 6, fill: '#FBE2EC' }, g);
+  // dupatta over the left shoulder
+  el('path', { d: 'M-58,-334 C-30,-346 10,-344 20,-326 L-20,-200 C-40,-150 -60,-120 -64,-100 L-92,-110 C-84,-150 -70,-220 -58,-334Z', fill: '#F2C94A', ...ink }, g);
+  dotsAlong(g, 'M-90,-112 C-82,-150 -70,-220 -60,-330', '#D9772B', 14, 3);
+  // the plait over the right shoulder, with a red ribbon
+  const plait = el('g', {}, g);
+  for (let k = 0; k < 7; k++) el('ellipse', { cx: 46 + k * 2, cy: -330 + k * 26, rx: 14 - k * 0.6, ry: 16, fill: '#1E1612', stroke: INK, 'stroke-width': 2 }, plait);
+  el('path', { d: 'M48,-152 l-12,22 M48,-152 l12,22', stroke: '#C8283A', 'stroke-width': 7, 'stroke-linecap': 'round' }, plait);
+  // arms: both move (folded hands for namaste)
+  const armL = [el('path', { stroke: INK, 'stroke-width': 30, 'stroke-linecap': 'round', fill: 'none' }, g), el('path', { stroke: kurti, 'stroke-width': 22, 'stroke-linecap': 'round', fill: 'none' }, g)];
+  const handL = el('circle', { r: 14, fill: skin, ...ink }, g);
+  const bangles = el('g', {}, g);
+  ['#C8283A', '#F2C94A', '#3E6FB0'].forEach((c, k) => el('rect', { x: -12, y: -4 + k * 7, width: 24, height: 5, rx: 2, fill: c, stroke: INK, 'stroke-width': 1 }, bangles));
+  // head
+  const head = el('g', {}, g);
+  el('rect', { x: -14, y: -362, width: 28, height: 28, fill: skin }, head);
+  el('ellipse', { cx: 0, cy: -410, rx: 54, ry: 62, fill: skin, ...ink }, head);
+  // hair: center parting, framing the face, swept back to the plait
+  el('path', { d: 'M-56,-400 C-64,-470 -20,-482 0,-478 C20,-482 64,-470 56,-400 C50,-440 30,-456 0,-458 C-30,-456 -50,-440 -56,-400Z', fill: '#1E1612', stroke: INK, 'stroke-width': 3 }, head);
+  el('path', { d: 'M0,-478 L0,-456', stroke: '#C8283A', 'stroke-width': 3, opacity: 0.6 }, head);
+  // jhumkas
+  [-54, 54].forEach((ex) => { el('circle', { cx: ex, cy: -392, r: 5, fill: '#E8B83A', stroke: INK, 'stroke-width': 1.5 }, head); el('path', { d: `M${ex - 9},-372 Q${ex},-392 ${ex + 9},-372Z`, fill: '#E8B83A', stroke: INK, 'stroke-width': 1.5 }, head); });
+  el('circle', { cx: 0, cy: -438, r: 5.5, fill: '#A3262B' }, head);
+  const brows = el('path', { stroke: '#1E1612', 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round' }, head);
+  const eyeOpen = el('g', {}, head);
+  const eyeW = [-20, 20].map((ex) => el('ellipse', { cx: ex, cy: -410, rx: 12, ry: 11, fill: '#FFFFFF', stroke: INK, 'stroke-width': 2 }, eyeOpen));
+  const pupils = [-20, 20].map((ex) => el('circle', { cx: ex, cy: -409, r: 6.5, fill: '#2A1A12' }, eyeOpen));
+  [-20, 20].forEach((ex) => el('path', { d: `M${ex - 12},-416 l-6,-5 M${ex + 12},-416 l6,-5`, stroke: '#1E1612', 'stroke-width': 3, 'stroke-linecap': 'round' }, eyeOpen));
+  const sparkle = [-20, 20].map((ex) => el('circle', { cx: ex + 3, cy: -413, r: 2.6, fill: '#FFFFFF' }, eyeOpen));
+  const eyeShut = el('path', { stroke: '#1E1612', 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round' }, head);
+  el('circle', { cx: -34, cy: -388, r: 11, fill: '#F08A8A', opacity: 0.45 }, head);
+  el('circle', { cx: 34, cy: -388, r: 11, fill: '#F08A8A', opacity: 0.45 }, head);
+  el('path', { d: 'M-2,-398 q4,8 0,12', stroke: skinD, 'stroke-width': 3.5, fill: 'none', 'stroke-linecap': 'round' }, head);
+  const mouth = el('path', { stroke: '#8A2A2A', 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round' }, head);
+  const laugh = el('path', { fill: '#8A2A2A', stroke: '#8A2A2A', 'stroke-width': 2 }, head);
+  // right arm with the phone (pink cover)
+  const armR = [el('path', { stroke: INK, 'stroke-width': 30, 'stroke-linecap': 'round', fill: 'none' }, g), el('path', { stroke: kurti, 'stroke-width': 22, 'stroke-linecap': 'round', fill: 'none' }, g)];
+  const handR = el('circle', { r: 14, fill: skin, ...ink }, g);
+  const kalava = el('rect', { width: 24, height: 8, rx: 3, fill: '#C8283A', stroke: INK, 'stroke-width': 1.5 }, g);
+  const phone = el('g', {}, g);
+  el('rect', { x: -20, y: -38, width: 40, height: 74, rx: 9, fill: '#F29AB8', ...ink }, phone);
+  el('rect', { x: -14, y: -30, width: 28, height: 54, rx: 3, fill: '#E8F2FF' }, phone);
+  el('circle', { cx: -12, cy: 26, r: 4, fill: '#F2C94A' }, phone);
+  const setArm = (paths, sx, sy, hx, hy, bend) => { const d = `M${sx},${sy} Q${(sx + hx) / 2 + bend},${(sy + hy) / 2 + 20} ${hx},${hy}`; paths.forEach((p) => p.setAttribute('d', d)); };
+  return {
+    g,
+    pose(t, { mood = 'phone', phoneUp = 0, bob = 0 } = {}) {
+      const bounce = mood === 'giggle' ? Math.abs(Math.sin(t * 9)) * 6 : 0;
+      g.setAttribute('transform', `translate(${x},${y - bounce - Math.abs(Math.sin(t * 5)) * 6 * bob}) scale(${sc})`);
+      const nam = mood === 'namaste';
+      // left arm: by her side, or folded to the chest for namaste
+      const lh = nam ? [-8, -300] : mood === 'giggle' ? [-30, -360] : [-80, -170];
+      setArm(armL, -50, -322, lh[0], lh[1], nam ? -40 : -30);
+      handL.setAttribute('cx', lh[0]); handL.setAttribute('cy', lh[1]);
+      bangles.setAttribute('transform', `translate(${lh[0] + (nam ? -12 : 0)},${lh[1] + 16})`);
+      // right arm: the phone, or folded for namaste
+      const rh = nam ? [8, -300] : [lerp(64, 110, phoneUp), lerp(-230, -420, phoneUp)];
+      setArm(armR, 50, -322, rh[0], rh[1], nam ? 40 : 26);
+      handR.setAttribute('cx', rh[0]); handR.setAttribute('cy', rh[1]);
+      kalava.setAttribute('x', rh[0] - 12 + (nam ? 12 : 0)); kalava.setAttribute('y', rh[1] + 12);
+      phone.setAttribute('opacity', nam ? 0 : 1);
+      phone.setAttribute('transform', `translate(${rh[0]},${rh[1] - 32}) rotate(${-8 + 18 * phoneUp})`);
+      // face
+      const shut = mood === 'giggle' || mood === 'namaste';
+      eyeOpen.setAttribute('opacity', shut ? 0 : 1);
+      eyeShut.setAttribute('d', shut ? 'M-32,-410 q12,-10 24,0 M8,-410 q12,-10 24,0' : mood === 'tease' ? 'M8,-410 q12,-8 24,0' : '');
+      if (mood === 'tease') { eyeW[1].setAttribute('opacity', 0); pupils[1].setAttribute('opacity', 0); sparkle[1].setAttribute('opacity', 0); } else { [eyeW[1], pupils[1], sparkle[1]].forEach((e) => e.setAttribute('opacity', 1)); }
+      const look = { phone: [5, 5], giggle: [0, 0], tease: [-3, 0], wow: [0, -1], pout: [-4, 2], namaste: [0, 0] }[mood];
+      pupils.forEach((p, i) => { p.setAttribute('cx', (i ? 20 : -20) + look[0]); p.setAttribute('cy', -409 + look[1]); });
+      eyeW.forEach((e) => e.setAttribute('ry', mood === 'wow' ? 14 : 11));
+      brows.setAttribute('d', mood === 'wow' ? 'M-32,-440 q12,-10 24,0 M8,-440 q12,-10 24,0' : mood === 'pout' ? 'M-32,-430 q12,4 24,6 M8,-424 q12,-2 24,-6' : mood === 'tease' ? 'M-32,-434 q12,-6 24,0 M8,-438 q12,-8 24,-2' : 'M-32,-432 q12,-8 24,0 M8,-432 q12,-8 24,0');
+      const open = mood === 'giggle' || mood === 'wow';
+      laugh.setAttribute('d', mood === 'giggle' ? 'M-18,-382 Q0,-356 18,-382Z' : mood === 'wow' ? 'M-9,-378 a9,11 0 1,0 18,0 a9,11 0 1,0 -18,0' : '');
+      mouth.setAttribute('d', open ? '' : mood === 'pout' ? 'M-10,-376 q10,-6 20,0' : mood === 'tease' ? 'M-16,-380 Q4,-366 20,-384' : 'M-16,-380 Q0,-366 16,-380');
+      head.setAttribute('transform', `rotate(${mood === 'phone' ? 7 : mood === 'tease' ? -7 : mood === 'giggle' ? Math.sin(t * 9) * 3 : Math.sin(t * 2) * 2} 0 -350)`);
+      plait.setAttribute('transform', `rotate(${Math.sin(t * 3) * 2 + (mood === 'giggle' ? Math.sin(t * 9) * 3 : 0)} 46 -330)`);
+    },
+  };
+}
+SPEAKERS.pinky = ['पिंकी', '#D9477A', 'right'];

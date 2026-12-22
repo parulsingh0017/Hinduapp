@@ -70,8 +70,10 @@ def synth(voice_dir, lines_path, out_dir):
                 vocab_file=hf_hub_download("SPRINGLab/F5-Hindi-24KHz", "vocab.txt"),
                 vocoder_local_path=os.path.dirname(hf_hub_download("charactr/vocos-mel-24khz", "config.yaml")), device="cpu")
     asr = pipeline("automatic-speech-recognition", model="openai/whisper-large-v3-turbo", dtype=torch.float32, device="cpu")
-    ref = {who: (os.path.join(voice_dir, f"{who}.wav"), open(os.path.join(voice_dir, f"{who}.txt")).read().strip())
-           for who in ("rishi", "girl") if os.path.exists(os.path.join(voice_dir, f"{who}.wav"))}
+    # Every <name>.wav with its <name>.txt in the folder is a speaker: rishi, girl, and the temple series' chacha and
+    # pinky. A line whose voice has no sample of its own is spoken by the rishi.
+    ref = {f[:-4]: (os.path.join(voice_dir, f), open(os.path.join(voice_dir, f[:-4] + ".txt")).read().strip())
+           for f in sorted(os.listdir(voice_dir)) if f.endswith(".wav") and os.path.exists(os.path.join(voice_dir, f[:-4] + ".txt"))}
     recorded = {}
     idx = os.path.join(voice_dir, "lines", "index.json")
     if os.path.exists(idx):

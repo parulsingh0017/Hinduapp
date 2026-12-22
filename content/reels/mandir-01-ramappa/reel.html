@@ -7,9 +7,9 @@
   Case 1 of "मंदिर का रहस्य" (docs/reels/mandir-rahasya). Forward Chacha bursts into the courtyard with a forward:
   an 800-year-old temple's bricks float. His 16-year-old nephew Bunty calls it WhatsApp University, and they bet:
   if it sinks, a week without forwards; if it floats, Bunty buys jalebis for the whole mohalla. Viewers pick a side.
-  Bunty checks: UNESCO describes the Ramappa temple's tower as built of "lightweight porous bricks, so-called floating
+  Pinky checks: UNESCO describes the Ramappa temple's tower as built of "lightweight porous bricks, so-called floating
   bricks" on a "sand box" foundation; researchers quoted in ThePrint put their density below water's. The stamp:
-  सच. Chacha wins the bet; Bunty gets the last word (it's engineering, not a miracle). Score 1-0, and a rematch.
+  सच. Chacha wins the bet; Pinky concedes with folded hands, then gets the last word (it's engineering, not a miracle). Score 1-0, and a rematch.
   Render: SOCIAL_TTS_PYTHON=python3 npm run social:reel -- content/reels/mandir-01-ramappa --narrate <kokoro dir> [--variant b]
 -->
 <link rel="stylesheet" href="../mandir-kit/kit.css">
@@ -22,8 +22,8 @@
 <div class="layer" id="endcard" style="opacity:0">
   <div class="t0">मंदिर का रहस्य · केस नं. 1</div>
   <div class="t1">रामप्पा मंदिर</div>
-  <div class="t2">फ़ैसला: <b style="color:#5FC48A">सच</b> · स्कोर: चाचा 1 – 0 बंटी</div>
-  <div class="q">अगली शर्त: तंजावुर मंदिर की परछाईं नहीं पड़ती?<br>आप किसकी तरफ़: चाचा या बंटी? 👇</div>
+  <div class="t2">फ़ैसला: <b style="color:#5FC48A">सच</b> · स्कोर: चाचा 1 – 0 पिंकी</div>
+  <div class="q">अगली शर्त: तंजावुर मंदिर की परछाईं नहीं पड़ती?<br>आप किसकी तरफ़: चाचा या पिंकी? 👇</div>
   <div class="src">स्रोत: UNESCO विश्व धरोहर (2021), whc.unesco.org/en/list/1570<br>ThePrint (2021), प्रो. एम. पांडु रंगा राव, NIT वारंगल</div>
 </div>
 <div class="layer"><div id="badge">केस नं. 1 · <b>रामप्पा मंदिर, तेलंगाना</b></div></div>
@@ -34,32 +34,33 @@
 // temple (the evidence: the temple, the meter, the stamp) | lab (Bunty's research) | quake (the twist).
 const VARIANT = location.hash === '#b' ? 'b' : 'a';
 const C = (bubble, key, extra = {}) => ({ text: '', voice: 'chacha', bubble, key, ...extra });
-const Bn = (bubble, key, extra = {}) => ({ text: '', voice: 'bunty', bubble, key, ...extra });
+const P = (bubble, key, extra = {}) => ({ text: '', voice: 'pinky', bubble, key, ...extra });
 const HOOK = {
-  a: C('बंटी! 800 साल पुराने मंदिर की ईंटें पानी में तैरती हैं!', 'तैरती'),
-  b: C('बंटी, बता: पत्थर की ईंट पानी में तैरेगी या डूबेगी?', 'तैरेगी'),
+  a: C('पिंकी! 800 साल पुराने मंदिर की ईंटें पानी में तैरती हैं!', 'तैरती'),
+  b: C('पिंकी, बता: पत्थर की ईंट पानी में तैरेगी या डूबेगी?', 'तैरेगी'),
 }[VARIANT];
+// Pinky: bubbly and quick, teases the forward, never Chacha; always "चाचा जी" and "आप".
 const BEATS = [
   { scene: 'aangan', beat: 'hook', ...HOOK, sfx: 'pop' },
-  { scene: 'aangan', beat: 'roll', ...Bn('चाचा, फिर से व्हाट्सऐप यूनिवर्सिटी?', 'यूनिवर्सिटी') },
+  { scene: 'aangan', beat: 'roll', ...P('हीही! चाचा जी, फिर से व्हाट्सऐप यूनिवर्सिटी?', 'यूनिवर्सिटी') },
   { scene: 'aangan', beat: 'bet', ...C('शर्त लगा!', 'शर्त', { sfx: 'stamp' }) },
-  { scene: 'aangan', beat: 'bstake', ...Bn('डूब गई, तो आपका एक हफ़्ता फ़ॉरवर्ड बंद!', 'बंद') },
-  { scene: 'aangan', beat: 'cstake', ...C('तैर गई, तो तू पूरे मोहल्ले को जलेबी खिलाएगा!', 'जलेबी') },
+  { scene: 'aangan', beat: 'pstake', ...P('डन! डूब गई, तो आपका एक हफ़्ता फ़ॉरवर्ड बंद!', 'बंद') },
+  { scene: 'aangan', beat: 'cstake', ...C('तैर गई, तो तू पूरे मोहल्ले को जलेबी खिलाएगी!', 'जलेबी') },
   { scene: 'card', beat: 'card', text: '', hold: 2.8, sfx: 'gong' },
-  { scene: 'temple', beat: 'temple', ...Bn('ठीक है… रामप्पा मंदिर, तेलंगाना। काकतीय राजाओं का बनवाया।', 'रामप्पा', { sfx: 'bell' }) },
-  { scene: 'lab', beat: 'unesco', ...Bn('यूनेस्को लिखता है: इसके शिखर में हल्की, छेदों वाली ईंटें हैं…', 'हल्की') },
-  { scene: 'lab', beat: 'floating', ...Bn('…जिन्हें कहते हैं, तैरती ईंटें!', 'तैरती') },
+  { scene: 'temple', beat: 'temple', ...P('चलो देखते हैं… रामप्पा मंदिर, तेलंगाना। काकतीय राजाओं का बनवाया।', 'रामप्पा', { sfx: 'bell' }) },
+  { scene: 'lab', beat: 'unesco', ...P('यूनेस्को लिखता है: इसके शिखर में हल्की, छेदों वाली ईंटें हैं…', 'हल्की') },
+  { scene: 'lab', beat: 'floating', ...P('…जिन्हें कहते हैं, तैरती ईंटें! अरे वाह!', 'तैरती') },
   { scene: 'lab', beat: 'ha', ...C('हा! सुना? जलेबी तैयार रख!', 'जलेबी', { sfx: 'boing' }) },
-  { scene: 'lab', beat: 'sink', ...Bn('रुको! आम ईंट तो पानी में डूब जाती है…', 'डूब', { sfx: ['splash', 'bubbles'] }) },
-  { scene: 'lab', beat: 'float', ...Bn('पर शोधकर्ता कहते हैं, रामप्पा की ईंट पानी से हल्की है।', 'हल्की', { sfx: 'splash' }) },
+  { scene: 'lab', beat: 'sink', ...P('रुकिए चाचा जी! आम ईंट तो पानी में डूब जाती है…', 'डूब', { sfx: ['splash', 'bubbles'] }) },
+  { scene: 'lab', beat: 'float', ...P('पर शोधकर्ता कहते हैं, रामप्पा की ईंट पानी से हल्की है।', 'हल्की', { sfx: 'splash' }) },
   { scene: 'temple', beat: 'verdict', text: '', hold: 1.4, silence: true },
   { scene: 'temple', beat: 'stamp', ...C('सच! जलेबी लाओ, जलेबी!', 'सच', { sfx: ['stamp', 'tada'] }) },
-  { scene: 'aangan', beat: 'grumble', ...Bn('ठीक है, जलेबी पक्की… पर चाचा, ये चमत्कार नहीं है।', 'चमत्कार') },
-  { scene: 'quake', beat: 'eng', ...Bn('हल्की ईंटें ऊपर, और नींव में रेत का गद्दा…', 'रेत', { sfx: 'whoosh' }) },
-  { scene: 'quake', beat: 'quake', ...Bn('…ताकि भूकंप में भी मंदिर टिका रहे। 800 साल पुरानी इंजीनियरिंग!', 'इंजीनियरिंग', { sfx: 'rumble' }) },
-  { scene: 'aangan', beat: 'wah', ...C('वाह रे काकतीय इंजीनियर!', 'वाह', { sfx: 'tada' }) },
+  { scene: 'aangan', beat: 'concede', ...P('मान गए चाचा जी! जलेबी पक्की… पर एक बात बताऊँ?', 'मान गए') },
+  { scene: 'quake', beat: 'eng', ...P('हल्की ईंटें ऊपर, और नींव में रेत का गद्दा…', 'रेत', { sfx: 'whoosh' }) },
+  { scene: 'quake', beat: 'quake', ...P('…ताकि भूकंप में भी मंदिर टिका रहे। चमत्कार नहीं, 800 साल पुरानी इंजीनियरिंग!', 'इंजीनियरिंग', { sfx: 'rumble' }) },
+  { scene: 'aangan', beat: 'wah', ...C('वाह रे काकतीय इंजीनियर! और वाह मेरी पिंकी!', 'वाह', { sfx: 'tada' }) },
   { scene: 'aangan', beat: 'next', ...C('अगला फ़ॉरवर्ड: तंजावुर का मंदिर, जिसकी परछाईं ही नहीं पड़ती!', 'परछाईं') },
-  { scene: 'aangan', beat: 'rematch', ...Bn('शर्त?', 'शर्त') },
+  { scene: 'aangan', beat: 'rematch', ...P('शर्त, चाचा जी?', 'शर्त') },
   { scene: 'aangan', beat: 'deal', ...C('शर्त!', 'शर्त', { sfx: 'stamp' }) },
 ];
 const CAP_Y = { aangan: 372, card: 372, temple: 372, lab: 372, quake: 372 };
@@ -72,16 +73,17 @@ const A = { root: el('g') };
 A.cam = el('g', {}, A.root);
 A.set = aangan(A.cam);
 A.ch = chacha(A.cam, 300, 1760, 1.0);
-A.bn = bunty(A.cam, 790, 1760, 1.0);
+A.pk = pinky(A.cam, 790, 1760, 1.08);
 A.score = scoreBoard(A.root); // pinned to the screen, not the courtyard
 A.jalebi = el('g', { opacity: 0 }, A.cam);
-for (let i = 0; i < 5; i++) { const cx = (i - 2) * 46, cy = Math.abs(i - 2) * 8; el('path', { d: `M${cx},${cy} m-18,0 a18,18 0 1,0 36,0 a12,12 0 1,0 -24,0 a6,6 0 1,0 12,0`, fill: 'none', stroke: '#E8962E', 'stroke-width': 9, 'stroke-linecap': 'round' }, A.jalebi); }
-el('ellipse', { cx: 0, cy: 30, rx: 140, ry: 26, fill: '#D9D4CC', stroke: INK, 'stroke-width': 4 }, A.jalebi);
+el('ellipse', { cx: 0, cy: 30, rx: 140, ry: 30, fill: '#C9C4BA', stroke: INK, 'stroke-width': 4 }, A.jalebi);
+el('ellipse', { cx: 0, cy: 26, rx: 118, ry: 22, fill: '#E8E4DC' }, A.jalebi);
+for (let i = 0; i < 6; i++) { const cx = (i - 2.5) * 38, cy = 14 - Math.abs(i - 2.5) * 4; el('path', { d: `M${cx},${cy} m-17,0 a17,17 0 1,0 34,0 a11,11 0 1,0 -22,0 a5,5 0 1,0 10,0`, fill: 'none', stroke: '#E8962E', 'stroke-width': 8, 'stroke-linecap': 'round' }, A.jalebi); }
 
 // ---------------- the bet card ----------------
 const Cd = { root: el('g', { opacity: 0 }) };
 Cd.cam = el('g', {}, Cd.root);
-Cd.card = betCard(Cd.cam, 'तैर गई तो\nबंटी खिलाएगा जलेबी', 'डूब गई तो\nचाचा का फ़ॉरवर्ड बंद');
+Cd.card = betCard(Cd.cam, 'तैर गई तो\nपिंकी खिलाएगी जलेबी', 'डूब गई तो\nचाचा का फ़ॉरवर्ड बंद');
 Cd.card.g.setAttribute('opacity', 1);
 Cd.head = el('text', { x: 540, y: 640, 'text-anchor': 'middle', 'font-family': 'Tiro', 'font-size': 104, fill: '#F4C452', stroke: '#1E1410', 'stroke-width': 8, 'paint-order': 'stroke' }, Cd.cam);
 Cd.head.textContent = 'शर्त लग गई!';
@@ -180,7 +182,7 @@ Q.arrows = el('g', { opacity: 0 }, Q.cam);
 Q.wave = ripples(Q.cam, '#FFD25E', 3);
 
 // ---------------- scenes ----------------
-const SHOT = { chacha: [1.75, 330, 1480], bunty: [1.75, 780, 1480], wide: [1.12, 540, 1430] };
+const SHOT = { chacha: [1.75, 330, 1480], pinky: [1.75, 780, 1480], wide: [1.12, 540, 1430] };
 const CAM_KEYS = [[0, SHOT.chacha]].concat(TL.filter((l) => l.scene === 'aangan').map((l) => [l.start - 0.05, l.beat === 'deal' ? SHOT.wide : SHOT[l.voice] || SHOT.wide, 0.28]));
 const SCENES = {
   aangan: { root: A.root, draw(t) {
@@ -194,16 +196,17 @@ const SCENES = {
     const cm = t < at('roll') ? 'proud' : t < at('bet') ? 'shock' : t < at('card') ? 'proud' : t >= at('wah') && t < at('next') ? 'shock' : 'proud';
     A.ch.pose(t, { mood: cm, phoneUp: t < at('roll') || (t >= at('next') && t < at('rematch')) ? 1 : 0.3, bob: (t < at('roll') || (t >= at('stamp') && t < at('wah'))) ? 1 : 0.2 });
     A.ch.g.setAttribute('transform', `translate(${lerp(-200, 300, enter)},${1760 - (cm === 'proud' ? Math.abs(Math.sin(t * 5)) * 8 : 0)}) scale(1)`);
-    // Bunty: on his phone, then the eye-roll, smug for his stake, alarmed at Chacha's, grumpy when he loses.
-    const bm = t < at('roll') ? 'phone' : t < at('bet') ? 'roll' : t < at('cstake') ? 'smug' : t < at('card') ? 'wow' : t < at('wah') ? 'grumpy' : t < at('rematch') ? 'roll' : 'smug';
-    A.bn.pose(t, { mood: bm, phoneUp: 0, bob: 0 });
+    // Pinky: on her phone, giggles at the forward, winks on the bet, "wow" at Chacha's stake; when she loses she
+    // folds her hands ("मान गए चाचा जी!"), giggles when he praises her, winks for the rematch.
+    const pm = t < at('roll') ? 'phone' : t < at('bet') ? 'giggle' : t < at('cstake') ? 'tease' : t < at('card') ? 'wow' : t < at('wah') ? (t < at('concede') + 0.65 * (endOf('concede') - at('concede')) ? 'namaste' : 'tease') : t < at('next') ? 'giggle' : t < at('rematch') ? 'pout' : 'tease';
+    A.pk.pose(t, { mood: pm, phoneUp: 0, bob: 0 });
     // The jalebi plate appears when Bunty pays up.
-    const jal = t >= at('grumble') ? backOut(clamp((t - at('grumble') - 0.4) / 0.6)) : 0;
+    const jal = t >= at('concede') ? backOut(clamp((t - at('concede') - 0.6) / 0.6)) : 0;
     A.jalebi.setAttribute('opacity', clamp(jal).toFixed(2));
-    A.jalebi.setAttribute('transform', `translate(600,1330) scale(${jal})`);
+    A.jalebi.setAttribute('transform', `translate(560,1590) scale(${0.9 * jal})`);
     // The score: appears once the bet is settled.
     A.score.set(t >= at('stamp') ? 1 : 0, 0);
-    A.score.g.setAttribute('opacity', (t >= at('grumble') ? clamp((t - at('grumble')) / 0.4) : 0).toFixed(2));
+    A.score.g.setAttribute('opacity', (t >= at('concede') ? clamp((t - at('concede')) / 0.4) : 0).toFixed(2));
     A.score.g.setAttribute('transform', `translate(860,300) scale(${t >= at('wah') && t < at('wah') + 0.6 ? 1 + 0.15 * Math.sin(((t - at('wah')) / 0.6) * Math.PI) : 1})`);
     return [540, 1300, 680];
   } },
@@ -211,7 +214,7 @@ const SCENES = {
     const k = clamp((t - at('card')) / 0.35);
     shoot(Cd.cam, 1.0 + 0.04 * (1 - k), 540, 960);
     Cd.card.c.pose(t, { mood: 'proud', phoneUp: 1, bob: 1 });
-    Cd.card.b.pose(t, { mood: 'smug', phoneUp: 0.6, bob: 0 });
+    Cd.card.b.pose(t, { mood: 'tease', phoneUp: 0.6, bob: 0 });
     Cd.head.setAttribute('transform', `translate(540,640) scale(${backOut(k)}) translate(-540,-640)`);
     Cd.ask.setAttribute('opacity', clamp((t - at('card') - 0.5) / 0.3).toFixed(2));
     return [540, 1000, 900];
