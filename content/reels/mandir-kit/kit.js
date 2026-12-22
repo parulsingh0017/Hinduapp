@@ -323,24 +323,30 @@ function diyaRow(parent, x0, x1, y, n = 7) {
   return { flicker(t) { fl.forEach((f) => f.p.setAttribute('d', `M${f.x - 8},${f.y - 2} C${f.x - 9},${f.y - 22} ${f.x - 2 + Math.sin(t * 9 + f.ph) * 3},${f.y - 36} ${f.x},${f.y - 44} C${f.x + 2 + Math.sin(t * 7 + f.ph) * 3},${f.y - 36} ${f.x + 9},${f.y - 22} ${f.x + 8},${f.y - 2}Z`)); } };
 }
 
-// ---------------- Forward Chacha ----------------
-// The WhatsApp uncle who forwards every miracle. His lines are speech bubbles (voice: 'chacha'), spoken in his voice.
+// ---------------- speech bubbles ----------------
+// Lines with a bubble are spoken by a character (voice: 'chacha' | 'bunty') and shown in that character's bubble:
+// Chacha's on the left with a saffron label, Bunty's on the right with a blue one.
+const SPEAKERS = { chacha: ['फ़ॉरवर्ड चाचा', '#D9772B', 'left'], bunty: ['बंटी', '#3E6FB0', 'right'] };
 const bubbleEl = document.createElement('div');
-bubbleEl.id = 'chachabubble';
-bubbleEl.style.cssText = 'position:absolute;left:60px;right:60px;top:330px;background:#FFF6E4;color:#2A1A10;border:6px solid #1E1410;border-radius:40px;padding:26px 34px 20px;font-family:Tiro,serif;font-size:60px;line-height:1.22;text-align:center;box-shadow:0 12px 0 rgba(0,0,0,.35);opacity:0;text-wrap:balance;';
+bubbleEl.style.cssText = 'position:absolute;background:#FFF6E4;color:#2A1A10;border:6px solid #1E1410;border-radius:40px;padding:26px 34px 20px;font-family:Tiro,serif;font-size:60px;line-height:1.22;text-align:center;box-shadow:0 12px 0 rgba(0,0,0,.35);opacity:0;text-wrap:balance;';
 const bubbleWho = document.createElement('div');
-bubbleWho.style.cssText = 'position:absolute;left:40px;top:-34px;background:#D9772B;color:#fff;font-family:Mukta,sans-serif;font-weight:700;font-size:30px;padding:4px 18px;border-radius:16px;border:4px solid #1E1410;';
-bubbleWho.textContent = 'फ़ॉरवर्ड चाचा';
+bubbleWho.style.cssText = 'position:absolute;top:-34px;color:#fff;font-family:Mukta,sans-serif;font-weight:700;font-size:32px;padding:4px 20px;border-radius:16px;border:4px solid #1E1410;';
 const bubbleTxt = document.createElement('div');
 bubbleEl.appendChild(bubbleWho); bubbleEl.appendChild(bubbleTxt);
 document.body.appendChild(bubbleEl);
 window.chachaBubble = (l, t) => {
   if (!l) { bubbleEl.style.opacity = 0; return; }
+  const [who, col, side] = SPEAKERS[l.voice] || SPEAKERS.chacha;
   const html = l.key ? l.bubble.replace(l.key, `<span style="color:#C9362B">${l.key}</span>`) : l.bubble;
   if (bubbleTxt.dataset.line !== String(l.start)) { bubbleTxt.innerHTML = html; bubbleTxt.dataset.line = String(l.start); }
+  bubbleWho.textContent = who; bubbleWho.style.background = col;
+  bubbleWho.style.left = side === 'left' ? '40px' : ''; bubbleWho.style.right = side === 'right' ? '40px' : '';
+  bubbleEl.style.left = side === 'left' ? '40px' : '110px'; bubbleEl.style.right = side === 'left' ? '110px' : '40px';
+  bubbleEl.style.borderColor = col;
   const k = clamp((t - l.start) / 0.25);
   bubbleEl.style.opacity = k;
   bubbleEl.style.top = `${(window.CHACHA_Y || 372)}px`;
+  bubbleEl.style.transformOrigin = side === 'left' ? '15% 100%' : '85% 100%';
   bubbleEl.style.transform = `scale(${0.85 + 0.15 * backOut(k)})`;
 };
 // Chacha himself: a 50-something North Indian uncle. No cap: a receding salt-and-pepper hairline, a thick moustache,
@@ -423,4 +429,123 @@ function chacha(parent, x, y, sc = 1) {
       head.setAttribute('transform', `rotate(${mood === 'sheepish' ? -8 : Math.sin(t * 3) * 3} 0 -340)`);
     },
   };
+}
+
+// Bunty: Chacha's 16-year-old nephew. Slim, a mustard T-shirt, jeans and white sneakers, a swept fringe with short
+// sides, white earbuds, a kalava on his wrist, phone always in hand. mood: 'phone' (eyes down at it) | 'roll' (eye-roll)
+// | 'smug' | 'grumpy' | 'wow'. phoneUp: 0 phone at the waist … 1 held up to show.
+function bunty(parent, x, y, sc = 1) {
+  const g = el('g', { 'data-cut': 1 }, parent);
+  const skin = '#C98A5A', skinD = '#A86E42', shirt = '#E0A82E', shirtD = '#B8861E';
+  const ink = { stroke: INK, 'stroke-width': 4, 'stroke-linejoin': 'round' };
+  // jeans and sneakers
+  el('path', { d: 'M-50,-190 L-56,-14 L-16,-14 L-6,-160 L6,-160 L16,-14 L56,-14 L50,-190Z', fill: '#3E5A8A', ...ink }, g);
+  el('path', { d: 'M-30,-150 L-30,-30 M30,-150 L30,-30', stroke: '#2E4670', 'stroke-width': 3 }, g);
+  el('path', { d: 'M-66,-16 L-8,-16 L-6,4 L-70,4 C-74,-4 -72,-12 -66,-16Z M8,-16 L66,-16 C72,-12 74,-4 70,4 L6,4Z', fill: '#FBFBF8', ...ink }, g);
+  el('path', { d: 'M-66,-2 L-8,-2 M8,-2 L66,-2', stroke: '#C9362B', 'stroke-width': 4 }, g);
+  // T-shirt
+  el('path', { d: 'M-62,-330 C-80,-300 -84,-240 -60,-180 L60,-180 C84,-240 80,-300 62,-330 C30,-348 -30,-348 -62,-330Z', fill: shirt, ...ink }, g);
+  el('path', { d: 'M-20,-340 Q0,-322 20,-340', stroke: shirtD, 'stroke-width': 6, fill: 'none' }, g);
+  el('path', { d: 'M-58,-260 L58,-260', stroke: '#FBF0D4', 'stroke-width': 10 }, g);
+  // left arm hanging, kalava at the wrist
+  el('path', { d: 'M-60,-320 Q-92,-260 -84,-200', stroke: INK, 'stroke-width': 34, 'stroke-linecap': 'round', fill: 'none' }, g);
+  el('path', { d: 'M-60,-320 Q-92,-260 -84,-200', stroke: shirt, 'stroke-width': 26, 'stroke-linecap': 'round', fill: 'none' }, g);
+  el('circle', { cx: -84, cy: -190, r: 16, fill: skin, ...ink }, g);
+  el('rect', { x: -98, y: -214, width: 28, height: 10, rx: 3, fill: '#C8283A', stroke: INK, 'stroke-width': 2 }, g);
+  // head
+  const head = el('g', {}, g);
+  el('rect', { x: -16, y: -360, width: 32, height: 28, fill: skin }, head);
+  el('ellipse', { cx: -58, cy: -404, rx: 11, ry: 17, fill: skin, ...ink }, head);
+  el('ellipse', { cx: 58, cy: -404, rx: 11, ry: 17, fill: skin, ...ink }, head);
+  el('circle', { cx: -60, cy: -398, r: 7, fill: '#FFFFFF', stroke: INK, 'stroke-width': 2 }, head);
+  el('circle', { cx: 60, cy: -398, r: 7, fill: '#FFFFFF', stroke: INK, 'stroke-width': 2 }, head);
+  el('ellipse', { cx: 0, cy: -408, rx: 56, ry: 66, fill: skin, ...ink }, head);
+  // short sides, a swept fringe on top
+  el('path', { d: 'M-56,-420 C-60,-470 -20,-492 16,-488 C50,-484 66,-456 58,-420 C50,-446 40,-454 30,-456 C10,-440 -20,-442 -40,-452 C-48,-440 -52,-430 -56,-420Z', fill: '#1E1612', stroke: INK, 'stroke-width': 3 }, head);
+  el('path', { d: 'M-30,-476 C0,-500 40,-490 60,-466 C30,-470 0,-466 -24,-452Z', fill: '#2A1E18' }, head);
+  const brows = el('path', { stroke: '#1E1612', 'stroke-width': 6, fill: 'none', 'stroke-linecap': 'round' }, head);
+  const eyeW = [-22, 22].map((ex) => el('ellipse', { cx: ex, cy: -410, rx: 11, ry: 9, fill: '#FFFFFF', stroke: INK, 'stroke-width': 2 }, head));
+  const pupils = [-22, 22].map((ex) => el('circle', { cx: ex, cy: -410, r: 5.5, fill: '#1E1612' }, head));
+  el('path', { d: 'M-2,-396 q5,10 0,14', stroke: skinD, 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' }, head);
+  const mouth = el('path', { stroke: '#7A2E22', 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round' }, head);
+  // right arm with the phone
+  const armInk = el('path', { stroke: INK, 'stroke-width': 34, 'stroke-linecap': 'round', fill: 'none' }, g);
+  const arm = el('path', { stroke: shirt, 'stroke-width': 26, 'stroke-linecap': 'round', fill: 'none' }, g);
+  const hand = el('circle', { r: 16, fill: skin, ...ink }, g);
+  const phone = el('g', {}, g);
+  el('rect', { x: -22, y: -42, width: 44, height: 82, rx: 9, fill: '#2A2A32', ...ink }, phone);
+  el('rect', { x: -15, y: -34, width: 30, height: 60, rx: 3, fill: '#E8F2FF' }, phone);
+  return {
+    g,
+    pose(t, { mood = 'phone', phoneUp = 0, bob = 0 } = {}) {
+      g.setAttribute('transform', `translate(${x},${y - Math.abs(Math.sin(t * 5)) * 6 * bob}) scale(${sc})`);
+      const hx = lerp(70, 120, phoneUp), hy = lerp(-250, -420, phoneUp);
+      const d = `M58,-320 Q${hx + 26},${(hy - 320) / 2 + 30} ${hx},${hy}`;
+      arm.setAttribute('d', d); armInk.setAttribute('d', d);
+      hand.setAttribute('cx', hx); hand.setAttribute('cy', hy);
+      phone.setAttribute('transform', `translate(${hx - 4},${hy - 36}) rotate(${-8 + 18 * phoneUp})`);
+      const look = { phone: [6, 5], roll: [0, -6], smug: [-4, 0], grumpy: [0, 2], wow: [0, 0] }[mood];
+      pupils.forEach((p, i) => { p.setAttribute('cx', (i ? 22 : -22) + look[0]); p.setAttribute('cy', -410 + look[1]); });
+      eyeW.forEach((e) => e.setAttribute('ry', mood === 'wow' ? 12 : mood === 'smug' ? 6 : 9));
+      brows.setAttribute('d', mood === 'roll' ? 'M-36,-432 q14,-8 26,-2 M10,-434 q14,-6 26,2' : mood === 'grumpy' ? 'M-36,-428 q14,6 26,6 M10,-422 q14,0 26,-6' : mood === 'wow' ? 'M-36,-440 q14,-12 26,0 M10,-440 q14,-12 26,0' : mood === 'smug' ? 'M-36,-430 q14,-4 26,0 M10,-436 q14,-8 26,-2' : 'M-36,-428 q14,-6 26,0 M10,-428 q14,-6 26,0');
+      mouth.setAttribute('d', mood === 'wow' ? 'M-10,-374 q10,18 20,0 q-10,-8 -20,0' : mood === 'smug' ? 'M-18,-374 Q4,-362 20,-380' : mood === 'grumpy' ? 'M-16,-370 q16,-8 32,0' : mood === 'roll' ? 'M-14,-372 l28,0' : 'M-14,-374 q14,6 28,0');
+      head.setAttribute('transform', `rotate(${mood === 'phone' ? 8 : mood === 'roll' ? -6 : Math.sin(t * 2) * 2} 0 -350)`);
+    },
+  };
+}
+// Their home courtyard at dusk: a plastered back wall with a doorway, a mango-leaf toran over it, शुभ-लाभ painted
+// in red on either side, a tulsi chaura with a lit diya, and a charpai. Origin: the courtyard floor's middle.
+function aangan(parent) {
+  const g = el('g', {}, parent);
+  el('rect', { x: -600, y: -600, width: 2300, height: 1400, fill: radial('dusk2', [[0, '#F2A65A'], [0.5, '#B8566A'], [1, '#3A2E5A']], '50%', '90%', '90%') }, g);
+  el('path', { d: 'M-200,560 L1280,560 L1280,1560 L-200,1560Z', fill: '#E8CDA0', stroke: INK, 'stroke-width': 4 }, g);
+  el('path', { d: 'M-200,560 L1280,560', stroke: '#B8946A', 'stroke-width': 14 }, g);
+  dotsAlong(g, 'M-200,600 L1280,600', '#B8946A', 26, 4, 0.6);
+  // doorway, toran, शुभ-लाभ
+  el('path', { d: 'M420,1560 L420,880 C420,820 660,820 660,880 L660,1560Z', fill: '#5A3A22', stroke: INK, 'stroke-width': 5 }, g);
+  el('path', { d: 'M440,1560 L440,890 C440,846 640,846 640,890 L640,1560Z', fill: '#2A1A10' }, g);
+  el('path', { d: 'M390,840 Q540,880 690,840', stroke: '#8A5A22', 'stroke-width': 5, fill: 'none' }, g);
+  for (let i = 0; i < 9; i++) { const lx = 405 + i * 34, ly = 846 + Math.sin((i / 8) * Math.PI) * 18; el('path', { d: `M${lx},${ly} c-10,18 -6,40 0,50 c6,-10 10,-32 0,-50Z`, fill: i % 2 ? '#4F8A3A' : '#E8962E', stroke: INK, 'stroke-width': 2 }, g); }
+  [['शुभ', 150], ['लाभ', 690]].forEach(([w, cx]) => { const tx = el('text', { x: cx, y: 1300, 'text-anchor': 'middle', 'font-family': 'Tiro', 'font-size': 72, fill: '#B4362B' }, g); tx.textContent = w; });
+  [[150, 1200], [690, 1200]].forEach(([sx, sy]) => { const sw = el('g', { transform: `translate(${sx},${sy})` }, g); el('path', { d: 'M-26,-26 L-26,0 L26,0 L26,26 M0,-26 L0,26 M-26,0 L-26,26 M0,-26 L26,-26 M26,0 L26,-26 M0,26 L-26,26', stroke: '#B4362B', 'stroke-width': 7, fill: 'none', 'stroke-linecap': 'round' }, sw); [[-13, -13], [13, -13], [-13, 13], [13, 13]].forEach(([dx, dy]) => el('circle', { cx: dx, cy: dy, r: 4, fill: '#B4362B' }, sw)); });
+  // tulsi chaura with a diya
+  const tc = el('g', { transform: 'translate(985,1560)' }, g);
+  el('path', { d: 'M-90,0 L-80,-170 L80,-170 L90,0Z', fill: '#E8C870', stroke: INK, 'stroke-width': 4 }, tc);
+  el('path', { d: 'M-100,-170 L100,-170 L100,-196 L-100,-196Z', fill: '#D9A84A', stroke: INK, 'stroke-width': 4 }, tc);
+  el('path', { d: 'M-30,-120 C-30,-150 30,-150 30,-120 L30,-60 L-30,-60Z', fill: '#B4362B', stroke: INK, 'stroke-width': 3 }, tc);
+  for (let i = 0; i < 14; i++) { const a = -Math.PI / 2 + (i - 6.5) * 0.18, r = 40 + (i % 3) * 22; el('ellipse', { cx: Math.cos(a) * r * 0.9, cy: -210 + Math.sin(a) * r - 40, rx: 14, ry: 8, fill: '#4F8A3A', stroke: '#2E4A1E', 'stroke-width': 2, transform: `rotate(${(a * 180) / Math.PI + 90} ${Math.cos(a) * r * 0.9} ${-210 + Math.sin(a) * r - 40})` }, tc); }
+  el('path', { d: 'M0,-196 L0,-300', stroke: '#3E5A2E', 'stroke-width': 6 }, tc);
+  el('path', { d: 'M-22,-60 C-18,-46 18,-46 22,-60Z', fill: '#B8562A', stroke: INK, 'stroke-width': 2 }, tc);
+  const flame = el('path', { fill: '#FFB43A', filter: GLOW }, tc);
+  // charpai
+  const cp = el('g', { transform: 'translate(-60,1560)' }, g);
+  el('rect', { x: -170, y: -120, width: 340, height: 20, rx: 6, fill: '#8A5A2E', stroke: INK, 'stroke-width': 4 }, cp);
+  for (let i = 0; i < 12; i++) el('path', { d: `M${-160 + i * 28},-118 l14,14`, stroke: '#D9C08A', 'stroke-width': 4 }, cp);
+  [-160, 146].forEach((lx) => el('rect', { x: lx, y: -100, width: 16, height: 100, fill: '#6B4220', stroke: INK, 'stroke-width': 3 }, cp));
+  el('rect', { x: -600, y: 1560, width: 2300, height: 600, fill: '#C9A878' }, g);
+  dotsAlong(g, 'M-600,1566 L1700,1566', '#8A6A45', 26, 3, 0.6);
+  return { g, flicker(t) { flame.setAttribute('d', `M-6,-62 C-7,-78 ${-2 + Math.sin(t * 9) * 3},-90 0,-98 C${2 + Math.sin(t * 7) * 3},-90 7,-78 6,-62Z`); } };
+}
+// The bet card: Chacha against Bunty, each with his stake, and the viewer's question.
+function betCard(parent, chachaStake, buntyStake) {
+  const g = el('g', { opacity: 0 }, parent);
+  el('rect', { x: -400, y: -400, width: 940, height: 2700, fill: '#D9772B' }, g);
+  el('rect', { x: 540, y: -400, width: 940, height: 2700, fill: '#3E6FB0' }, g);
+  el('path', { d: 'M470,-400 L610,-400 L610,2300 L470,2300Z', fill: '#1E1410', transform: 'skewX(-6)' }, g);
+  const vs = el('g', { transform: 'translate(540,880)' }, g);
+  el('circle', { r: 110, fill: '#F4C452', stroke: '#1E1410', 'stroke-width': 10 }, vs);
+  el('text', { y: 30, 'text-anchor': 'middle', 'font-family': 'Mukta', 'font-weight': 700, 'font-size': 96, fill: '#1E1410' }, vs).textContent = 'VS';
+  const c = chacha(g, 270, 1450, 1.0), b = bunty(g, 810, 1450, 1.05);
+  [[chachaStake, 270, '#FFF6E4'], [buntyStake, 810, '#FFF6E4']].forEach(([s, x, col]) => {
+    const lines = s.split('\n');
+    lines.forEach((ln, i) => { const tx = el('text', { x, y: 1540 + i * 62, 'text-anchor': 'middle', 'font-family': 'Mukta', 'font-weight': 700, 'font-size': 54, fill: col, stroke: '#1E1410', 'stroke-width': 1.5 }, g); tx.textContent = ln; });
+  });
+  return { g, c, b };
+}
+// The running score, top right: Chacha against Bunty across the series.
+function scoreBoard(parent) {
+  const g = el('g', { opacity: 0 }, parent);
+  el('rect', { x: -170, y: -44, width: 340, height: 88, rx: 20, fill: '#1E1410', stroke: '#F4C452', 'stroke-width': 5 }, g);
+  const tx = el('text', { y: 16, 'text-anchor': 'middle', 'font-family': 'Mukta', 'font-weight': 700, 'font-size': 42, fill: '#FFF6E4' }, g);
+  return { g, set(c, b) { tx.innerHTML = `<tspan fill="#F2A65A">चाचा ${c}</tspan> : <tspan fill="#8FB4E8">${b} बंटी</tspan>`; } };
 }

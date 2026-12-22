@@ -84,7 +84,9 @@ def child(samples, sr, semitones=5):
 # {"text": ..., "voice": "girl"} for one of the children.
 CAST = {"girl": {"sid": 31, "speed": 1.0}, "boy": {"sid": 32, "speed": 1.05},
         # "Forward Chacha" in the temple-secrets series: the second male voice, quick and excited, at its own pitch.
-        "chacha": {"sid": 34, "speed": 1.12, "semitones": 1}}
+        "chacha": {"sid": 34, "speed": 1.12, "semitones": 1},
+        # Bunty, Chacha's 16-year-old nephew: the deeper male voice raised to sound young, quick and dry.
+        "bunty": {"sid": 33, "speed": 1.12, "semitones": 3}}
 
 
 def polish(samples, sr):
@@ -123,7 +125,9 @@ def split_at_pauses(x, sr, weights):
 # {"text": ..., "voice": "girl"} for one of the children.
 CAST = {"girl": {"sid": 31, "speed": 1.0}, "boy": {"sid": 32, "speed": 1.05},
         # "Forward Chacha" in the temple-secrets series: the second male voice, quick and excited, at its own pitch.
-        "chacha": {"sid": 34, "speed": 1.12, "semitones": 1}}
+        "chacha": {"sid": 34, "speed": 1.12, "semitones": 1},
+        # Bunty, Chacha's 16-year-old nephew: the deeper male voice raised to sound young, quick and dry.
+        "bunty": {"sid": 33, "speed": 1.12, "semitones": 3}}
 SENTENCE_END = ("।", "!", "?", "…")
 # SOCIAL_NARRATOR=baby: the narrator is a small child (Kokoro's hf_alpha, raised about 4 semitones), meant to
 # sound neither boy nor girl. Used by the baby-narrated pregnancy series.
