@@ -1,0 +1,25 @@
+{
+ "id": "nau-mahine-18-chalis-hafte",
+ "title": "40 हफ़्ते, 1 मिनट में: पेट के अंदर का सफ़र",
+ "week": "4 → 40",
+ "reviewed_by": null,
+ "voice": { "exaggeration": 0.6, "cfg_weight": 0.4, "temperature": 0.7, "tempo": 1.05, "child": { "pitch": 320, "formant": 1.17, "range": 1.3 } },
+ "sources": [
+  "Week-by-week milestones (size at 4 weeks, heart activity around 6 weeks, fingers around 8–10 weeks, face by 12 weeks, first movements felt at 16–25 weeks, hearing from about 24 weeks, eyes open around 26–28 weeks, breathing practice late in pregnancy): ACOG, How Your Fetus Grows During Pregnancy (FAQ156); NHS, Week-by-week guide to pregnancy.",
+  "Images are AI-generated illustrations, not medical images."
+ ],
+ "beats": [
+  { "scene": "w4", "text": "मम्मी! आज मुझे चार हफ़्ते हो गए। मैं अभी, बस खसखस के एक दाने जितना हूँ।", "week": "हफ़्ता 4" },
+  { "scene": "w6", "text": "छठे हफ़्ते में, मेरा छोटा सा दिल, धक धक करने लगा।", "week": "हफ़्ता 6" },
+  { "scene": "w8", "text": "आठवें हफ़्ते में, मेरी उँगलियाँ बनने लगीं। पहले वो, आपस में जुड़ी हुई थीं!", "week": "हफ़्ता 8" },
+  { "scene": "w12", "text": "बारहवें हफ़्ते तक, मेरा चेहरा दिखने लगा। नाक, होंठ, और छोटी सी ठुड्डी।", "week": "हफ़्ता 12" },
+  { "scene": "w20", "text": "बीसवें हफ़्ते के आसपास, मैंने ज़ोर से लात मारी! आपने महसूस किया?", "week": "हफ़्ता 20" },
+  { "scene": "w24", "text": "फिर मुझे, आपकी आवाज़ सुनाई देने लगी। आप गाना गाती थीं ना?", "week": "हफ़्ता 24" },
+  { "scene": "w28", "text": "अट्ठाईसवें हफ़्ते में, मेरी आँखें खुलने लगीं। अंदर थोड़ा अँधेरा था।", "week": "हफ़्ता 28" },
+  { "scene": "w36", "text": "आख़िरी हफ़्तों में, बस खाना, सोना, और साँस लेने की प्रैक्टिस!", "week": "हफ़्ता 36" },
+  { "scene": "w40", "text": "और फिर, चालीसवें हफ़्ते में, हैलो मम्मी!", "week": "हफ़्ता 40", "pause": 0.6 },
+  { "scene": "w40", "text": "और सुनिए, आप भी, बिल्कुल ऐसे ही बने थे।", "pause": 0.8 },
+  { "scene": "w40", "text": "अगले वीडियो में: पेट में, मेरा खाना कहाँ से आता है?" }
+ ],
+ "tail": 3.0
+}

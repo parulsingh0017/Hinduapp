@@ -98,8 +98,34 @@ export async function setupReel(cfg) {
     return lines;
   }
 
+  // One word at a time, big and bouncy (theme.subMode = "word"). Uses Whisper's word times from
+  // timeline.json when there are any, spread over the script's words.
+  function drawWord(ctx, b, t) {
+    const words = b.text.split(/\s+/).filter(Boolean);
+    const tl = (b.words && b.words.length) ? b.words : null;
+    const startOf = (j) => {
+      if (tl) return tl[Math.round(j * (tl.length - 1) / Math.max(1, words.length - 1))];
+      return b.start + (b.end - b.start) * j / words.length;
+    };
+    let j = -1;
+    for (let q = 0; q < words.length; q++) if (t >= startOf(q) - 0.04) j = q;
+    if (j < 0 || t > b.end + 0.25) return;
+    const ws = startOf(j), pop = backOut(ramp(t, ws - 0.04, ws + 0.14, (x) => x), 2.2);
+    ctx.save();
+    ctx.translate(W / 2, theme.subY); ctx.scale(0.7 + 0.3 * pop, 0.7 + 0.3 * pop);
+    ctx.font = `800 ${theme.wordSize || 112}px Baloo`;
+    const m = ctx.measureText(words[j]).width, fit = Math.min(1, 900 / m); ctx.scale(fit, fit);
+    ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
+    ctx.shadowColor = "rgba(0,0,0,0.45)"; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6;
+    ctx.lineWidth = 18; ctx.strokeStyle = theme.wordStroke || "#3B1A12"; ctx.strokeText(words[j], 0, 0);
+    ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+    ctx.fillStyle = theme.wordColor || "#FFF3C4"; ctx.fillText(words[j], 0, 0);
+    ctx.restore();
+  }
+
   function drawSubtitle(ctx, b, t) {
     if (!b.text || cfg.subtitles === false) return;
+    if (theme.subMode === "word") return drawWord(ctx, b, t);
     const spoken = b.end - b.start;
     const a = Math.min(ramp(t, b.start - 0.05, b.start + 0.2), 1 - ramp(t, b.until - 0.12, b.until + 0.05));
     if (a <= 0) return;

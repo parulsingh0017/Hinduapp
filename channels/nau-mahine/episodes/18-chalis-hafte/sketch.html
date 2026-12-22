@@ -1,0 +1,42 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="768" height="1344"></canvas>
+<script type="module">
+import { lerp, hash, rr, glow } from "/channels/tools/reel-lib.js";
+import { C, embryo7, embryo10 } from "/channels/nau-mahine/lib.js";
+// Layout sketches for img2img: womb wall, a translucent sac, and the right body shape for the week.
+const k = new URLSearchParams(location.search).get("k");
+const c = document.getElementById("c"), ctx = c.getContext("2d"), W = 768, H = 1344;
+const g = ctx.createRadialGradient(W / 2, H / 2, 100, W / 2, H / 2, 800); g.addColorStop(0, "#E07A7A"); g.addColorStop(0.6, "#A8323E"); g.addColorStop(1, "#5A0F1C");
+ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+for (let i = 0; i < 70; i++) { ctx.strokeStyle = `rgba(${150 + hash(i) * 60},20,40,0.5)`; ctx.lineWidth = 2 + hash(i + 1) * 5; ctx.beginPath(); let x = hash(i + 2) * W, y = hash(i + 3) * H; ctx.moveTo(x, y); for (let j = 0; j < 5; j++) { x += (hash(i * 7 + j) - 0.5) * 160; y += (hash(i * 11 + j) - 0.5) * 160; ctx.lineTo(x, y); } ctx.stroke(); }
+// the sac
+ctx.fillStyle = "rgba(255,210,200,0.28)"; ctx.beginPath(); ctx.ellipse(W / 2, H / 2, 330, 470, 0, 0, Math.PI * 2); ctx.fill();
+ctx.strokeStyle = "rgba(255,235,230,0.7)"; ctx.lineWidth = 8; ctx.stroke();
+const SK = "#F2A48A", SH = "#D97F6A";
+function fetus(x, y, s, { kick = 0, earHand = 0 } = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.strokeStyle = "#C98AA0"; ctx.lineWidth = 22; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(10, 60); ctx.bezierCurveTo(160, 120, 200, -150, 260, -330); ctx.stroke();
+  ctx.fillStyle = SK;
+  ctx.beginPath(); ctx.ellipse(10, 60, 120, 170, 0.25, 0, Math.PI * 2); ctx.fill();          // body
+  ctx.beginPath(); ctx.arc(-50, -180, 120, 0, Math.PI * 2); ctx.fill();                       // head
+  ctx.fillStyle = SH; ctx.beginPath(); ctx.ellipse(-150, -170, 14, 8, 0, 0, Math.PI * 2); ctx.fill(); // closed eye
+  ctx.beginPath(); ctx.arc(-140, -120, 16, 0.3, 2.0); ctx.strokeStyle = SH; ctx.lineWidth = 6; ctx.stroke(); // mouth
+  ctx.fillStyle = SK; ctx.beginPath(); ctx.arc(10, -190, 28, 0, Math.PI * 2); ctx.fill();    // ear
+  // arm: to the mouth, or up to the ear
+  ctx.strokeStyle = SK; ctx.lineWidth = 46; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(-30, -20);
+  if (earHand) ctx.quadraticCurveTo(-60, -80, 0, -150); else ctx.quadraticCurveTo(-120, -10, -150, -90); ctx.stroke();
+  // legs folded, or one kicking out
+  ctx.beginPath(); ctx.moveTo(40, 170); ctx.quadraticCurveTo(-90, 230, -60, 110); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(90, 150); if (kick) { ctx.lineTo(220, 330); } else { ctx.quadraticCurveTo(-30, 280, -20, 160); } ctx.stroke();
+  ctx.restore();
+}
+const yolk = (x, y, r) => { ctx.fillStyle = "#F4C78A"; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); };
+if (k === "w4") { yolk(W / 2 + 110, H / 2 - 60, 44); embryo7(ctx, W / 2 - 30, H / 2 + 20, 0.55, 0); }
+if (k === "w6") { yolk(W / 2 + 190, H / 2 - 230, 50); embryo7(ctx, W / 2 - 20, H / 2 + 40, 1.35, 0.12); glow(ctx, W / 2 - 47, H / 2 + 80, 70, "rgba(255,60,60,0.9)"); }
+if (k === "w8") { yolk(W / 2 + 220, H / 2 - 300, 46); embryo10(ctx, W / 2 + 10, H / 2 + 60, 1.2, 0); }
+if (k === "w12") { embryo10(ctx, W / 2 + 10, H / 2 + 60, 1.55, 0); }
+if (k === "w20") fetus(W / 2 + 20, H / 2 + 60, 1.05, { kick: 1 });
+if (k === "w24") fetus(W / 2 + 20, H / 2 + 60, 1.1, { earHand: 1 });
+window.DONE = true;
+</script></body></html>

@@ -54,6 +54,24 @@ def stretch(x, tempo, semitones=0.0):
     return y
 
 
+def to16k(x):
+    """Whisper expects 16 kHz audio when given an array."""
+    n = int(len(x) * 16000 / SR)
+    return np.interp(np.linspace(0, len(x) - 1, n), np.arange(len(x)), x).astype(np.float32)
+
+
+def childlike(x, c):
+    """Make the voice sound like a young child: raise the pitch and shorten the vocal tract (formants),
+    with Praat's Change Gender. c = {"pitch": median Hz, "formant": ratio, "range": pitch-range factor}."""
+    import parselmouth
+    from parselmouth.praat import call
+    snd = parselmouth.Sound(x.astype(np.float64), sampling_frequency=SR)
+    out = call(snd, "Change gender", 75, 600, float(c.get("formant", 1.17)), float(c.get("pitch", 320)),
+               float(c.get("range", 1.3)), 1.0)
+    y = out.values[0].astype(np.float32)
+    return y / (np.abs(y).max() or 1) * 0.9
+
+
 def main():
     ep = os.path.abspath(sys.argv[1])
     ref = os.path.join(HERE, "..", "voice", "ref_founder.wav")
@@ -68,6 +86,7 @@ def main():
     ex, cfg, temp = s.get("exaggeration", 0.5), s.get("cfg_weight", 0.4), s.get("temperature", 0.7)
     tempo = float(s.get("tempo", 1.0))  # faster delivery without changing pitch (ffmpeg atempo)
     lift = float(s.get("pitch", 0.0))   # a small lift in semitones: the same voice, a little brighter
+    child = s.get("child")              # e.g. {"pitch": 320, "formant": 1.17}: the narrator is a small child
     ref_sig = hashlib.sha1(open(ref, "rb").read()).hexdigest()[:12]
 
     import torch
@@ -87,7 +106,7 @@ def main():
         return w.squeeze().numpy().astype(np.float32)
 
     def check(x, text):
-        segs, _ = asr.transcribe(x, language="hi", word_timestamps=True, beam_size=5)
+        segs, _ = asr.transcribe(to16k(x), language="hi", word_timestamps=True, beam_size=5)
         words = [w for sg in segs for w in (sg.words or [])]
         heard = " ".join(w.word.strip() for w in words)
         want = norm(text).split()
@@ -147,11 +166,16 @@ def main():
         on = np.argmax(a > 0.02 * a.max()) if a.max() > 0 else 0
         x = x[max(0, on - int(0.03 * SR)):]
         x = x / (np.abs(x).max() or 1) * 0.9
+        if child:
+            x = childlike(x, child)
         if tempo != 1.0 or lift:
             x = stretch(x, tempo, lift)
         start = t
+        # Word start times (for one-word-at-a-time captions), from the final audio.
+        segs, _ = asr.transcribe(to16k(x), language="hi", word_timestamps=True, beam_size=1)
+        wt = [round(start + w.start, 3) for sg in segs for w in (sg.words or [])]
         t += len(x) / SR
-        timeline.append({"i": i, "start": round(start, 3), "end": round(t, 3)})
+        timeline.append({"i": i, "start": round(start, 3), "end": round(t, 3), "words": wt})
         pieces.append((start, x))
         report.append({"i": i, "text": text, "heard": heard, "match": round(score, 2)})
         ends_sentence = text.rstrip("\"'”").endswith(("।", "?", "!", "."))

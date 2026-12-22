@@ -1,0 +1,17 @@
+{
+ "style": "soft glowing medical 3D illustration, inside a translucent amniotic sac, warm pink fleshy womb wall with fine red blood vessels all around, cinematic warm light, high detail, centered, vertical composition",
+ "shots": {
+  "w4": "a tiny early human embryo, a small curled pink comma shape, floating next to a round yolk sac",
+  "w6": "a six week human embryo, curved C shape with a big head bump and tiny limb buds, a small glowing red heart in its chest",
+  "w8": "an eight week human embryo with a big head, a dark eye spot, tiny paddle-like webbed hands, umbilical cord",
+  "w12": "a twelve week human fetus with a cute recognisable face, tiny hands near its mouth, thin translucent skin, umbilical cord",
+  "w20": "a small skinny baby curled up inside the womb, kicking one tiny leg out, umbilical cord, eyes closed",
+  "w24": "a small skinny baby curled up inside the womb, tiny hand resting near its ear, listening, peaceful smile, eyes closed",
+  "w28": "a twenty eight week human fetus with its eyes open, looking around, chubby cheeks",
+  "w36": "a thirty six week plump human baby curled up head down, sleeping peacefully, filling the womb",
+  "w40": "a newborn baby wrapped in a soft white blanket, eyes open, tiny smile, warm golden light, pastel background"
+ },
+ "sketch": {
+  "w12": 0.6
+ }
+}
