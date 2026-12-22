@@ -118,7 +118,10 @@ def sfx(kind):
         tt = np.arange(int(length * SR)) / SR
         return (np.sin(2 * np.pi * 73.4 * tt) + 0.4 * np.sin(2 * np.pi * 77.8 * tt)) * np.sin(np.pi * tt / length) * 0.13
     if kind == "thump":  # a soft kick from inside: a low, round knock
-        return thump(70, 0.5, 0.12) * 0.9 + thump(140, 0.3, 0.05) * 0.2
+        out = thump(70, 0.5, 0.12) * 0.9
+        knock = thump(140, 0.3, 0.05) * 0.2
+        out[:len(knock)] += knock
+        return out
     if kind == "tick":  # a clock, ticking for two seconds
         s = np.zeros(int(2.2 * SR))
         for k in range(4):
@@ -138,6 +141,23 @@ def sfx(kind):
             e = np.minimum(1, tt / 0.06) * np.minimum(1, (d - tt) / 0.08)
             out.append((tone + breath) * e)
         return np.concatenate(out) * 0.09
+    if kind == "hic":  # a tiny hiccup: a short, soft upward blip
+        tt, e = env(0.12, 0.003, 0.03)
+        return np.sin(2 * np.pi * (300 + 500 * tt / 0.12) * tt) * e * 0.18
+    if kind == "cry":  # a newborn's first cry, kept soft: two short "waa" sounds with a falling pitch
+        out = np.zeros(int(1.6 * SR))
+        for k, start in enumerate([0.0, 0.75]):
+            d = 0.6
+            tt = np.arange(int(d * SR)) / SR
+            f = 480 - 90 * tt / d + 15 * np.sin(2 * np.pi * 7 * tt)
+            ph = 2 * np.pi * np.cumsum(f) / SR
+            v = sum((1 / h) * np.sin(h * ph) for h in range(1, 9))
+            v = lowpass(v, 2600) * np.sin(np.pi * tt / d) ** 0.6
+            i = int(start * SR)
+            out[i:i + len(v)] += v * 0.05
+        return out
+    if kind == "bell":
+        return bell(880.0, 3.0, 0.12)
     if kind == "heartbeat":
         return thump(50, 0.4, 0.1) * 0.6
     if kind == "water":

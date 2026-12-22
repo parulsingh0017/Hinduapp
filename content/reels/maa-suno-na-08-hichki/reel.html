@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>माँ, सुनो ना… हफ़्ता 30: पेट में टिक-टिक</title>
+<!--
+  Episode 8 of the baby-narrated pregnancy series (docs/reels/maa-suno-na/EPISODES.md). Week 30: the rhythmic
+  tick-tick the mother feels is the baby's hiccups; the lungs practise breathing with the fluid; hiccups don't hurt,
+  they show the body getting ready. A flash-forward to the first breath and the first cry. No claim that hiccups
+  signal a problem. Render: SOCIAL_NARRATOR=baby SOCIAL_TTS_PYTHON=python3 npm run social:reel -- content/reels/maa-suno-na-08-hichki --narrate <kokoro dir> [--variant b]
+-->
+<link rel="stylesheet" href="../maa-suno-na-kit/kit.css">
+</head>
+<body>
+<svg id="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="layer" id="spot"></div>
+<div class="layer" id="grain"></div>
+<div class="layer" id="vignette"></div>
+<div class="layer" id="endcard" style="opacity:0">
+  <div class="t0">हर हफ़्ते, बच्चे की ज़ुबानी</div>
+  <div class="t1">माँ, सुनो ना…</div>
+  <div class="t2">हफ़्ता 30 · पेट में टिक-टिक</div>
+  <div class="q">👇 बच्चे की हिचकी कब पता चली?<br>पहली बार में लगा था लात है?</div>
+  <div class="src">जानकारी: गर्भ में बच्चे की साँस की हलचल और हिचकी पर शोध (NIH)</div>
+</div>
+<div class="layer"><div id="badge"><svg width="44" height="44" viewBox="-22 -22 44 44" style="position:static;width:44px;height:44px">
+  <circle r="18" fill="#9CC46A" stroke="#3E5A1E" stroke-width="2.5"/><path d="M-10,-8 q10,8 20,0 M-12,2 q12,8 24,0 M-8,10 q8,6 16,0" stroke="#5E8A2E" stroke-width="2.5" fill="none"/></svg>
+  <span>हफ़्ता 30 · मेरा साइज़: <b>पत्तागोभी</b></span></div></div>
+<div class="layer"><div id="cap"></div></div>
+
+<script>
+// Every line is the baby speaking. scene: womb | lungs (inside the chest) | shadow (the mother) | birth (a flash-forward).
+const VARIANT = location.hash === '#b' ? 'b' : 'a';
+const HOOK = {
+  a: { text: 'माँ, पेट में वो टिक-टिक-टिक… वो लात नहीं है!', key: 'टिक-टिक-टिक' },
+  b: { text: 'माँ, मुझे हिचकी आती है — पेट के अंदर भी!', key: 'हिचकी' },
+}[VARIANT];
+const BEATS = [
+  { scene: 'womb', beat: 'hook', ...HOOK, sfx: 'hic' },
+  { scene: 'womb', beat: 'hic', text: 'वो मेरी हिचकी है! हिच! हिच!', key: 'हिचकी', sfx: 'hic' },
+  { scene: 'lungs', beat: 'practice', text: 'मेरी साँस की प्रैक्टिस चल रही है।', key: 'प्रैक्टिस' },
+  { scene: 'lungs', beat: 'noair', text: 'यहाँ हवा तो है नहीं,', key: 'हवा' },
+  { scene: 'lungs', beat: 'fluid', text: 'तो मेरे फेफड़े गर्भजल से ही अभ्यास करते हैं।', key: 'फेफड़े', sfx: 'water' },
+  { scene: 'lungs', beat: 'updown', text: 'छाती ऊपर-नीचे, ऊपर-नीचे…', key: 'ऊपर-नीचे' },
+  { scene: 'shadow', beat: 'again', text: 'और कभी-कभी — हिच!', key: 'हिच', sfx: 'hic' },
+  { scene: 'womb', beat: 'fine', text: 'हिचकी से मुझे दर्द नहीं होता।', key: 'दर्द' },
+  { scene: 'womb', beat: 'ready', text: 'ये बस बताती है, मेरा शरीर तैयार हो रहा है।', key: 'तैयार', sfx: 'shimmer' },
+  { scene: 'birth', beat: 'breath', text: 'बाहर आते ही, पहली साँस…', key: 'साँस' },
+  { scene: 'birth', beat: 'cry', text: 'और पहला रोना!', key: 'रोना', sfx: 'cry' },
+  { scene: 'shadow', beat: 'payoff', text: 'तब तुम हँसोगी भी, और रोओगी भी।', key: 'हँसोगी', silence: true },
+];
+const CAP_Y = { womb: 360, lungs: 360, shadow: 1380, birth: 360 };
+const EP = { endLen: 3.4 };
+</script>
+<script src="../maa-suno-na-kit/kit.js"></script>
+<script>
+// ---------------- this episode's pieces ----------------
+// Hiccup moments: each one a tiny jump of the whole baby and a "हिच!" printed in the water.
+const HICS = [];
+function addHics(start, end, gap = 0.9) { for (let s = start; s < end - 0.2; s += gap) HICS.push(s); }
+addHics(0.5, endOf('hook')); addHics(at('hic') + 0.2, endOf('hic'), 0.7); addHics(at('fine') + 0.3, endOf('fine'), 1.3);
+const hicAt = (t) => { let k = 0; HICS.forEach((s) => { if (t >= s && t < s + 0.35) k = Math.max(k, Math.sin(((t - s) / 0.35) * Math.PI)); }); return k; };
+const lastHic = (t) => HICS.filter((s) => s <= t).pop();
+W.hicTxt = [0, 1, 2].map(() => { const tx = el('text', { 'font-family': 'Tiro', 'font-size': 80, fill: '#FFF4E2', stroke: INK, 'stroke-width': 4, opacity: 0, 'text-anchor': 'middle' }, W.front); tx.textContent = 'हिच!'; return tx; });
+W.wallBump = ripples(W.front, '#FFE7A8', 2);
+
+// Inside the chest: two leaf-shaped lungs; the fluid moves in and out like a tide, drawn as a pattern.
+const L = { root: el('g', { opacity: 0 }) };
+L.cam = el('g', {}, L.root);
+el('rect', { x: -400, y: -400, width: 1900, height: 2700, fill: radial('lungbg', [[0, '#FFE9CF'], [0.6, '#F6BFA0'], [1, '#C9685A']], '50%', '55%', '65%') }, L.cam);
+L.chest = el('g', {}, L.cam);
+el('path', { d: 'M-340,-420 C-380,-200 -380,300 -300,460 L300,460 C380,300 380,-200 340,-420 C200,-480 -200,-480 -340,-420Z', fill: SKIN, stroke: INK, 'stroke-width': 7 }, L.chest);
+for (let i = 0; i < 5; i++) el('path', { d: `M-300,${-300 + i * 120} C-120,${-250 + i * 120} 120,${-250 + i * 120} 300,${-300 + i * 120}`, stroke: SKIN_D, 'stroke-width': 10, fill: 'none', opacity: 0.35 }, L.chest);
+L.lungs = [-1, 1].map((sd) => {
+  const g = el('g', {}, L.chest);
+  const shape = `M${sd * 30},-300 C${sd * 220},-320 ${sd * 260},0 ${sd * 230},260 C${sd * 200},340 ${sd * 60},320 ${sd * 40},200 C${sd * 20},60 ${sd * 10},-160 ${sd * 30},-300Z`;
+  el('path', { d: shape, fill: '#E88A8A', stroke: INK, 'stroke-width': 6 }, g);
+  const clip = el('clipPath', { id: `lung${sd}` }, defs);
+  el('path', { d: shape }, clip);
+  for (let k = 0; k < 6; k++) el('path', { d: `M${sd * 40},${-240 + k * 80} C${sd * 120},${-250 + k * 80} ${sd * 160},${-200 + k * 80} ${sd * 200},${-210 + k * 80}`, stroke: '#C95A62', 'stroke-width': 6, fill: 'none' }, g);
+  const tide = el('path', { fill: '#7CC4E4', opacity: 0.75, 'clip-path': `url(#lung${sd})` }, g);
+  return { g, tide, sd };
+});
+el('path', { d: 'M0,-460 L0,-300 M0,-300 L-30,-260 M0,-300 L30,-260', stroke: '#C95A62', 'stroke-width': 18, fill: 'none', 'stroke-linecap': 'round' }, L.chest);
+L.noair = el('g', { opacity: 0 }, L.cam);
+el('circle', { r: 70, fill: '#FFF4E2', stroke: INK, 'stroke-width': 5 }, L.noair);
+el('text', { y: 22, 'text-anchor': 'middle', 'font-family': 'Tiro', 'font-size': 60, fill: '#6B1E18' }, L.noair).textContent = 'हवा';
+el('path', { d: 'M-60,-60 L60,60', stroke: '#B4473A', 'stroke-width': 12, 'stroke-linecap': 'round' }, L.noair);
+L.arrows = el('g', { opacity: 0 }, L.cam);
+el('path', { d: 'M0,-80 L0,80 M-30,-50 L0,-80 L30,-50 M-30,50 L0,80 L30,50', stroke: '#6B1E18', 'stroke-width': 12, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, L.arrows);
+
+// The shadow play: the mother seated; her belly jumps with each hiccup; puzzled, then she laughs. At the end she
+// holds a newborn bundle, laughing and wiping her eyes.
+S.ma = maSeated(S.figs, 300, 1180, 1.45, { thali: false });
+S.ma.roti.setAttribute('opacity', 0);
+S.hicTxt = el('text', { 'font-family': 'Tiro', 'font-size': 90, fill: '#FFF4E2', stroke: INK, 'stroke-width': 4, opacity: 0, 'text-anchor': 'middle' }, S.cam);
+S.hicTxt.textContent = 'हिच!';
+S.ask = el('text', { 'font-family': 'Tiro', 'font-size': 100, fill: '#FFF4E2', stroke: INK, 'stroke-width': 4, opacity: 0 }, S.cam);
+S.ask.textContent = '?';
+S.bundle = el('g', { opacity: 0 }, S.cam);
+el('ellipse', { rx: 110, ry: 70, fill: '#FFF4E2', stroke: INK, 'stroke-width': 5 }, S.bundle);
+dotsAlong(S.bundle, ellipsePath(0, 0, 88, 52), '#E2A93E', 14, 3);
+el('circle', { cx: -50, cy: -30, r: 48, fill: SKIN, stroke: INK, 'stroke-width': 4 }, S.bundle);
+el('path', { d: 'M-74,-34 q10,7 20,0 M-44,-36 q10,7 20,0', stroke: INK, 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' }, S.bundle);
+S.tears = [0, 1].map(() => el('path', { d: 'M0,0 C-8,14 -8,22 0,24 C8,22 8,14 0,0Z', fill: '#BFE2F0', opacity: 0 }, S.cam));
+S.laugh = ripples(S.cam, '#F4C452', 3);
+
+// The flash-forward: white light; a tiny chest rises (the first breath), then the first cry.
+const BI = { root: el('g', { opacity: 0 }) };
+BI.cam = el('g', {}, BI.root);
+el('rect', { x: -400, y: -400, width: 1900, height: 2700, fill: radial('birthbg', [[0, '#FFFFFF'], [0.6, '#FFF4E4'], [1, '#F2D2B8']], '50%', '50%', '65%') }, BI.cam);
+BI.rays = el('g', { opacity: 0.5 }, BI.cam);
+for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2; el('path', { d: `M${540 + Math.cos(a) * 200},${980 + Math.sin(a) * 200} L${540 + Math.cos(a) * 700},${980 + Math.sin(a) * 700}`, stroke: '#FFE7A8', 'stroke-width': 30, 'stroke-linecap': 'round', opacity: 0.5 }, BI.rays); }
+BI.baby = el('g', {}, BI.cam);
+el('ellipse', { cx: 0, cy: 80, rx: 260, ry: 170, fill: '#FFF8EE', stroke: INK, 'stroke-width': 6 }, BI.baby);
+dotsAlong(BI.baby, ellipsePath(0, 80, 230, 140), '#E2A93E', 18, 4);
+BI.chest = el('ellipse', { cx: 30, cy: 60, rx: 150, ry: 90, fill: SKIN, stroke: INK, 'stroke-width': 5 }, BI.baby);
+el('circle', { cx: -110, cy: -40, r: 120, fill: SKIN, stroke: INK, 'stroke-width': 6 }, BI.baby);
+BI.eyes = el('path', { d: 'M-170,-50 q16,12 32,0 M-100,-54 q16,12 32,0', stroke: INK, 'stroke-width': 6, fill: 'none', 'stroke-linecap': 'round' }, BI.baby);
+BI.mouth = el('ellipse', { cx: -116, cy: 10, rx: 18, ry: 6, fill: '#9A3A32', stroke: INK, 'stroke-width': 4 }, BI.baby);
+el('circle', { cx: -180, cy: -6, r: 22, fill: '#EE8577', opacity: 0.45 }, BI.baby);
+BI.waa = el('text', { 'font-family': 'Tiro', 'font-size': 110, fill: '#B4473A', stroke: '#FFF4E2', 'stroke-width': 4, opacity: 0, 'text-anchor': 'middle' }, BI.cam);
+BI.waa.textContent = 'उऊँ-आँ!';
+
+// ---------------- scenes ----------------
+const SCENES = {
+  womb: { root: W.root, draw(t) {
+    const [z, cx, cy] = keyed(t, [[0, [1.2, 480, 1040]], [at('fine'), [1.3, 460, 1000], 1.0], [at('ready'), [1.0, 520, 1060], 1.4]]);
+    const toScreen = shoot(W.cam, z, cx, cy);
+    wombBase(t);
+    cordFlow(t, 0.55, 0);
+    setEyes(1, t);
+    // Each hiccup: the whole baby jumps a little, chest first, and "हिच!" pops up in the water.
+    const h = hicAt(t);
+    const by = BABY.y + Math.sin(t * 1.1) * 10 - 34 * h;
+    W.baby.setAttribute('transform', `translate(${BABY.x},${by}) rotate(${Math.sin(t * 0.6) * 2.5 - 4 * h} 0 -60) scale(${1 + 0.03 * h},${1 - 0.02 * h})`);
+    const lh = lastHic(t);
+    W.hicTxt.forEach((tx, i) => {
+      const idx = HICS.indexOf(lh) - i;
+      const s = HICS[idx];
+      const k = s !== undefined ? clamp((t - s) / 0.8) : 1;
+      tx.setAttribute('x', BABY.x + 250 - (idx % 3) * 70); tx.setAttribute('y', BABY.y - 280 + (idx % 2) * 70 - 60 * k);
+      tx.setAttribute('opacity', (s !== undefined && k < 1 ? Math.sin(k * Math.PI) : 0).toFixed(2));
+    });
+    W.wallBump.at(BABY.x - 330, BABY.y + 40, lh !== undefined ? clamp((t - lh) / 0.7) : 0, 140);
+    // "No pain": a sleepy smile between hiccups. "Getting ready": a warm glow.
+    const smile = t >= at('fine') || h < 0.3;
+    B.mouth.setAttribute('opacity', smile ? 0 : 1); B.smile.setAttribute('opacity', smile ? 1 : 0);
+    B.mouth.setAttribute('ry', (4 + 10 * h).toFixed(1));
+    W.babyGlow.setAttribute('opacity', (0.5 + 0.35 * Math.sin(clamp((t - at('ready')) / 2.4) * Math.PI)).toFixed(2));
+    const [lx, ly, lr] = keyed(t, [[0, [480, 1000, 520]], [at('fine'), [460, 980, 440], 0.8], [at('ready'), [520, 1060, 640], 1.0]]);
+    const [sx, sy] = toScreen(lx, ly);
+    return [sx, sy, lr * z];
+  } },
+  lungs: { root: L.root, draw(t) {
+    const [z, cx, cy] = keyed(t, [[0, [0.95, 540, 1080]], [at('fluid'), [1.1, 540, 1040], 1.4]]);
+    shoot(L.cam, z, cx, cy);
+    // Breathing practice: the chest rises and falls; the tide of fluid fills and empties the lungs.
+    const br = 0.5 + 0.5 * Math.sin(t * 2.2);
+    L.chest.setAttribute('transform', `translate(540,1100) scale(${1 + 0.035 * br},${1 + 0.05 * br})`);
+    L.lungs.forEach((lg) => {
+      const lvl = lerp(260, -200, br * clamp((t - at('fluid')) / 0.6 + 0.3));
+      let d = `M${lg.sd * 30},${lvl}`;
+      for (let k = 0; k <= 10; k++) d += ` L${lg.sd * (30 + k * 20)},${lvl + Math.sin(k + t * 4) * 10}`;
+      d += ` L${lg.sd * 230},300 L${lg.sd * 40},300Z`;
+      lg.tide.setAttribute('d', d);
+    });
+    const na = backOut(clamp((t - at('noair')) / 0.5)) * clamp((at('fluid') + 0.3 - t) / 0.4);
+    L.noair.setAttribute('opacity', clamp(na).toFixed(2));
+    L.noair.setAttribute('transform', `translate(820,620) scale(${na})`);
+    const ar = clamp((t - at('updown')) / 0.4);
+    L.arrows.setAttribute('opacity', ar.toFixed(2));
+    L.arrows.setAttribute('transform', `translate(880,1100) translate(0,${(br - 0.5) * -40})`);
+    return [540, 1080, 620];
+  } },
+  shadow: { root: S.root, draw(t) {
+    shoot(S.cam, 1.0 + Math.sin(t * 0.5) * 0.005, 540, 1000);
+    // Her belly jumps in rhythm; she looks down puzzled, then laughs.
+    const again = t < at('payoff');
+    const hs = again ? [0.3, 1.0, 1.7].map((d) => at('again') + d) : [];
+    let h = 0; hs.forEach((s) => { if (t >= s && t < s + 0.35) h = Math.max(h, Math.sin(((t - s) / 0.35) * Math.PI)); });
+    S.ma.g.setAttribute('transform', `translate(300,${1180 - 10 * h}) scale(1.45,${1.45 + 0.03 * h})`);
+    const puzzled = again ? Math.sin(clamp((t - at('again') - 0.2) / 1.6) * Math.PI) : 0;
+    S.ask.setAttribute('x', 330); S.ask.setAttribute('y', 640 + Math.sin(t * 3) * 6);
+    S.ask.setAttribute('opacity', puzzled.toFixed(2));
+    const lastS = hs.filter((s) => s <= t).pop();
+    S.hicTxt.setAttribute('x', 560); S.hicTxt.setAttribute('y', 900 - (lastS ? clamp((t - lastS) / 0.8) * 60 : 0));
+    S.hicTxt.setAttribute('opacity', (lastS !== undefined ? Math.sin(clamp((t - lastS) / 0.8) * Math.PI) : 0).toFixed(2));
+    // Payoff: the newborn in her arms; she laughs (golden rings) and wipes a happy tear.
+    const hold = again ? 0 : ease(clamp((t - at('payoff')) / 0.8));
+    S.bundle.setAttribute('opacity', hold.toFixed(2));
+    S.bundle.setAttribute('transform', `translate(${300 + 1.45 * 130},${1180 - 1.45 * 150}) rotate(-12) scale(1.2)`);
+    const wipe = again ? 0 : Math.sin(clamp((t - at('payoff') - 1.0) / 1.4) * Math.PI);
+    S.ma.arm.setAttribute('d', again ? `M18,-250 Q${lerp(120, 130, h)},-190 ${lerp(120, 140, h)},${lerp(-120, -150, h)}` : `M18,-250 Q${lerp(110, 90, wipe)},${lerp(-170, -290, wipe)} ${lerp(150, 80, wipe)},${lerp(-120, -330, wipe)}`);
+    S.tears.forEach((tr, i) => {
+      const k = clamp((t - at('payoff') - 0.8 - i * 0.5) / 0.8);
+      tr.setAttribute('transform', `translate(${300 + 1.45 * 60},${1180 - 1.45 * 320 + 60 * k}) scale(1.4)`);
+      tr.setAttribute('opacity', (again ? 0 : Math.sin(k * Math.PI) * 0.9).toFixed(2));
+    });
+    S.laugh.at(300 + 1.45 * 60, 1180 - 1.45 * 300, again ? 0 : ((t - at('payoff')) * 0.8) % 1, 150);
+    return [460, 960, 620];
+  } },
+  birth: { root: BI.root, draw(t) {
+    shoot(BI.cam, 1.0 + 0.05 * clamp((t - at('breath')) / 3), 540, 980);
+    BI.rays.setAttribute('transform', `rotate(${t * 6} 540 980)`);
+    BI.baby.setAttribute('transform', 'translate(560,1000) scale(1.2)');
+    // The first breath: the chest rises once, slowly. The first cry: the mouth opens wide.
+    const breath = Math.sin(clamp((t - at('breath') - 0.3) / 1.4) * Math.PI);
+    BI.chest.setAttribute('ry', (90 + 26 * breath).toFixed(1));
+    const cry = t >= at('cry') ? Math.sin(clamp((t - at('cry') - 0.1) / 1.4) * Math.PI) : 0;
+    BI.mouth.setAttribute('ry', (6 + 26 * cry).toFixed(1)); BI.mouth.setAttribute('rx', (18 + 8 * cry).toFixed(1));
+    BI.waa.setAttribute('x', 680); BI.waa.setAttribute('y', 680 - 20 * cry);
+    BI.waa.setAttribute('opacity', cry.toFixed(2));
+    return [560, 980, 700];
+  } },
+};
+runReel(SCENES);
+</script>
+</body>
+</html>

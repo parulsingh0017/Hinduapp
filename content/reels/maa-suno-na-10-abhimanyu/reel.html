@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>माँ, सुनो ना… हफ़्ता 34: अभिमन्यु की अधूरी कहानी</title>
+<!--
+  Episode 10 of the baby-narrated pregnancy series (docs/reels/maa-suno-na/EPISODES.md). Week 34. The story goes
+  (कथा है) that Abhimanyu heard Arjuna tell Subhadra how to enter the chakravyuh while he was in her womb, but she
+  fell asleep before the way out. Hence garbh sanskar; and scientists find newborns recognise a story heard in the
+  womb (DeCasper & Spence, 1986): "recognise", never "learn". No war and no death on screen: the half-drawn spiral
+  carries it. Render: SOCIAL_NARRATOR=baby SOCIAL_TTS_PYTHON=python3 npm run social:reel -- content/reels/maa-suno-na-10-abhimanyu --narrate <kokoro dir> [--variant b]
+-->
+<link rel="stylesheet" href="../maa-suno-na-kit/kit.css">
+</head>
+<body>
+<svg id="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="layer" id="spot"></div>
+<div class="layer" id="grain"></div>
+<div class="layer" id="vignette"></div>
+<div class="layer" id="endcard" style="opacity:0">
+  <div class="t0">हर हफ़्ते, बच्चे की ज़ुबानी</div>
+  <div class="t1">माँ, सुनो ना…</div>
+  <div class="t2">हफ़्ता 34 · अभिमन्यु की अधूरी कहानी</div>
+  <div class="q">👇 आप पेट में बच्चे को<br>कौन-सी कहानी या मंत्र सुनाती हैं?</div>
+  <div class="src">कथा: लोक-परंपरा (महाभारत, द्रोण पर्व में अभिमन्यु चक्रव्यूह में जाना जानते थे, निकलना नहीं)<br>शोध: DeCasper व Spence (1986)</div>
+</div>
+<div class="layer"><div id="badge"><svg width="44" height="44" viewBox="-22 -22 44 44" style="position:static;width:44px;height:44px">
+  <circle r="18" fill="#E8C36A" stroke="#7A5A12" stroke-width="2.5"/><path d="M-14,-4 q14,-10 28,0 M-14,4 q14,10 28,0" stroke="#A88A3A" stroke-width="2" fill="none"/></svg>
+  <span>हफ़्ता 34 · मेरा साइज़: <b>खरबूजा</b></span></div></div>
+<div class="layer"><div id="cap"></div></div>
+
+<script>
+// Every line is the baby speaking. scene: womb | story (Arjuna and Subhadra, as an old mural on the wall) | shadow.
+const VARIANT = location.hash === '#b' ? 'b' : 'a';
+const HOOK = {
+  a: { text: 'माँ, अभिमन्यु ने भी पेट में कहानी सुनी थी… पर अधूरी!', key: 'अधूरी' },
+  b: { text: 'माँ, एक बच्चे ने पेट में ही चक्रव्यूह सीख लिया था। पता है फिर क्या हुआ?', key: 'चक्रव्यूह' },
+}[VARIANT];
+const BEATS = [
+  { scene: 'womb', beat: 'hook', ...HOOK, sfx: 'shimmer' },
+  { scene: 'story', beat: 'tale', text: 'कथा है, अर्जुन ने सुभद्रा माँ को', key: 'अर्जुन', sfx: 'bell' },
+  { scene: 'story', beat: 'spiral', text: 'चक्रव्यूह में घुसने का रास्ता बताया।', key: 'चक्रव्यूह', sfx: 'whoosh' },
+  { scene: 'story', beat: 'listen', text: 'और पेट में, अभिमन्यु सुन रहे थे।', key: 'अभिमन्यु', sfx: 'shimmer' },
+  { scene: 'story', beat: 'before', text: 'पर बाहर निकलने की बात से पहले…', key: 'बाहर' },
+  { scene: 'story', beat: 'sleep', text: 'माँ को नींद आ गई!', key: 'नींद' },
+  { scene: 'story', beat: 'half', text: 'और अभिमन्यु आधा ही सीख पाए।', key: 'आधा', silence: true },
+  { scene: 'womb', beat: 'sanskar', text: 'इसीलिए हमारे यहाँ है, गर्भ संस्कार।', key: 'संस्कार', sfx: 'bell' },
+  { scene: 'womb', beat: 'hear', text: 'माँ जो सुनती है, बच्चा भी सुनता है।', key: 'सुनता' },
+  { scene: 'shadow', beat: 'sci', text: 'आज के वैज्ञानिक भी कहते हैं —', key: 'वैज्ञानिक' },
+  { scene: 'shadow', beat: 'know', text: 'पेट में सुनी कहानी, बच्चा जन्म के बाद पहचानता है।', key: 'पहचानता', sfx: 'shimmer' },
+  { scene: 'shadow', beat: 'ask', text: 'तो माँ, मुझे भी कहानी सुनाना…', key: 'कहानी' },
+  { scene: 'womb', beat: 'full', text: 'पर पूरी!', key: 'पूरी', sfx: 'pop' },
+  { scene: 'shadow', beat: 'payoff', text: 'और हाँ… बीच में सो मत जाना!', key: 'सो', sfx: 'thump' },
+];
+const CAP_Y = { womb: 360, story: 360, shadow: 1380 };
+const EP = { endLen: 3.6 };
+</script>
+<script src="../maa-suno-na-kit/kit.js"></script>
+<script>
+// ---------------- this episode's pieces ----------------
+// The chakravyuh as a spiral: drawn in gold from the outside in (the way in); the way out never gets drawn.
+function spiralPath(cx, cy, R, turns) {
+  let d = '';
+  for (let i = 0; i <= 300; i++) {
+    const u = i / 300, a = u * turns * Math.PI * 2, r = R * (1 - u * 0.92);
+    d += `${i ? 'L' : 'M'}${(cx + Math.cos(a) * r).toFixed(1)},${(cy + Math.sin(a) * r).toFixed(1)} `;
+  }
+  return d;
+}
+// In the womb: a half-drawn spiral glowing on the wall (the hook), a diya for garbh sanskar, golden rings.
+W.spiral = el('g', { opacity: 0 }, W.back);
+el('path', { d: spiralPath(540, 620, 200, 3.2), fill: 'none', stroke: '#F4C452', 'stroke-width': 10, 'stroke-dasharray': '4 16', 'stroke-linecap': 'round', opacity: 0.5 }, W.spiral);
+W.spiralIn = el('path', { d: spiralPath(540, 620, 200, 3.2), fill: 'none', stroke: '#F4C452', 'stroke-width': 12, 'stroke-linecap': 'round', filter: GLOW }, W.spiral);
+W.spiralL = W.spiralIn.getTotalLength();
+W.spiralIn.setAttribute('stroke-dasharray', W.spiralL);
+W.spiralIn.setAttribute('stroke-dashoffset', W.spiralL * 0.5);
+W.diya = el('g', { opacity: 0 }, W.back);
+el('path', { d: 'M-80,0 C-70,50 70,50 80,0 C40,14 -40,14 -80,0Z', fill: SHADE, opacity: 0.6, filter: SHADOWBLUR }, W.diya);
+W.flame = el('path', { fill: '#FFB43A', filter: GLOW }, W.diya);
+W.diyaGlow = el('circle', { cy: -40, r: 160, fill: '#FFE2A0', opacity: 0.5, filter: SOFT }, W.diya);
+W.hearRings = ripples(W.front, '#F4C452', 3);
+W.wag = 0;
+
+// The story, as an old mural on the wall: Subhadra seated, Arjuna standing with his bow, drawing the spiral in the
+// air; a tiny glowing Abhimanyu in her womb. She nods off; the spiral stops half-way.
+const ST = { root: el('g', { opacity: 0 }) };
+ST.cam = el('g', {}, ST.root);
+el('rect', { x: -400, y: -400, width: 1900, height: 2700, fill: radial('storybg', [[0, '#F7E2BE'], [0.6, '#E2B888'], [1, '#A86E48']], '50%', '48%', '65%') }, ST.cam);
+dotsAlong(ST.cam, 'M-50,520 Q540,400 1130,520', '#7A4A2A', 24, 4, 0.6);
+dotsAlong(ST.cam, 'M-50,1560 Q540,1660 1130,1560', '#7A4A2A', 24, 4, 0.6);
+ST.figs = el('g', { filter: SHADOWBLUR }, ST.cam);
+ST.su = maSeated(ST.figs, 230, 1300, 1.35, { thali: false });
+ST.su.roti.setAttribute('opacity', 0);
+ST.su.arm.setAttribute('d', 'M18,-250 Q120,-180 120,-120');
+ST.ar = el('g', { transform: 'translate(850,1330) scale(1.35)' }, ST.figs);
+el('path', { d: 'M-66,0 L-44,-210 L44,-210 L66,0Z', ...shade }, ST.ar);
+el('path', { d: 'M-50,-200 C-62,-280 -52,-340 -32,-362 L32,-362 C52,-340 62,-280 50,-200Z', ...shade }, ST.ar);
+el('circle', { cx: 0, cy: -402, r: 42, ...shade }, ST.ar);
+el('path', { d: 'M-42,-430 L-34,-486 L-18,-452 L0,-504 L18,-452 L34,-486 L42,-430Z', ...shade }, ST.ar);
+el('path', { d: 'M-40,-404 l-16,10 l14,6Z', ...shade }, ST.ar);
+el('path', { d: 'M34,-470 C130,-380 130,-220 34,-130', stroke: SHADE, 'stroke-width': 10, fill: 'none', opacity: 0.78 }, ST.ar);
+el('path', { d: 'M34,-470 L34,-130', stroke: SHADE, 'stroke-width': 3, opacity: 0.78 }, ST.ar);
+el('rect', { x: 40, y: -380, width: 34, height: 130, rx: 8, ...shade, transform: 'rotate(14 57 -315)' }, ST.ar);
+ST.arArm = el('path', { stroke: SHADE, 'stroke-width': 24, 'stroke-linecap': 'round', fill: 'none', opacity: 0.78 }, ST.ar);
+ST.cx = 560; ST.cy = 780;
+ST.ghost = el('path', { d: spiralPath(ST.cx, ST.cy, 230, 3.2), fill: 'none', stroke: '#7A4A2A', 'stroke-width': 8, 'stroke-dasharray': '4 18', 'stroke-linecap': 'round', opacity: 0 }, ST.cam);
+ST.spiral = el('path', { d: spiralPath(ST.cx, ST.cy, 230, 3.2), fill: 'none', stroke: '#E8A93A', 'stroke-width': 13, 'stroke-linecap': 'round', filter: GLOW }, ST.cam);
+ST.L = ST.spiral.getTotalLength();
+ST.spiral.setAttribute('stroke-dasharray', ST.L);
+ST.spiral.setAttribute('stroke-dashoffset', ST.L);
+ST.tip = el('circle', { r: 12, fill: '#FFF4D6', filter: GLOW, opacity: 0 }, ST.cam);
+ST.abhi = el('g', { opacity: 0 }, ST.cam);
+el('circle', { r: 60, fill: '#FFE2A0', opacity: 0.6, filter: SOFT }, ST.abhi);
+el('path', { d: 'M6,-20 C30,-18 34,10 18,22 C8,30 -10,28 -14,16 C-16,6 -8,0 -2,-2 C-16,-8 -14,-24 6,-20Z', fill: '#F4C452', stroke: '#8A5A12', 'stroke-width': 3 }, ST.abhi);
+el('circle', { cx: 2, cy: -14, r: 14, fill: '#F4C452', stroke: '#8A5A12', 'stroke-width': 3 }, ST.abhi);
+ST.listen = ripples(ST.cam, '#F4C452', 2);
+ST.zz = el('text', { 'font-family': 'Tiro', 'font-size': 76, fill: '#6B3A1E', opacity: 0 }, ST.cam);
+ST.zz.textContent = 'z z z';
+
+// The shadow play now: the mother reading a book; ripples of her voice; a newborn (in colour) turning toward a
+// story it knows; at the end she nods off over the book, the baby kicks, and she jolts awake laughing.
+S.ma = maSeated(S.figs, 300, 1180, 1.45, { thali: false });
+S.ma.roti.setAttribute('opacity', 0);
+S.book = el('g', {}, S.figs);
+el('path', { d: 'M0,0 L-70,-20 L-70,40 L0,60Z M0,0 L70,-20 L70,40 L0,60Z', ...shade }, S.book);
+S.readRings = ripples(S.cam, '#F4C452', 3);
+S.newborn = el('g', { opacity: 0 }, S.cam);
+el('ellipse', { cx: 0, cy: 30, rx: 140, ry: 90, fill: '#FFF4E2', stroke: INK, 'stroke-width': 5 }, S.newborn);
+dotsAlong(S.newborn, ellipsePath(0, 30, 116, 70), '#E2A93E', 14, 3);
+S.nbHead = el('g', {}, S.newborn);
+el('circle', { cx: 0, cy: -30, r: 70, fill: SKIN, stroke: INK, 'stroke-width': 5 }, S.nbHead);
+el('path', { d: 'M-34,-34 q10,8 20,0 M14,-34 q10,8 20,0', stroke: INK, 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round' }, S.nbHead);
+S.nbSmile = el('path', { d: 'M-16,0 Q0,14 16,0', stroke: '#9A3A32', 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round', opacity: 0 }, S.nbHead);
+S.bump = el('circle', { r: 16, fill: SHADE, opacity: 0 }, S.figs);
+S.kick = ripples(S.cam, '#FFD25E', 3);
+S.zz = el('text', { 'font-family': 'Tiro', 'font-size': 76, fill: '#6B3A1E', opacity: 0 }, S.cam);
+S.zz.textContent = 'z z';
+S.laugh = ripples(S.cam, '#F4C452', 2);
+
+// ---------------- scenes ----------------
+const SCENES = {
+  womb: { root: W.root, draw(t) {
+    const [z, cx, cy] = keyed(t, [[0, [1.0, 540, 900]], [at('sanskar'), [0.95, 540, 860], 1.0], [at('hear'), [1.1, 500, 1000], 1.0], [at('full'), [1.4, 450, 980], 0.6]]);
+    const toScreen = shoot(W.cam, z, cx, cy);
+    wombBase(t);
+    cordFlow(t, 0.5, 0);
+    setEyes(1, t);
+    // Hook: the half spiral glows on the wall above, and the baby looks up at it.
+    const sp = t < at('sanskar') ? clamp(t / 0.6) : 0;
+    W.spiral.setAttribute('opacity', sp.toFixed(2));
+    B.pupils.forEach((p) => p.setAttribute('transform', t < at('sanskar') ? 'translate(2,-6)' : `translate(${Math.sin(t * 0.7) * 3},0)`));
+    // Garbh sanskar: a diya's shadow and flame on the wall, a bell; golden rings of her voice reach the baby.
+    const dy = clamp((t - at('sanskar') + 0.2) / 0.6);
+    W.diya.setAttribute('opacity', dy.toFixed(2));
+    W.diya.setAttribute('transform', 'translate(540,560) scale(1.3)');
+    W.flame.setAttribute('d', `M-16,-6 C-18,-40 ${-4 + Math.sin(t * 9) * 4},-70 0,-84 C${4 + Math.sin(t * 7) * 4},-70 18,-40 16,-6Z`);
+    W.hearRings.at(BABY.x - 40, BABY.y - 100, t >= at('hear') && t < at('sci') ? ((t - at('hear')) * 0.7) % 1 : 0, 360);
+    // "But all of it!": the baby wags a finger at us, eyebrows up.
+    const full = t >= at('full') ? 1 : 0;
+    const wag = full ? Math.sin((t - at('full')) * 14) * 16 : 0;
+    setArm(-178 - 40 * full + wag, -40 - 150 * full);
+    B.brows.setAttribute('d', full ? 'M-160,-250 q22,-14 44,0 M-62,-254 q22,-14 44,0' : 'M-160,-236 q22,-12 44,0 M-62,-240 q22,-12 44,0');
+    const smile = t >= at('sanskar');
+    B.mouth.setAttribute('opacity', smile ? 0 : 1); B.smile.setAttribute('opacity', smile ? 1 : 0);
+    W.babyGlow.setAttribute('opacity', (0.5 + 0.2 * dy).toFixed(2));
+    const [lx, ly, lr] = keyed(t, [[0, [540, 800, 620]], [at('sanskar'), [540, 700, 620], 0.8], [at('hear'), [500, 1000, 560], 0.8], [at('full'), [450, 980, 420], 0.5]]);
+    const [sx, sy] = toScreen(lx, ly);
+    return [sx, sy, lr * z];
+  } },
+  story: { root: ST.root, draw(t) {
+    const [z, cx, cy] = keyed(t, [[0, [1.0, 540, 1000]], [at('listen'), [1.25, 380, 1080], 1.0], [at('sleep'), [1.0, 540, 1000], 0.8], [at('half'), [1.25, 560, 800], 1.6]]);
+    shoot(ST.cam, z, cx, cy);
+    // Arjuna draws the spiral in the air from the outside in; it stops where Subhadra falls asleep.
+    const drawK = clamp((t - at('spiral')) / Math.max(1, at('sleep') + 0.6 - at('spiral')));
+    const shown = 0.5 * ease(drawK);
+    ST.spiral.setAttribute('stroke-dashoffset', (ST.L * (1 - shown)).toFixed(1));
+    ST.ghost.setAttribute('opacity', (0.5 * clamp((t - at('half')) / 0.6)).toFixed(2));
+    const tipP = ST.spiral.getPointAtLength(ST.L * shown);
+    const drawing = t >= at('spiral') && t < at('sleep') + 0.6;
+    ST.tip.setAttribute('cx', tipP.x); ST.tip.setAttribute('cy', tipP.y);
+    ST.tip.setAttribute('opacity', drawing ? 1 : 0);
+    // His hand follows the tip while he draws, then rests.
+    // His hand points toward the tip, at arm's length (never stretched across the frame).
+    let hx = -110, hy = -230;
+    if (drawing) {
+      const vx = (tipP.x - 850) / 1.35 + 20, vy = (tipP.y - 1330) / 1.35 + 340, len = Math.hypot(vx, vy) || 1;
+      hx = -20 + (vx / len) * 200; hy = -340 + (vy / len) * 200;
+    }
+    ST.arArm.setAttribute('d', `M-20,-340 Q${(hx - 20) / 2},${(hy - 340) / 2 - 30} ${hx},${hy}`);
+    // Abhimanyu glows in her womb, listening (golden rings from Arjuna's words reaching him).
+    const ab = clamp((t - at('listen') + 0.2) / 0.5);
+    ST.abhi.setAttribute('opacity', ab.toFixed(2));
+    ST.abhi.setAttribute('transform', `translate(${230 + 1.35 * 95},${1300 - 1.35 * 118}) scale(${1 + 0.06 * Math.sin(t * 3)})`);
+    ST.listen.at(230 + 1.35 * 95, 1300 - 1.35 * 118, t >= at('listen') && t < at('sleep') ? ((t - at('listen')) * 0.9) % 1 : 0, 130);
+    // She nods off: head and shoulders droop forward; "z z z".
+    const nod = ease(clamp((t - at('sleep')) / 0.8));
+    ST.su.g.setAttribute('transform', `translate(230,1300) scale(1.35) rotate(${12 * nod} 0 -60)`);
+    ST.zz.setAttribute('x', 140); ST.zz.setAttribute('y', 760 - 20 * Math.sin(t));
+    ST.zz.setAttribute('opacity', (nod * (0.6 + 0.4 * Math.sin(t * 2))).toFixed(2));
+    return t >= at('half') ? [560, 780, 420] : [520, 950, 620];
+  } },
+  shadow: { root: S.root, draw(t) {
+    shoot(S.cam, 1.0 + Math.sin(t * 0.5) * 0.005, 540, 1000);
+    // Reading: the book in her hands, golden rings of her voice.
+    const bx = 300 + 1.45 * 150, by = 1180 - 1.45 * 150;
+    S.ma.arm.setAttribute('d', 'M18,-250 Q120,-200 150,-150');
+    S.book.setAttribute('transform', `translate(${bx},${by}) scale(1.3) rotate(-10)`);
+    const reading = t < at('payoff') + 0.6;
+    S.readRings.at(bx, by - 40, reading ? ((t * 0.8) % 1) : 0, 220);
+    // Science: a newborn (in colour) turns toward the story it knows, and smiles.
+    const nb = clamp((t - at('know') + 0.2) / 0.5) * clamp((at('ask') + 0.2 - t) / 0.4);
+    S.newborn.setAttribute('opacity', nb.toFixed(2));
+    S.newborn.setAttribute('transform', 'translate(820,800) scale(1.1)');
+    const turn = ease(clamp((t - at('know') - 0.8) / 0.7));
+    S.nbHead.setAttribute('transform', `rotate(${-28 * turn} 0 -30)`);
+    S.nbSmile.setAttribute('opacity', turn.toFixed(2));
+    // Payoff: she nods off over the book; the baby kicks (a bump and a gold ring); she jolts awake and laughs.
+    const p0 = at('payoff');
+    const nod = ease(clamp((t - p0) / 0.7)) * (1 - ease(clamp((t - p0 - 1.3) / 0.15)));
+    const kickK = Math.sin(clamp((t - p0 - 1.1) / 0.5) * Math.PI);
+    const jolt = t >= p0 + 1.3 && t < p0 + 1.6 ? 1 : 0;
+    S.ma.g.setAttribute('transform', `translate(300,${1180 - 10 * jolt}) scale(1.45) rotate(${10 * nod} 0 -60)`);
+    S.zz.setAttribute('x', 200); S.zz.setAttribute('y', 650);
+    S.zz.setAttribute('opacity', (nod * 0.9).toFixed(2));
+    S.bump.setAttribute('cx', 300 + 1.45 * 150); S.bump.setAttribute('cy', 1180 - 1.45 * 112);
+    S.bump.setAttribute('r', (6 + 24 * kickK).toFixed(1)); S.bump.setAttribute('opacity', (0.78 * kickK).toFixed(2));
+    S.kick.at(300 + 1.45 * 150, 1180 - 1.45 * 112, t >= p0 + 1.1 ? clamp((t - p0 - 1.1) / 0.9) : 0, 140);
+    S.laugh.at(300 + 1.45 * 40, 1180 - 1.45 * 330, t >= p0 + 1.6 ? ((t - p0 - 1.6) * 0.9) % 1 : 0, 160);
+    return [500, 960, 600];
+  } },
+};
+runReel(SCENES);
+</script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>माँ, सुनो ना… हफ़्ता 26: पहली आवाज़</title>
+<!--
+  Episode 6 of the baby-narrated pregnancy series (docs/reels/maa-suno-na/EPISODES.md). Week 26: the baby can hear.
+  Closest is the mother's heartbeat, then her tummy, then her voice, the clearest of all because it travels through
+  her body; papa's comes from further away, so he should come close. After birth, the baby knows her voice in a crowd.
+  Every sound is drawn as coloured ripples. Render: SOCIAL_NARRATOR=baby SOCIAL_TTS_PYTHON=python3 npm run social:reel -- content/reels/maa-suno-na-06-awaaz --narrate <kokoro dir> [--variant b]
+-->
+<link rel="stylesheet" href="../maa-suno-na-kit/kit.css">
+</head>
+<body>
+<svg id="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="layer" id="spot"></div>
+<div class="layer" id="grain"></div>
+<div class="layer" id="vignette"></div>
+<div class="layer" id="endcard" style="opacity:0">
+  <div class="t0">हर हफ़्ते, बच्चे की ज़ुबानी</div>
+  <div class="t1">माँ, सुनो ना…</div>
+  <div class="t2">हफ़्ता 26 · पहली आवाज़</div>
+  <div class="q">👇 आप बच्चे को कौन-सी लोरी सुनाती हैं?<br>पहली लाइन लिखिए</div>
+  <div class="src">जानकारी: ACOG और DeCasper व Fifer (1980), नवजात माँ की आवाज़ पहचानते हैं</div>
+</div>
+<div class="layer"><div id="badge"><svg width="56" height="40" viewBox="-28 -20 56 40" style="position:static;width:56px;height:40px">
+  <path d="M-26,-6 C-20,-14 18,-14 24,-4 C28,4 24,12 14,12 C0,13 -22,10 -26,-6Z" fill="#B9CF7A" stroke="#4A5A1E" stroke-width="2.5"/>
+  <path d="M-26,-6 l-2,-6" stroke="#4A5A1E" stroke-width="3"/></svg>
+  <span>हफ़्ता 26 · मेरा साइज़: <b>छोटी लौकी</b></span></div></div>
+<div class="layer"><div id="cap"></div></div>
+
+<script>
+// Every line is the baby speaking. scene: womb | shadow (the mother and papa on the wall) | crowd (after birth).
+const VARIANT = location.hash === '#b' ? 'b' : 'a';
+const HOOK = {
+  a: { scene: 'womb', text: 'माँ, इस दुनिया की पहली आवाज़ जो मुझे याद रहेगी — वो तुम्हारी है।', key: 'आवाज़' },
+  b: { scene: 'shadow', text: 'पापा, आप भी कुछ बोलिए — मुझे सब सुनाई देता है!', key: 'पापा' },
+}[VARIANT];
+const BEATS = [
+  { beat: 'hook', ...HOOK, sfx: 'heartbeat' },
+  { scene: 'womb', beat: 'ears', text: 'मेरे कान अब सुनने लगे हैं।', key: 'कान', sfx: 'shimmer' },
+  { scene: 'womb', beat: 'heart', text: 'सबसे पास से आती है, तुम्हारी धड़कन।', key: 'धड़कन', sfx: 'heartbeat' },
+  { scene: 'womb', beat: 'lori', text: 'धक-धक, धक-धक… मेरी लोरी।', key: 'लोरी' },
+  { scene: 'womb', beat: 'tummy', text: 'फिर तुम्हारे पेट की गुड़-गुड़!', key: 'गुड़-गुड़', sfx: 'water' },
+  { scene: 'shadow', beat: 'voice', text: 'और फिर, तुम्हारी आवाज़।', key: 'आवाज़', sfx: 'shimmer' },
+  { scene: 'womb', beat: 'clear', text: 'वो मुझे सबसे साफ़ सुनाई देती है,', key: 'साफ़' },
+  { scene: 'womb', beat: 'inside', text: 'क्योंकि वो तुम्हारे अंदर से आती है।', key: 'अंदर' },
+  { scene: 'shadow', beat: 'papa', text: 'पापा की आवाज़ थोड़ी दूर से आती है —', key: 'पापा' },
+  { scene: 'shadow', beat: 'near', text: 'तो पापा, पास आकर बोलिए!', key: 'पास', sfx: 'pop' },
+  { scene: 'crowd', beat: 'born', text: 'जन्म के बाद, भीड़ में भी', key: 'भीड़' },
+  { scene: 'crowd', beat: 'known', text: 'तुम्हारी आवाज़ मुझे पहचान में आ जाएगी।', key: 'पहचान', sfx: 'shimmer' },
+  { scene: 'shadow', beat: 'sing', text: 'तो माँ, मुझसे बातें करो, लोरी सुनाओ।', key: 'लोरी', sfx: 'flute' },
+  { scene: 'womb', beat: 'payoff', text: 'मुझे यहाँ से सब सुनाई देता है।', key: 'सब', silence: true },
+];
+const CAP_Y = { womb: 360, shadow: 1380, crowd: 360 };
+const EP = { endLen: 3.4 };
+</script>
+<script src="../maa-suno-na-kit/kit.js"></script>
+<script>
+// ---------------- this episode's pieces ----------------
+// Sounds as rings: the heartbeat (slow red rings from above), the tummy (bubbles), her voice (golden rings closing
+// in from all around), papa's (faint grey, then clear blue).
+W.heartRings = ripples(W.back, '#D9483A', 3);
+W.earGlow = el('circle', { r: 50, fill: '#FFE7A8', opacity: 0, filter: SOFT }, W.front);
+W.gurgle = [];
+for (let i = 0; i < 12; i++) W.gurgle.push({ c: el('circle', { r: 10 + rnd() * 14, fill: 'none', stroke: '#FFF6E8', 'stroke-width': 4, opacity: 0 }, W.front), x: 300 + rnd() * 480, p: rnd() });
+W.voice = [];
+for (let i = 0; i < 4; i++) W.voice.push(el('ellipse', { fill: 'none', stroke: '#F4C452', 'stroke-width': 10, opacity: 0, filter: GLOW }, W.front));
+W.notes = [0, 1, 2].map(() => { const tx = el('text', { 'font-size': 64, fill: '#F4C452', opacity: 0, 'font-family': 'serif', stroke: INK, 'stroke-width': 2 }, W.front); tx.textContent = '♪'; return tx; });
+
+// The shadow play: the mother talking and singing, hand on her belly; papa across the room, then close.
+S.ma = maSeated(S.figs, 280, 1180, 1.4, { thali: false });
+S.ma.roti.setAttribute('opacity', 0);
+S.ma.arm.setAttribute('d', 'M18,-250 Q120,-180 120,-120');
+S.paFig = paSeated(S.figs, 880, 1180, 1.4);
+S.maVoice = ripples(S.cam, '#F4C452', 3);
+S.paVoice = [0, 1, 2].map(() => el('path', { fill: 'none', 'stroke-width': 9, 'stroke-linecap': 'round', opacity: 0 }, S.cam));
+S.notes = [0, 1, 2].map(() => { const tx = el('text', { 'font-size': 70, fill: '#F4C452', opacity: 0, 'font-family': 'serif', stroke: INK, 'stroke-width': 2 }, S.cam); tx.textContent = '♪'; return tx; });
+
+// The crowd after birth: people talking (grey squiggles), and one golden voice cutting through to a newborn.
+const CR = { root: el('g', { opacity: 0 }) };
+CR.cam = el('g', {}, CR.root);
+el('rect', { x: -400, y: -400, width: 1900, height: 2700, fill: radial('crowdbg', [[0, '#FFF1DE'], [0.6, '#F3CDAE'], [1, '#C98A72']], '50%', '50%', '65%') }, CR.cam);
+CR.people = el('g', { filter: SHADOWBLUR }, CR.cam);
+CR.talk = [];
+for (let i = 0; i < 9; i++) {
+  const x = 90 + i * 112 + (i % 2) * 20, h = 0.75 + ((i * 37) % 10) / 30, y = 1500 - (i % 3) * 40;
+  const g = el('g', { transform: `translate(${x},${y}) scale(${h})` }, CR.people);
+  el('path', { d: 'M-50,-330 C-70,-250 -76,-120 -70,0 L70,0 C76,-120 70,-250 50,-330 C30,-350 -30,-350 -50,-330Z', fill: SHADE, opacity: 0.55 }, g);
+  el('circle', { cx: 0, cy: -380, r: 44, fill: SHADE, opacity: 0.55 }, g);
+  CR.talk.push({ p: el('path', { stroke: '#8A7A70', 'stroke-width': 6, fill: 'none', 'stroke-linecap': 'round', opacity: 0 }, CR.cam), x, y: y - 380 * h - 70 });
+}
+CR.ma = el('g', { filter: SHADOWBLUR, transform: 'translate(900,1420) scale(1.0)' }, CR.cam);
+el('path', { d: 'M-50,-420 C-70,-330 -80,-180 -96,0 L96,0 C86,-120 80,-200 70,-260 C66,-340 50,-410 -50,-420Z', fill: SHADE, opacity: 0.8 }, CR.ma);
+el('circle', { cx: 0, cy: -470, r: 50, fill: SHADE, opacity: 0.8 }, CR.ma);
+el('path', { d: 'M-56,-500 C-20,-540 50,-530 58,-488 L44,-484 C30,-512 -10,-516 -40,-494 C-80,-420 -100,-300 -100,-170 L-118,-170 C-120,-320 -96,-440 -56,-500Z', fill: SHADE, opacity: 0.8 }, CR.ma);
+// Nani holds the newborn in the middle of the crowd; the mother is further off, to the right.
+CR.nani = el('g', { filter: SHADOWBLUR, transform: 'translate(460,1480) scale(1.05)' }, CR.cam);
+el('path', { d: 'M-56,-360 C-76,-270 -84,-130 -90,0 L90,0 C84,-130 76,-270 56,-360 C36,-380 -36,-380 -56,-360Z', fill: SHADE, opacity: 0.8 }, CR.nani);
+el('circle', { cx: 0, cy: -410, r: 48, fill: SHADE, opacity: 0.8 }, CR.nani);
+el('path', { d: 'M-52,-440 C-20,-476 44,-468 52,-430 L40,-426 C26,-452 -10,-456 -36,-436 C-70,-370 -86,-270 -86,-160 L-102,-160 C-104,-290 -84,-390 -52,-440Z', fill: SHADE, opacity: 0.8 }, CR.nani);
+el('path', { d: 'M-40,-330 C-90,-300 -100,-250 -60,-230 M40,-330 C90,-300 100,-250 60,-230', stroke: SHADE, 'stroke-width': 26, fill: 'none', 'stroke-linecap': 'round', opacity: 0.8 }, CR.nani);
+CR.babyG = el('g', {}, CR.cam);
+el('ellipse', { cx: 0, cy: 40, rx: 150, ry: 110, fill: '#FFF4E2', stroke: INK, 'stroke-width': 5 }, CR.babyG);
+dotsAlong(CR.babyG, ellipsePath(0, 40, 126, 88), '#E2A93E', 16, 3);
+CR.babyHead = el('g', {}, CR.babyG);
+el('circle', { cx: 0, cy: -40, r: 80, fill: SKIN, stroke: INK, 'stroke-width': 5 }, CR.babyHead);
+el('path', { d: 'M-40,-46 q12,8 24,0 M16,-46 q12,8 24,0', stroke: INK, 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round' }, CR.babyHead);
+CR.babySmile = el('path', { d: 'M-20,-10 Q0,6 20,-10', stroke: '#9A3A32', 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round', opacity: 0 }, CR.babyHead);
+el('circle', { cx: -44, cy: -20, r: 14, fill: '#EE8577', opacity: 0.4 }, CR.babyHead);
+CR.golden = [0, 1, 2, 3].map(() => el('path', { fill: 'none', stroke: '#F4C452', 'stroke-width': 10, 'stroke-linecap': 'round', opacity: 0, filter: GLOW }, CR.cam));
+
+// ---------------- scenes ----------------
+const SCENES = {
+  womb: { root: W.root, draw(t) {
+    const [z, cx, cy] = keyed(t, [
+      [0, [1.3, 460, 1000]],
+      [at('ears'), [1.6, 470, 960], 0.8],
+      [at('heart'), [1.0, 540, 1000], 1.0],
+      [at('clear'), [1.15, 500, 1020], 1.0],
+      [at('payoff'), [1.0, 520, 1040], 1.6],
+    ]);
+    const toScreen = shoot(W.cam, z, cx, cy);
+    wombBase(t);
+    cordFlow(t, 0.4, 0);
+    setEyes(0, t);
+    const by = BABY.y + Math.sin(t * 1.1) * 10;
+    // The ear glows as it's named.
+    W.earGlow.setAttribute('cx', BABY.x + 6); W.earGlow.setAttribute('cy', by - 185);
+    W.earGlow.setAttribute('opacity', (Math.sin(clamp((t - at('ears')) / 1.6) * Math.PI) * 0.9).toFixed(2));
+    // Heartbeat: slow red rings from above, 75 a minute; the baby sways to them on "lori".
+    const beat = (t % 0.8) / 0.8;
+    const hb = t >= at('heart') && t < at('tummy') + 0.3 ? 1 : (t < endOf('hook') && VARIANT === 'a' ? 0.6 : 0);
+    W.heartRings.at(540, 420, hb ? beat : 0, 520);
+    const sway = t >= at('lori') && t < at('tummy') ? Math.sin(t * Math.PI * 2 / 1.6) * 6 : 0;
+    // Tummy: bouncy bubbles, a giggle.
+    const gu = clamp((t - at('tummy')) / 0.3) * clamp((at('voice') + 0.2 - t) / 0.3);
+    W.gurgle.forEach((g) => {
+      const k = ((t * 0.5 + g.p) % 1);
+      g.c.setAttribute('cx', g.x + Math.sin(k * 12 + g.p * 9) * 30); g.c.setAttribute('cy', 520 + k * 300 + Math.abs(Math.sin(k * 20)) * -30);
+      g.c.setAttribute('opacity', (gu * Math.sin(k * Math.PI)).toFixed(2));
+    });
+    // Her voice: golden rings closing in from all around and wrapping the baby (hook a, "clear", "inside", payoff).
+    const vOn = Math.max(VARIANT === 'a' && t < endOf('hook') ? clamp((t - 0.8) / 0.5) : 0, t >= at('clear') && t < endOf('inside') + 0.2 ? 1 : 0, t >= at('payoff') ? clamp((t - at('payoff')) / 0.6) : 0);
+    W.voice.forEach((v, i) => {
+      const k = ((t * 0.35 + i / 4) % 1);
+      v.setAttribute('cx', BABY.x - 20); v.setAttribute('cy', BABY.y - 60);
+      v.setAttribute('rx', lerp(520, 260, k)); v.setAttribute('ry', lerp(700, 360, k));
+      v.setAttribute('opacity', (vOn * Math.sin(k * Math.PI) * 0.8).toFixed(2));
+    });
+    // Payoff: asleep and smiling, rocked by her voice, a few notes floating.
+    const rock = t >= at('payoff') ? Math.sin(t * 1.6) * 5 : 0;
+    W.baby.setAttribute('transform', `translate(${BABY.x},${by}) rotate(${Math.sin(t * 0.6) * 2.5 + sway + rock} 0 -60)`);
+    W.notes.forEach((n, i) => {
+      const k = ((t * 0.4 + i / 3) % 1);
+      n.setAttribute('x', BABY.x - 260 + i * 160 + Math.sin(k * 6) * 20); n.setAttribute('y', BABY.y - 420 - k * 200);
+      n.setAttribute('opacity', (t >= at('payoff') ? clamp((t - at('payoff') - 0.6) / 0.6) * Math.sin(k * Math.PI) : 0).toFixed(2));
+    });
+    const giggle = gu > 0.5;
+    const smile = giggle || vOn > 0.5 || t >= at('payoff');
+    B.mouth.setAttribute('opacity', smile ? 0 : 1); B.smile.setAttribute('opacity', smile ? 1 : 0);
+    W.babyGlow.setAttribute('opacity', (0.5 + 0.3 * vOn).toFixed(2));
+    const [lx, ly, lr] = keyed(t, [[0, [460, 980, 460]], [at('ears'), [520, 980, 300], 0.6], [at('heart'), [540, 800, 640], 0.8], [at('clear'), [500, 1020, 600], 0.8], [at('payoff'), [500, 1000, 560], 1.4]]);
+    const [sx, sy] = toScreen(lx, ly);
+    return [sx, sy, lr * z];
+  } },
+  shadow: { root: S.root, draw(t) {
+    shoot(S.cam, 1.0 + Math.sin(t * 0.5) * 0.005, 540, 1000);
+    // Papa: across the room, talking, his voice faint and grey; then he comes close, leans to the belly, and it's blue.
+    const near = ease(clamp((t - at('near') - 0.2) / 1.0)) * (t < at('born') ? 1 : 0) || (VARIANT === 'b' && t < endOf('hook') ? ease(clamp((t - 1.2) / 1.0)) : 0);
+    const paOn = Math.max(clamp((t - at('papa') + 0.3) / 0.4) * clamp((at('born') - t) / 0.3), VARIANT === 'b' && t < endOf('hook') + 0.2 ? 1 : 0);
+    S.paFig.g.setAttribute('opacity', paOn.toFixed(2));
+    S.paFig.g.setAttribute('transform', `translate(${lerp(900, 640, near)},1180) scale(1.4) rotate(${-14 * near} 0 -60)`);
+    S.paFig.arm.setAttribute('d', `M-30,-276 Q-90,-200 ${lerp(-110, -150, near)},${lerp(-150, -170, near)}`);
+    const mouthX = lerp(900, 640, near) - 1.4 * 70, mouthY = 1180 - 1.4 * 340 + near * 60;
+    S.paVoice.forEach((p, i) => {
+      const k = ((t * 0.8 + i / 3) % 1);
+      const r = 40 + k * lerp(240, 120, near);
+      p.setAttribute('d', `M${mouthX - r * 0.2},${mouthY - r * 0.6} A${r},${r} 0 0 0 ${mouthX - r * 0.2},${mouthY + r * 0.6}`);
+      p.setAttribute('stroke', near > 0.5 ? '#6AB0E8' : '#9A8F88');
+      p.setAttribute('opacity', (paOn * Math.sin(k * Math.PI) * lerp(0.35, 0.9, near)).toFixed(2));
+    });
+    // The mother: talking ("voice"), singing ("sing"); golden rings from her, notes rising.
+    const talking = (t >= at('voice') && t < at('clear')) || t >= at('sing');
+    S.maVoice.at(280 + 1.4 * 60, 1180 - 1.4 * 330, talking ? ((t * 0.9) % 1) : 0, 240);
+    S.notes.forEach((n, i) => {
+      const k = ((t * 0.45 + i / 3) % 1);
+      n.setAttribute('x', 420 + i * 70 + Math.sin(k * 6) * 20); n.setAttribute('y', 640 - k * 220);
+      n.setAttribute('opacity', (t >= at('sing') ? Math.sin(k * Math.PI) : 0).toFixed(2));
+    });
+    const [lx, ly, lr] = keyed(t, [[0, [560, 950, 620]], [at('voice'), [380, 900, 520], 0.8], [at('papa'), [620, 950, 620], 0.8], [at('sing'), [400, 920, 560], 0.8]]);
+    S.lamp.setAttribute('cx', lx); S.lamp.setAttribute('cy', ly);
+    return [lx, ly, lr];
+  } },
+  crowd: { root: CR.root, draw(t) {
+    shoot(CR.cam, 1.0 + 0.05 * clamp((t - at('born')) / 4), 540, 1000);
+    CR.talk.forEach((c, i) => {
+      let d = `M${c.x - 50},${c.y}`;
+      for (let k = 0; k < 6; k++) d += ` q10,${(k % 2 ? 1 : -1) * (10 + Math.sin(t * 8 + i + k) * 6)} 20,0`;
+      c.p.setAttribute('d', d);
+      c.p.setAttribute('opacity', (0.7 * (1 - 0.5 * clamp((t - at('known')) / 0.8))).toFixed(2));
+    });
+    // A newborn in a cloth, in colour, in the middle; on "known", one golden voice cuts through and it turns, smiling.
+    const turn = ease(clamp((t - at('known') - 0.8) / 0.6));
+    CR.babyG.setAttribute('transform', 'translate(460,1180) scale(0.95)');
+    CR.babyHead.setAttribute('transform', `rotate(${24 * turn} 0 0)`);
+    CR.babySmile.setAttribute('opacity', turn.toFixed(2));
+    CR.golden.forEach((g, i) => {
+      const k = clamp((t - at('known') - i * 0.18) / 1.0);
+      const sx = 830, sy = 1000, ex = lerp(sx, 560, k), ey = lerp(sy, 1130, k);
+      g.setAttribute('d', `M${sx},${sy} Q${(sx + ex) / 2},${(sy + ey) / 2 - 80 - i * 20} ${ex},${ey}`);
+      g.setAttribute('opacity', (t >= at('known') ? clamp(k * 3) * 0.9 : 0).toFixed(2));
+    });
+    return [560, 1100, 600];
+  } },
+};
+runReel(SCENES);
+</script>
+</body>
+</html>

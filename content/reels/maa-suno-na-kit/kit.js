@@ -300,6 +300,7 @@ function wombBase(t) {
   [W.cordUnder, W.cord, W.cordTwist, W.cordGlow].forEach((p) => p.setAttribute('d', cp));
   W.cordTwist.setAttribute('stroke-dashoffset', (-t * 6).toFixed(1));
   W.placenta.setAttribute('transform', `translate(${PL.x},${PL.y}) scale(${1 + 0.03 * Math.sin(t * 2.4)})`);
+  setArm(-178, -40); // the resting pose; an episode moves the arm after this
 }
 // Gold food and pale-blue oxygen running down the cord from the placenta to the baby (on: 0 … 1).
 // phase: how far the flow has run (in cord lengths); give it to slow the flow down without a jump.

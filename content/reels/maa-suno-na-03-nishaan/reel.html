@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>माँ, सुनो ना… हफ़्ता 20: कुछ ऐसा जो सिर्फ़ मेरा है</title>
+<!--
+  Episode 3 of the baby-narrated pregnancy series (docs/reels/maa-suno-na/EPISODES.md). Week 20: fingerprints form
+  around the fifth month and never change; genes draw the plan and touching the womb's walls and moving through the
+  fluid make each one unique, so even twins' prints differ. Ends with the mother's finger and the baby's hand.
+  Render: SOCIAL_NARRATOR=baby SOCIAL_TTS_PYTHON=python3 npm run social:reel -- content/reels/maa-suno-na-03-nishaan --narrate <kokoro dir> [--variant b]
+-->
+<link rel="stylesheet" href="../maa-suno-na-kit/kit.css">
+</head>
+<body>
+<svg id="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="layer" id="spot"></div>
+<div class="layer" id="grain"></div>
+<div class="layer" id="vignette"></div>
+<div class="layer" id="endcard" style="opacity:0">
+  <div class="t0">हर हफ़्ते, बच्चे की ज़ुबानी</div>
+  <div class="t1">माँ, सुनो ना…</div>
+  <div class="t2">हफ़्ता 20 · कुछ ऐसा जो सिर्फ़ मेरा है</div>
+  <div class="q">👇 बच्चे ने पहली बार आपकी उँगली पकड़ी,<br>तब कैसा लगा था?</div>
+  <div class="src">जानकारी: NIH (उँगलियों के निशान गर्भ में कैसे बनते हैं)</div>
+</div>
+<div class="layer"><div id="badge"><svg width="40" height="44" viewBox="-20 -22 40 44" style="position:static;width:40px;height:44px">
+  <path d="M-6,-20 C10,-22 16,-4 12,10 C8,22 -2,24 -8,16 C-14,6 -16,-18 -6,-20Z" fill="#F2D24A" stroke="#7A5A12" stroke-width="2.5" transform="rotate(25)"/></svg>
+  <span>हफ़्ता 20 · मेरा साइज़: <b>केला</b></span></div></div>
+<div class="layer"><div id="cap"></div></div>
+
+<script>
+// Every line is the baby speaking. scene: womb | close (a fingertip, very close) | twins | shadow (the Aadhaar uncle).
+const VARIANT = location.hash === '#b' ? 'b' : 'a';
+const HOOK = {
+  a: { text: 'माँ, आज मेरे पास कुछ ऐसा बना — जो पूरी दुनिया में किसी के पास नहीं!', key: 'दुनिया' },
+  b: { text: '800 करोड़ लोग… और एक भी मेरे जैसा नहीं!', key: '800' },
+}[VARIANT];
+const BEATS = [
+  { scene: 'womb', beat: 'hook', ...HOOK, sfx: 'shimmer' },
+  { scene: 'close', beat: 'fingers', text: 'मेरी उँगलियों के निशान!', key: 'निशान', sfx: 'pop' },
+  { scene: 'close', beat: 'lines', text: 'छोटी-छोटी लकीरें, गोल-गोल, घुमावदार।', key: 'लकीरें' },
+  { scene: 'close', beat: 'when', text: 'पाँचवें महीने के आसपास ये बन जाती हैं,', key: 'पाँचवें' },
+  { scene: 'close', beat: 'forever', text: 'और ज़िंदगी भर नहीं बदलेंगी।', key: 'ज़िंदगी' },
+  { scene: 'womb', beat: 'how', text: 'पता है कैसे बनीं?', key: 'कैसे' },
+  { scene: 'womb', beat: 'touch', text: 'मैंने यहाँ की दीवारों को छुआ,', key: 'छुआ', sfx: 'thump' },
+  { scene: 'womb', beat: 'float', text: 'गर्भजल में डुबकियाँ लगाईं —', key: 'डुबकियाँ', sfx: 'whoosh' },
+  { scene: 'close', beat: 'map', text: 'और उँगलियों पर मेरा अपना नक्शा छप गया।', key: 'नक्शा', sfx: 'shimmer' },
+  { scene: 'twins', beat: 'twins', text: 'इसीलिए जुड़वाँ बच्चों के भी निशान अलग होते हैं!', key: 'जुड़वाँ', sfx: 'pop' },
+  { scene: 'shadow', beat: 'aadhaar', text: 'आधार वाले अंकल, अभी थोड़ा रुकिए!', key: 'आधार', sfx: 'tick' },
+  { scene: 'womb', beat: 'payoff', text: 'पहले यही उँगली, तुम्हारी उँगली पकड़ेगी।', key: 'पकड़ेगी', silence: true },
+];
+const CAP_Y = { womb: 360, close: 360, twins: 360, shadow: 1380 };
+const EP = { endLen: 3.4 };
+</script>
+<script src="../maa-suno-na-kit/kit.js"></script>
+<script>
+// ---------------- this episode's pieces ----------------
+// A fingerprint: closed ridges around a core, each wobbling a little. kind: whorl | loop | arch.
+function printPaths(kind, seedN, n = 14, R = 260) {
+  let s = seedN;
+  const r1 = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  const wob = Array.from({ length: 6 }, () => r1() * Math.PI * 2);
+  const out = [];
+  for (let k = 1; k <= n; k++) {
+    const r = (k / n) * R;
+    let d = '';
+    const steps = 72;
+    for (let i = 0; i <= steps; i++) {
+      const a = (i / steps) * Math.PI * 2;
+      let rr = r * (1 + 0.06 * Math.sin(a * 3 + wob[0] + k * 0.3) + 0.04 * Math.sin(a * 5 + wob[1]));
+      let x = Math.cos(a) * rr, y = Math.sin(a) * rr * 1.25;
+      if (kind === 'loop') { x += Math.max(0, -Math.sin(a)) * k * 6; y -= Math.max(0, Math.cos(a)) * k * 4; }
+      if (kind === 'arch') { y = y * 0.5 - Math.abs(x) * 0.35 + k * 10; }
+      d += `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)} `;
+    }
+    out.push(d);
+  }
+  return out;
+}
+// The close-up: one huge fingertip, its ridges drawing themselves like a kolam.
+const C = { root: el('g', { opacity: 0 }) };
+C.cam = el('g', {}, C.root);
+el('rect', { x: -400, y: -400, width: 1900, height: 2700, fill: radial('closebg', [[0, '#FFE9CF'], [0.6, '#F6C09E'], [1, '#C9685A']], '50%', '55%', '65%') }, C.cam);
+C.tip = el('g', { filter: CUT }, C.cam);
+el('path', { d: 'M-300,900 L-300,0 C-300,-420 300,-420 300,0 L300,900Z', fill: SKIN, stroke: INK, 'stroke-width': 7 }, C.tip);
+el('path', { d: 'M-220,-200 C-140,-300 140,-300 220,-200 C200,-120 -200,-120 -220,-200Z', fill: '#FBD6C0', stroke: INK, 'stroke-width': 4, opacity: 0.6 }, C.tip);
+C.clip = el('clipPath', { id: 'tipclip' }, defs);
+el('path', { d: 'M-300,900 L-300,0 C-300,-420 300,-420 300,0 L300,900Z' }, C.clip);
+C.ridges = el('g', { 'clip-path': 'url(#tipclip)' }, C.tip);
+C.ridgePaths = printPaths('whorl', 42, 16, 300).map((d) => {
+  const p = el('path', { d, fill: 'none', stroke: '#C97A5A', 'stroke-width': 7, 'stroke-linecap': 'round', transform: 'translate(0,60)' }, C.ridges);
+  const L = p.getTotalLength(); p.setAttribute('stroke-dasharray', L); p.setAttribute('stroke-dashoffset', L);
+  return { p, L };
+});
+C.week = tag(C.cam, '5वाँ महीना', 800, 760);
+C.forever = el('g', { opacity: 0 }, C.cam);
+el('path', { d: 'M-120,0 C-120,-70 -20,-70 0,0 C20,70 120,70 120,0 C120,-70 20,-70 0,0 C-20,70 -120,70 -120,0Z', fill: 'none', stroke: '#F4C452', 'stroke-width': 16, filter: GLOW }, C.forever);
+
+// Twins: two small curled babies, the same shape, each with a different print glowing above.
+const T = { root: el('g', { opacity: 0 }) };
+T.cam = el('g', {}, T.root);
+el('rect', { x: -400, y: -400, width: 1900, height: 2700, fill: radial('twinsbg', [[0, '#FFE6C8'], [0.6, '#F8C3A2'], [1, '#D9786C']], '50%', '50%', '65%') }, T.cam);
+T.twins = [0, 1].map((i) => {
+  const g = el('g', {}, T.cam);
+  el('path', { d: 'M-20,-70 C170,-130 270,80 160,205 C95,275 -40,265 -95,200 C-140,145 -120,40 -70,-20Z', fill: SKIN, stroke: INK, 'stroke-width': 6 }, g);
+  el('circle', { cx: -70, cy: -195, r: 158, fill: SKIN, stroke: INK, 'stroke-width': 6 }, g);
+  el('path', { d: 'M-152,-196 q20,16 40,0 M-56,-200 q20,16 40,0', stroke: INK, 'stroke-width': 7, fill: 'none', 'stroke-linecap': 'round' }, g);
+  el('path', { d: 'M-112,-134 Q-88,-108 -62,-134', stroke: '#9A3A32', 'stroke-width': 7, fill: 'none', 'stroke-linecap': 'round' }, g);
+  el('circle', { cx: -150, cy: -150, r: 26, fill: '#EE8577', opacity: 0.4 }, g);
+  const pr = el('g', { opacity: 0 }, T.cam);
+  el('ellipse', { rx: 150, ry: 180, fill: '#FFF4E2', stroke: INK, 'stroke-width': 4 }, pr);
+  printPaths(i ? 'loop' : 'whorl', i ? 7 : 42, 10, 110).forEach((d) => el('path', { d, fill: 'none', stroke: '#C98A1E', 'stroke-width': 6 }, pr));
+  return { g, pr };
+});
+T.ne = el('text', { 'font-family': 'Tiro', 'font-size': 140, fill: '#6B1E18', 'text-anchor': 'middle', opacity: 0 }, T.cam);
+T.ne.textContent = '≠';
+
+// The Aadhaar uncle: a shadow outside, with his fingerprint scanner, checking his watch. Played for a smile.
+S.uncle = el('g', { transform: 'translate(700,1300) scale(1.35)' }, S.figs);
+el('path', { d: 'M-70,-380 C-100,-300 -100,-150 -80,0 L80,0 C100,-150 100,-300 70,-380 C40,-410 -40,-410 -70,-380Z', ...shade }, S.uncle);
+el('circle', { cx: 0, cy: -440, r: 54, ...shade }, S.uncle);
+el('path', { d: 'M-50,-470 C-40,-510 40,-510 54,-466Z', ...shade }, S.uncle);
+el('path', { d: 'M-54,-440 l-16,10 l14,6Z', ...shade }, S.uncle);
+el('path', { d: 'M-38,-420 q-14,6 -26,0', stroke: SHADE, 'stroke-width': 7, fill: 'none', opacity: 0.78 }, S.uncle);
+S.uncleArm = el('path', { stroke: SHADE, 'stroke-width': 26, 'stroke-linecap': 'round', fill: 'none', opacity: 0.78 }, S.uncle);
+S.scanner = el('g', {}, S.cam);
+el('rect', { x: -70, y: -30, width: 140, height: 60, rx: 12, fill: '#4A4A52', stroke: INK, 'stroke-width': 4 }, S.scanner);
+el('rect', { x: -40, y: -20, width: 80, height: 34, rx: 6, fill: '#5AE08A', opacity: 0.8, filter: GLOW }, S.scanner);
+S.belly = el('g', {}, S.figs);
+S.ma = maSeated(S.belly, 260, 1240, 1.35, { thali: false });
+S.ma.roti.setAttribute('opacity', 0);
+S.ma.arm.setAttribute('d', 'M18,-250 Q120,-180 120,-120');
+S.wait = el('text', { 'font-family': 'Tiro', 'font-size': 90, fill: '#6B1E18', opacity: 0 }, S.cam);
+S.wait.textContent = '⏳';
+
+// In the womb: the baby's own print glowing over its fingertip (hook), a field of 800 crore dots (hook b), ripples
+// where it touches the wall, and at the end the mother's huge finger as a shadow, reaching toward its hand.
+W.print = el('g', { opacity: 0 }, W.front);
+el('ellipse', { rx: 80, ry: 96, fill: '#FFF4E2', stroke: INK, 'stroke-width': 3, opacity: 0.9 }, W.print);
+printPaths('whorl', 42, 8, 60).forEach((d) => el('path', { d, fill: 'none', stroke: '#C98A1E', 'stroke-width': 4 }, W.print));
+W.crowd = el('g', { opacity: 0 }, W.back);
+for (let i = 0; i < 260; i++) el('circle', { cx: 120 + rnd() * 840, cy: 480 + rnd() * 1200, r: 3 + rnd() * 3, fill: '#FFF4E2', opacity: 0.4 + rnd() * 0.4 }, W.crowd);
+W.touch = ripples(W.front, '#FFE7A8', 3);
+W.finger = el('g', { opacity: 0, filter: SHADOWBLUR }, W.back);
+el('path', { d: 'M60,-90 L-470,-80 C-560,-78 -560,70 -470,72 L60,90Z', fill: SHADE, opacity: 0.6 }, W.finger);
+el('path', { d: 'M-250,-60 q-18,60 0,120 M-120,-70 q-18,70 0,140', stroke: '#2A120C', 'stroke-width': 6, fill: 'none', opacity: 0.35 }, W.finger);
+el('path', { d: 'M-470,-46 C-520,-44 -520,40 -470,42 L-430,40 L-430,-44Z', fill: '#2A120C', opacity: 0.25 }, W.finger);
+
+// ---------------- scenes ----------------
+const SCENES = {
+  womb: { root: W.root, draw(t) {
+    const [z, cx, cy] = keyed(t, [
+      [0, [1.3, 400, 1000]],
+      [at('how'), [1.1, 480, 1060], 0.8],
+      [at('touch'), [1.0, 420, 1060], 0.8],
+      [at('payoff'), [1.05, 380, 1000], 1.6],
+    ]);
+    const toScreen = shoot(W.cam, z, cx, cy);
+    wombBase(t);
+    cordFlow(t, 0.4, 0);
+    setEyes(0, t);
+    // The hand held up to the light, a print glowing over the fingertip (hook a); a field of dots (hook b).
+    const show = VARIANT === 'a' ? Math.sin(clamp((t - 0.4) / Math.max(1, endOf('hook') - 0.4)) * Math.PI) : 0;
+    const crowd = VARIANT === 'b' ? Math.sin(clamp(t / Math.max(1, endOf('hook'))) * Math.PI) : 0;
+    W.crowd.setAttribute('opacity', crowd.toFixed(2));
+    // Touch: the hand reaches to the wall; float: a slow somersault; payoff: the hand reaches up to the finger.
+    const reach = Math.sin(clamp((t - at('touch')) / Math.max(1, endOf('touch') - at('touch'))) * Math.PI);
+    const toFinger = ease(clamp((t - at('payoff') - 0.4) / 1.6));
+    setArm(-178 - 60 * reach - 40 * show - 70 * toFinger, -40 - 120 * show + 40 * reach - 200 * toFinger);
+    const by = BABY.y + Math.sin(t * 1.1) * 10;
+    W.print.setAttribute('opacity', show.toFixed(2));
+    W.print.setAttribute('transform', `translate(${BABY.x - 240},${by - 190}) scale(${0.9 + 0.1 * show})`);
+    W.touch.at(BABY.x - 290, by + 40, t >= at('touch') + 0.5 ? clamp((t - at('touch') - 0.5) / 1.0) : 0, 160);
+    const roll = ease(clamp((t - at('float') - 0.2) / Math.max(1.4, endOf('float') - at('float') - 0.1)));
+    W.baby.setAttribute('transform', `translate(${BABY.x},${by}) rotate(${Math.sin(t * 0.6) * 2.5 + 360 * roll} 0 -60)`);
+    // The mother's finger, a shadow on the wall, stretching toward the baby's hand; stop just before they touch.
+    const f = ease(clamp((t - at('payoff')) / 2.0));
+    W.finger.setAttribute('opacity', (0.9 * clamp((t - at('payoff')) / 0.5)).toFixed(2));
+    W.finger.setAttribute('transform', `translate(${lerp(1200, 900, f)},${lerp(520, 700, f)}) rotate(-28) scale(1.15)`);
+    const happy = t >= at('how') || show > 0.3;
+    B.mouth.setAttribute('opacity', happy ? 0 : 1); B.smile.setAttribute('opacity', happy ? 1 : 0);
+    W.babyGlow.setAttribute('opacity', (0.55 + 0.1 * Math.sin(t * 1.4)).toFixed(2));
+    const [lx, ly, lr] = keyed(t, [[0, [300, 860, 420]], [at('how'), [480, 1060, 560], 0.8], [at('touch'), [300, 1100, 520], 0.8], [at('payoff'), [360, 860, 600], 1.4]]);
+    const [sx, sy] = toScreen(lx, ly);
+    return [sx, sy, lr * z];
+  } },
+  close: { root: C.root, draw(t) {
+    // Camera: a slow push into the fingertip as the ridges draw; out a little for "forever".
+    const [z, cx, cy] = keyed(t, [[0, [0.9, 540, 1150]], [at('lines'), [1.15, 540, 1080], 2.0], [at('forever'), [1.0, 540, 1120], 1.0], [at('map'), [1.25, 540, 1060], 1.6]]);
+    shoot(C.cam, z, cx, cy);
+    C.tip.setAttribute('transform', `translate(540,${1180 + Math.sin(t * 0.8) * 8})`);
+    // Ridges draw themselves from the centre outward; on "map" they turn gold.
+    const draw = clamp((t - at('lines') + 0.2) / Math.max(1.5, endOf('lines') - at('lines')));
+    const gold = ease(clamp((t - at('map') - 0.3) / 1.0));
+    C.ridgePaths.forEach((r, i) => {
+      const k = clamp(draw * C.ridgePaths.length * 0.75 - i * 0.6);
+      r.p.setAttribute('stroke-dashoffset', (r.L * (1 - Math.max(k, t >= at('when') ? 1 : 0))).toFixed(1));
+      r.p.setAttribute('stroke', gold > 0 ? `rgb(${Math.round(lerp(201, 214, gold))},${Math.round(lerp(122, 150, gold))},${Math.round(lerp(90, 30, gold))})` : '#C97A5A');
+      r.p.setAttribute('stroke-width', (7 + 2 * gold).toFixed(1));
+    });
+    placeTag(C.week, t, t >= at('when') ? beatK('when', t, 0.5) * (1 - beatK('forever', t, 0.4)) : 0);
+    const fe = backOut(clamp((t - at('forever') - 0.2) / 0.6)) * (1 - clamp((t - at('how')) / 0.3));
+    C.forever.setAttribute('opacity', clamp(fe).toFixed(2));
+    C.forever.setAttribute('transform', `translate(540,640) scale(${fe * 1.2})`);
+    return [540, 1080, 620];
+  } },
+  twins: { root: T.root, draw(t) {
+    shoot(T.cam, 1.0, 540, 980);
+    T.twins.forEach((tw, i) => {
+      tw.g.setAttribute('transform', `translate(${i ? 780 : 360},${1180 + Math.sin(t * 1.2 + i) * 10}) scale(${i ? -0.62 : 0.62},0.62)`);
+      const k = backOut(clamp((t - at('twins') - 0.6 - i * 0.5) / 0.6));
+      tw.pr.setAttribute('opacity', clamp(k).toFixed(2));
+      tw.pr.setAttribute('transform', `translate(${i ? 760 : 320},720) scale(${k})`);
+    });
+    T.ne.setAttribute('x', 540); T.ne.setAttribute('y', 760);
+    T.ne.setAttribute('opacity', clamp((t - at('twins') - 1.6) / 0.4).toFixed(2));
+    return [540, 940, 620];
+  } },
+  shadow: { root: S.root, draw(t) {
+    shoot(S.cam, 1.0 + Math.sin(t * 0.5) * 0.005, 540, 1000);
+    // The uncle holds his scanner toward the belly, then looks at his watch and waits.
+    const k = clamp((t - at('aadhaar')) / Math.max(1.5, endOf('aadhaar') - at('aadhaar')));
+    const watch = ease(clamp((k - 0.45) / 0.2));
+    const hx = lerp(-140, -40, watch), hy = lerp(-260, -380, watch);
+    S.uncleArm.setAttribute('d', `M-40,-330 Q${hx - 20},${(hy - 330) / 2 + 40} ${hx},${hy}`);
+    S.scanner.setAttribute('transform', `translate(${700 + 1.35 * hx - 40},${1300 + 1.35 * hy}) rotate(${-10 + watch * 30}) scale(${1 - 0.3 * watch})`);
+    S.wait.setAttribute('x', 820); S.wait.setAttribute('y', 640 + Math.sin(t * 3) * 6);
+    S.wait.setAttribute('opacity', watch.toFixed(2));
+    return [560, 1000, 600];
+  } },
+};
+runReel(SCENES);
+</script>
+</body>
+</html>
