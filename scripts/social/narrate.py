@@ -188,6 +188,24 @@ def synth(model_dir, lines_path, out_dir, voice="33", speed="0.95"):
             pieces[i] = part
             leads[i] = LEAD if k == 0 else 0.0
 
+    # SOCIAL_CLONE_FOR=chacha: those characters' lines are spoken in the cloned Rishi voice (narrate_clone.py, F5-Hindi,
+    # run in SOCIAL_CLONE_PYTHON with the samples in SOCIAL_CLONE_VOICES), while the narrator stays Kokoro's voice, so the
+    # two never sound alike. Used by the temple-secrets series for Forward Chacha.
+    clone_for = {w for w in os.environ.get("SOCIAL_CLONE_FOR", "").split(",") if w}
+    picks = [i for i, l in enumerate(lines) if isinstance(l, dict) and l.get("voice") in clone_for]
+    if picks:
+        voices, py = os.environ["SOCIAL_CLONE_VOICES"], os.environ.get("SOCIAL_CLONE_PYTHON", "python3")
+        sub_lines, sub_out = os.path.join(out_dir, "clone-lines.json"), os.path.join(out_dir, "clone")
+        json.dump([lines[i] for i in picks], open(sub_lines, "w"), ensure_ascii=False)
+        here = os.path.dirname(os.path.abspath(__file__))
+        subprocess.run([py, "-I", os.path.join(here, "narrate_clone.py"), "synth", voices, sub_lines, sub_out], check=True)
+        for k, i in enumerate(picks):
+            with wave.open(f"{sub_out}/line-{k:02d}.wav") as w:
+                x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
+                if w.getframerate() != sr:
+                    x = np.interp(np.arange(int(len(x) * sr / w.getframerate())) * w.getframerate() / sr, np.arange(len(x)), x).astype(np.float32)
+            pieces[i], leads[i] = x, LEAD
+
     durations = []
     for i, x in enumerate(pieces):
         write_wav(f"{out_dir}/line-{i:02d}.wav", x, sr)
