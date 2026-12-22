@@ -1,0 +1,73 @@
+# Two versions of every reel: the standing test
+
+Every channel built in this repo makes reels on the same pipeline:
+- the temple series, फ़ॉरवर्ड चाचा;
+- the pregnancy series, माँ सुनो ना;
+- the story channel, बरगद बैठक;
+- the app's reels.
+
+From now on **every reel we post goes out as two versions that differ in exactly one thing**, and the result is written down in [`experiments.csv`](experiments.csv). One reel teaches us little. Fifty paired reels, logged the same way, give us rules we can trust.
+
+This file is the playbook. The project skill [`.claude/skills/reel-ab-test`](../../.claude/skills/reel-ab-test/SKILL.md) makes every agent follow it.
+
+## 1. What makes a reel spread
+
+| Signal | Why it matters | What moves it |
+|---|---|---|
+| **Holding the first 3 seconds** (Instagram "skip rate", YouTube "viewed vs. swiped away") | A reel that loses people in 3 seconds is never shown widely | A claim or conflict in the first frame, a face, big readable text, no logo or slow intro |
+| **Watch time and completion** (average watch time ÷ length) | Shorter reels finish more often; a reel that's rewatched counts for more | Every 5–8 s a new beat (a twist, a gag, a reveal); cut anything that only explains; an ending that loops back to the opening |
+| **Sends per reach** (shares in DMs and to WhatsApp) | Instagram's head has said sends are the strongest signal for reaching people who don't follow you | Content people send *to someone*: "उस चाचा को भेजो जो…" ("send it to the chacha who…"); a fact that settles a family argument |
+| **Saves per reach** | Saves say "worth keeping" | Something useful: a date, a list, a "how to" |
+| **Comments** | A comment is a strong signal, especially early | Ask for a side, not an opinion: "चाचा या पिंकी?" ("Chacha or Pinky?"); a guess before the answer (the countdown); something slightly wrong to correct |
+| **Follows per reach** | Tells you the *channel* works, not just the reel | A recurring character, a running score, "अगला केस…" ("next case…") |
+
+These signals and their names change. Re-check them against each platform's own guidance before relying on any one of them.
+
+## 2. The protocol
+
+1. **Pick one variable** from the backlog below: the highest one not yet tested twice for your series. Write the hypothesis down first: "A loop ending raises completion by 20%."
+2. **Make two versions** with the renderer's `--variant`, so that everything except that variable is identical.
+3. **Post both the same way.**
+   - **Instagram:** post both as **Trial Reels**, which are shown only to non-followers. Post them on the same day, about 30 minutes apart, in the 7–9 PM IST window. After 72 hours, share the winner to the grid.
+   - **If you can't use Trial Reels:** post A on day 1 and B on day 3, at the same time, and note that the comparison is weaker.
+   - **YouTube Shorts:** post only the winner, or run its own pair the same way.
+4. **Read the numbers at 24 and 72 hours** and log them in `experiments.csv`:
+   - accounts reached and plays;
+   - average watch time and length;
+   - skip rate (3-second hold);
+   - sends, saves, comments, likes, follows.
+5. **Call it with these rules:**
+   - **Not enough reach:** if either version reached fewer than 500 accounts, log it but don't call it.
+   - **The primary metric** is the one the hypothesis names. The other version must be at least **30% better** on it, and must not be worse on sends per reach. Otherwise the result is "no difference", and you keep the cheaper or simpler version.
+   - **A rule needs two wins.** A result becomes a rule only after it wins **twice** (two reels, or two series). Then add it to "What we know" below, and from then on every reel uses it by default.
+6. **Next reel, next variable.** Don't test two things at once, and don't re-test a settled rule unless the numbers drift.
+
+## 3. The backlog (top = test first)
+
+| # | Variable | A | B | Primary metric |
+|---|---|---|---|---|
+| 1 | **Hook line** | A claim ("…ईंटें पानी में तैरती हैं!", "…the bricks float in water!") | A question ("…तैरेगी या डूबेगी?", "…will it float or sink?") | Skip rate |
+| 2 | **First frame** | The claim in big type over the subject | A character's face, close-up | Skip rate |
+| 3 | **Length** | About 60 s (full story) | About 30 s (hook, bet, test, verdict, teaser) | Completion, then sends |
+| 4 | **The comment ask** | "आप किसकी तरफ़: चाचा या पिंकी?" ("Whose side: Chacha or Pinky?") | "उस चाचा को भेजो जो हर फ़ॉरवर्ड आगे भेजते हैं" ("Send it to the chacha who forwards everything") | Sends per reach |
+| 5 | **Ending** | A rematch teaser | A loop: the last line leads straight back into the first frame | Completion and replays |
+| 6 | **The bet card** | At about 8 s | Within 3 s (the stakes come first) | Skip rate and comments |
+| 7 | **Voice energy** | Calm clone | Mood-matched clone (excited, proud, sheepish samples) | Watch time |
+| 8 | **Captions** | Speech bubbles only | Bubbles plus a big key word on screen | Skip rate on muted viewing |
+| 9 | **Verdict type** | सच (the forward was right) | ग़लत फ़ॉरवर्ड (the forward was wrong) | Comments and sends |
+| 10 | **Cover** | The bet card | The claim frame | Profile-visit plays |
+| 11 | **Posting time** | 7–9 PM IST | 12–2 PM IST | Reach in the first 24 hours |
+
+**Series-specific tests:**
+- **Pregnancy series:** educational against comic (family comedy), synthetic baby voice against a real child's voice.
+- **Story channel:** the rishi's story against the same story told by the children.
+
+Add new ideas at the bottom, with the reel that suggested them.
+
+## 4. What we know
+
+*Nothing yet. A rule goes here only after it has won twice.*
+
+## 5. Running list of what's been tested
+
+See [`experiments.csv`](experiments.csv). One row per pair: date, series, reel, variable, what A and B were, hypothesis, the 24-hour and 72-hour numbers, the call, and notes.
