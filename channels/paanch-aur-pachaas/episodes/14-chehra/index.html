@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><title>पाँच और पचास · चेहरा</title></head>
+<body>
+<script type="module">
+import { setupReel, ramp, lerp, hash, backOut, cl, rr, glow, label, ease } from "/channels/tools/reel-lib.js";
+import { K, R, kidWorld, realWorld, night, chintu, bubble, tile, block, shared, overlay, bigStyle } from "/channels/paanch-aur-pachaas/lib.js";
+
+function face(ctx, x, y, s, { glasses = false, beard = false } = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.fillStyle = "#C68863"; ctx.beginPath(); ctx.ellipse(0, 0, 150, 185, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#22304A"; ctx.beginPath(); ctx.ellipse(0, -110, 160, 100, 0, Math.PI, 0); ctx.fill();
+  if (beard) { ctx.fillStyle = "#3A2A22"; ctx.beginPath(); ctx.ellipse(0, 110, 120, 80, 0, 0, Math.PI); ctx.fill(); }
+  ctx.fillStyle = "#22304A"; ctx.beginPath(); ctx.arc(-55, -10, 14, 0, Math.PI * 2); ctx.arc(55, -10, 14, 0, Math.PI * 2); ctx.fill();
+  if (glasses) { ctx.strokeStyle = "#22304A"; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(-55, -10, 38, 0, Math.PI * 2); ctx.stroke(); ctx.beginPath(); ctx.arc(55, -10, 38, 0, Math.PI * 2); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-17, -10); ctx.lineTo(17, -10); ctx.stroke(); }
+  ctx.strokeStyle = "#8A5238"; ctx.lineWidth = 7; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-10, 50); ctx.lineTo(8, 52); ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, 75, 30, 0.3, Math.PI - 0.3); ctx.stroke();
+  ctx.restore();
+}
+
+const scenes = {
+  ...shared,
+  unlock(ctx, s) {
+    const { W, H, t, lt } = s;
+    night(ctx, W, H, t);
+    ctx.fillStyle = "#1B1F2A"; rr(ctx, 300, 520, 480, 860, 56); ctx.fill(); ctx.fillStyle = "#2B3550"; rr(ctx, 320, 550, 440, 800, 40); ctx.fill();
+    const open = ramp(lt, 1.4, 1.8);
+    label(ctx, open > 0.5 ? "🔓" : "🔒", W / 2, 760, { size: 120 });
+    face(ctx, W / 2, 1060, 0.55);
+    ctx.strokeStyle = "#3DDC97"; ctx.lineWidth = 6; const sc = 980 + ((lt * 300) % 180); if (open < 0.5) { ctx.beginPath(); ctx.moveTo(400, sc); ctx.lineTo(680, sc); ctx.stroke(); }
+  },
+  map(ctx, s) {
+    const { W, H, t, lt, k, bt } = s;
+    kidWorld(ctx, W, H, t);
+    face(ctx, 420, 880, 1.1);
+    const a = ramp(lt, 0.4, 1.0);
+    ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = K.coral; ctx.lineWidth = 5; ctx.setLineDash([10, 8]);
+    ctx.beginPath(); ctx.moveTo(360, 869); ctx.lineTo(480, 869); ctx.moveTo(420, 880); ctx.lineTo(420, 940); ctx.moveTo(420, 1000); ctx.lineTo(420, 1080); ctx.stroke(); ctx.setLineDash([]); ctx.restore();
+    if (k >= 1) { const b = ramp(bt, 0.3, 0.8); tile(ctx, 800, 880, "4 · 9 · 2 · 7", K.coral, { size: 50, w: 300, a: b }); label(ctx, "→", 640, 880, { size: 70, color: K.ink, alpha: b }); }
+    chintu(ctx, 860, 1320, 0.5, t, { look: -1 });
+  },
+  dots(ctx, s) {
+    const { W, H, t, lt, k, bt } = s;
+    realWorld(ctx, W, H, t);
+    const gl = k >= 1 && ramp(bt, 0.6, 1.2) > 0.5, beard = k >= 1 && ramp(bt, 1.6, 2.2) > 0.5;
+    face(ctx, W / 2, 880, 1.25, { glasses: gl, beard });
+    // a grid of infrared dots that bends over the face
+    const a = ramp(lt, 0.3, 1.0);
+    for (let r = 0; r < 18; r++) for (let c = 0; c < 14; c++) {
+      const x = W / 2 - 230 + c * 36, y = 640 + r * 30, dx = (x - W / 2) / 190, dy = (y - 880) / 230;
+      if (dx * dx + dy * dy > 1) continue;
+      const z = Math.sqrt(1 - dx * dx - dy * dy);
+      ctx.fillStyle = `rgba(255,70,70,${a * (0.4 + 0.5 * z)})`; ctx.beginPath(); ctx.arc(x, y - z * 10, 3 + z * 2, 0, Math.PI * 2); ctx.fill();
+    }
+    if (k >= 1) label(ctx, "✓ फिर भी पहचाना", W / 2, 1220, { size: 44, color: "#3DDC97", alpha: ramp(bt, 2.0, 2.4) });
+  },
+  flat(ctx, s) {
+    const { W, H, t, lt, k, bt } = s;
+    realWorld(ctx, W, H, t);
+    if (k === 0) { face(ctx, W / 2, 860, 1.0); ctx.strokeStyle = R.dim; ctx.lineWidth = 4; rr(ctx, W / 2 - 230, 600, 460, 520, 20); ctx.stroke(); label(ctx, "📷 2D", W / 2, 1200, { size: 46, color: R.chalk }); }
+    else {
+      // a printed photo held up to a phone, and the phone opens
+      ctx.save(); ctx.translate(380, 880); ctx.rotate(-0.08); ctx.fillStyle = "#FFF8EE"; rr(ctx, -170, -210, 340, 420, 10); ctx.fill(); ctx.restore(); face(ctx, 380, 870, 0.75);
+      ctx.fillStyle = "#1B1F2A"; rr(ctx, 680, 640, 240, 460, 34); ctx.fill(); ctx.fillStyle = "#2B3550"; rr(ctx, 694, 660, 212, 420, 24); ctx.fill();
+      label(ctx, ramp(bt, 0.8, 1.0) > 0.5 ? "🔓" : "🔒", 800, 870, { size: 90 });
+      if (ramp(bt, 0.8, 1.0) > 0.5) label(ctx, "😬", 800, 1180, { size: 80 });
+    }
+  },
+  tip(ctx, s) {
+    const { W, H, t, lt } = s;
+    realWorld(ctx, W, H, t);
+    [["👆", "फ़िंगरप्रिंट", "#3DDC97"], ["🔢", "पिन", R.gold]].forEach(([ic, w, c], i) => {
+      const a = backOut(ramp(lt, 0.3 + i * 0.5, 0.7 + i * 0.5, (q) => q)), y = 700 + i * 240;
+      ctx.save(); ctx.translate(W / 2, y); ctx.scale(a, a); ctx.globalAlpha = cl(a); ctx.fillStyle = R.bg2; ctx.strokeStyle = c; ctx.lineWidth = 5; rr(ctx, -330, -90, 660, 180, 30); ctx.fill(); ctx.stroke();
+      label(ctx, ic, -220, 4, { size: 90 }); label(ctx, w, 60, 4, { size: 56, font: "Tiro", weight: 400, color: R.chalk }); ctx.restore();
+    });
+    label(ctx, "💰 पैसे वाले ऐप्स", W / 2, 1220, { size: 44, color: R.dim });
+  },
+  next(ctx, s) {
+    const { W, H, t, lt } = s;
+    kidWorld(ctx, W, H, t);
+    label(ctx, "🍓", W / 2, 760, { size: 200 });
+    block(ctx, W / 2, 1000, "st-raw-berry", K.coral, 0, 1);
+    label(ctx, "r = ?", W / 2, 1140, { size: 70, font: "Baloo", color: K.ink });
+    chintu(ctx, 860, 1320, 0.5, t, { look: -1 });
+  },
+};
+
+await setupReel({
+  scenes, bgm: "bento_warm", bgmGain: 0.14, bg: R.bg,
+  theme: { bigColor: "#FFFFFF", bigStroke: "rgba(34,48,74,0.75)", subHi: "#FFD349" },
+  bigStyle, ...overlay("AI को strawberry में r गिनना मुश्किल क्यों?", "स्रोत: Apple Platform Security · Android CDD · Which? (2022)"),
+});
+</script>
+</body></html>

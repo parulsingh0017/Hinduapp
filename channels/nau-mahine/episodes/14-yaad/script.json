@@ -1,0 +1,27 @@
+{
+ "id": "nau-mahine-14-yaad",
+ "title": "आपको बचपन याद क्यों नहीं?",
+ "week": "0–3 साल",
+ "reviewed_by": null,
+ "voice": { "exaggeration": 0.5, "cfg_weight": 0.4, "temperature": 0.7, "tempo": 1.1, "pitch": 1 },
+ "sources": [
+  "Most adults' earliest memories date from around age 3 (childhood amnesia): Bauer & Larkina, Memory 2014.",
+  "Infants' hippocampus encodes new memories (fMRI in infants from about 12 months): Yates et al., Hippocampal encoding of memories in human infants, Science 2025.",
+  "Rapid growth of new neurons in the young hippocampus is linked to forgetting (in mice): Akers et al., Science 2014.",
+  "In a survey of 6,641 people, 38.6% reported a first memory from age 2 or younger, which the authors judged likely fictional: Akhtar et al., Psychological Science 2018."
+ ],
+ "beats": [
+  { "scene": "hook", "text": "आपको अपना पहला जन्मदिन याद है? शायद नहीं।", "big": "पहला जन्मदिन?" },
+  { "scene": "hook", "text": "ज़्यादातर लोगों की सबसे पुरानी याद, क़रीब तीन साल की उम्र की होती है।", "big": "क़रीब 3 साल" },
+  { "scene": "baby", "text": "तो क्या छोटे बच्चे, कुछ याद ही नहीं रखते?", "pause": 0.5 },
+  { "scene": "baby", "text": "रखते हैं! एक रिसर्च में, एक साल के बच्चों के दिमाग़ ने, नई तस्वीरें याद रखीं।", "big": "याद रखते हैं" },
+  { "scene": "locker", "text": "यादें बनती हैं। पर बड़े होकर, हम उन तक पहुँच नहीं पाते। जैसे ताला लगी अलमारी।", "big": "ताला लगी अलमारी" },
+  { "scene": "hippo", "text": "उस वक़्त, याद सँभालने वाला दिमाग़ का हिस्सा, बहुत तेज़ी से बदल रहा होता है।", "big": "तेज़ी से बदलता दिमाग़" },
+  { "scene": "words", "text": "और तब आपके पास शब्द भी नहीं थे, जिनमें किसी याद को, बाँधकर रख सकें।", "big": "शब्द नहीं थे" },
+  { "scene": "fake", "text": "और मज़ेदार बात: एक बड़े सर्वे में, क़रीब चालीस प्रतिशत लोगों ने, दो साल से भी पहले की यादें बताईं।", "big": "क़रीब 40%" },
+  { "scene": "fake", "text": "वैज्ञानिकों के मुताबिक़, ये ज़्यादातर, शायद असली नहीं। फ़ोटो और सुनी हुई कहानियों से बनी यादें।", "big": "बनी हुई यादें" },
+  { "scene": "close", "text": "तो आप वो साल भूल गए। पर आपके अपने नहीं भूले। आज उनसे पूछिए, आप छोटे में कैसे थे।", "big": "उनसे पूछिए", "pause": 0.8 },
+  { "scene": "next", "text": "अगले वीडियो में: नवजात बच्चे, आँसुओं के बिना क्यों रोते हैं?", "big": "बिना आँसू?" }
+ ],
+ "tail": 3.0
+}

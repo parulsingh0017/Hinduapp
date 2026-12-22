@@ -1,0 +1,92 @@
+{
+ "id": "paanch-aur-pachaas-14-chehra",
+ "title": "फ़ोन आपका चेहरा कैसे पहचानता है?",
+ "voice": {
+  "exaggeration": 0.55,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "tempo": 1.1,
+  "pitch": 1
+ },
+ "sources": [
+  "Depth-sensing face unlock projects more than 30,000 invisible infrared dots to build a 3D map of the face, turns it into a mathematical representation, compares it on the device, and adapts to changes such as glasses or a beard: Apple Platform Security Guide, Face ID.",
+  "Camera-only (2D) face unlock is classed as weaker biometrics on Android and often can't be used for payments: Android Compatibility Definition Document, Biometric classes.",
+  "Consumer testing found many camera-only face-unlock phones could be fooled by a printed photo: Which?, 2022.",
+  "Measurements such as the distance between the eyes are a simplification; the real system learns its own features."
+ ],
+ "beats": [
+  {
+   "world": "hook",
+   "scene": "unlock",
+   "text": "आप फ़ोन उठाते हैं, और वो खुल जाता है। बस आपका चेहरा देखकर।",
+   "big": "बस चेहरा"
+  },
+  {
+   "world": "kid",
+   "scene": "five",
+   "text": "पहले, पाँच साल वालों के लिए।",
+   "say": "सबसे पहले, पाँच साल वालों के लिए।",
+   "big": "5"
+  },
+  {
+   "world": "kid",
+   "scene": "map",
+   "text": "चिंटू आपके चेहरे को, एक बार ध्यान से देखता है। आँखों के बीच की दूरी, नाक, ठुड्डी।",
+   "big": "चेहरे का नक़्शा"
+  },
+  {
+   "world": "kid",
+   "scene": "map",
+   "text": "और इन सबसे, एक गुप्त नंबर बना लेता है। फिर हर बार, बस नंबर मिलाता है।",
+   "big": "गुप्त नंबर"
+  },
+  {
+   "world": "switch",
+   "scene": "fifty",
+   "text": "अब वही बात, पचास साल वालों के लिए।",
+   "big": "50",
+   "cut": true,
+   "sfx": "sub_drop",
+   "sfxGain": 0.6,
+   "pause": 0.6
+  },
+  {
+   "world": "real",
+   "scene": "dots",
+   "text": "कुछ फ़ोन, चेहरे पर हज़ारों अदृश्य रोशनी के बिंदु फेंकते हैं, और चेहरे की गहराई नापते हैं।",
+   "big": "30,000+ बिंदु"
+  },
+  {
+   "world": "real",
+   "scene": "dots",
+   "text": "चश्मा लगे या दाढ़ी बढ़े, तो भी वो पहचान लेते हैं, क्योंकि वो धीरे धीरे, नया नक़्शा सीखते रहते हैं।",
+   "big": "सीखता रहता है"
+  },
+  {
+   "world": "real",
+   "scene": "flat",
+   "text": "पर कई फ़ोन, सिर्फ़ सामने का कैमरा इस्तेमाल करते हैं। उनमें गहराई नहीं नापी जाती।",
+   "big": "सिर्फ़ कैमरा"
+  },
+  {
+   "world": "real",
+   "scene": "flat",
+   "text": "एक जाँच में, ऐसे कई फ़ोन, छपी हुई फ़ोटो से भी खुल गए।",
+   "big": "फ़ोटो से धोखा"
+  },
+  {
+   "world": "real",
+   "scene": "tip",
+   "text": "इसलिए पैसे वाले ऐप्स के लिए, फ़िंगरप्रिंट या पिन, ज़्यादा सुरक्षित है।",
+   "big": "फ़िंगरप्रिंट / पिन"
+  },
+  {
+   "world": "kid",
+   "scene": "next",
+   "text": "अगले वीडियो में: AI को, स्ट्रॉबेरी शब्द में, आर अक्षर गिनना, इतना मुश्किल क्यों लगता है?",
+   "say": "अगले वीडियो में: ए आई को, स्ट्रॉबेरी शब्द में, आर अक्षर गिनना, इतना मुश्किल क्यों लगता है?",
+   "big": "strawberry?"
+  }
+ ],
+ "tail": 3.0
+}
