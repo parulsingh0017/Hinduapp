@@ -1,0 +1,26 @@
+{
+ "id": "paanch-aur-pachaas-09-shatranj",
+ "title": "AI ने शतरंज में इंसान को कैसे हराया?",
+ "voice": { "exaggeration": 0.55, "cfg_weight": 0.4, "temperature": 0.7, "tempo": 1.1 },
+ "sources": [
+  "AlphaZero learned chess from the rules alone by self-play, played about 44 million training games in about 9 hours, and defeated Stockfish: Silver et al., A general reinforcement learning algorithm that masters chess, shogi, and Go through self-play, Science 2018.",
+  "Reinforcement learning (learning from reward): Sutton & Barto, Reinforcement Learning: An Introduction, 2nd ed., 2018.",
+  "Strong players described AlphaZero's play as original: Sadler & Regan, Game Changer, 2019."
+ ],
+ "beats": [
+  { "world": "hook", "scene": "board", "text": "एक AI ने, बिना किसी इंसान से सीखे, सिर्फ़ नियम जानकर, शतरंज के सबसे ताक़तवर कंप्यूटर को हरा दिया।", "say": "एक ए आई ने, बिना किसी इंसान से सीखे, सिर्फ़ नियम जानकर, शतरंज के सबसे ताक़तवर कंप्यूटर को हरा दिया।", "big": "सिर्फ़ नियम" },
+  { "world": "hook", "scene": "board", "text": "और ये सीखने में, उसे बस, क़रीब नौ घंटे लगे।", "big": "क़रीब 9 घंटे" },
+  { "world": "kid", "scene": "five", "text": "पहले, पाँच साल वालों के लिए।", "say": "सबसे पहले, पाँच साल वालों के लिए।", "big": "5" },
+  { "world": "kid", "scene": "self", "text": "चिंटू को बस, शतरंज के नियम बताए गए। कोई चाल नहीं सिखाई।" },
+  { "world": "kid", "scene": "self", "text": "वो ख़ुद से ही खेलता है। हारता है, जीतता है। करोड़ों बार।", "big": "ख़ुद से खेल" },
+  { "world": "kid", "scene": "reward", "text": "जिस चाल से जीत मिली, वो चाल पसंद। जिससे हार मिली, वो नापसंद।", "big": "जीत = शाबाश" },
+  { "world": "switch", "scene": "fifty", "text": "अब वही बात, पचास साल वालों के लिए।", "big": "50", "cut": true, "sfx": "sub_drop", "sfxGain": 0.6, "pause": 0.6 },
+  { "world": "real", "scene": "rl", "text": "इसे कहते हैं, रीइनफ़ोर्समेंट लर्निंग। यानी इनाम से सीखना।", "big": "इनाम से सीखना" },
+  { "world": "real", "scene": "games", "text": "AlphaZero नाम के AI ने, ख़ुद से करोड़ों गेम खेले।", "say": "अल्फ़ा ज़ीरो नाम के ए आई ने, ख़ुद से करोड़ों गेम खेले।", "big": "4 करोड़+ गेम" },
+  { "world": "real", "scene": "games", "text": "और ऐसी चालें खोजीं, जिन्हें देखकर, बड़े खिलाड़ी भी हैरान रह गए।" },
+  { "world": "real", "scene": "rules", "text": "पर शतरंज में नियम साफ़ हैं, और जीत हार भी साफ़।", "big": "साफ़ नियम" },
+  { "world": "real", "scene": "life", "text": "ज़िंदगी में न नियम इतने साफ़ हैं, न स्कोर। इसीलिए AI कुछ कामों में कमाल है, और कुछ में, अभी कच्चा।", "say": "ज़िंदगी में न नियम इतने साफ़ हैं, न स्कोर। इसीलिए ए आई कुछ कामों में कमाल है, और कुछ में, अभी कच्चा।", "big": "कमाल भी, कच्चा भी" },
+  { "world": "kid", "scene": "next", "text": "अगले वीडियो में: AI को इतनी बिजली, क्यों चाहिए?", "say": "अगले वीडियो में: ए आई को इतनी बिजली, क्यों चाहिए?", "big": "बिजली ⚡" }
+ ],
+ "tail": 3.0
+}

@@ -1,0 +1,26 @@
+{
+ "id": "nau-mahine-09-aankhen",
+ "title": "बच्चे की आँखें कब खुलती हैं?",
+ "week": "10–34",
+ "reviewed_by": null,
+ "voice": { "exaggeration": 0.5, "cfg_weight": 0.4, "temperature": 0.7, "tempo": 1.1 },
+ "sources": [
+  "The eyelids fuse at about 10 weeks and stay closed until about 26–28 weeks; spoken as 'month 3' and 'month 7', which holds whichever way the weeks are counted: Moore, The Developing Human, 11th ed., ch. 18.",
+  "Light can pass through the abdominal wall as a dim red glow: Del Giudice, Developmental Psychobiology 2011 (review).",
+  "At 34 weeks, fetuses turned their heads more toward face-like patterns of light projected through the abdomen: Reid et al., Current Biology 2017. A research procedure, not something to try at home.",
+  "Newborns see most clearly at about 20–30 cm, the distance from the arms to a parent's face: American Academy of Pediatrics, HealthyChildren.org."
+ ],
+ "beats": [
+  { "scene": "hook", "text": "आपके बच्चे की आँखें, क़रीब चार महीने तक, बंद रहती हैं। जैसे सिली हुई हों।", "big": "बंद आँखें" },
+  { "scene": "fuse", "text": "तीसरे महीने के आसपास, पलकें आपस में जुड़ जाती हैं, ताकि नाज़ुक आँख, अंदर से ठीक से बन सके।", "big": "पलकें जुड़ीं" },
+  { "scene": "open", "text": "और क़रीब सातवें महीने में, ये पलकें, फिर से खुलती हैं।", "big": "7वाँ महीना" },
+  { "scene": "dark", "text": "पर पेट के अंदर तो अँधेरा है। तो देखने को है क्या?" },
+  { "scene": "dark", "text": "तेज़ रोशनी! धूप की हल्की लाल चमक, पेट के पार पहुँच सकती है।", "big": "हल्की चमक" },
+  { "scene": "faces", "text": "एक रिसर्च में, आठवें महीने के बच्चों ने, चेहरे जैसी रोशनी की तरफ़, सिर ज़्यादा घुमाया।", "big": "चेहरे की ओर" },
+  { "scene": "faces", "text": "ये रिसर्च का प्रयोग था, घर पर आज़माने की चीज़ नहीं। पर इतना साफ़ है, कि उसे चेहरों में दिलचस्पी है।" },
+  { "scene": "lap", "text": "और जन्म के बाद, वो सबसे साफ़ देख पाता है, बस उतनी दूर, जितनी गोद से, आपका चेहरा।", "big": "गोद से चेहरा" },
+  { "scene": "close", "text": "जैसे क़ुदरत ने तय किया हो, कि उसकी पहली साफ़ तस्वीर, आप होंगी।", "big": "पहली तस्वीर", "pause": 0.8 },
+  { "scene": "next", "text": "अगले वीडियो में: पहली लात, कब महसूस होती है?", "big": "पहली लात" }
+ ],
+ "tail": 3.0
+}

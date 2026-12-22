@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><title>पाँच और पचास · शतरंज</title></head>
+<body>
+<script type="module">
+import { setupReel, ramp, lerp, hash, backOut, cl, rr, glow, label, ease } from "/channels/tools/reel-lib.js";
+import { K, R, kidWorld, realWorld, night, chintu, bubble, tile, block, shared, overlay, bigStyle } from "/channels/paanch-aur-pachaas/lib.js";
+
+function board(ctx, x, y, cell, t, { dark = "#8A5A3A", light = "#F1D2A8", moves = 0 } = {}) {
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) { ctx.fillStyle = (r + c) % 2 ? dark : light; ctx.fillRect(x + c * cell, y + r * cell, cell, cell); }
+  const pieces = [["♜", 0, 0, 1], ["♞", 1, 0, 1], ["♚", 4, 0, 1], ["♛", 3, 0, 1], ["♟", 2, 1, 1], ["♟", 5, 1, 1], ["♖", 0, 7, 0], ["♔", 4, 7, 0], ["♕", 3, 7, 0], ["♙", 4, 6, 0], ["♙", 2, 6, 0], ["♘", 6, 7, 0]];
+  pieces.forEach(([p, c, r, black], i) => {
+    const m = Math.floor(moves + i * 0.37) % 3, dc = black ? 0 : (m === 1 ? (c === 0 ? 1 : -1) : 0), dr = black ? (m === 2 ? 1 : 0) : (m === 1 ? -2 : 0);
+    label(ctx, p, x + (c + dc + 0.5) * cell, y + (r + dr + 0.55) * cell, { size: cell * 0.8, color: black ? "#22304A" : "#fff", stroke: black ? null : "#22304A" });
+  });
+}
+
+const scenes = {
+  ...shared,
+  board(ctx, s) {
+    const { W, H, t, lt, k } = s;
+    realWorld(ctx, W, H, t);
+    board(ctx, 180, 510, 90, t, { moves: lt * 1.5 });
+    if (k >= 1) { // a clock for the training time
+      const a = ramp(s.bt, 0.2, 0.6); ctx.globalAlpha = a; ctx.fillStyle = R.bg2; ctx.strokeStyle = R.gold; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(W / 2, 1000, 110, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      const hand = (s.bt * 2.5) % (Math.PI * 2); ctx.strokeStyle = R.gold; ctx.lineWidth = 10; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(W / 2, 1000); ctx.lineTo(W / 2 + Math.sin(hand) * 80, 1000 - Math.cos(hand) * 80); ctx.stroke(); ctx.globalAlpha = 1;
+    }
+  },
+  self(ctx, s) {
+    const { W, H, t, lt, k } = s;
+    kidWorld(ctx, W, H, t);
+    // two Chintus facing each other over a board
+    board(ctx, 340, 760, 50, t, { moves: lt * (k >= 1 ? 6 : 1) });
+    chintu(ctx, 200, 1180, 0.6, t, { look: 1 }); chintu(ctx, 880, 1180, 0.6, t + 1.3, { look: -1 });
+    if (k >= 1) { const n = Math.floor(lerp(1, 10000000, ease.easeInCubic(ramp(s.bt, 0.2, 3.0)))); label(ctx, n.toLocaleString("en-IN") + " गेम", W / 2, 640, { size: 60, font: "Baloo", color: K.coral, stroke: "#fff" }); }
+  },
+  reward(ctx, s) {
+    const { W, H, t, lt } = s;
+    kidWorld(ctx, W, H, t);
+    chintu(ctx, W / 2, 1200, 0.8, t, { wave: 1 });
+    // a thumbs-up move and a thumbs-down move
+    const a1 = ramp(lt, 0.3, 0.7), a2 = ramp(lt, 1.6, 2.0);
+    ctx.globalAlpha = a1; ctx.fillStyle = "#D8F8DF"; rr(ctx, 120, 600, 380, 220, 30); ctx.fill(); label(ctx, "♞ → जीत", 310, 680, { size: 48, font: "Baloo", color: K.ink }); label(ctx, "👍", 310, 770, { size: 70 });
+    ctx.globalAlpha = a2; ctx.fillStyle = "#FFE0E4"; rr(ctx, 580, 600, 380, 220, 30); ctx.fill(); label(ctx, "♛ → हार", 770, 680, { size: 48, font: "Baloo", color: K.ink }); label(ctx, "👎", 770, 770, { size: 70 }); ctx.globalAlpha = 1;
+  },
+  rl(ctx, s) {
+    const { W, H, t, lt } = s;
+    realWorld(ctx, W, H, t);
+    // the loop: move → result → reward → adjust
+    const cx = W / 2, cy = 880, r = 260;
+    const nodes = [["चाल", R.teal], ["नतीजा", R.gold], ["इनाम", R.coral], ["सुधार", R.violet]];
+    ctx.strokeStyle = R.dim; ctx.lineWidth = 4; ctx.setLineDash([14, 12]); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+    nodes.forEach(([w, c], i) => { const a = -Math.PI / 2 + i * Math.PI / 2; tile(ctx, cx + Math.cos(a) * r, cy + Math.sin(a) * r, w, c, { size: 44, w: 190, a: ramp(lt, 0.3 + i * 0.3, 0.6 + i * 0.3) }); });
+    const d = -Math.PI / 2 + lt * 2; glow(ctx, cx + Math.cos(d) * r, cy + Math.sin(d) * r, 50, "rgba(255,183,3,0.9)");
+  },
+  games(ctx, s) {
+    const { W, H, t, lt, k } = s;
+    realWorld(ctx, W, H, t);
+    // a wall of tiny boards flickering through games
+    for (let i = 0; i < 48; i++) { const x = 120 + (i % 8) * 108, y = 520 + Math.floor(i / 8) * 108; for (let q = 0; q < 4; q++) { ctx.fillStyle = (q + Math.floor(t * 6 + i)) % 2 ? "rgba(46,196,182,0.5)" : "rgba(242,242,242,0.15)"; ctx.fillRect(x + (q % 2) * 44, y + Math.floor(q / 2) * 44, 42, 42); } }
+    if (k >= 1) { const a = ramp(s.bt, 0.3, 0.8); ctx.globalAlpha = a; ctx.fillStyle = R.bg2; rr(ctx, 210, 1180, 660, 110, 24); ctx.fill(); label(ctx, "♞ नई चाल! 😮", W / 2, 1236, { size: 48, color: R.gold }); ctx.globalAlpha = 1; }
+  },
+  rules(ctx, s) {
+    const { W, H, t, lt } = s;
+    realWorld(ctx, W, H, t);
+    board(ctx, 290, 560, 62, t, { moves: 0 });
+    tile(ctx, 300, 1170, "जीत ✓", "#3DDC97", { size: 48, w: 240, a: ramp(lt, 0.6, 1.0) }); tile(ctx, 780, 1170, "हार ✗", R.coral, { size: 48, w: 240, a: ramp(lt, 0.9, 1.3) });
+  },
+  life(ctx, s) {
+    const { W, H, t, lt } = s;
+    realWorld(ctx, W, H, t);
+    // messy real life: overlapping question marks where the score would be
+    const items = [["दोस्ती", 260, 620], ["सेहत", 760, 640], ["परिवार", 300, 900], ["काम", 780, 920]];
+    items.forEach(([w, x, y], i) => { tile(ctx, x, y, w, [R.teal, R.gold, R.coral, R.violet][i], { size: 44, w: 220, a: ramp(lt, 0.3 + i * 0.25, 0.6 + i * 0.25) }); label(ctx, "स्कोर: ?", x, y + 80, { size: 32, color: R.dim, alpha: ramp(lt, 0.5 + i * 0.25, 0.8 + i * 0.25) }); });
+    chintu(ctx, W / 2, 1190, 0.55, t, { wire: true });
+  },
+  next(ctx, s) {
+    const { W, H, t, lt } = s;
+    kidWorld(ctx, W, H, t);
+    // a power pylon and a lightning bolt
+    ctx.strokeStyle = "#5A6478"; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(380, 1250); ctx.lineTo(480, 600); ctx.lineTo(580, 1250); ctx.moveTo(420, 900); ctx.lineTo(540, 900); ctx.moveTo(400, 1050); ctx.lineTo(560, 1050); ctx.moveTo(430, 700); ctx.lineTo(530, 700); ctx.stroke();
+    const f = Math.abs(Math.sin(t * 5)); ctx.fillStyle = `rgba(255,211,73,${0.6 + 0.4 * f})`; ctx.beginPath(); ctx.moveTo(760, 600); ctx.lineTo(680, 860); ctx.lineTo(750, 860); ctx.lineTo(700, 1080); ctx.lineTo(840, 800); ctx.lineTo(770, 800); ctx.lineTo(830, 600); ctx.closePath(); ctx.fill();
+    chintu(ctx, 820, 1320, 0.5, t, { look: -1 });
+  },
+};
+
+await setupReel({
+  scenes, bgm: "bento_warm", bgmGain: 0.14, bg: R.bg,
+  theme: { bigColor: "#FFFFFF", bigStroke: "rgba(34,48,74,0.75)", subHi: "#FFD349" },
+  bigStyle, ...overlay("AI को इतनी बिजली क्यों चाहिए?", "स्रोत: Silver et al., Science (2018)"),
+});
+</script>
+</body></html>
