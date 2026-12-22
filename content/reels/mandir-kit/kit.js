@@ -360,7 +360,7 @@ let CHACHA_N = 0;
 function chacha(parent, x, y, sc = 1, outfit = 'kurta') {
   const g = el('g', { 'data-cut': 1 }, parent);
   const n = CHACHA_N++;
-  const skin = '#8F5B3A', skinD = '#6E4126';
+  const skin = '#B07850', skinD = '#925A38';
   const kurta = outfit === 'kurta' ? '#F8F5EE' : '#F1E6C8', kurtaD = outfit === 'kurta' ? '#DCD4C4' : '#D6C8A2';
   const ink = { stroke: INK, 'stroke-width': 4, 'stroke-linejoin': 'round' };
   if (outfit === 'dhoti') {
