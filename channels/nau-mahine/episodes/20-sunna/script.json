@@ -1,0 +1,26 @@
+{
+ "id": "nau-mahine-20-sunna",
+ "title": "पेट में बच्चे को क्या क्या सुनाई देता है?",
+ "week": "24 हफ़्ते से",
+ "reviewed_by": null,
+ "voice": { "exaggeration": 0.6, "cfg_weight": 0.4, "temperature": 0.7, "tempo": 1.05, "child": { "pitch": 320, "formant": 1.17, "range": 1.3 } },
+ "sources": [
+  "Babies in the womb respond to sound from about 24–25 weeks; low sounds such as the mother's heartbeat, digestion and voice come through best: Hepper & Shahidullah, Arch Dis Child 1994; ACOG, How Your Fetus Grows (FAQ156).",
+  "Newborns worked to hear their own mother's voice rather than a stranger's: DeCasper & Fifer, Science 1980.",
+  "Newborns whose mothers read a story aloud in the last 6 weeks of pregnancy preferred that story after birth: DeCasper & Spence, Infant Behavior and Development 1986.",
+  "Images are AI-generated illustrations, not medical images."
+ ],
+ "beats": [
+  { "scene": "listen", "text": "मम्मी, पेट के अंदर, बहुत शोर है! पता है, मुझे क्या क्या सुनाई देता है?", "week": "सुनो!" },
+  { "scene": "heart", "text": "सबसे पहले, आपका दिल। धक धक, धक धक। दिन रात, मेरा अपना ढोल!", "week": "आपकी धड़कन" },
+  { "scene": "heart", "text": "फिर आपके पेट की, गुड़ गुड़ आवाज़ें। जब आप भूखी होती हैं, तब तो और भी ज़्यादा!" },
+  { "scene": "listen", "text": "क़रीब चौबीस हफ़्ते के बाद, मेरे कान, बाहर की आवाज़ें भी पकड़ने लगते हैं।", "week": "हफ़्ता 24" },
+  { "scene": "sing", "text": "पर मेरी सबसे पसंदीदा आवाज़, आपकी है। पानी के अंदर से, थोड़ी धीमी, थोड़ी भारी।", "week": "आपकी आवाज़" },
+  { "scene": "newborn", "text": "एक रिसर्च में, नवजात बच्चों ने, किसी अजनबी की जगह, अपनी माँ की आवाज़ को चुना।" },
+  { "scene": "story", "text": "और जिन माँओं ने, आख़िरी हफ़्तों में, रोज़ एक कहानी पढ़ी, उनके बच्चों ने, जन्म के बाद, वही कहानी पहचानी!", "week": "वही कहानी" },
+  { "scene": "dad", "text": "तो मुझसे बातें कीजिए, गाना गाइए। और पापा, आप भी!", "week": "पापा भी!" },
+  { "scene": "newborn", "text": "और सुनिए: आपकी पहली प्लेलिस्ट, आपकी माँ की आवाज़ थी।", "pause": 0.8 },
+  { "scene": "listen", "text": "अगले वीडियो में: पेट में, मुझे हिचकी क्यों आती है?" }
+ ],
+ "tail": 3.0
+}

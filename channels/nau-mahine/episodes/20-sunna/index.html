@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><title>नौ महीने · सुनना</title></head>
+<body>
+<script type="module">
+import { setupReel, ramp, lerp, hash, backOut, cl, rr, glow, label, ease } from "/channels/tools/reel-lib.js";
+import { C, endCard } from "/channels/nau-mahine/lib.js";
+
+const KEYS = ["listen", "heart", "sing", "newborn", "story", "dad"];
+const IMG = {};
+await Promise.all(KEYS.map((k) => new Promise((ok, bad) => { const im = new Image(); im.onload = ok; im.onerror = bad; im.src = `img/${k}.jpg`; IMG[k] = im; })));
+
+// An image filling the frame with a slow push-in and drift (Ken Burns), a warm vignette and floating specks.
+function still(ctx, s, k, { zoom = 0.08, dx = 0, beat = 0 } = {}) {
+  const { W, H, t, lt, dur } = s, im = IMG[k];
+  const q = cl(lt / Math.max(dur, 1)), z = 1 + zoom * ease.easeInOutCubic(q);
+  const pulse = beat ? 1 + 0.012 * Math.exp(-((t * beat / 60) % 1) * 7) : 1;
+  const sc = Math.max(W / im.width, H / im.height) * z * pulse;
+  ctx.drawImage(im, W / 2 - im.width * sc / 2 + dx * q, H / 2 - im.height * sc / 2, im.width * sc, im.height * sc);
+  const v = ctx.createRadialGradient(W / 2, H * 0.46, H * 0.25, W / 2, H * 0.5, H * 0.75);
+  v.addColorStop(0, "rgba(60,10,20,0)"); v.addColorStop(1, "rgba(60,10,20,0.55)");
+  ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  for (let i = 0; i < 26; i++) {
+    const x = (hash(i) * W + Math.sin(t * 0.3 + i) * 30) % W, y = (hash(i + 9) * H - t * (8 + hash(i + 3) * 14)) % H;
+    ctx.fillStyle = `rgba(255,230,210,${0.15 + 0.25 * hash(i + 5)})`; ctx.beginPath(); ctx.arc(x, (y + H) % H, 2 + 3 * hash(i + 7), 0, Math.PI * 2); ctx.fill();
+  }
+}
+
+// Sound rings: soft arcs spreading from a point, in time with a beat (bpm) when given.
+function rings(ctx, s, x, y, { color = "255,235,200", bpm = 0 } = {}) {
+  const { t } = s;
+  for (let i = 0; i < 3; i++) {
+    const q = bpm ? ((t * bpm / 60 + i / 3) % 1) : ((t * 0.5 + i / 3) % 1);
+    ctx.strokeStyle = `rgba(${color},${0.55 * (1 - q)})`; ctx.lineWidth = 7;
+    ctx.beginPath(); ctx.arc(x, y, 120 + q * 420, 0, Math.PI * 2); ctx.stroke();
+  }
+}
+
+const scenes = {
+  listen: (ctx, s) => { still(ctx, s, "listen", { zoom: 0.1 }); rings(ctx, s, s.W / 2, 860); },
+  heart: (ctx, s) => {
+    still(ctx, s, "heart", { beat: 75 }); rings(ctx, s, s.W / 2, 600, { color: "255,90,100", bpm: 75 });
+    if (s.k >= 1) ["गुड़", "गुड़…", "🫧"].forEach((w, i) => { const q = ((s.t * 0.6 + i / 3) % 1); label(ctx, w, 240 + i * 300, 1200 - q * 300, { size: 64, color: "#FFF1D6", alpha: 1 - q }); });
+  },
+  sing: (ctx, s) => { still(ctx, s, "sing", { dx: -20 }); ["♪", "♫", "♪"].forEach((w, i) => { const q = ((s.t * 0.4 + i / 3) % 1); label(ctx, w, 300 + i * 220 + Math.sin(s.t + i) * 30, 1000 - q * 500, { size: 90, color: "#FFF1D6", alpha: 1 - q }); }); },
+  newborn: (ctx, s) => still(ctx, s, "newborn", { zoom: 0.07 }),
+  story: (ctx, s) => still(ctx, s, "story", { dx: 20 }),
+  dad: (ctx, s) => still(ctx, s, "dad", { zoom: 0.08 }),
+};
+
+// The orange week badge, like a page tab, popping in when the week changes.
+function badge(ctx, W, text, since) {
+  const p = backOut(ramp(since, 0, 0.35, (x) => x), 2);
+  ctx.save(); ctx.translate(W / 2, 330); ctx.scale(p, p);
+  ctx.font = "800 92px Baloo"; const w = ctx.measureText(text).width + 90;
+  ctx.shadowColor = "rgba(0,0,0,0.35)"; ctx.shadowBlur = 20; ctx.shadowOffsetY = 8;
+  ctx.fillStyle = "#FF8A1F"; rr(ctx, -w / 2, -72, w, 144, 30); ctx.fill(); ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+  ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = "#2A1406"; ctx.fillText(text, 0, 6);
+  ctx.restore();
+}
+
+const script = await (await fetch("script.json")).json();
+const tl = await (await fetch("out/timeline.json")).json();
+const weeks = script.beats.map((b, i) => ({ week: b.week, start: tl.beats[i].start })).filter((x) => x.week);
+
+await setupReel({
+  scenes, bgm: "minimal_pad", bgmGain: 0.16, bg: "#3A0A14",
+  theme: { subMode: "word", subY: 1430, wordSize: 120 },
+  overlay(ctx, { t, W, H, script: sc }) {
+    let cur = null; for (const w of weeks) if (t >= w.start - 0.2) cur = w;
+    if (cur && t < Math.min(tl.duration - 2.6, cur.start + 4.5)) badge(ctx, W, cur.week, t - (cur.start - 0.2));
+    label(ctx, "नौ महीने", W - 90, 200, { size: 34, color: "rgba(255,240,230,0.8)", align: "right" });
+    label(ctx, "AI से बनी तस्वीरें", 90, 1800, { size: 28, color: "rgba(255,240,230,0.55)", align: "left" });
+    endCard(ctx, W, H, t, sc, "स्रोत: Hepper & Shahidullah 1994 · DeCasper & Fifer 1980 · DeCasper & Spence 1986");
+  },
+});
+</script>
+</body></html>

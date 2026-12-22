@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><title>नौ महीने · उल्टी</title></head>
+<body>
+<script type="module">
+import { setupReel, ramp, lerp, hash, backOut, cl, rr, glow, label, ease } from "/channels/tools/reel-lib.js";
+import { C, endCard } from "/channels/nau-mahine/lib.js";
+
+const KEYS = ["nausea", "mischief", "clock", "hormone", "brain", "smell", "build", "relief", "doctor", "thanks"];
+const IMG = {};
+await Promise.all(KEYS.map((k) => new Promise((ok, bad) => { const im = new Image(); im.onload = ok; im.onerror = bad; im.src = `img/${k}.jpg`; IMG[k] = im; })));
+
+// An image filling the frame with a slow push-in and drift (Ken Burns), a warm vignette and floating specks.
+function still(ctx, s, k, { zoom = 0.08, dx = 0, beat = 0 } = {}) {
+  const { W, H, t, lt, dur } = s, im = IMG[k];
+  const q = cl(lt / Math.max(dur, 1)), z = 1 + zoom * ease.easeInOutCubic(q);
+  const pulse = beat ? 1 + 0.012 * Math.exp(-((t * beat / 60) % 1) * 7) : 1;
+  const sc = Math.max(W / im.width, H / im.height) * z * pulse;
+  ctx.drawImage(im, W / 2 - im.width * sc / 2 + dx * q, H / 2 - im.height * sc / 2, im.width * sc, im.height * sc);
+  const v = ctx.createRadialGradient(W / 2, H * 0.46, H * 0.25, W / 2, H * 0.5, H * 0.75);
+  v.addColorStop(0, "rgba(60,10,20,0)"); v.addColorStop(1, "rgba(60,10,20,0.55)");
+  ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  for (let i = 0; i < 26; i++) {
+    const x = (hash(i) * W + Math.sin(t * 0.3 + i) * 30) % W, y = (hash(i + 9) * H - t * (8 + hash(i + 3) * 14)) % H;
+    ctx.fillStyle = `rgba(255,230,210,${0.15 + 0.25 * hash(i + 5)})`; ctx.beginPath(); ctx.arc(x, (y + H) % H, 2 + 3 * hash(i + 7), 0, Math.PI * 2); ctx.fill();
+  }
+}
+
+// Hormone specks rising from the placenta towards the top of the frame (the mother's blood, then brain).
+function specks(ctx, s, { color = "255,210,90", n = 14, label: name = "" } = {}) {
+  const { W, H, t } = s;
+  for (let i = 0; i < n; i++) { const q = (t * 0.35 + i / n) % 1, x = W / 2 + Math.sin(i * 2.3 + t) * 260 * (1 - q); glow(ctx, x, lerp(1250, 420, q), 18, `rgba(${color},${0.9 * (1 - q * 0.5)})`); }
+  if (name) label(ctx, name, W / 2 + 260, 640, { size: 46, color: "#FFE7A8" });
+}
+// A quick punch-in and shake at the start of a scene: the image "hits" the screen.
+function punch(s) { return 1 + 0.12 * Math.exp(-s.lt * 6); }
+
+const scenes = {
+  nausea: (ctx, s) => { ctx.save(); const p = punch(s), sh = Math.exp(-s.lt * 3) * Math.sin(s.t * 40) * 8; ctx.translate(s.W / 2 + sh, s.H / 2); ctx.scale(p, p); ctx.translate(-s.W / 2, -s.H / 2); still(ctx, s, "nausea", { zoom: 0.08 }); ctx.restore(); },
+  mischief: (ctx, s) => still(ctx, s, "mischief", { zoom: 0.1 }),
+  clock: (ctx, s) => still(ctx, s, "clock", { dx: -20 }),
+  hormone: (ctx, s) => { still(ctx, s, "hormone", { zoom: 0.06 }); if (s.k >= 1) specks(ctx, { ...s }, { label: "GDF15" }); },
+  brain: (ctx, s) => { still(ctx, s, "brain"); const b = 0.5 + 0.5 * Math.sin(s.t * 6); glow(ctx, s.W / 2 + 120, 1000, 120 + 40 * b, `rgba(255,40,40,${0.35 + 0.35 * b})`); },
+  smell: (ctx, s) => { still(ctx, s, "smell", { dx: 20 }); for (let i = 0; i < 3; i++) { const q = ((s.t * 0.5 + i / 3) % 1); ctx.strokeStyle = `rgba(190,230,120,${0.8 * (1 - q)})`; ctx.lineWidth = 10; ctx.lineCap = "round"; ctx.beginPath(); for (let j = 0; j <= 20; j++) { const y = 1250 - q * 500 - j * 14; ctx.lineTo(260 + i * 140 + Math.sin(j * 0.6 + s.t * 3) * 22, y); } ctx.stroke(); } },
+  build: (ctx, s) => still(ctx, s, "build", { zoom: 0.1 }),
+  relief: (ctx, s) => still(ctx, s, "relief", { dx: -20 }),
+  doctor: (ctx, s) => still(ctx, s, "doctor"),
+  thanks: (ctx, s) => still(ctx, s, "thanks", { zoom: 0.08 }),
+};
+
+// The hook: two big lines on screen from the very first frame, so a muted scroller reads it.
+function hook(ctx, W, lines, t, until) {
+  if (!lines || t > until) return;
+  const a = 1 - ramp(t, until - 0.3, until, (x) => x);
+  ctx.save(); ctx.globalAlpha = a;
+  const g = ctx.createLinearGradient(0, 380, 0, 900); g.addColorStop(0, "rgba(0,0,0,0.55)"); g.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = g; ctx.fillRect(0, 300, W, 600);
+  lines.forEach((ln, i) => {
+    const d = i * 0.35, p = backOut(ramp(t, d - 0.01, d + 0.25, (x) => x), 2.4), sc = i === 0 && t < 0.01 ? 1 : p;
+    ctx.save(); ctx.translate(W / 2, 520 + i * 150); ctx.rotate(i ? 0.02 : -0.02); ctx.scale(sc, sc);
+    ctx.font = `800 ${i ? 118 : 96}px Baloo`; const m = ctx.measureText(ln).width, fit = Math.min(1, 980 / m); ctx.scale(fit, fit);
+    ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
+    ctx.lineWidth = 22; ctx.strokeStyle = "#1E0A06"; ctx.strokeText(ln, 0, 0);
+    ctx.fillStyle = i ? "#FFD23F" : "#FFFFFF"; ctx.fillText(ln, 0, 0); ctx.restore();
+  });
+  ctx.restore();
+}
+
+// The orange week badge, like a page tab, popping in when the week changes.
+function badge(ctx, W, text, since) {
+  const p = backOut(ramp(since, 0, 0.35, (x) => x), 2);
+  ctx.save(); ctx.translate(W / 2, 330); ctx.scale(p, p);
+  ctx.font = "800 92px Baloo"; const w = ctx.measureText(text).width + 90;
+  ctx.shadowColor = "rgba(0,0,0,0.35)"; ctx.shadowBlur = 20; ctx.shadowOffsetY = 8;
+  ctx.fillStyle = "#FF8A1F"; rr(ctx, -w / 2, -72, w, 144, 30); ctx.fill(); ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+  ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = "#2A1406"; ctx.fillText(text, 0, 6);
+  ctx.restore();
+}
+
+const script = await (await fetch("script.json")).json();
+const tl = await (await fetch("out/timeline.json")).json();
+const weeks = script.beats.map((b, i) => ({ week: b.week, start: tl.beats[i].start })).filter((x) => x.week);
+
+await setupReel({
+  scenes, bgm: "minimal_pad", bgmGain: 0.16, bg: "#3A0A14",
+  theme: { subMode: "word", subY: 1430, wordSize: 120 },
+  overlay(ctx, { t, W, H, script: sc }) {
+    let cur = null; for (const w of weeks) if (t >= w.start - 0.2) cur = w;
+    const hookEnd = Math.max(3.0, tl.beats[0].end + 0.3);
+    hook(ctx, W, sc.hook, t, hookEnd);
+    if (cur && t > hookEnd && t < Math.min(tl.duration - 2.6, cur.start + 4.5)) badge(ctx, W, cur.week, t - (cur.start - 0.2));
+    label(ctx, "नौ महीने", W - 90, 200, { size: 34, color: "rgba(255,240,230,0.8)", align: "right" });
+    label(ctx, "AI से बनी तस्वीरें", 90, 1800, { size: 28, color: "rgba(255,240,230,0.55)", align: "left" });
+    endCard(ctx, W, H, t, sc, "स्रोत: Fejzo et al., Nature 2024 · NHS · ACOG");
+  },
+});
+</script>
+</body></html>

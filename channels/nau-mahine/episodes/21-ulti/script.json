@@ -1,0 +1,90 @@
+{
+ "id": "nau-mahine-21-ulti",
+ "title": "प्रेगनेंसी में उल्टी, बच्चा करवाता है?!",
+ "hook": [
+  "प्रेगनेंसी में उल्टी…",
+  "बच्चा करवाता है?!"
+ ],
+ "week": "6–16 हफ़्ते",
+ "reviewed_by": null,
+ "voice": {
+  "exaggeration": 0.65,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "tempo": 1.08,
+  "child": {
+   "pitch": 320,
+   "formant": 1.17,
+   "range": 1.3
+  }
+ },
+ "sources": [
+  "Most GDF15 in the mother's blood in pregnancy comes from the fetal side of the placenta; higher levels and lower pre-pregnancy exposure are linked to more nausea and to hyperemesis gravidarum: Fejzo et al., Nature 2024 (625:760–767).",
+  "Nausea and vomiting affect about 70–80% of pregnant women, at any time of day, and usually ease by weeks 16–20: NHS, Vomiting and morning sickness; ACOG Practice Bulletin 189 (2018).",
+  "Protective hypothesis (nausea steers the mother away from risky foods while organs form): Flaxman & Sherman, Quarterly Review of Biology 2000 — a theory, not settled.",
+  "See a doctor if you can't keep fluids down, feel very weak or are losing weight (hyperemesis gravidarum): NHS.",
+  "Images are AI-generated illustrations."
+ ],
+ "beats": [
+  {
+   "scene": "nausea",
+   "text": "मम्मी की उल्टियों के पीछे, असल में, मेरा हाथ है!",
+   "sfx": "sub_drop",
+   "sfxGain": 0.5
+  },
+  {
+   "scene": "mischief",
+   "text": "हाँ, सच में! दस में से क़रीब सात मम्मियों को, शुरू के महीनों में, जी मिचलाता है।",
+   "week": "10 में से 7"
+  },
+  {
+   "scene": "clock",
+   "text": "इसे मॉर्निंग सिकनेस कहते हैं। पर ये सिर्फ़ सुबह नहीं, दिन हो या रात, कभी भी हो सकती है!",
+   "week": "सिर्फ़ सुबह नहीं!"
+  },
+  {
+   "scene": "hormone",
+   "text": "एक बड़ी नई रिसर्च ने, इसकी असली वजह पकड़ी।"
+  },
+  {
+   "scene": "hormone",
+   "text": "मेरी तरफ़ से बनता है, एक हार्मोन। GDF15। ये मम्मी के ख़ून में जाता है, और दिमाग़ को बोलता है: उल्टी!",
+   "say": "मेरी तरफ़ से बनता है, एक हार्मोन। जी डी एफ पंद्रह। ये मम्मी के ख़ून में जाता है, और दिमाग़ को बोलता है: उल्टी!",
+   "week": "GDF15"
+  },
+  {
+   "scene": "brain",
+   "text": "और जिन मम्मियों के शरीर को, इसकी पहले से आदत नहीं होती, उन्हें उल्टी, ज़्यादा होती है।"
+  },
+  {
+   "scene": "smell",
+   "text": "पर ये शरारत, शायद मेरी हिफ़ाज़त है। कुछ वैज्ञानिक मानते हैं, इससे मम्मी, तेज़ महक वाली, या ख़राब चीज़ें नहीं खातीं।",
+   "week": "मेरी हिफ़ाज़त?"
+  },
+  {
+   "scene": "build",
+   "text": "ठीक उसी वक़्त, जब मेरा दिल, दिमाग़, और हाथ पैर, बन रहे होते हैं।"
+  },
+  {
+   "scene": "relief",
+   "text": "अच्छी ख़बर: ज़्यादातर मम्मियों के लिए, चौथे महीने तक, ये कम हो जाता है।",
+   "week": "चौथे महीने तक"
+  },
+  {
+   "scene": "doctor",
+   "text": "पर अगर पानी भी न टिके, या बहुत कमज़ोरी लगे, तो तुरंत डॉक्टर को दिखाइए।",
+   "week": "तब डॉक्टर"
+  },
+  {
+   "scene": "thanks",
+   "text": "तो अगर आपकी मम्मी को, आपकी वजह से उल्टियाँ हुईं, तो आज उन्हें, एक थैंक यू बोल दीजिए!",
+   "week": "थैंक यू मम्मी",
+   "pause": 0.8
+  },
+  {
+   "scene": "mischief",
+   "text": "अगले वीडियो में: पेट में, मेरी भी एक पूँछ थी!"
+  }
+ ],
+ "tail": 3.0
+}
