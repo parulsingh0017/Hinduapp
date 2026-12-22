@@ -82,7 +82,9 @@ def child(samples, sr, semitones=5):
 
 # Who can speak a line. A line in lines.json is either plain text (the narrator) or
 # {"text": ..., "voice": "girl"} for one of the children.
-CAST = {"girl": {"sid": 31, "speed": 1.0}, "boy": {"sid": 32, "speed": 1.05}}
+CAST = {"girl": {"sid": 31, "speed": 1.0}, "boy": {"sid": 32, "speed": 1.05},
+        # "Forward Chacha" in the temple-secrets series: the second male voice, quick and excited, at its own pitch.
+        "chacha": {"sid": 34, "speed": 1.12, "semitones": 1}}
 
 
 def polish(samples, sr):
@@ -119,11 +121,14 @@ def split_at_pauses(x, sr, weights):
 
 # Who can speak a line. A line in lines.json is either plain text (the narrator) or
 # {"text": ..., "voice": "girl"} for one of the children.
-CAST = {"girl": {"sid": 31, "speed": 1.0}, "boy": {"sid": 32, "speed": 1.05}}
+CAST = {"girl": {"sid": 31, "speed": 1.0}, "boy": {"sid": 32, "speed": 1.05},
+        # "Forward Chacha" in the temple-secrets series: the second male voice, quick and excited, at its own pitch.
+        "chacha": {"sid": 34, "speed": 1.12, "semitones": 1}}
 SENTENCE_END = ("।", "!", "?", "…")
 # SOCIAL_NARRATOR=baby: the narrator is a small child (Kokoro's hf_alpha, raised about 4 semitones), meant to
 # sound neither boy nor girl. Used by the baby-narrated pregnancy series.
-BABY = {"sid": 31, "speed": 0.9, "semitones": 4} if os.environ.get("SOCIAL_NARRATOR") == "baby" else None
+# SOCIAL_BABY_SPEED: faster for the comic episodes (e.g. 1.02), which need a quicker, cheekier delivery.
+BABY = {"sid": 31, "speed": float(os.environ.get("SOCIAL_BABY_SPEED", "0.9")), "semitones": 4} if os.environ.get("SOCIAL_NARRATOR") == "baby" else None
 
 
 def synth(model_dir, lines_path, out_dir, voice="33", speed="0.95"):
@@ -163,7 +168,7 @@ def synth(model_dir, lines_path, out_dir, voice="33", speed="0.95"):
             cast = CAST[first["voice"]]
             a = tts.generate(speakable(text0), sid=cast["sid"], speed=cast["speed"])
             sr = a.sample_rate
-            x = trim(child(np.asarray(a.samples, dtype=np.float32), sr), sr)
+            x = trim(child(np.asarray(a.samples, dtype=np.float32), sr, cast.get("semitones", 5)), sr)
             pieces[grp[0]] = x / (np.abs(x).max() or 1) * 0.89
             leads[grp[0]] = LEAD
             continue

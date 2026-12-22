@@ -1,0 +1,25 @@
+@font-face { font-family: Tiro; src: url(../../../node_modules/@expo-google-fonts/tiro-devanagari-hindi/400Regular/TiroDevanagariHindi_400Regular.ttf); }
+@font-face { font-family: Mukta; font-weight: 500; src: url(../../../node_modules/@expo-google-fonts/mukta/500Medium/Mukta_500Medium.ttf); }
+@font-face { font-family: Mukta; font-weight: 700; src: url(../../../node_modules/@expo-google-fonts/mukta/700Bold/Mukta_700Bold.ttf); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1080px; height: 1920px; overflow: hidden; background: #121A30; }
+svg { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+.layer { position: absolute; inset: 0; pointer-events: none; }
+#grain { mix-blend-mode: multiply; opacity: .35; }
+#vignette { background: radial-gradient(ellipse 75% 62% at 50% 48%, rgba(0,0,0,0) 55%, rgba(60,14,10,.5) 100%); }
+#cap { position: absolute; left: 46px; right: 46px; text-align: center; font-family: Tiro, serif; font-size: 66px; line-height: 1.2; text-wrap: balance;
+  color: #FFF6E8; text-shadow: 0 4px 18px rgba(60,14,8,.85), 0 0 3px rgba(40,8,4,.9); }
+#cap .k { color: #F4C452; }
+#badge { position: absolute; left: 50px; top: 250px; display: flex; align-items: center; gap: 12px; padding: 8px 24px 6px 18px; border-radius: 10px;
+  background: rgba(30,20,16,.82); border: 3px solid #F4C452; font-family: Mukta, sans-serif; font-weight: 700; font-size: 32px; color: #F4C452; letter-spacing: .5px; }
+#badge b { color: #FFF3DC; }
+  background: radial-gradient(ellipse at 50% 45%, #FFE9D2 0%, #F6C9A8 60%, #E8A39B 100%); }
+  background: rgba(255,250,240,.75); border: 3px solid #6B2A20; border-radius: 30px; padding: 24px 34px 18px; }
+#endcard { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 280px 80px 420px;
+  background: radial-gradient(ellipse at 50% 40%, #2E3E66 0%, #1E2A44 55%, #0E1426 100%); }
+#endcard .t0 { font-family: Mukta, sans-serif; font-weight: 700; color: #D9772B; font-size: 38px; letter-spacing: 1px; }
+#endcard .t1 { font-family: Tiro, serif; color: #F4C452; font-size: 96px; line-height: 1.1; margin-top: 16px; }
+#endcard .t2 { font-family: Mukta, sans-serif; font-weight: 500; color: #EFE3C4; font-size: 40px; margin-top: 20px; }
+#endcard .q { font-family: Mukta, sans-serif; font-weight: 700; color: #1E1410; font-size: 46px; margin-top: 64px; line-height: 1.3;
+  background: #F4C452; border-radius: 26px; padding: 22px 34px 16px; }
+#endcard .src { font-family: Mukta, sans-serif; font-weight: 500; color: #B9AE98; font-size: 27px; margin-top: 50px; line-height: 1.45; }
