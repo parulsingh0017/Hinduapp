@@ -1,0 +1,16 @@
+{
+  "id": "shri-hari-stotram",
+  "title": {
+    "hi": "श्री हरि स्तोत्रम्",
+    "en": "Shri Hari Stotram"
+  },
+  "deity": "vishnu",
+  "kind": "stotra",
+  "lang": "sa",
+  "verses": [
+    "जगज्जालपालं चलत्कण्ठमालं\nशरच्चन्द्रभालं महादैत्यकालम्।\nनभोनीलकायं दुरावारमायं\nसुपद्मासहायं भजेऽहं भजेऽहम्॥"
+  ],
+  "audio": "shri-hari-stotram.mp3",
+  "credit": "मूल रिकॉर्डिंग, अनुमति से",
+  "license": "permission obtained by the founder; used for user testing. Confirm the written permission before public release."
+}

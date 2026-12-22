@@ -1,0 +1,16 @@
+{
+  "id": "om-mahalakshmi-namo",
+  "title": {
+    "hi": "ॐ महालक्ष्मी नमो नमः",
+    "en": "Om Mahalakshmi Namo Namah"
+  },
+  "deity": "lakshmi",
+  "kind": "mantra",
+  "lang": "sa",
+  "verses": [
+    "ॐ महालक्ष्मी नमो नमः"
+  ],
+  "audio": "om-mahalakshmi-namo.mp3",
+  "credit": "मूल रिकॉर्डिंग, अनुमति से",
+  "license": "permission obtained by the founder; used for user testing. Confirm the written permission before public release."
+}

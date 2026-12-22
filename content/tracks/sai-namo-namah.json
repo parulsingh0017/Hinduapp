@@ -1,0 +1,16 @@
+{
+  "id": "sai-namo-namah",
+  "title": {
+    "hi": "ॐ साईं नमो नमः",
+    "en": "Om Sai Namo Namah"
+  },
+  "deity": "sai",
+  "kind": "mantra",
+  "lang": "sa",
+  "verses": [
+    "ॐ साईं नमो नमः\nश्री साईं नमो नमः\nजय जय साईं नमो नमः\nसद्गुरु साईं नमो नमः"
+  ],
+  "audio": "sai-namo-namah.mp3",
+  "credit": "मूल रिकॉर्डिंग, अनुमति से",
+  "license": "permission obtained by the founder; used for user testing. Confirm the written permission before public release."
+}
