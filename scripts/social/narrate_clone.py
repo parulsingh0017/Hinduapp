@@ -87,16 +87,21 @@ def synth(voice_dir, lines_path, out_dir):
         """Generate, check with Whisper, retry on missing words; keep the best take."""
         key = hashlib.sha1(json.dumps([open(ref[who][0], "rb").read().hex()[:4096], ref[who][1], text, speed]).encode()).hexdigest()[:16]
         hit = os.path.join(cache_dir, f"{key}.npz")
+        # A cached take that scored below CLONE_RETAKE (default 0.6) is done again, with fresh seeds.
+        retake = False
         if os.path.exists(hit):
             c = np.load(hit)
-            print(f"   cached: {float(c['score']):.2f}")
-            return c["wav"], float(c["score"])
+            if float(c["score"]) >= float(os.environ.get("CLONE_RETAKE", "0.6")):
+                print(f"   cached: {float(c['score']):.2f}")
+                return c["wav"], float(c["score"])
+            print(f"   cached take scored {float(c['score']):.2f}: retaking")
+            retake = True
         best, best_score = None, -1
         # CLONE_NFE (default 32) and CLONE_TRIES (default 3) trade quality for speed on a CPU; CLONE_GOOD is the
         # Whisper match that ends the retries early (default 0.88).
         for attempt in range(int(os.environ.get("CLONE_TRIES", "3"))):
             wav, sr, _ = tts.infer(ref_file=ref[who][0], ref_text=ref[who][1], gen_text=" " + spoken(text),
-                                   nfe_step=int(os.environ.get("CLONE_NFE", "32")), speed=speed, remove_silence=False, seed=1000 + attempt)
+                                   nfe_step=int(os.environ.get("CLONE_NFE", "32")), speed=speed, remove_silence=False, seed=(2000 if retake else 1000) + attempt)
             heard = asr({"raw": np.asarray(wav, dtype=np.float32), "sampling_rate": sr},
                         generate_kwargs={"language": "hindi", "task": "transcribe"})["text"]
             score = difflib.SequenceMatcher(None, norm(text), norm(heard)).ratio()
@@ -144,6 +149,11 @@ def synth(voice_dir, lines_path, out_dir):
                 # A line with a mood uses that character's sample for the mood (chacha-excited.wav), when there is one.
                 speaker = f"{who}-{first['mood']}" if first.get("mood") and f"{who}-{first['mood']}" in ref else who
                 x, score = take(speaker if speaker in ref else "rishi", text0, 1.0)
+                # A mood sample that fails (words dropped) falls back to the character's main sample.
+                if speaker != who and score < 0.6 and who in ref:
+                    x2, score2 = take(who, text0, 1.0)
+                    if score2 > score:
+                        x, score = x2, score2
                 x = trim(x, SR); report.append((text0, score))
                 # CLONE_ANIMATE=chacha=1.8:1.5:1.07 livens a character cloned from a calm sample: wider pitch swings,
                 # a little higher and quicker (animate_voice.py). Applied after the cache, so no re-cloning is needed.
