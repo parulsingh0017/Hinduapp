@@ -233,7 +233,8 @@ export function endCard(ctx, W, H, t, sc, source) {
   label(ctx, "जानकारी के लिए है, इलाज के लिए नहीं।", W / 2, 1000, { size: 42, color: C.deep });
   label(ctx, "अपनी डॉक्टर से ज़रूर पूछें।", W / 2, 1065, { size: 42, color: C.deep });
   label(ctx, source, W / 2, 1200, { size: 32, color: "#8A5A6A", weight: 600 });
-  if (!sc.reviewed_by) label(ctx, "DRAFT · डॉक्टर का रिव्यू बाकी", W / 2, 1400, { size: 40, color: C.coral });
+  // Reels with health advice keep the stamp until a doctor reviews them; "advice": false marks a reel without any.
+  if (!sc.reviewed_by && sc.advice !== false) label(ctx, "DRAFT · डॉक्टर का रिव्यू बाकी", W / 2, 1400, { size: 40, color: C.coral });
   ctx.globalAlpha = 1;
 }
 export function channelMark(ctx, W, sc) {
