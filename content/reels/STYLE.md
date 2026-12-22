@@ -136,6 +136,14 @@ Four more, from the same school:
 - **End card:** "आज रात ये कहानी अपने बच्चे को सुनाइए" ("tell your child this story tonight"), the festival date, a question for the parent to ask the child, and the story's source.
 - **Channel name:** left off for now, until the name is tested on Instagram. When it's added, it goes small in the top-right.
 
+## Variety: never the same twice in a row
+
+- **No deity twice in a row,** whatever the calendar says. If the occasion's deity was in the last reel, skip
+  the occasion or save the story for its next date.
+- **The lesson changes each time.** Kubera was a mother's love, so the next is friendship and honesty, and so on.
+- **The setting changes each time:** a palace, a village courtyard, a forest, the night sky.
+- **Plan in `CALENDAR.md`** before building, and check the last two reels there.
+
 ## Every story must
 
 1. Be about the occasion it is posted for. The children's question opens it (over a cold open, see below), and the festival's own meaning closes it.
