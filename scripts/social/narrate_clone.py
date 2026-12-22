@@ -143,6 +143,14 @@ def synth(voice_dir, lines_path, out_dir):
                 print(f"line {grp[0]}: {who}, cloned: {text0}")
                 x, score = take(who if who in ref else "rishi", text0, 1.0)
                 x = trim(x, SR); report.append((text0, score))
+                # CLONE_ANIMATE=chacha=1.8:1.5:1.07 livens a character cloned from a calm sample: wider pitch swings,
+                # a little higher and quicker (animate_voice.py). Applied after the cache, so no re-cloning is needed.
+                for spec in filter(None, os.environ.get("CLONE_ANIMATE", "").split(",")):
+                    name, _, params = spec.partition("=")
+                    if name == who:
+                        from animate_voice import animate, finish
+                        k, st, tempo = (list(map(float, params.split(":"))) + [1.7, 1.5, 1.06])[:3] if params else (1.7, 1.5, 1.06)
+                        x = trim(finish(animate(x, SR, k, st), SR, tempo), SR)
             pieces[grp[0]] = x / (np.abs(x).max() or 1) * 0.89
             leads[grp[0]] = LEAD
             continue

@@ -23,7 +23,7 @@
   <div class="t0">मंदिर का रहस्य · केस नं. 1</div>
   <div class="t1">रामप्पा मंदिर</div>
   <div class="t2">फ़ैसला: <b style="color:#5FC48A">सच</b> · स्कोर: चाचा 1 – 0 पिंकी</div>
-  <div class="q">अगली शर्त: तंजावुर मंदिर की परछाईं नहीं पड़ती?<br>आप किसकी तरफ़: चाचा या पिंकी? 👇</div>
+  <div class="q">अगली शर्त: भगवान राम को रोज़ पुलिस सलामी?<br>आप किसकी तरफ़: चाचा या पिंकी? 👇</div>
   <div class="src">स्रोत: UNESCO विश्व धरोहर (2021), whc.unesco.org/en/list/1570<br>ThePrint (2021), प्रो. एम. पांडु रंगा राव, NIT वारंगल</div>
 </div>
 <div class="layer"><div id="badge">केस नं. 1 · <b>रामप्पा मंदिर, तेलंगाना</b></div></div>
@@ -43,7 +43,7 @@ const HOOK = {
 const BEATS = [
   { scene: 'aangan', beat: 'hook', ...HOOK, sfx: 'pop' },
   { scene: 'aangan', beat: 'roll', ...P('हीही! चाचा जी, फिर से व्हाट्सऐप यूनिवर्सिटी?', 'यूनिवर्सिटी') },
-  { scene: 'aangan', beat: 'bet', ...C('शर्त लगा!', 'शर्त', { sfx: 'stamp' }) },
+  { scene: 'aangan', beat: 'bet', ...C('चल पिंकी, शर्त लगा ले!', 'शर्त', { sfx: 'stamp' }) },
   { scene: 'aangan', beat: 'pstake', ...P('डन! डूब गई, तो आपका एक हफ़्ता फ़ॉरवर्ड बंद!', 'बंद') },
   { scene: 'aangan', beat: 'cstake', ...C('तैर गई, तो तू पूरे मोहल्ले को जलेबी खिलाएगी!', 'जलेबी') },
   { scene: 'card', beat: 'card', text: '', hold: 2.8, sfx: 'gong' },
@@ -54,14 +54,14 @@ const BEATS = [
   { scene: 'lab', beat: 'sink', ...P('रुकिए चाचा जी! आम ईंट तो पानी में डूब जाती है…', 'डूब', { sfx: ['splash', 'bubbles'] }) },
   { scene: 'lab', beat: 'float', ...P('पर शोधकर्ता कहते हैं, रामप्पा की ईंट पानी से हल्की है।', 'हल्की', { sfx: 'splash' }) },
   { scene: 'temple', beat: 'verdict', text: '', hold: 1.4, silence: true },
-  { scene: 'temple', beat: 'stamp', ...C('सच! जलेबी लाओ, जलेबी!', 'सच', { sfx: ['stamp', 'tada'] }) },
+  { scene: 'temple', beat: 'stamp', ...C('सच निकला! अब जलेबी लाओ, जलेबी!', 'सच', { sfx: ['stamp', 'tada'] }) },
   { scene: 'aangan', beat: 'concede', ...P('मान गए चाचा जी! जलेबी पक्की… पर एक बात बताऊँ?', 'मान गए') },
   { scene: 'quake', beat: 'eng', ...P('हल्की ईंटें ऊपर, और नींव में रेत का गद्दा…', 'रेत', { sfx: 'whoosh' }) },
   { scene: 'quake', beat: 'quake', ...P('…ताकि भूकंप में भी मंदिर टिका रहे। चमत्कार नहीं, 800 साल पुरानी इंजीनियरिंग!', 'इंजीनियरिंग', { sfx: 'rumble' }) },
   { scene: 'aangan', beat: 'wah', ...C('वाह रे काकतीय इंजीनियर! और वाह मेरी पिंकी!', 'वाह', { sfx: 'tada' }) },
-  { scene: 'aangan', beat: 'next', ...C('अगला फ़ॉरवर्ड: तंजावुर का मंदिर, जिसकी परछाईं ही नहीं पड़ती!', 'परछाईं') },
-  { scene: 'aangan', beat: 'rematch', ...P('शर्त, चाचा जी?', 'शर्त') },
-  { scene: 'aangan', beat: 'deal', ...C('शर्त!', 'शर्त', { sfx: 'stamp' }) },
+  { scene: 'aangan', beat: 'next', ...C('अगला फ़ॉरवर्ड: भगवान राम को रोज़ पुलिस सलामी देती है!', 'भगवान राम') },
+  { scene: 'aangan', beat: 'rematch', ...P('अगली शर्त, चाचा जी?', 'शर्त') },
+  { scene: 'aangan', beat: 'deal', ...C('हाँ हाँ, पक्की शर्त!', 'शर्त', { sfx: 'stamp' }) },
 ];
 const CAP_Y = { aangan: 372, card: 372, temple: 372, lab: 372, quake: 372 };
 const EP = { endLen: 4.0 };
