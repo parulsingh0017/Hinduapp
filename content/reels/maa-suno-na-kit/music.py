@@ -158,6 +158,25 @@ def sfx(kind):
         return out
     if kind == "bell":
         return bell(880.0, 3.0, 0.12)
+    if kind == "snore":  # papa's snore: a slow, rough, low rumble going in and out, twice
+        length = 2.4
+        tt = np.arange(int(length * SR)) / SR
+        rough = lowpass(rng.standard_normal(len(tt)), 260) * (1 + 0.8 * np.sin(2 * np.pi * 38 * tt))
+        env2 = np.clip(np.sin(2 * np.pi * tt / 1.2), 0, 1) ** 1.5
+        return rough * env2 * 0.22
+    if kind == "horn":  # a rickshaw horn: two quick nasal beeps (the traffic jam)
+        out = np.zeros(int(0.7 * SR))
+        for k, f in enumerate([520, 440]):
+            tt = np.arange(int(0.18 * SR)) / SR
+            sq = np.sign(np.sin(2 * np.pi * f * tt)) * 0.5 + np.sin(2 * np.pi * f * 2 * tt) * 0.2
+            v = lowpass(sq, 2400) * np.minimum(1, tt / 0.01) * np.minimum(1, (0.18 - tt) / 0.02)
+            i = int(k * 0.25 * SR)
+            out[i:i + len(v)] += v * 0.08
+        return out
+    if kind == "boing":  # a comic spring: a pitch that wobbles down
+        tt, e = env(0.6, 0.004, 0.25)
+        f = 380 * (1 + 0.35 * np.sin(2 * np.pi * 9 * tt) * np.exp(-tt * 4)) * (1 - 0.3 * tt)
+        return np.sin(2 * np.pi * np.cumsum(f) / SR) * e * 0.18
     if kind == "heartbeat":
         return thump(50, 0.4, 0.1) * 0.6
     if kind == "water":

@@ -469,3 +469,68 @@ function ripples(parent, color = '#FFE7A8', n = 3) {
     },
   };
 }
+
+// ---------------- the family, for the comic ("masti") episodes ----------------
+// Papa lying on his back on his own charpai, head to the left, a big paunch; snores (snore(t, on)).
+function papaLying(parent, x, y, sc = 1.2) {
+  const g = el('g', { transform: `translate(${x},${y}) scale(${sc})` }, parent);
+  el('circle', { cx: -262, cy: -50, r: 46, ...shade }, g);
+  el('path', { d: 'M-300,-60 C-296,-100 -240,-108 -224,-80Z', ...shade }, g);
+  el('path', { d: 'M-228,-66 C-170,-80 -120,-78 -80,-74 C-60,-190 110,-190 130,-74 C190,-66 260,-58 300,-52 L306,-30 C332,-56 330,-8 300,-8 L-228,-8Z', ...shade }, g);
+  el('path', { d: 'M-232,-40 l-30,-6', stroke: SHADE, 'stroke-width': 6, opacity: 0.78 }, g);
+  const mouth = el('ellipse', { cx: -232, cy: -30, rx: 8, ry: 4, fill: '#2A120C', opacity: 0.8 }, g);
+  return {
+    g,
+    belly(k) { g.setAttribute('transform', `translate(${x},${y - 4 * k}) scale(${sc},${sc * (1 + 0.02 * k)})`); },
+    mouth,
+    // Where his mouth and his paunch are, in the scene.
+    at: { mouth: [x - 232 * sc, y - 34 * sc], belly: [x + 25 * sc, y - 170 * sc] },
+  };
+}
+// Dadi standing, a little bent, pallu over her head, a stick in one hand; the other hand raised to make her point.
+function dadiStanding(parent, x, y, sc = 1.25, facing = -1) {
+  const g = el('g', { transform: `translate(${x},${y}) scale(${sc * facing},${sc})` }, parent);
+  el('path', { d: 'M-40,-380 C-70,-320 -84,-160 -90,0 L86,0 C84,-140 72,-260 56,-330 C40,-376 10,-392 -40,-380Z', ...shade }, g);
+  el('circle', { cx: 38, cy: -410, r: 44, ...shade }, g);
+  el('path', { d: 'M80,-418 l14,10 l-13,6Z', ...shade }, g);
+  el('path', { d: 'M-10,-446 C24,-476 80,-466 88,-428 L74,-424 C62,-450 24,-454 0,-436 C-40,-380 -60,-280 -62,-150 L-80,-150 C-80,-290 -56,-400 -10,-446Z', ...shade }, g);
+  el('path', { d: 'M50,-300 L120,-180 M120,-180 L130,0', stroke: SHADE, 'stroke-width': 12, 'stroke-linecap': 'round', fill: 'none', opacity: 0.78 }, g);
+  const arm = el('path', { stroke: SHADE, 'stroke-width': 22, 'stroke-linecap': 'round', fill: 'none', opacity: 0.78 }, g);
+  return {
+    g,
+    point(k, t) {
+      const wag = k > 0.5 ? Math.sin(t * 10) * 10 : 0;
+      arm.setAttribute('d', `M20,-330 Q${lerp(60, 110, k)},${lerp(-260, -390, k)} ${lerp(70, 120, k) + wag},${lerp(-200, -470, k)}`);
+    },
+  };
+}
+// A samosa, in colour (papa's paunch is full of them).
+function samosa(parent) {
+  const g = el('g', {}, parent);
+  el('path', { d: 'M0,-44 L46,34 L-46,34Z', fill: '#D9932E', stroke: INK, 'stroke-width': 4, 'stroke-linejoin': 'round' }, g);
+  el('path', { d: 'M0,-30 L30,26 M-14,0 L14,0', stroke: '#B8701E', 'stroke-width': 3 }, g);
+  return g;
+}
+// A traffic light on a pole, for the jam on the cord. set(red) : true red, false green.
+function trafficLight(parent) {
+  const g = el('g', { filter: CUT }, parent);
+  el('rect', { x: -6, y: 60, width: 12, height: 200, fill: '#4A4A52', stroke: INK, 'stroke-width': 3 }, g);
+  el('rect', { x: -40, y: -70, width: 80, height: 140, rx: 16, fill: '#2E2E36', stroke: INK, 'stroke-width': 4 }, g);
+  const red = el('circle', { cy: -32, r: 24, fill: '#5A1E1E' }, g), green = el('circle', { cy: 32, r: 24, fill: '#1E3A1E' }, g);
+  return {
+    g,
+    set(isRed) {
+      red.setAttribute('fill', isRed ? '#FF3A2E' : '#5A1E1E'); red.setAttribute('filter', isRed ? GLOW : '');
+      green.setAttribute('fill', isRed ? '#1E3A1E' : '#3AE05A'); green.setAttribute('filter', isRed ? '' : GLOW);
+    },
+  };
+}
+// Comic text that pops up and floats (पीं-पीं!, खर्र…, धप!).
+function popText(parent, text, size = 80, color = '#FFF4E2') {
+  const tx = el('text', { 'font-family': 'Tiro', 'font-size': size, fill: color, stroke: INK, 'stroke-width': 4, opacity: 0, 'text-anchor': 'middle', 'paint-order': 'stroke' }, parent);
+  tx.textContent = text;
+  return {
+    tx,
+    at(x, y, k) { tx.setAttribute('x', x); tx.setAttribute('y', y - 40 * k); tx.setAttribute('opacity', (k > 0 && k < 1 ? Math.sin(k * Math.PI) : 0).toFixed(2)); tx.setAttribute('transform', `rotate(${-6 + 12 * k} ${x} ${y})`); },
+  };
+}

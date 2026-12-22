@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>माँ, सुनो ना… हफ़्ता 28: पापा की नक़ल मत करो!</title>
+<!--
+  Episode 7, comic ("masti") version: the same facts as maa-suno-na-07-karvat, told as ghar ka kalesh.
+  Papa snores on his back with a paunch full of samosas; Maa copies him; the baby objects from inside. After 28
+  weeks, lying on her back puts the womb's weight on her big blood vessels, so less blood and oxygen reach the baby
+  (a traffic jam on the cord). Either side is fine (Dadi says only the left); if she wakes on her back, just turn.
+  Payoff: the baby kicks Papa's snoring away. Render (a quicker, cheekier voice):
+  SOCIAL_NARRATOR=baby SOCIAL_BABY_SPEED=1.02 SOCIAL_TTS_PYTHON=python3 npm run social:reel -- content/reels/maa-suno-na-07-karvat-masti --narrate <kokoro dir> [--variant b]
+-->
+<link rel="stylesheet" href="../maa-suno-na-kit/kit.css">
+</head>
+<body>
+<svg id="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="layer" id="spot"></div>
+<div class="layer" id="grain"></div>
+<div class="layer" id="vignette"></div>
+<div class="layer" id="endcard" style="opacity:0">
+  <div class="t0">हर हफ़्ते, बच्चे की ज़ुबानी</div>
+  <div class="t1">माँ, सुनो ना…</div>
+  <div class="t2">हफ़्ता 28 · पापा की नक़ल मत करो!</div>
+  <div class="q">😄 उस पति को टैग करो<br>जो खर्राटे लेते हैं!</div>
+  <div class="src">28 हफ़्ते के बाद करवट लेकर सोएँ, बाएँ या दाएँ। जानकारी: NHS, RCOG, Tommy's</div>
+</div>
+<div class="layer"><div id="badge"><svg width="56" height="40" viewBox="-28 -20 56 40" style="position:static;width:56px;height:40px">
+  <path d="M-26,4 C-24,-10 6,-14 20,-6 C28,-1 26,10 14,12 C0,15 -28,16 -26,4Z" fill="#5B2E6E" stroke="#2E1238" stroke-width="2.5"/>
+  <path d="M18,-8 l8,-8 l4,4 l-6,8Z" fill="#4A7A2E" stroke="#2E1238" stroke-width="2"/></svg>
+  <span>हफ़्ता 28 · मेरा साइज़: <b>बड़ा बैंगन</b></span></div></div>
+<div class="layer"><div id="cap"></div></div>
+
+<script>
+// Every line is the baby speaking, quick and cheeky. scene: shadow (the bedroom at night) | veins | womb.
+const VARIANT = location.hash === '#b' ? 'b' : 'a';
+const HOOK = {
+  a: { text: 'अरे माँ! पापा की नक़ल मत करो!', key: 'नक़ल' },
+  b: { text: 'पापा के खर्राटे तो चलो ठीक हैं… पर माँ, तुम ये क्या कर रही हो?', key: 'खर्राटे' },
+}[VARIANT];
+const BEATS = [
+  { scene: 'shadow', beat: 'hook', ...HOOK, sfx: 'snore' },
+  { scene: 'shadow', beat: 'papa', text: 'पापा पीठ के बल सोएँ, चलेगा।', key: 'चलेगा', sfx: 'snore' },
+  { scene: 'shadow', beat: 'samosa', text: 'उनके पेट में तो बस समोसे हैं!', key: 'समोसे', sfx: 'boing' },
+  { scene: 'veins', beat: 'straight', text: '28 हफ़्ते के बाद, तुम सीधी लेटती हो, तो', key: 'सीधी' },
+  { scene: 'veins', beat: 'press', text: 'मेरा पूरा वज़न तुम्हारी बड़ी नसों पर!', key: 'नसों', sfx: 'low' },
+  { scene: 'womb', beat: 'jam', text: 'और मुझ तक खून-ऑक्सीजन का — ट्रैफ़िक जाम!', key: 'जाम', sfx: 'horn' },
+  { scene: 'shadow', beat: 'turn', text: 'करवट लो, माँ!', key: 'करवट', sfx: 'whoosh' },
+  { scene: 'womb', beat: 'open', text: 'जाम खुला!', key: 'खुला', sfx: 'flow' },
+  { scene: 'shadow', beat: 'dadi', text: 'दादी बोलीं, सिर्फ़ बाईं करवट!', key: 'बाईं', sfx: 'pop' },
+  { scene: 'shadow', beat: 'both', text: 'दादी, बाएँ-दाएँ दोनों चलेगा — बस पीठ के बल नहीं!', key: 'दोनों', sfx: 'pop' },
+  { scene: 'shadow', beat: 'night', text: 'और रात में आँख खुले, तुम सीधी लेटी हो?', key: 'रात', sfx: 'tick' },
+  { scene: 'shadow', beat: 'calm', text: 'घबराओ मत, बस पलट जाओ… मैं हूँ ना!', key: 'पलट', sfx: 'whoosh' },
+  { scene: 'shadow', beat: 'payoff', text: 'और पापा… आपके खर्राटों से मुझे नींद नहीं आ रही!', key: 'खर्राटों', sfx: 'snore' },
+  { scene: 'shadow', beat: 'kick', text: 'धप!', key: 'धप', sfx: 'boing' },
+];
+const CAP_Y = { shadow: 1420, veins: 360, womb: 360 };
+const EP = { endLen: 3.4 };
+</script>
+<script src="../maa-suno-na-kit/kit.js"></script>
+<script>
+// ---------------- the bedroom: Papa's charpai at the back, Maa's in front, Dadi at the door ----------------
+S.pBed = bedShadow(S.figs, 690, 820, 1.05);
+S.papa = papaLying(S.figs, 690, 820, 1.05);
+S.mBed = bedShadow(S.figs, 410, 1330, 1.15);
+S.maL = maLying(S.figs, 410, 1330, 1.15);
+S.dadi = dadiStanding(S.figs, 900, 1420, 1.05, -1);
+S.clock = clockShadow(S.figs, 200, 640, 64);
+S.bump = el('circle', { r: 14, fill: SHADE, opacity: 0 }, S.figs);
+S.snores = [popText(S.cam, 'खर्र…', 70), popText(S.cam, 'Z z', 64), popText(S.cam, 'खर्र…', 60)];
+S.samosas = [0, 1, 2].map(() => { const g = el('g', { opacity: 0 }, S.cam); samosa(g); return g; });
+S.dhap = popText(S.cam, 'धप!', 110, '#FFD25E');
+S.wake = popText(S.cam, '!!', 120, '#FFD25E');
+S.ticks = [0, 1].map(() => {
+  const g = el('g', { opacity: 0, filter: GLOW }, S.cam);
+  el('path', { d: 'M-34,0 L-8,26 L40,-30', stroke: '#FFD25E', 'stroke-width': 16, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
+  return g;
+});
+S.cross = el('g', { opacity: 0, filter: GLOW }, S.cam);
+el('path', { d: 'M-34,-34 L34,34 M34,-34 L-34,34', stroke: '#FF6A4A', 'stroke-width': 16, 'stroke-linecap': 'round' }, S.cross);
+S.calm = ripples(S.cam, '#FFD25E', 3);
+
+// ---------------- the big blood vessels (as in the plain episode) ----------------
+const V = { root: el('g', { opacity: 0 }) };
+V.cam = el('g', {}, V.root);
+el('rect', { x: -400, y: -400, width: 1900, height: 2700, fill: radial('veinsbg', [[0, '#FFE6C8'], [0.6, '#F6B9A0'], [1, '#C96A5A']], '50%', '55%', '65%') }, V.cam);
+V.tubes = [
+  { y: 1210, h: 96, fill: '#C9353A', dark: '#7A1418', dots: [] },
+  { y: 1350, h: 110, fill: '#7A5AA0', dark: '#3E2A5A', dots: [] },
+];
+V.tubes.forEach((tb) => {
+  tb.under = el('path', { fill: tb.dark }, V.cam);
+  tb.body = el('path', { fill: tb.fill, stroke: INK, 'stroke-width': 4 }, V.cam);
+  for (let i = 0; i < 12; i++) tb.dots.push(el('circle', { r: 12, fill: GOLD, stroke: INK, 'stroke-width': 2, filter: GLOW }, V.cam));
+});
+V.womb = el('g', {}, V.cam);
+el('circle', { r: 270, fill: '#F8C3A2', stroke: INK, 'stroke-width': 5 }, V.womb);
+el('circle', { r: 240, fill: radial('vwomb', [[0, '#FFE6C8'], [1, '#EE9C88']]) }, V.womb);
+dotsAlong(V.womb, ellipsePath(0, 0, 252, 252), '#FFF1DC', 20, 3.4, 0.8);
+el('path', { d: 'M-20,-90 C70,-110 110,10 60,80 C30,120 -50,110 -70,60 C-90,20 -60,-30 -30,-40Z', fill: SKIN, stroke: INK, 'stroke-width': 4 }, V.womb);
+el('circle', { cx: -50, cy: -100, r: 78, fill: SKIN, stroke: INK, 'stroke-width': 4 }, V.womb);
+el('circle', { cx: -80, cy: -104, r: 9, fill: '#3A2016' }, V.womb); el('circle', { cx: -30, cy: -106, r: 9, fill: '#3A2016' }, V.womb);
+el('path', { d: 'M-70,-66 q16,-12 32,0', stroke: '#9A3A32', 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round' }, V.womb);
+V.label = tag(V.cam, 'बड़ी नसें', 820, 980);
+V.oof = popText(V.cam, 'उफ़्फ़!', 90, '#FFD25E');
+
+// ---------------- the womb: a traffic jam on the cord, then the road opens ----------------
+W.light = trafficLight(W.front);
+W.peep = [popText(W.front, 'पीं-पीं!', 76), popText(W.front, 'पीं!', 70)];
+W.yay = popText(W.front, 'वाह!', 90, '#FFD25E');
+// How far the flow on the cord has run: it stalls in the jam and rushes when it opens.
+function flowPhase(t) {
+  const a = at('jam'), b = at('open');
+  const stalled = Math.max(0, Math.min(t, b) - a);
+  const rush = Math.max(0, Math.min(t, b + 2) - b);
+  return t * 0.22 - stalled * 0.21 + rush * 0.25;
+}
+
+// ---------------- scenes ----------------
+const SCENES = {
+  shadow: { root: S.root, draw(t) {
+    // Camera: the whole bedroom; in on Papa for the samosas; on Dadi for her rule; back out for the night and the kick.
+    const [z, cx, cy] = keyed(t, [[0, [1.0, 540, 1060]], [at('samosa'), [1.25, 690, 820], 0.6], [at('turn'), [1.05, 460, 1180], 0.6], [at('dadi'), [1.0, 600, 1150], 0.6], [at('night'), [1.0, 540, 1060], 0.6], [at('payoff'), [1.0, 560, 1060], 0.8]]);
+    shoot(S.cam, z + Math.sin(t * 0.5) * 0.005, cx, cy);
+    setNight(1);
+    // Maa's pose: hook a, she rolls from her side onto her back, copying Papa; she turns over on "turn"; flips for
+    // "both"; on her back again at night; over once more on "calm".
+    const hookRoll = VARIANT === 'a' ? 1 - ease(clamp((t - 0.5) / 1.0)) : 0;
+    const pose = t < at('turn') ? hookRoll
+      : t < at('night') ? ease(beatK('turn', t, 0.8))
+      : 1 - ease(beatK('night', t, 0.6)) + ease(beatK('calm', t, 0.9));
+    S.maL.pose(clamp(pose)); S.maL.pillow(0);
+    const flip = t >= at('both') && t < at('night') ? Math.cos(clamp((t - at('both') - 0.8) / 0.6) * Math.PI) : 1;
+    S.maL.g.setAttribute('transform', `translate(410,1330) scale(${1.15 * flip},1.15)`);
+    // Papa snores (belly rising and falling, "खर्र…" floating up) until the kick wakes him.
+    const woke = t >= at('kick') + 0.25;
+    const breath = woke ? 0 : 0.5 + 0.5 * Math.sin(t * 2.6);
+    S.papa.belly(breath);
+    const [mx, my] = S.papa.at.mouth;
+    S.snores.forEach((s, i) => s.at(mx - 20 + i * 30, my - 30 - i * 40, woke ? 0 : ((t * 0.55 + i / 3) % 1)));
+    // Samosas pop out over his paunch.
+    S.samosas.forEach((g, i) => {
+      const k = t >= at('samosa') && t < at('straight') + 0.3 ? backOut(clamp((t - at('samosa') - 0.3 - i * 0.25) / 0.4)) : 0;
+      const [bx, by] = S.papa.at.belly;
+      g.setAttribute('opacity', clamp(k).toFixed(2));
+      g.setAttribute('transform', `translate(${bx - 80 + i * 80},${by - 70 - 30 * (i % 2) + Math.sin(t * 4 + i) * 6}) scale(${0.9 * k}) rotate(${-15 + i * 15})`);
+    });
+    // A red cross over Maa on her back during the hook and at night; ticks on her side for "both".
+    const wrongNow = (t < at('papa') && VARIANT === 'a' && hookRoll < 0.3) || (t >= at('night') + 0.5 && t < at('calm') + 0.4);
+    S.cross.setAttribute('opacity', wrongNow ? (0.8 + 0.2 * Math.sin(t * 8)).toFixed(2) : 0);
+    S.cross.setAttribute('transform', 'translate(410,1150) scale(1.2)');
+    S.ticks.forEach((g, i) => {
+      const k = t >= at('both') ? backOut(clamp((t - at('both') - (i ? 1.4 : 0.3)) / 0.4)) * clamp((at('night') - t) / 0.3) : 0;
+      g.setAttribute('transform', `translate(${i ? 560 : 260},1140) scale(${k * 1.2})`);
+      g.setAttribute('opacity', clamp(k).toFixed(2));
+    });
+    // Dadi, wagging her finger at the door.
+    const dOn = clamp((t - at('dadi') + 0.3) / 0.4) * clamp((at('night') - t) / 0.4);
+    S.dadi.g.setAttribute('opacity', dOn.toFixed(2));
+    S.dadi.point(t < at('both') ? ease(beatK('dadi', t, 0.5)) : 1 - ease(beatK('both', t, 1.4)) * 0.8, t);
+    S.clock.g.setAttribute('opacity', (t >= at('night') - 0.3 ? clamp((t - at('night') + 0.3) / 0.4) : 0).toFixed(2));
+    S.clock.set(3 + (t - at('night')) * 0.02);
+    S.calm.at(410, 1200, t >= at('calm') ? clamp((t - at('calm') - 0.6) / 1.2) : 0, 180);
+    // The kick: a bump on Maa's belly, "धप!", and Papa jolts awake ("!!"), snoring stopped.
+    const kk = t >= at('kick') ? clamp((t - at('kick')) / 0.6) : 0;
+    S.bump.setAttribute('cx', 410 + 1.15 * 20); S.bump.setAttribute('cy', 1330 - 1.15 * 110);
+    S.bump.setAttribute('r', (8 + 26 * Math.sin(kk * Math.PI)).toFixed(1)); S.bump.setAttribute('opacity', (0.78 * Math.sin(kk * Math.PI)).toFixed(2));
+    S.dhap.at(470, 1120, kk);
+    const jolt = t >= at('kick') + 0.25 && t < at('kick') + 0.6 ? 1 : 0;
+    S.papa.g.setAttribute('transform', `translate(690,${820 - 30 * jolt}) scale(1.05)`);
+    S.wake.at(mx + 30, my - 60, t >= at('kick') + 0.25 ? clamp((t - at('kick') - 0.25) / 1.2) : 0);
+    const [lx, ly, lr] = keyed(t, [[0, [560, 1080, 660]], [at('samosa'), [690, 800, 420], 0.6], [at('turn'), [410, 1220, 520], 0.6], [at('dadi'), [700, 1180, 600], 0.6], [at('night'), [540, 1100, 660], 0.6]]);
+    S.lamp.setAttribute('cx', lx); S.lamp.setAttribute('cy', ly);
+    return [lx, ly, lr];
+  } },
+  veins: { root: V.root, draw(t) {
+    shoot(V.cam, 1.0 + 0.08 * clamp((t - at('press')) / 1.6), 540, 1060);
+    const press = ease(clamp((t - at('press') - 0.2) / 0.9));
+    V.womb.setAttribute('transform', `translate(540,${lerp(760, 945, press)}) rotate(${Math.sin(t * 2) * 2 * (1 - press)})`);
+    V.oof.at(780, 760, t >= at('press') + 0.6 ? clamp((t - at('press') - 0.6) / 1.2) : 0);
+    V.tubes.forEach((tb, ti) => {
+      const dip = (x) => press * (ti === 0 ? 0.62 : 0.5) * Math.exp(-((x - 540) ** 2) / (2 * 190 ** 2));
+      let top = '', bot = '';
+      for (let x = -100; x <= 1180; x += 20) {
+        const half = tb.h / 2 * (1 - dip(x));
+        const yc = tb.y + (ti === 0 ? 1 : 0.5) * dip(x) * tb.h * 0.3;
+        top += `${x === -100 ? 'M' : 'L'}${x},${(yc - half).toFixed(1)} `;
+        bot = `L${x},${(yc + half).toFixed(1)} ` + bot;
+      }
+      const d = top + bot + 'Z';
+      tb.body.setAttribute('d', d); tb.under.setAttribute('d', d); tb.under.setAttribute('transform', 'translate(0,8)');
+      tb.dots.forEach((d0, i) => {
+        const p = ((i / tb.dots.length) + t * 0.16 * (1 - 0.75 * press)) % 1, x = -100 + p * 1280;
+        d0.setAttribute('cx', x); d0.setAttribute('cy', tb.y + (ti === 0 ? 1 : 0.5) * dip(x) * tb.h * 0.3);
+        d0.setAttribute('r', (12 * (1 - 0.6 * dip(x) / 0.62)).toFixed(1));
+      });
+    });
+    placeTag(V.label, t, beatK('press', t, 0.4));
+    return [540, 1150, 640];
+  } },
+  womb: { root: W.root, draw(t) {
+    const [z, cx, cy] = keyed(t, [[0, [1.25, 640, 1180]], [at('open'), [1.1, 560, 1120], 0.6]]);
+    const toScreen = shoot(W.cam, z, cx, cy);
+    wombBase(t);
+    setEyes(1, t);
+    const jam = t >= at('jam') && t < at('open');
+    cordFlow(t, 0.95, 0, flowPhase(t));
+    // The traffic light beside the cord: red in the jam, green when it opens. Horns while stuck.
+    const L = W.cord.getTotalLength(), q = W.cord.getPointAtLength(L * 0.5);
+    W.light.set(jam);
+    W.light.g.setAttribute('transform', `translate(${q.x + 130},${q.y - 120}) scale(1.1)`);
+    W.peep.forEach((p, i) => p.at(q.x + (i ? -150 : 40), q.y - 260 + i * 80, jam ? ((t - at('jam') - i * 0.5) % 1.2) / 1.2 : 0));
+    W.yay.at(BABY.x - 120, BABY.y - 470, t >= at('open') ? clamp((t - at('open')) / 1.2) : 0);
+    // The baby: arms crossed and cross in the jam; a little dance when it opens.
+    const dance = t >= at('open') ? Math.sin((t - at('open')) * 10) : 0;
+    setArm(jam ? -60 : -178 - 60 * Math.abs(dance), jam ? 40 : -40 - 170 * (t >= at('open') ? 1 : 0));
+    W.baby.setAttribute('transform', `translate(${BABY.x},${BABY.y + Math.sin(t * 1.1) * 10}) rotate(${6 * dance} 0 -60)`);
+    B.mouth.setAttribute('opacity', jam ? 1 : 0); B.smile.setAttribute('opacity', jam ? 0 : 1);
+    B.brows.setAttribute('d', jam ? 'M-160,-230 q22,-4 44,6 M-62,-224 q22,-10 44,-6' : 'M-160,-240 q22,-12 44,0 M-62,-244 q22,-12 44,0');
+    W.babyGlow.setAttribute('opacity', (jam ? 0.25 : 0.7).toFixed(2));
+    const [sx, sy] = toScreen(jam ? q.x : BABY.x, jam ? q.y - 60 : BABY.y - 80);
+    return [sx, sy, 600 * z];
+  } },
+};
+runReel(SCENES);
+</script>
+</body>
+</html>
