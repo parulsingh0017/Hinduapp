@@ -87,6 +87,9 @@ async function main() {
       const { durations } = JSON.parse(readFileSync(join(out, 'narration', 'durations.json'), 'utf8'));
       await page.addInitScript(`window.LINE_DURATIONS = ${JSON.stringify(durations)};`);
     }
+    // Leave the page first: a URL that differs only by its #variant would not reload, and the timeline would be built
+    // without the spoken durations.
+    await page.goto('about:blank');
     await page.goto(url);
     await page.evaluate(() => document.fonts.ready);
     if (errors.length) throw new Error(`reel.html: ${errors.join('; ')}`);
