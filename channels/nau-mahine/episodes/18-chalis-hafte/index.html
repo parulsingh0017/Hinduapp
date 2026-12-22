@@ -5,7 +5,7 @@
 import { setupReel, ramp, lerp, hash, backOut, cl, rr, glow, label, ease } from "/channels/tools/reel-lib.js";
 import { C, endCard } from "/channels/nau-mahine/lib.js";
 
-const KEYS = ["w4", "w6", "w8", "w12", "w20", "w24", "w28", "w36", "w40"];
+const KEYS = ["w8", "w12", "w20", "w24", "w28", "w36", "w40"];
 const IMG = {};
 await Promise.all(KEYS.map((k) => new Promise((ok, bad) => { const im = new Image(); im.onload = ok; im.onerror = bad; im.src = `img/${k}.jpg`; IMG[k] = im; })));
 
@@ -25,9 +25,31 @@ function still(ctx, s, k, { zoom = 0.08, dx = 0, beat = 0 } = {}) {
   }
 }
 
+// Weeks 4–6: too early for a picture of a body (image models draw these badly), so a glowing seed in the
+// blurred womb; in week 6 a red heartbeat light pulses inside it.
+function seed(ctx, s, { heart = false } = {}) {
+  const { W, H, t, lt } = s;
+  ctx.save(); ctx.filter = "blur(34px) brightness(0.75)";
+  const im = IMG.w36, sc = Math.max(W / im.width, H / im.height) * 1.25;
+  ctx.drawImage(im, W / 2 - im.width * sc / 2, H / 2 - im.height * sc / 2, im.width * sc, im.height * sc); ctx.restore();
+  const grow = heart ? 1.6 : 1 + 0.25 * ease.easeOutCubic(cl(lt / 3));
+  const cx = W / 2, cy = 900;
+  glow(ctx, cx, cy, 260 * grow, "rgba(255,200,170,0.45)");
+  ctx.fillStyle = "rgba(255,235,220,0.18)"; ctx.beginPath(); ctx.arc(cx, cy, 150 * grow, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = "rgba(255,240,230,0.55)"; ctx.lineWidth = 5; ctx.stroke();
+  glow(ctx, cx, cy, 70 * grow, "rgba(255,245,235,0.95)");
+  ctx.fillStyle = "#FFF4EC"; ctx.beginPath(); ctx.arc(cx, cy, 16 * grow, 0, Math.PI * 2); ctx.fill();
+  if (heart) {
+    const ph = (t * 110 / 60) % 1, b = Math.exp(-ph * 8) + 0.5 * (ph > 0.16 ? Math.exp(-(ph - 0.16) * 10) : 0);
+    glow(ctx, cx, cy + 6, 70 + 70 * b, `rgba(255,40,60,${0.5 + 0.45 * b})`);
+    ctx.fillStyle = `rgba(255,70,80,${0.7 + 0.3 * b})`; ctx.beginPath(); ctx.arc(cx, cy + 6, 14 + 10 * b, 0, Math.PI * 2); ctx.fill();
+  }
+  for (let i = 0; i < 26; i++) { const x = (hash(i) * W + Math.sin(t * 0.3 + i) * 30) % W, y = (hash(i + 9) * H - t * (8 + hash(i + 3) * 14)) % H; ctx.fillStyle = `rgba(255,230,210,${0.15 + 0.25 * hash(i + 5)})`; ctx.beginPath(); ctx.arc(x, (y + H) % H, 2 + 3 * hash(i + 7), 0, Math.PI * 2); ctx.fill(); }
+}
+
 const scenes = {
-  w4: (ctx, s) => still(ctx, s, "w4", { zoom: 0.14 }),
-  w6: (ctx, s) => still(ctx, s, "w6", { beat: 110 }),
+  w4: (ctx, s) => seed(ctx, s),
+  w6: (ctx, s) => seed(ctx, s, { heart: true }),
   w8: (ctx, s) => still(ctx, s, "w8", { dx: -30 }),
   w12: (ctx, s) => still(ctx, s, "w12"),
   w20: (ctx, s) => { still(ctx, s, "w20", { dx: 30 }); const k = ramp(s.lt, 2.0, 2.15, (x) => x) * (1 - ramp(s.lt, 2.15, 2.5, (x) => x)); if (k > 0) { ctx.fillStyle = `rgba(255,240,220,${0.25 * k})`; ctx.fillRect(0, 0, s.W, s.H); } },

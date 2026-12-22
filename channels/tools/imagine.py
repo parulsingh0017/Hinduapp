@@ -3,6 +3,7 @@ Generate still images for an episode with SDXL-Turbo, on the CPU (about 22 s an 
 
     <sd-venv>/bin/python imagine.py <episode dir> cand [key ...]   # 4 candidates per prompt → out/cand/
     <sd-venv>/bin/python imagine.py <episode dir> pick key=seed ...  # refine the chosen seeds → img/<key>.jpg
+                                                       # (key=other:seed reuses another shot's take)
 
 Prompts live in <episode>/images.json: {"style": "...", "shots": {"w8": "an eight week ...", ...},
 "sketch": {"w8": 0.6, ...}}. A key listed under "sketch" starts from <episode>/out/sketch/<key>.png (drawn by
@@ -40,8 +41,9 @@ if mode == "cand":
 else:
     os.makedirs(os.path.join(ep, "img"), exist_ok=True)
     for a in args:
-        k, seed = a.split("="); seed = int(seed)
-        up = base(k, seed).resize((768, 1344), Image.LANCZOS)
-        fine = i2i(prompt=prompt(k), image=up, num_inference_steps=4, strength=0.5, guidance_scale=0.0,
+        k, src = a.split("=")                      # w8=w12:2 saves w12's seed 2 as w8
+        src_k, seed = (src.split(":") if ":" in src else (k, src)); seed = int(seed)
+        up = base(src_k, seed).resize((768, 1344), Image.LANCZOS)
+        fine = i2i(prompt=prompt(src_k), image=up, num_inference_steps=4, strength=0.5, guidance_scale=0.0,
                    generator=torch.Generator().manual_seed(seed)).images[0]
         fine.save(os.path.join(ep, "img", f"{k}.jpg"), quality=90); print("picked", k, seed, flush=True)
