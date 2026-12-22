@@ -11,6 +11,7 @@ import { track } from '@/lib/backend';
 import { usePlayer } from '@/lib/player';
 import { useApp } from '@/lib/store';
 import { BRAND, F } from '@/theme';
+import { LinearGradient } from 'expo-linear-gradient';
 
 /** A narrated katha: the deity's picture slowly drifting, each line shown as it is spoken. */
 export default function KathaPlayer() {
@@ -85,7 +86,7 @@ export default function KathaPlayer() {
       <Animated.View style={[StyleSheet.absoluteFill, { transform: [{ scale }] }]}>
         <DeityArt deityId={k.deity} width={1000} height={1400} radius={0} style={{ width: '100%', height: '100%' }} />
       </Animated.View>
-      <View style={[StyleSheet.absoluteFill, styles.shade]} />
+      <LinearGradient colors={['rgba(20,8,6,0.25)', 'rgba(20,8,6,0.15)', 'rgba(20,8,6,0.75)', 'rgba(20,8,6,0.92)']} locations={[0, 0.35, 0.62, 1]} style={StyleSheet.absoluteFill} />
 
       <Row style={[styles.top, { paddingTop: insets.top + 8 }]}>
         <IconBtn name="chevron-down" color="#fff" bg="rgba(0,0,0,0.35)" onPress={() => router.back()} label={hi ? 'बंद करें' : 'Close'} />
@@ -154,9 +155,8 @@ export default function KathaPlayer() {
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: D.bg, overflow: 'hidden' },
-  shade: { backgroundColor: 'rgba(20,8,6,0.55)' },
   top: { paddingHorizontal: 12, alignItems: 'center' },
-  middle: { flex: 1, justifyContent: 'center', paddingHorizontal: 24, gap: 18 },
+  middle: { flex: 1, justifyContent: 'flex-end', paddingHorizontal: 24, paddingBottom: 8, gap: 14 },
   caption: { fontFamily: F.display, fontSize: 32, lineHeight: 50, color: '#F6E6CF', textAlign: 'center', textShadowColor: 'rgba(0,0,0,0.7)', textShadowRadius: 10 },
   bubble: { alignSelf: 'center', backgroundColor: '#FFF6E4', borderRadius: 20, paddingHorizontal: 18, paddingVertical: 12, maxWidth: 340, gap: 2 },
   end: { backgroundColor: 'rgba(20,8,6,0.75)', borderRadius: 20, padding: 20, borderWidth: 1, borderColor: D.line },

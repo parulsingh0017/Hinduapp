@@ -10,6 +10,8 @@ export type Photo = {
   src: number;
   /** Where to anchor a crop, 0 = top. */
   focus: number;
+  /** Where to anchor a crop sideways, 0 = left edge (default 0.5, the centre). */
+  focusX?: number;
   /** Good as the single centrepiece on the altar (a whole murti, plain background). */
   altar?: boolean;
   /** A transparent cut-out: used only on the 3D altar, standing without a frame. */
@@ -87,6 +89,7 @@ export const PHOTOS: Photo[] = [
     deityId: 'ganesha',
     src: require('../../assets/photos/ganesha-lalbaug.jpg'),
     focus: 0.2,
+    focusX: 0, // his face is on the left of the frame
     credit: { title: 'Lalbaghcha Raja 1', creator: 'myriad ways', license: 'CC BY 2.0', url: 'https://www.flickr.com/photos/10788901@N04/4992475663' },
   },
   {
@@ -117,3 +120,9 @@ export const PHOTOS: Photo[] = [
 export const photosFor = (deityId: string) => PHOTOS.filter((p) => p.deityId === deityId);
 /** A real photo of a temple's own deity, by temple id. */
 export const templePhoto = (templeId: string) => PHOTOS.find((p) => p.temple === templeId)?.src;
+
+/** The sideways crop anchor for a picture: the photo's own focusX, else the centre. */
+export function cropX(src: unknown): `${number}%` {
+  const p = PHOTOS.find((x) => x.src === src);
+  return `${Math.round((p?.focusX ?? 0.5) * 100)}%`;
+}

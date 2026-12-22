@@ -15,6 +15,7 @@ import { deityImages } from '@/data/visuals';
 import { F } from '@/theme';
 
 import { Txt } from './ui';
+import { cropX } from '@/data/photos';
 
 function petalPath(r1: number, r2: number, width: number) {
   // A single petal pointing up from radius r1 to r2, centred on x = 0.
@@ -78,7 +79,7 @@ export function DeityArt({ deityId, size = 96, width, height, radius = 18, style
     const { src, focus: focusY } = images[variant % images.length];
     return (
       <View style={[{ width: w, height: h, borderRadius: radius, overflow: 'hidden', backgroundColor: colors[1] }, style]}>
-        <Image source={src} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition={{ top: `${Math.round(focusY * 100)}%`, left: '50%' }} transition={200} />
+        <Image source={src} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition={{ top: `${Math.round(focusY * 100)}%`, left: cropX(src) }} transition={200} />
       </View>
     );
   }
