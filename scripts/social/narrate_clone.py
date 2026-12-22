@@ -49,6 +49,8 @@ def to_child(x, who, tempo=1.0):
     f0, _, _ = librosa.pyin(x, fmin=120, fmax=700, sr=SR)
     now = float(np.nanmedian(f0)) if np.isfinite(f0).any() else CHILD_PITCH[who]
     st = 12 * np.log2(CHILD_PITCH[who] / now)
+    if st < 0:  # already a child's pitch (a real child): leave the voice alone
+        st = 0.0
     return child(x, SR, st, tempo=tempo) if abs(st) > 0.3 or tempo != 1.0 else x
 
 

@@ -150,9 +150,10 @@ Most viewers decide in the first second whether to swipe, so the opening is buil
   eating the golden plates), not the banyan. The story then starts from the beginning under the banyan.
 - **The question over it:** the child's question is heard from 0.1 s and shown as a big caption from
   the very first frame; her face sits in a circle in the corner so viewers know who's asking.
-- **A child's voice:** the children are cloned from a real child's sample (`girl.wav`/`boy.wav` in the voices
-  folder), then moved to a 6–7 year old's pitch, girl about 310 Hz and boy about 265 Hz, pitch and formants
-  together (`CHILD_PITCH` in `scripts/social/narrate_clone.py`): the model pulls a child's voice toward an adult's.
+- **Children's voices are real or absent.** Cloned and pitch-shifted child voices sound generated (tested on the
+  Kubera reel). Until a real child records a reel's lines, the rishi tells their question ("बच्चों ने पूछा, …") and
+  their answers are silent speech bubbles. Real recordings go in the voices folder's `lines/` and are mapped by
+  their exact text in `lines/index.json`; a real child's pitch is never shifted.
 - **A child answers at the end** ("मुझे तो माँ के हाथ के लड्डू…"): an example answer gets the child watching to
   answer out loud, and the end card asks parents to write it in the comments.
 - **A sound on frame one** (crunch, gong), with no fade-in on the music.

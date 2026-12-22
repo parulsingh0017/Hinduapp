@@ -68,7 +68,7 @@ svg { position: absolute; inset: 0; width: 1080px; height: 1920px; filter: satur
 // Sounds of things touching (bites, plates, landings) aren't on beats: they're REEL.cues, on the frame of contact.
 const BEATS = [
   // Cold open: the girl's question over the story's most surprising picture, so the first second stops the scroll.
-  { scene: 'feast', flash: true, bubble: 'ऋषिवर, क्या कोई गणेश जी का पेट भर सकता है?', text: 'क्या कोई गणेश जी का पेट भर सकता है?', key: 'पेट', voice: 'girl' },
+  { scene: 'feast', flash: true, text: 'बच्चों ने पूछा, क्या कोई गणेश जी का पेट भर सकता है?', key: 'पेट' },  // the rishi tells their question (no generated child voices)
   { scene: 'morning', text: 'अरे हाँ! पर सोने से नहीं…', key: 'सोने' },
   { scene: 'morning', beat: 'dive', text: 'सुनो कैसे।', key: 'सुनो', sfx: 'bell' },
   { scene: 'palace', text: 'धन के देवता कुबेर', key: 'कुबेर', sfx: 'shimmer' },
@@ -104,7 +104,7 @@ const BEATS = [
   { scene: 'morning', beat: 'ask', text: 'बताओ, माँ के हाथ का', key: 'माँ' },
   { scene: 'morning', beat: 'ask', text: 'क्या सबसे अच्छा लगता है?', key: 'सबसे' },
   // The boy answers: an example answer gets the child watching to answer out loud.
-  { scene: 'morning', beat: 'answer', bubble: 'मुझे तो माँ के हाथ के लड्डू सबसे अच्छे लगते हैं!', text: '', voice: 'boy' },
+  { scene: 'morning', beat: 'answer', bubble: 'मुझे तो माँ के हाथ के लड्डू सबसे अच्छे लगते हैं!', text: '' },  // silent until a real child records it
 ];
 // Where the caption sits in each scene: beside the action, inside Instagram's safe area.
 const CAP_Y = { morning: 360, palace: 330, kailash: 330, feast: 330 };
@@ -824,7 +824,7 @@ window.render = function (t) {
   const fl = TL[0].flash ? TL[0] : null;
   const gi = fl ? clamp((fl.end + 0.1 - t) / 0.3) : 0;
   GI.g.setAttribute('opacity', gi.toFixed(3));
-  if (gi > 0) GI.kid.pose(t, { gaze: 0.4, mouth: t < fl.end - 0.4 && Math.sin(t * 15) > -0.2 ? 'oh' : 'smile', sway: 3, blinkOffset: 1.3 });
+  if (gi > 0) GI.kid.pose(t, { gaze: 0.4, mouth: 'oh', sway: 3, blinkOffset: 1.3 });
   const e = clamp((t - END_START) / 0.5);
   endCard.style.opacity = e.toFixed(3);
   leak.style.opacity = (0.55 + 0.45 * Math.sin(t * 0.35)).toFixed(3);
@@ -890,7 +890,7 @@ const draw = {
     const q = TL[0];
     const girlAsks = t >= q.start && t < q.end;
     MO.girl.pose(t, { gaze: asking || girlAsks ? 0.6 : 1, mouth: girlAsks ? 'oh' : 'smile', sway: 2.5, blinkOffset: 0.9 });
-    const ans = beatOf('answer'), answering = ans && t >= ans.start && t < ans.end - 0.3;
+    const ans = beatOf('answer'), answering = ans && ans.voice && t >= ans.start && t < ans.end - 0.3;
     MO.boy.pose(t, { gaze: asking ? 0 : -1, mouth: answering ? (Math.sin(t * 15) > -0.2 ? 'oh' : 'smile') : asking ? 'oh' : 'smile', hand: asking ? swing((t - ask.start) / 0.7) : 0, blinkOffset: 2.1 });
     // Light: the girl while she asks, the diya as we dive, the rishi while he speaks, all three at the question.
     if (girlAsks) return scr(MO.cam, 200, 1060, 330);
