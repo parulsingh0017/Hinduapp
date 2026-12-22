@@ -1,0 +1,25 @@
+{
+ "id": "nau-mahine-15-aansu",
+ "title": "नवजात बच्चे बिना आँसू के क्यों रोते हैं?",
+ "week": "0–3 महीने",
+ "reviewed_by": null,
+ "voice": { "exaggeration": 0.5, "cfg_weight": 0.4, "temperature": 0.7, "tempo": 1.1, "pitch": 1 },
+ "sources": [
+  "Newborns make enough basal tears to keep the eyes moist, but crying tears often appear only after a few weeks to about 2–3 months, as the tear glands mature: American Academy of Ophthalmology, EyeSmart.",
+  "Blocked tear ducts are common in newborns and usually open by themselves in the first year; see a doctor if the eye is red, swollen or has thick discharge: NHS, Blocked tear duct in babies; AAPOS.",
+  "Crying is a newborn's main way to signal needs: American Academy of Pediatrics, HealthyChildren.org."
+ ],
+ "beats": [
+  { "scene": "hook", "text": "नवजात बच्चा ज़ोर ज़ोर से रोता है, पर आँख से, एक भी आँसू नहीं।", "big": "बिना आँसू" },
+  { "scene": "hook", "text": "तो क्या वो नाटक कर रहा है? बिल्कुल नहीं!", "big": "नाटक?" },
+  { "scene": "gland", "text": "आँसू बनाने वाली छोटी ग्रंथियाँ, जन्म के वक़्त, पूरी तरह तैयार नहीं होतीं।", "big": "आँसू की फ़ैक्ट्री" },
+  { "scene": "gland", "text": "आँखें गीली रखने लायक़ पानी बनता है। पर रोने वाले आँसू, अक्सर कुछ हफ़्तों से, दो तीन महीने में आते हैं।", "big": "2–3 महीने" },
+  { "scene": "voice", "text": "तो शुरू में बच्चा, बस आवाज़ से रोता है। यही उसकी पहली भाषा है।", "big": "पहली भाषा" },
+  { "scene": "voice", "text": "भूख, नींद, गीला डायपर, या बस गोद चाहिए। हर रोना, एक संदेश है।", "big": "हर रोना = संदेश" },
+  { "scene": "duct", "text": "और कई बच्चों में, आँसू की नली शुरू में थोड़ी बंद रहती है। आम तौर पर, ये पहले साल में, अपने आप खुल जाती है।", "big": "अपने आप खुलती" },
+  { "scene": "duct", "text": "पर आँख लाल हो, सूज जाए, या गाढ़ा चिपचिपा पानी आए, तो डॉक्टर को दिखाइए।", "big": "तब डॉक्टर" },
+  { "scene": "close", "text": "तो आपके पहले कुछ हफ़्तों के आँसू, आपकी आँखों में नहीं, आपकी माँ की आँखों में थे।", "big": "माँ की आँखें", "pause": 0.8 },
+  { "scene": "next", "text": "अगले वीडियो में: छोटे बच्चे, इतना ज़्यादा क्यों सोते हैं?", "big": "इतनी नींद?" }
+ ],
+ "tail": 3.0
+}

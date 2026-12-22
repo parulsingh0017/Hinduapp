@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><title>नौ महीने · आँसू</title></head>
+<body>
+<script type="module">
+import { setupReel, ramp, lerp, hash, backOut, cl, rr, glow, label, ease } from "/channels/tools/reel-lib.js";
+import { C, sparkles, endCard } from "/channels/nau-mahine/lib.js";
+
+const paper = (ctx, W, H) => { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#FFF1E6"); g.addColorStop(1, "#F6CDBF"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); };
+function cryingBaby(ctx, x, y, s, t, { tears = 0 } = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.fillStyle = "#FFF4E6"; ctx.beginPath(); ctx.ellipse(0, 170, 190, 90, 0, Math.PI, 0); ctx.fill();
+  ctx.fillStyle = "#F7C79C"; ctx.beginPath(); ctx.arc(0, 0, 130, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = "#8A4A2A"; ctx.lineWidth = 9; ctx.lineCap = "round";
+  ctx.beginPath(); ctx.moveTo(-70, -20); ctx.lineTo(-25, -8); ctx.moveTo(70, -20); ctx.lineTo(25, -8); ctx.stroke();
+  ctx.fillStyle = "#8A3A3A"; ctx.beginPath(); ctx.ellipse(0, 50, 36, 26 + Math.sin(t * 9) * 8, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "rgba(255,110,110,0.4)"; ctx.beginPath(); ctx.arc(-80, 30, 22, 0, Math.PI * 2); ctx.arc(80, 30, 22, 0, Math.PI * 2); ctx.fill();
+  if (tears > 0) for (const sx of [-50, 50]) { const q = (t * 1.2) % 1; ctx.fillStyle = `rgba(110,180,255,${tears})`; ctx.beginPath(); ctx.ellipse(sx, 5 + q * 60, 9, 13, 0, 0, Math.PI * 2); ctx.fill(); }
+  // sound waves
+  for (let i = 0; i < 3; i++) { const q = ((t * 1.5 + i / 3) % 1); ctx.strokeStyle = `rgba(255,87,112,${0.7 * (1 - q)})`; ctx.lineWidth = 7; ctx.beginPath(); ctx.arc(0, 50, 170 + q * 120, -0.5, 0.5); ctx.stroke(); ctx.beginPath(); ctx.arc(0, 50, 170 + q * 120, Math.PI - 0.5, Math.PI + 0.5); ctx.stroke(); }
+  ctx.restore();
+}
+
+const scenes = {
+  hook(ctx, s) {
+    const { W, H, t, lt, k } = s;
+    paper(ctx, W, H);
+    cryingBaby(ctx, W / 2, 880, 1.5, t);
+    if (k >= 1) label(ctx, "🎭?", W / 2 + 290, 620, { size: 100, alpha: ramp(s.bt, 0.1, 0.4) });
+  },
+  gland(ctx, s) {
+    const { W, H, t, lt, k, bt } = s;
+    paper(ctx, W, H);
+    // a big eye with the tear gland above it as a little factory that sputters, then a calendar
+    ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.ellipse(W / 2, 960, 280, 150, 0, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = "#C4664A"; ctx.lineWidth = 8; ctx.stroke();
+    ctx.fillStyle = "#3A2A3A"; ctx.beginPath(); ctx.arc(W / 2, 960, 80, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(W / 2 + 25, 935, 18, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#C692C6"; rr(ctx, W / 2 + 120, 700, 180, 110, 20); ctx.fill(); ctx.fillRect(W / 2 + 160, 650, 30, 60);
+    const puff = (t * 0.7) % 1; ctx.fillStyle = `rgba(200,200,200,${1 - puff})`; ctx.beginPath(); ctx.arc(W / 2 + 175, 640 - puff * 80, 20 + puff * 20, 0, Math.PI * 2); ctx.fill();
+    if (Math.sin(t * 3) > 0.6) { ctx.fillStyle = "rgba(110,180,255,0.8)"; ctx.beginPath(); ctx.ellipse(W / 2 + 140, 840, 8, 12, 0, 0, Math.PI * 2); ctx.fill(); }
+    if (k >= 1) label(ctx, "🗓️ 2–3 महीने", W / 2, 1220, { size: 48, color: C.rose, alpha: ramp(bt, 0.6, 1.0) });
+  },
+  voice(ctx, s) {
+    const { W, H, t, lt, k, bt } = s;
+    paper(ctx, W, H);
+    cryingBaby(ctx, W / 2, 1000, 1.0, t);
+    if (k >= 1) [["🍼", "भूख"], ["😴", "नींद"], ["🧷", "डायपर"], ["🤗", "गोद"]].forEach(([e, w], i) => { const a = ramp(bt, 0.2 + i * 0.4, 0.5 + i * 0.4); const x = 200 + (i % 2) * 680, y = 600 + Math.floor(i / 2) * 200; ctx.globalAlpha = a; ctx.fillStyle = "#fff"; rr(ctx, x - 110, y - 70, 220, 140, 24); ctx.fill(); ctx.globalAlpha = 1; label(ctx, e, x - 40, y, { size: 60, alpha: a }); label(ctx, w, x + 40, y, { size: 34, color: C.rose, alpha: a }); });
+    else label(ctx, "📢", W / 2 + 250, 650, { size: 100, alpha: ramp(lt, 0.4, 0.8) });
+  },
+  duct(ctx, s) {
+    const { W, H, t, lt, k } = s;
+    paper(ctx, W, H);
+    // the tear duct as a little pipe from the eye corner to the nose; a plug that pops open over a year
+    ctx.fillStyle = "#F7C79C"; ctx.beginPath(); ctx.ellipse(W / 2, 900, 320, 360, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.ellipse(W / 2 - 110, 820, 80, 40, 0, 0, Math.PI * 2); ctx.fill(); ctx.beginPath(); ctx.ellipse(W / 2 + 110, 820, 80, 40, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#8AB8E8"; ctx.lineWidth = 14; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(W / 2 - 40, 830); ctx.lineTo(W / 2 - 30, 960); ctx.stroke();
+    const open = k === 0 ? ramp(lt, 1.6, 2.6) : 1;
+    ctx.fillStyle = "#E58A9A"; ctx.beginPath(); ctx.arc(W / 2 - 34, 900 + open * 60, 16 * (1 - open * 0.7), 0, Math.PI * 2); ctx.fill();
+    if (k >= 1) { ctx.fillStyle = "rgba(229,72,77,0.25)"; ctx.beginPath(); ctx.ellipse(W / 2 + 110, 820, 100, 60, 0, 0, Math.PI * 2); ctx.fill(); label(ctx, "👩‍⚕️", W / 2 + 300, 640, { size: 100, alpha: ramp(s.bt, 0.4, 0.8) }); }
+  },
+  close(ctx, s) {
+    const { W, H, t, lt } = s;
+    paper(ctx, W, H);
+    // a mother's face close-up with a single happy tear, the baby in her arms below
+    ctx.fillStyle = "#C68863"; ctx.beginPath(); ctx.ellipse(W / 2, 760, 230, 270, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#22304A"; ctx.beginPath(); ctx.ellipse(W / 2, 620, 250, 170, 0, Math.PI, 0); ctx.fill();
+    ctx.fillStyle = "#A3362B"; ctx.beginPath(); ctx.arc(W / 2, 640, 10, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#5B3A22"; ctx.lineWidth = 8; ctx.lineCap = "round"; ctx.beginPath(); ctx.arc(W / 2 - 80, 740, 22, Math.PI, 0); ctx.stroke(); ctx.beginPath(); ctx.arc(W / 2 + 80, 740, 22, Math.PI, 0); ctx.stroke(); ctx.beginPath(); ctx.arc(W / 2, 830, 50, 0.2, Math.PI - 0.2); ctx.stroke();
+    const q = ramp(lt, 0.8, 2.6, (x) => x); glow(ctx, W / 2 + 80, 770 + q * 120, 30, "rgba(150,200,255,0.9)"); ctx.fillStyle = "rgba(110,180,255,0.9)"; ctx.beginPath(); ctx.ellipse(W / 2 + 80, 770 + q * 120, 12, 18, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#FFF4E6"; ctx.beginPath(); ctx.ellipse(W / 2, 1150, 260, 110, 0, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = "#F7C79C"; ctx.beginPath(); ctx.arc(W / 2 - 100, 1110, 70, 0, Math.PI * 2); ctx.fill();
+  },
+  next(ctx, s) {
+    const { W, H, t, lt } = s;
+    const g = ctx.createRadialGradient(W / 2, 900, 50, W / 2, 900, 1100); g.addColorStop(0, "#3D2A5A"); g.addColorStop(1, "#140C22"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#FFF4E6"; ctx.beginPath(); ctx.ellipse(W / 2, 960, 260, 120, 0, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = "#F7C79C"; ctx.beginPath(); ctx.arc(W / 2 - 120, 920, 85, 0, Math.PI * 2); ctx.fill();
+    for (let i = 0; i < 3; i++) { const q = ((t * 0.4 + i / 3) % 1); label(ctx, "z", W / 2 - 60 + q * 120, 800 - q * 200, { size: 50 + q * 40, font: "Baloo", color: C.cream, alpha: 1 - q }); }
+  },
+};
+
+await setupReel({
+  scenes, bgm: "minimal_pad", bgmGain: 0.15, bg: C.deep,
+  theme: { bigColor: C.rose, subHi: C.gold, bigStroke: "rgba(255,244,230,0.9)" },
+  bigStyle: (b) => b.scene === "next" ? { color: C.cream, stroke: "rgba(74,23,48,0.65)" } : {},
+  overlay(ctx, { t, W, H, script: sc }) {
+    label(ctx, "नौ महीने", W - 90, 270, { size: 34, color: "rgba(122,46,74,0.7)", align: "right" });
+    endCard(ctx, W, H, t, sc, "स्रोत: American Academy of Ophthalmology · NHS · AAP");
+  },
+});
+</script>
+</body></html>

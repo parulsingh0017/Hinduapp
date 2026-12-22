@@ -1,0 +1,25 @@
+{
+ "id": "paanch-aur-pachaas-15-strawberry",
+ "title": "AI को strawberry में r गिनना मुश्किल क्यों?",
+ "voice": { "exaggeration": 0.55, "cfg_weight": 0.4, "temperature": 0.7, "tempo": 1.1, "pitch": 1 },
+ "sources": [
+  "Language models read tokens (chunks of characters mapped to numbers), not letters; 'strawberry' is split into chunks such as str + aw + berry in common tokenizers (e.g. OpenAI cl100k_base): OpenAI Tokenizer tool.",
+  "Why LLMs struggle to count letters (tokenization, and letters hidden inside tokens): Fu et al., Why Do Large Language Models (LLMs) Struggle to Count Letters?, arXiv 2024.",
+  "Spelling the word out first (step-by-step) improves accuracy, and newer reasoning models often do this themselves: Wei et al., NeurIPS 2022 (chain of thought)."
+ ],
+ "beats": [
+  { "world": "hook", "scene": "ask", "text": "AI से पूछा: strawberry में, r कितनी बार है? उसने कहा: दो।", "say": "ए आई से पूछा: स्ट्रॉबेरी शब्द में, आर अक्षर कितनी बार है? उसने कहा: दो।", "big": "दो? ❌" },
+  { "world": "hook", "scene": "ask", "text": "सही जवाब है, तीन। इतना होशियार AI, और इतना आसान सवाल ग़लत?", "say": "सही जवाब है, तीन। इतना होशियार ए आई, और इतना आसान सवाल ग़लत?", "big": "3 ✓" },
+  { "world": "kid", "scene": "five", "text": "पहले, पाँच साल वालों के लिए।", "say": "सबसे पहले, पाँच साल वालों के लिए।", "big": "5" },
+  { "world": "kid", "scene": "lego", "text": "याद है, चिंटू शब्दों को, लेगो के टुकड़ों में देखता है?" },
+  { "world": "kid", "scene": "lego", "text": "उसे strawberry, अक्षरों में नहीं, तीन टुकड़ों में दिखता है।", "say": "उसे स्ट्रॉबेरी, अक्षरों में नहीं, तीन टुकड़ों में दिखता है।", "big": "str · aw · berry" },
+  { "world": "kid", "scene": "lego", "text": "तो किस टुकड़े के अंदर, कितने आर छुपे हैं, ये उसे दिखता ही नहीं।", "big": "अंदर छुपे" },
+  { "world": "switch", "scene": "fifty", "text": "अब वही बात, पचास साल वालों के लिए।", "big": "50", "cut": true, "sfx": "sub_drop", "sfxGain": 0.6, "pause": 0.6 },
+  { "world": "real", "scene": "ids", "text": "AI हर टुकड़े को, एक नंबर की तरह पढ़ता है। उसे अक्षर नहीं, नंबर दिखते हैं।", "say": "ए आई हर टुकड़े को, एक नंबर की तरह पढ़ता है। उसे अक्षर नहीं, नंबर दिखते हैं।", "big": "टुकड़ा = नंबर" },
+  { "world": "real", "scene": "ids", "text": "अक्षर गिनने के लिए, उसे याद रखना पड़ता है, कि हर नंबर में क्या लिखा था। ये उसके लिए मुश्किल है।" },
+  { "world": "real", "scene": "spell", "text": "इसीलिए नए मॉडल, पहले शब्द को अक्षर अक्षर लिखते हैं, फिर गिनते हैं। तब जवाब सही आता है।", "big": "अक्षर अक्षर" },
+  { "world": "real", "scene": "lesson", "text": "सीख: गिनती, हिसाब और स्पेलिंग में, AI पर आँख बंद करके भरोसा मत कीजिए। उसे कदम दर कदम करने को कहिए।", "say": "सीख: गिनती, हिसाब और स्पेलिंग में, ए आई पर आँख बंद करके भरोसा मत कीजिए। उसे कदम दर कदम करने को कहिए।", "big": "कदम दर कदम कहिए" },
+  { "world": "kid", "scene": "next", "text": "अगले वीडियो में: Google Maps को ट्रैफ़िक, कैसे पता चलता है?", "say": "अगले वीडियो में: गूगल मैप्स को ट्रैफ़िक, कैसे पता चलता है?", "big": "ट्रैफ़िक 🚗" }
+ ],
+ "tail": 3.0
+}
