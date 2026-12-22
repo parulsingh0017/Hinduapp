@@ -8,7 +8,15 @@ Every episode takes one temple "mystery" that circulates on WhatsApp and gives i
 
 ## Why it's fun, not a lecture
 
-- **Forward Chacha (फ़ॉरवर्ड चाचा)** is the WhatsApp uncle everyone in tier 2/3 has. He brings the claim in the first second ("भाइयों! आगे भेजो!"), phone held high.
+- **Forward Chacha (फ़ॉरवर्ड चाचा)** is the WhatsApp uncle everyone in tier 2/3 has. He's a 50-something North Indian Hindu uncle:
+  - a receding salt-and-pepper hairline, a thick moustache greying at the ends, and reading glasses low on his nose;
+  - a red roli tilak with rice grains, a rudraksha mala, and a red-yellow kalava on his wrist;
+  - a cream kurta-pyjama over a paunch, a red-and-white checked gamchha on his shoulder, and chappals.
+
+  Avoid:
+  - **No cap:** a rounded white cap reads as a skullcap.
+  - **No green on him or his label.**
+  - **No janeu or shikha:** those mark a particular caste, and Chacha should be everyone's uncle. He brings the claim in the first second ("भाइयों! आगे भेजो!"), phone held high.
   - The stamp decides his face: he gloats when it's सच and looks sheepish when it's मान्यता.
   - **The joke is on the forward, never on the faith.**
 - **A countdown asks for the viewer's guess:** "सच या मान्यता? 3… 2… 1… कमेंट में अपना फ़ैसला लिखो." That gives people a reason to comment before the answer, and a reason to watch to the end.
