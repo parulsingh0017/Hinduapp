@@ -99,8 +99,22 @@ First used in the Kubera reel (`2026-12-kubera-potli/reel.html`); its helpers (`
    spot, and the `#spot` layer darkens around it; the two spots blend through a cross-fade.
 3. **Camera:** every move has a start, an end and a reason, written as a comment above its
    `keyed(...)` keys, for example "in on Maa as she ties the bundle: the story turns on it".
-4. **Sound:** every big move gets an effect (`sfx` on the beat), and one moment gets silence:
-   mark those beats `silence: true` and the music drops out under them.
+4. **Sound:** every big move gets an effect, and one moment gets silence: mark those beats
+   `silence: true` and the music drops out under them.
+
+Four more, from the same school:
+- **Sounds land on the frame of contact.** A bite, a plate, a landing is a `REEL.cues` entry worked out from the
+  same schedule the picture uses (`cue(t, sound, db, why)` at the end of `reel.html`), not an `sfx` on the caption
+  beat. `sfx` on a beat is for things that start with a line (a gong, a bell at a scene change).
+- **Related parts start 0.05–0.15 s apart,** never on the same frame: the head follows the arms, the arms follow
+  the jump.
+- **The biggest moment is the loudest.** Mark its beat `payoff: true`; music.py plays it louder, with a bell.
+- **Check, then look.** Before anyone sees a reel:
+  1. `npm run social:check -- content/reels/<slug>` measures dead stretches, whether the bright spot really is the
+     brightest place, dark or burnt frames, the first frame, gaps with no sound, and whether the payoff is loudest.
+     It writes `check/report.txt`, a 16-frame `check/sheet.jpg` and stills of the first frame, payoff and ending.
+  2. The `reel-reviewer` agent (`.claude/agents/reel-reviewer.md`) reads those and names the three
+     cheapest-looking things, with fixes. Fix them, check again, and look again: at least two rounds.
 
 ## Sound
 

@@ -182,6 +182,33 @@ def sfx(kind):
             st = int(i * 0.14 * SR)
             s[st : st + len(b)] += b[: len(s) - st]
         return s
+    if kind == "bite":
+        b = shaped_noise(0.13, 500, 3500) * np.exp(-np.arange(int(0.13 * SR)) / SR * 26)
+        return b * 0.32
+    if kind == "clink":
+        tt = np.arange(int(0.5 * SR)) / SR
+        ring = sum(a * np.sin(2 * np.pi * f * tt) * np.exp(-tt * d) for f, a, d in [(2600, 1, 9), (3900, 0.5, 12), (5200, 0.3, 16)])
+        crunch = np.zeros_like(tt)
+        c = shaped_noise(0.1, 1500, 8000) * np.exp(-np.arange(int(0.1 * SR)) / SR * 30)
+        crunch[: len(c)] = c
+        return (ring * 0.08 + crunch * 0.42)  # mostly a crunch: he bites the plate
+    if kind == "thud":
+        tt = np.arange(int(0.45 * SR)) / SR
+        return (np.sin(2 * np.pi * (95 - 30 * tt) * tt) * np.exp(-tt * 11) + 0.3 * np.pad(shaped_noise(0.06, 80, 900), (0, len(tt) - int(0.06 * SR)))) * 0.7
+    if kind == "pat":
+        b = shaped_noise(0.12, 300, 1800) * np.exp(-np.arange(int(0.12 * SR)) / SR * 30)
+        return b * 0.45
+    if kind == "paper":
+        b = shaped_noise(0.25, 2000, 7000) * env(int(0.25 * SR), 0.01, 0.15)
+        return b * 0.25
+    if kind == "tap":
+        tt = np.arange(int(0.15 * SR)) / SR
+        return np.sin(2 * np.pi * 700 * tt) * np.exp(-tt * 40) * 0.25
+    if kind == "puff":
+        b = shaped_noise(0.4, 150, 1200) * env(int(0.4 * SR), 0.05, 0.3)
+        return b * 0.35
+    if kind == "air":
+        return sfx("whoosh") * 0.6
     return np.zeros(1)
 
 
@@ -195,9 +222,17 @@ if quiet:
 
 for line in timeline["lines"]:
     if line.get("sfx"):
-        # Effects sit under the voice: the narrator carries the reel.
-        gain = 1.0 if line["sfx"] == "pop" else 0.5
-        add(sfx(line["sfx"]) * gain, max(0, line["start"] - 0.05), 0.9 * gain, 1.0 * gain)
+        # Effects sit under the voice: the narrator carries the reel. The payoff is the loudest moment.
+        gain = 1.4 if line.get("payoff") else 1.0 if line["sfx"] == "pop" else 0.5
+        s = sfx(line["sfx"])
+        if line.get("payoff"):
+            s = np.pad(s, (0, max(0, int(3 * SR) - len(s)))) + np.pad(bell(587, 3.0) * 1.2, (0, max(0, len(s) - int(3 * SR))))
+        add(s * gain, max(0, line["start"] - 0.05), 0.9 * gain, 1.0 * gain)
+
+# Sounds of things touching, on the frame they touch (reel.html works these out as REEL.cues).
+for c in timeline.get("cues", []):
+    gain = 0.5 * 10 ** (c.get("db", 0) / 20)
+    add(sfx(c["s"]) * gain, c["t"], 0.95 * gain, 1.0 * gain)
 
 # Master: fades, gentle limiting, headroom for a voiceover.
 fade = np.minimum(1, t / 0.15) * np.minimum(1, (dur - t) / 2.5)  # the cold open starts at full level
