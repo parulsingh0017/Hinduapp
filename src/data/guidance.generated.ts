@@ -48,4 +48,10 @@ export const GUIDANCE: Record<string, { dur: number; audio: number }> = {
   "मन में कहिए: हे गणपति, इनके रास्ते के सारे विघ्न हर लो।": { dur: 5.89, audio: require('../../content/meditation/9d66393aad.mp3') },
   "आपकी हथेलियों में एक छोटा-सा दीया है। गर्म। आप उसे उनकी ओर बढ़ाते हैं।": { dur: 8.06, audio: require('../../content/meditation/bf6be71339.mp3') },
   "दीये की रोशनी उन्हें घेर रही है। जहाँ दर्द है, वहाँ यह रोशनी पहुँच रही है। जहाँ डर है, वहाँ भी।": { dur: 11.71, audio: require('../../content/meditation/11817ae4be.mp3') },
+  "मन में तीन बार उनका नाम लीजिए, और कहिए: ये ठीक रहें।": { dur: 4.2, audio: require('../../content/meditation/afc33ce1fc.mp3') },
+  "आपकी चिंता प्यार है। अब उस प्यार को प्रार्थना बना दिया है। बाक़ी गणपति पर छोड़िए।": { dur: 10.83, audio: require('../../content/meditation/a9864a91a5.mp3') },
+  "वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ। निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा।": { dur: 9.65, audio: require('../../content/meditation/e9f5a46043.mp3') },
+  "जब तैयार हों, आँखें खोलिए। चाहें तो मंदिर में उनके नाम का दीया भी जलाइए।": { dur: 6.36, audio: require('../../content/meditation/89f7c1e0b8.mp3') },
+  "आराम से बैठिए। आँखें बंद। आज हम एक यात्रा पर चल रहे हैं, बिना थके, बिना टिकट।": { dur: 8.54, audio: require('../../content/meditation/169cd4b294.mp3') },
+  "आप गौरीकुंड में हैं। सुबह के चार बजे हैं। ठंडी हवा चेहरे को छू रही है। चारों ओर ऊँचे पहाड़, नीचे मंदाकिनी की आवाज़।": { dur: 14.16, audio: require('../../content/meditation/41022db621.mp3') },
 };
