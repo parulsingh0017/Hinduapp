@@ -1,0 +1,27 @@
+{
+ "id": "nau-mahine-11-saans",
+ "title": "बच्चा पेट में साँस की प्रैक्टिस कैसे करता है?",
+ "week": "10–40",
+ "reviewed_by": null,
+ "voice": { "exaggeration": 0.5, "cfg_weight": 0.4, "temperature": 0.7, "tempo": 1.1 },
+ "sources": [
+  "Fetal breathing movements are seen from about 10–11 weeks; they move fluid, not air, and help the lungs grow: Moore, The Developing Human, 11th ed., ch. 10.",
+  "The lungs start making surfactant from about 24 weeks of pregnancy; babies born very early may need help breathing: Moore, ch. 10; NHS, Premature birth.",
+  "Fetal breathing movements increase after the mother eats (a rise in blood glucose): Patrick et al., Obstetrics & Gynecology 1980.",
+  "At birth the lung fluid clears and the first breath fills the lungs with air: Jain & Eaton, Seminars in Perinatology 2006."
+ ],
+ "beats": [
+  { "scene": "hook", "text": "आपका बच्चा, पेट में साँस लेने की प्रैक्टिस करता है। पर हवा से नहीं, पानी से।", "big": "पानी से साँस?" },
+  { "scene": "chest", "text": "तीसरे महीने के आसपास से, उसकी छाती, ऊपर नीचे होने लगती है।", "big": "तीसरा महीना" },
+  { "scene": "lungs", "text": "वो फेफड़ों में, थोड़ा सा पानी, अंदर बाहर करता है।", "big": "अंदर · बाहर" },
+  { "scene": "lungs", "text": "इससे फेफड़े फैलते हैं, और बढ़ते हैं। ये उनकी कसरत है।", "big": "कसरत" },
+  { "scene": "surf", "text": "छठे महीने के आसपास, फेफड़े एक ख़ास चीज़ बनाने लगते हैं, ताकि बाद में हवा भरने पर, वो चिपकें नहीं।", "big": "सर्फ़ेक्टेंट" },
+  { "scene": "surf", "text": "इसीलिए बहुत जल्दी जन्मे बच्चों को, कभी कभी साँस में मदद चाहिए होती है।" },
+  { "scene": "meal", "text": "एक रिसर्च में देखा गया, माँ के खाना खाने के बाद, बच्चे की ये साँस वाली हलचल, बढ़ जाती है।", "big": "खाने के बाद" },
+  { "scene": "birth", "text": "और जन्म के पल में, फेफड़ों का पानी निकलता है, और पहली बार, हवा अंदर जाती है।", "big": "पहली साँस" },
+  { "scene": "birth", "text": "वही आपके बच्चे का, पहला रोना है।", "say": "और वही होता है, आपके बच्चे का पहला रोना।", "big": "पहला रोना" },
+  { "scene": "close", "text": "महीनों की प्रैक्टिस, बस उस एक पल के लिए।", "big": "एक पल", "pause": 0.8 },
+  { "scene": "next", "text": "अगले वीडियो में: बच्चा पेट में, अंगूठा क्यों चूसता है?", "big": "अंगूठा 👍" }
+ ],
+ "tail": 3.0
+}

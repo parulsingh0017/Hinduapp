@@ -1,0 +1,26 @@
+{
+ "id": "paanch-aur-pachaas-11-farzi-video",
+ "title": "AI से बना फ़र्ज़ी वीडियो कैसे पहचानें?",
+ "voice": { "exaggeration": 0.55, "cfg_weight": 0.4, "temperature": 0.7, "tempo": 1.1 },
+ "sources": [
+  "Deepfakes swap faces or re-time lips to new audio in real footage: Mirsky & Lee, The Creation and Detection of Deepfakes: A Survey, ACM Computing Surveys 2021.",
+  "Visual artefacts (blinking, teeth, hands, lighting) are becoming less reliable as models improve; people detect deepfakes imperfectly: Groh et al., PNAS 2022.",
+  "Checking the source and official fact-checkers: Government of India, MeitY advisory on deepfakes (November 2023); PIB Fact Check (pib.gov.in)."
+ ],
+ "beats": [
+  { "world": "hook", "scene": "video", "text": "एक वीडियो। एक बड़ा नेता, कुछ चौंकाने वाली बात बोलते हुए।" },
+  { "world": "hook", "scene": "video", "text": "पर उसने वो बात, कभी कही ही नहीं।", "big": "कभी कहा नहीं", "sfx": "glitch", "sfxGain": 0.35 },
+  { "world": "kid", "scene": "five", "text": "पहले, पाँच साल वालों के लिए।", "say": "सबसे पहले, पाँच साल वालों के लिए।", "big": "5" },
+  { "world": "kid", "scene": "mask", "text": "चिंटू के पास, एक जादुई मुखौटा है। उसे पहनकर, वो किसी का भी चेहरा बन सकता है।", "big": "जादुई मुखौटा" },
+  { "world": "kid", "scene": "mask", "text": "और तोते की तरह, किसी की भी आवाज़ में बोल सकता है।" },
+  { "world": "switch", "scene": "fifty", "text": "अब वही बात, पचास साल वालों के लिए।", "big": "50", "cut": true, "sfx": "sub_drop", "sfxGain": 0.6, "pause": 0.6 },
+  { "world": "real", "scene": "swap", "text": "AI किसी असली वीडियो में, चेहरा बदल सकता है, या होंठों को, नई बात के हिसाब से हिला सकता है।", "say": "ए आई किसी असली वीडियो में, चेहरा बदल सकता है, या होंठों को, नई बात के हिसाब से हिला सकता है।", "big": "चेहरा · होंठ" },
+  { "world": "real", "scene": "tells", "text": "पहले ग़लतियाँ दिखती थीं: अजीब पलकें, धुंधले दाँत, गड़बड़ उँगलियाँ।", "big": "पुरानी पहचान" },
+  { "world": "real", "scene": "tells", "text": "पर ये ग़लतियाँ, तेज़ी से कम हो रही हैं। सिर्फ़ आँखों से पकड़ना, मुश्किल होता जा रहा है।", "big": "आँखें काफ़ी नहीं" },
+  { "world": "real", "scene": "source", "text": "तो चेहरा नहीं, स्रोत देखिए। ये वीडियो पहली बार कहाँ आया? क्या बड़े समाचार चैनलों ने इसे दिखाया?", "big": "स्रोत देखिए" },
+  { "world": "real", "scene": "pib", "text": "और PIB फ़ैक्ट चेक जैसी सरकारी जगहों पर, ढूँढिए।", "say": "और पी आई बी फ़ैक्ट चेक जैसी सरकारी जगहों पर, ढूँढिए।", "big": "PIB फ़ैक्ट चेक" },
+  { "world": "real", "scene": "pause", "text": "और सबसे ज़रूरी: ग़ुस्सा या डर लगे, तो फ़ॉरवर्ड से पहले, एक मिनट रुकिए।", "big": "एक मिनट रुकिए" },
+  { "world": "kid", "scene": "next", "text": "अगले वीडियो में: आप AI को जो बताते हैं, वो कहाँ जाता है?", "say": "अगले वीडियो में: आप ए आई को जो बताते हैं, वो कहाँ जाता है?", "big": "आपका डेटा?" }
+ ],
+ "tail": 3.0
+}

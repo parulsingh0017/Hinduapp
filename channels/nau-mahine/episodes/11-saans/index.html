@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><title>नौ महीने · साँस</title></head>
+<body>
+<script type="module">
+import { setupReel, ramp, lerp, hash, backOut, cl, rr, glow, label, ease } from "/channels/tools/reel-lib.js";
+import { C, womb, camera, embryo10, card, sparkles, endCard, channelMark } from "/channels/nau-mahine/lib.js";
+
+const paper = (ctx, W, H) => { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#FFF1E6"); g.addColorStop(1, "#F6CDBF"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); };
+const breath = (t) => 0.5 + 0.5 * Math.sin(t * 2.2);
+// Two lungs as a tree of branches ending in little sacs; `fill` 0..1 = fluid (blue) or air (white) inside.
+function lungs(ctx, x, y, s, t, { air = 0, coat = 0 } = {}) {
+  const b = breath(t);
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * (1 + 0.05 * b), s * (1 + 0.04 * b));
+  for (const side of [-1, 1]) {
+    ctx.fillStyle = "#F7B2BD"; ctx.beginPath(); ctx.ellipse(side * 150, 60, 140, 220, side * 0.12, 0, Math.PI * 2); ctx.fill();
+    for (let i = 0; i < 14; i++) {
+      const a = hash(i + (side > 0 ? 40 : 0)) * Math.PI * 2, r = Math.sqrt(hash(i + 7 + (side > 0 ? 40 : 0))) * 110;
+      const sx = side * 150 + Math.cos(a) * r * 0.9, sy = 80 + Math.sin(a) * r * 1.5;
+      ctx.fillStyle = air > 0.5 ? "rgba(255,255,255,0.95)" : "rgba(120,190,255,0.85)"; ctx.beginPath(); ctx.arc(sx, sy, 16 + b * 4, 0, Math.PI * 2); ctx.fill();
+      if (coat > 0) { ctx.strokeStyle = `rgba(255,211,73,${coat})`; ctx.lineWidth = 5; ctx.stroke(); }
+    }
+  }
+  ctx.strokeStyle = "#E58A9A"; ctx.lineWidth = 26; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(0, -220); ctx.lineTo(0, -60); ctx.lineTo(-100, 20); ctx.moveTo(0, -60); ctx.lineTo(100, 20); ctx.stroke();
+  ctx.restore();
+}
+
+const scenes = {
+  hook(ctx, s) {
+    const { W, H, t, lt } = s;
+    womb(ctx, W, H, t, 1);
+    const b = breath(t);
+    ctx.save(); ctx.translate(W / 2, 920); ctx.scale(1 + 0.03 * b, 1 + 0.03 * b); ctx.translate(-W / 2, -920); embryo10(ctx, W / 2, 920, 1.3, t); ctx.restore();
+    for (let i = 0; i < 8; i++) { const q = ((t * 0.3 + i / 8) % 1); ctx.strokeStyle = `rgba(170,220,255,${0.7 * (1 - q)})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(W / 2 - 150 - q * 60, 820 - q * 160 + Math.sin(i) * 30, 8 + i % 3 * 4, 0, Math.PI * 2); ctx.stroke(); }
+  },
+  chest(ctx, s) {
+    const { W, H, t, lt } = s;
+    womb(ctx, W, H, t, 1);
+    ctx.save(); camera(ctx, W, H, 1.8, W / 2 + 20, 950);
+    embryo10(ctx, W / 2, 920, 1.3, t);
+    const b = breath(t); glow(ctx, W / 2 + 40, 960, 90 + b * 20, "rgba(170,220,255,0.6)");
+    ctx.restore();
+    label(ctx, "↕", W / 2 + 280, 900, { size: 90, color: C.cream, alpha: 0.6 + 0.4 * breath(t) });
+  },
+  lungs(ctx, s) {
+    const { W, H, t, lt, k } = s;
+    paper(ctx, W, H);
+    lungs(ctx, W / 2, 880, 1.25, t);
+    label(ctx, breath(t) > 0.5 ? "अंदर ↓" : "बाहर ↑", W / 2, 560, { size: 46, color: "#3A7ACC" });
+    if (k >= 1) label(ctx, "💪", W / 2 + 330, 700, { size: 90, alpha: ramp(s.bt, 0.2, 0.6) });
+  },
+  surf(ctx, s) {
+    const { W, H, t, lt, k } = s;
+    paper(ctx, W, H);
+    lungs(ctx, W / 2, 880, 1.25, t, { coat: ease.easeInOutCubic(ramp(lt, 0.4, 2.0)) });
+    label(ctx, "छठा महीना", W / 2, 1240, { size: 40, color: C.rose, alpha: ramp(lt, 0.3, 0.8) });
+    if (k >= 1) { ctx.globalAlpha = ramp(s.bt, 0.3, 0.7); ctx.fillStyle = C.cream; rr(ctx, 260, 520, 560, 100, 30); ctx.fill(); label(ctx, "जल्दी जन्म: साँस में मदद", W / 2, 572, { size: 36, color: C.rose }); ctx.globalAlpha = 1; }
+  },
+  meal(ctx, s) {
+    const { W, H, t, lt } = s;
+    womb(ctx, W, H, t, 1);
+    // a thali on the left; the baby's breathing pulse quickens after it
+    ctx.fillStyle = "#C9A24B"; ctx.beginPath(); ctx.arc(250, 640, 150, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = "#E8C76A"; ctx.beginPath(); ctx.arc(250, 640, 130, 0, Math.PI * 2); ctx.fill();
+    [["#F2B632", 200, 600], ["#7BB661", 300, 600], ["#FFF4E6", 250, 690], ["#D9652A", 190, 690]].forEach(([c, x, y]) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, 34, 0, Math.PI * 2); ctx.fill(); });
+    const sp = lerp(2.2, 4.4, ramp(lt, 0.8, 2.4));
+    const b = 0.5 + 0.5 * Math.sin(t * sp);
+    ctx.save(); ctx.translate(W / 2 + 120, 1000); ctx.scale(1 + 0.04 * b, 1 + 0.04 * b); ctx.translate(-W / 2 - 120, -1000); embryo10(ctx, W / 2 + 120, 1000, 1.05, t); ctx.restore();
+    ctx.strokeStyle = C.cream; ctx.lineWidth = 6; ctx.beginPath(); for (let i = 0; i <= 120; i++) { const x = 180 + i * 6, y = 1280 - Math.sin(i / 120 * sp * 8 + t * 4) * 30; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke();
+  },
+  birth(ctx, s) {
+    const { W, H, t, lt, k } = s;
+    const g = ctx.createRadialGradient(W / 2, 900, 50, W / 2, 900, 1100); g.addColorStop(0, "#FFF6EC"); g.addColorStop(1, "#F2C7B8"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    lungs(ctx, W / 2, 860, 1.15, t, { air: ramp(lt, 1.0, 1.6) });
+    if (k >= 1) { const q = (s.bt * 1.5) % 1; for (let i = 0; i < 3; i++) { ctx.strokeStyle = `rgba(255,87,112,${0.8 * (1 - ((q + i / 3) % 1))})`; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(W / 2, 560, 60 + ((q + i / 3) % 1) * 200, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke(); } label(ctx, "उआँ!", W / 2, 520, { size: 80, font: "Baloo", color: C.coral }); }
+  },
+  close(ctx, s) {
+    const { W, H, t, lt } = s;
+    womb(ctx, W, H, t, 1);
+    glow(ctx, W / 2, 900, 380, "rgba(255,240,220,0.6)");
+    const b = breath(t);
+    ctx.save(); ctx.translate(W / 2, 920); ctx.scale(1 + 0.03 * b, 1 + 0.03 * b); ctx.translate(-W / 2, -920); embryo10(ctx, W / 2, 920, 1.2, t); ctx.restore();
+  },
+  next(ctx, s) {
+    const { W, H, t, lt } = s;
+    womb(ctx, W, H, t, 1);
+    ctx.save(); camera(ctx, W, H, 2.0, W / 2 - 110, 830); embryo10(ctx, W / 2, 900, 1.35, t); ctx.restore();
+    label(ctx, "👍", W / 2 + 230, 700, { size: 90, alpha: ramp(lt, 0.6, 1.0) });
+  },
+};
+
+await setupReel({
+  scenes, bgm: "minimal_pad", bgmGain: 0.15, bg: C.deep,
+  theme: { bigColor: C.cream, subHi: C.gold, bigStroke: "rgba(74,23,48,0.65)" },
+  bigStyle: (b) => ["lungs", "surf", "birth"].includes(b.scene) ? { color: C.rose, stroke: "rgba(255,244,230,0.9)" } : {},
+  overlay(ctx, { t, W, H, script: sc }) {
+    channelMark(ctx, W, sc);
+    endCard(ctx, W, H, t, sc, "स्रोत: Moore, अध्याय 10 · Patrick et al. 1980 · NHS");
+  },
+});
+</script>
+</body></html>

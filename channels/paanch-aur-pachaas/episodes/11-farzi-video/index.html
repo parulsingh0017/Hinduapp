@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><title>पाँच और पचास · फ़र्ज़ी वीडियो</title></head>
+<body>
+<script type="module">
+import { setupReel, ramp, lerp, hash, backOut, cl, rr, glow, label, ease } from "/channels/tools/reel-lib.js";
+import { K, R, kidWorld, realWorld, night, chintu, bubble, tile, block, shared, overlay, bigStyle, parrot } from "/channels/paanch-aur-pachaas/lib.js";
+
+// A speaker at a podium in a video frame; `fake` adds a glitch seam around the face.
+function speaker(ctx, x, y, s, t, { fake = 0, talk = 1 } = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.fillStyle = "#22304A"; rr(ctx, -320, -260, 640, 460, 24); ctx.fill();
+  ctx.fillStyle = "#3A4A6E"; rr(ctx, -320, 120, 640, 80, 0); ctx.fill();
+  ctx.fillStyle = "#F2F2F2"; rr(ctx, -110, 40, 220, 140, 10); ctx.fill();
+  ctx.fillStyle = "#4A4A5A"; rr(ctx, -90, -40, 180, 120, 50); ctx.fill();
+  ctx.fillStyle = "#C68863"; ctx.beginPath(); ctx.arc(0, -110, 70, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#E8E8E8"; ctx.beginPath(); ctx.arc(0, -150, 60, Math.PI, 0); ctx.fill();
+  const m = talk * Math.abs(Math.sin(t * 10)) * 12; ctx.fillStyle = "#6A2A2A"; ctx.beginPath(); ctx.ellipse(0, -80, 18, 4 + m, 0, 0, Math.PI * 2); ctx.fill();
+  if (fake > 0) { ctx.strokeStyle = `rgba(255,87,112,${fake})`; ctx.lineWidth = 5; ctx.setLineDash([10, 8]); ctx.beginPath(); ctx.arc(0, -110, 82, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+    if (Math.sin(t * 13) > 0.6) { ctx.fillStyle = `rgba(46,196,182,${0.5 * fake})`; ctx.fillRect(-90, -130 + Math.sin(t * 20) * 30, 180, 12); } }
+  ctx.fillStyle = "#E5484D"; rr(ctx, -300, -240, 110, 40, 8); ctx.fill(); label(ctx, "LIVE", -245, -219, { size: 24, color: "#fff" });
+  ctx.restore();
+}
+
+const scenes = {
+  ...shared,
+  video(ctx, s) {
+    const { W, H, t, lt, k } = s;
+    night(ctx, W, H, t);
+    speaker(ctx, W / 2, 880, 1.25, t, { fake: k >= 1 ? ramp(s.bt, 0.1, 0.6) : 0 });
+    if (k === 0) bubble(ctx, W / 2 + 160, 520, 360, 110, "!!! 😱", { size: 50, tail: "left" });
+  },
+  mask(ctx, s) {
+    const { W, H, t, lt, k } = s;
+    kidWorld(ctx, W, H, t);
+    chintu(ctx, 330, 1100, 0.9, t);
+    // a mask floating onto Chintu's face, then a parrot beside him
+    const on = ease.easeInOutCubic(ramp(lt, 0.4, 1.4));
+    ctx.save(); ctx.translate(lerp(760, 330, on), lerp(700, 1075, on)); ctx.scale(lerp(1.2, 0.8, on), lerp(1.2, 0.8, on));
+    ctx.fillStyle = "#F7C79C"; ctx.beginPath(); ctx.ellipse(0, 0, 120, 90, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#22304A"; ctx.beginPath(); ctx.ellipse(-45, -10, 20, 12, 0, 0, Math.PI * 2); ctx.ellipse(45, -10, 20, 12, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#8A4A2A"; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(0, 30, 26, 0.3, Math.PI - 0.3); ctx.stroke(); ctx.restore();
+    if (k >= 1) parrot(ctx, 780, 1120, 0.9, t, { talk: 1 });
+  },
+  swap(ctx, s) {
+    const { W, H, t, lt } = s;
+    realWorld(ctx, W, H, t);
+    speaker(ctx, W / 2, 760, 0.9, t, { fake: 1 });
+    // two tiles: face and lips, each with an arrow into the frame
+    tile(ctx, 300, 1180, "चेहरा ↔", R.coral, { size: 44, w: 300, a: ramp(lt, 0.6, 1.0) });
+    tile(ctx, 780, 1180, "होंठ ↔ बात", R.teal, { size: 44, w: 300, a: ramp(lt, 1.6, 2.0) });
+  },
+  tells(ctx, s) {
+    const { W, H, t, lt, k, bt } = s;
+    realWorld(ctx, W, H, t);
+    const items = [["👁️", "अजीब पलकें"], ["🦷", "धुंधले दाँत"], ["✋", "गड़बड़ उँगलियाँ"]];
+    items.forEach(([ic, w], i) => {
+      const y = 620 + i * 190, a = ramp(lt, 0.3 + i * 0.4, 0.6 + i * 0.4), fade = k >= 1 ? ramp(bt, 0.3 + i * 0.3, 0.9 + i * 0.3) : 0;
+      ctx.save(); ctx.globalAlpha = a * (1 - fade * 0.75); ctx.fillStyle = R.bg2; ctx.strokeStyle = R.dim; ctx.lineWidth = 4; rr(ctx, 200, y - 70, 680, 140, 26); ctx.fill(); ctx.stroke();
+      label(ctx, ic, 290, y, { size: 70 }); label(ctx, w, 600, y, { size: 50, font: "Tiro", weight: 400, color: R.chalk }); ctx.restore();
+    });
+    if (k >= 1) label(ctx, "तेज़ी से कम ↓", W / 2, 1230, { size: 44, color: R.coral, alpha: ramp(bt, 1.0, 1.4) });
+  },
+  source(ctx, s) {
+    const { W, H, t, lt } = s;
+    realWorld(ctx, W, H, t);
+    // a chain: video → where first? → news channels? with check marks
+    const steps = [["📱 फ़ॉरवर्ड वीडियो", R.chalk], ["🔍 पहली बार कहाँ?", R.gold], ["📺 बड़े चैनल?", R.teal]];
+    steps.forEach(([w, c], i) => { const y = 620 + i * 220, a = ramp(lt, 0.4 + i * 0.8, 0.8 + i * 0.8); tile(ctx, W / 2, y, w, c, { size: 48, w: 620, a }); if (i < 2) label(ctx, "↓", W / 2, y + 110, { size: 60, color: R.dim, alpha: a }); });
+  },
+  pib(ctx, s) {
+    const { W, H, t, lt } = s;
+    realWorld(ctx, W, H, t);
+    // a browser card with a "Fact Check" verdict stamp
+    ctx.fillStyle = "#F4F6FA"; rr(ctx, 170, 560, 740, 560, 26); ctx.fill(); ctx.fillStyle = "#DDE2EA"; rr(ctx, 170, 560, 740, 70, 26); ctx.fill();
+    label(ctx, "PIB Fact Check", W / 2, 690, { size: 50, color: "#22304A" });
+    for (let i = 0; i < 3; i++) { ctx.fillStyle = "#C9D0DA"; rr(ctx, 230, 760 + i * 60, 600 - i * 120, 26, 10); ctx.fill(); }
+    const st = backOut(ramp(lt, 0.8, 1.2, (q) => q), 2.2);
+    ctx.save(); ctx.translate(W / 2 + 80, 1000); ctx.rotate(-0.15); ctx.scale(st, st); ctx.globalAlpha = cl(st); ctx.strokeStyle = "#E5484D"; ctx.lineWidth = 10; rr(ctx, -170, -55, 340, 110, 14); ctx.stroke(); label(ctx, "FAKE", 0, 4, { size: 70, font: "Baloo", color: "#E5484D" }); ctx.restore();
+  },
+  pause(ctx, s) {
+    const { W, H, t, lt, dur } = s;
+    realWorld(ctx, W, H, t);
+    // a forward button held back by a one-minute timer
+    const p = ramp(lt, 0.3, dur - 0.3, (q) => q);
+    ctx.strokeStyle = "rgba(242,242,242,0.15)"; ctx.lineWidth = 22; ctx.beginPath(); ctx.arc(W / 2, 860, 220, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = R.gold; ctx.beginPath(); ctx.arc(W / 2, 860, 220, -Math.PI / 2, -Math.PI / 2 + p * Math.PI * 2); ctx.stroke();
+    label(ctx, "1:00", W / 2, 840, { size: 100, font: "Tiro", weight: 400, color: R.chalk });
+    tile(ctx, W / 2, 1180, "फ़ॉरवर्ड ➜", p > 0.98 ? "#3DDC97" : R.dim, { size: 46, w: 360 });
+  },
+  next(ctx, s) {
+    const { W, H, t, lt } = s;
+    kidWorld(ctx, W, H, t);
+    // a chat bubble floating off into a cloud with a question
+    const q = (lt * 0.4) % 1;
+    bubble(ctx, lerp(320, 700, q), lerp(1000, 600, q), 300, 110, "मेरा नाम…", { size: 44, tail: "left", a: 1 - q * 0.5 });
+    ctx.fillStyle = "rgba(255,255,255,0.95)"; [[720, 560, 90], [800, 520, 80], [870, 570, 80]].forEach(([x, y, r]) => { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); });
+    label(ctx, "?", 800, 560, { size: 80, font: "Baloo", color: K.coral });
+    chintu(ctx, 300, 1250, 0.6, t);
+  },
+};
+
+await setupReel({
+  scenes, bgm: "bento_warm", bgmGain: 0.14, bg: R.bg,
+  theme: { bigColor: "#FFFFFF", bigStroke: "rgba(34,48,74,0.75)", subHi: "#FFD349" },
+  bigStyle, ...overlay("आप AI को जो बताते हैं, वो कहाँ जाता है?", "स्रोत: Groh et al., PNAS (2022) · MeitY (2023) · PIB Fact Check"),
+});
+</script>
+</body></html>
