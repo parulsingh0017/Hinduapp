@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>माँ, सुनो ना… गर्भ संस्कार: प्रह्लाद ने पेट में क्या सुना?</title>
+<!--
+  A Garbh Sanskar episode of "माँ, सुनो ना…", in the comic format. Papa's loud fighting serial every night; Dadi
+  wants a bhajan; the baby tells the story (कथा है): in Narada muni's ashram, Queen Kayadhu heard Narayan's stories,
+  and Prahlad in her womb heard them too, remembered every word and became the greatest devotee (Shrimad Bhagavata,
+  seventh skandha). Gentle: no Hiranyakashipu, no fear; Narada is calm and dignified. Ends on a joke about the score.
+  Render: SOCIAL_NARRATOR=baby SOCIAL_BABY_SPEED=1.02 SOCIAL_TTS_PYTHON=python3 npm run social:reel -- content/reels/maa-suno-na-garbh-prahlad --narrate <kokoro dir> [--variant b]
+-->
+<link rel="stylesheet" href="../maa-suno-na-kit/kit.css">
+</head>
+<body>
+<svg id="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="layer" id="spot"></div>
+<div class="layer" id="grain"></div>
+<div class="layer" id="vignette"></div>
+<div class="layer" id="endcard" style="opacity:0">
+  <div class="t0">गर्भ संस्कार · बच्चे की ज़ुबानी</div>
+  <div class="t1">माँ, सुनो ना…</div>
+  <div class="t2">प्रह्लाद ने पेट में क्या सुना?</div>
+  <div class="q">😄 उस पापा को टैग करो जो रात भर सीरियल देखते हैं!<br>आप बच्चे को कौन-सी कथा सुनाती हैं?</div>
+  <div class="src">कथा: श्रीमद्भागवत, सातवाँ स्कन्ध (प्रह्लाद चरित्र)</div>
+</div>
+<div class="layer"><div id="badge"><svg width="40" height="40" viewBox="-20 -20 40 40" style="position:static;width:40px;height:40px">
+  <path d="M0,-16 C6,-6 6,4 0,10 C-6,4 -6,-6 0,-16Z M0,10 C10,2 18,2 18,6 C14,12 6,14 0,10Z M0,10 C-10,2 -18,2 -18,6 C-14,12 -6,14 0,10Z" fill="#F29AAA" stroke="#8A2A3A" stroke-width="2"/></svg>
+  <span>गर्भ संस्कार · <b>कथा</b></span></div></div>
+<div class="layer"><div id="cap"></div></div>
+
+<script>
+// Every line is the baby speaking. scene: shadow (the living room at night) | womb | story (an old mural).
+const VARIANT = location.hash === '#b' ? 'b' : 'a';
+const HOOK = {
+  a: { scene: 'shadow', text: 'पापा! ये झगड़े वाला सीरियल बंद करो — मुझे सब सुनाई देता है!', key: 'सीरियल' },
+  b: { scene: 'womb', text: 'माँ, पता है, एक बच्चे ने पेट में ही भगवान की कहानी सुन ली थी?', key: 'कहानी' },
+}[VARIANT];
+const BEATS = [
+  { beat: 'hook', ...HOOK, sfx: 'pop' },
+  { scene: 'shadow', beat: 'tv', text: 'रोज़ रात — चीख-पुकार, ढिशूम-ढिशूम!', key: 'ढिशूम', sfx: 'boing' },
+  { scene: 'shadow', beat: 'dadi', text: 'दादी बोलीं — बहू, भजन लगाओ!', key: 'भजन', sfx: 'bell' },
+  { scene: 'womb', beat: 'listen', text: 'सुनो, एक कथा सुनाऊँ?', key: 'कथा', sfx: 'shimmer' },
+  { scene: 'story', beat: 'tale', text: 'कथा है, रानी कयाधु के पेट में थे प्रह्लाद।', key: 'प्रह्लाद' },
+  { scene: 'story', beat: 'narada', text: 'नारद मुनि ने उन्हें नारायण की कथाएँ सुनाईं।', key: 'नारायण', sfx: 'shimmer' },
+  { scene: 'story', beat: 'hear', text: 'माँ सुनती रहीं… और पेट में प्रह्लाद भी!', key: 'प्रह्लाद' },
+  { scene: 'story', beat: 'remember', text: 'प्रह्लाद को एक-एक बात याद रह गई!', key: 'याद', sfx: 'shimmer' },
+  { scene: 'story', beat: 'bhakt', text: 'और वो बने सबसे बड़े भक्त।', key: 'भक्त', sfx: 'bell' },
+  { scene: 'shadow', beat: 'off', text: 'तो पापा, रात में सीरियल नहीं —', key: 'सीरियल', sfx: 'pop' },
+  { scene: 'shadow', beat: 'stories', text: 'माँ से कहानी, दादी से भजन!', key: 'कहानी', sfx: 'flute' },
+  { scene: 'womb', beat: 'payoff', text: 'और क्रिकेट का स्कोर… बाद में बता देना!', key: 'स्कोर', sfx: 'boing' },
+];
+const CAP_Y = { shadow: 1420, womb: 360, story: 360 };
+const EP = { endLen: 3.6 };
+</script>
+<script src="../maa-suno-na-kit/kit.js"></script>
+<script>
+// ---------------- the living room: the TV on the left, Papa watching, Maa and Dadi ----------------
+S.tv = el('g', {}, S.figs);
+el('rect', { x: -130, y: -110, width: 260, height: 190, rx: 14, ...shade }, S.tv);
+el('rect', { x: -40, y: 80, width: 80, height: 120, ...shade }, S.tv);
+el('rect', { x: -90, y: 200, width: 180, height: 20, ...shade }, S.tv);
+S.tv.setAttribute('transform', 'translate(170,1000)');
+S.screen = el('rect', { x: 60, y: 905, width: 220, height: 150, rx: 8, fill: '#E84A3A', opacity: 0.9 }, S.cam);
+S.screenGlow = el('circle', { cx: 170, cy: 980, r: 220, fill: '#E84A3A', opacity: 0.3, filter: SOFT }, S.cam);
+S.dadi = dadiStanding(S.figs, 660, 1170, 0.9, -1);
+S.pa = paSeated(S.figs, 480, 1260, 1.2); S.pa.g.setAttribute('opacity', 1);
+S.maWrap = el('g', { transform: 'translate(1640,0) scale(-1,1)' }, S.figs);
+S.ma = maSeated(S.maWrap, 760, 1260, 1.2, { thali: false });
+S.ma.roti.setAttribute('opacity', 0);
+S.ma.arm.setAttribute('d', 'M18,-250 Q120,-180 120,-120');
+S.pops = [popText(S.cam, 'ढिशूम!', 80, '#FFD25E'), popText(S.cam, 'हाय राम!', 70), popText(S.cam, 'ढिशूम!', 70, '#FFD25E')];
+S.angry = popText(S.cam, 'उफ़्फ़!', 70);
+S.bhajan = ripples(S.cam, '#F4C452', 3);
+S.notes = [0, 1, 2].map(() => { const tx = el('text', { 'font-size': 70, fill: '#F4C452', opacity: 0, 'font-family': 'serif', stroke: INK, 'stroke-width': 2 }, S.cam); tx.textContent = '♪'; return tx; });
+S.book = el('g', { opacity: 0 }, S.cam);
+el('path', { d: 'M0,0 L-70,-20 L-70,40 L0,60Z M0,0 L70,-20 L70,40 L0,60Z', fill: '#F4E4CC', stroke: INK, 'stroke-width': 4 }, S.book);
+
+// ---------------- the story, as an old mural: Kayadhu at Narada muni's ashram ----------------
+const ST = { root: el('g', { opacity: 0 }) };
+ST.cam = el('g', {}, ST.root);
+el('rect', { x: -400, y: -400, width: 1900, height: 2700, fill: radial('storybg', [[0, '#F7E2BE'], [0.6, '#E2B888'], [1, '#A86E48']], '50%', '48%', '65%') }, ST.cam);
+dotsAlong(ST.cam, 'M-50,520 Q540,400 1130,520', '#7A4A2A', 24, 4, 0.6);
+dotsAlong(ST.cam, 'M-50,1560 Q540,1660 1130,1560', '#7A4A2A', 24, 4, 0.6);
+// A small hut and a tulsi plant: the ashram.
+ST.figs = el('g', { filter: SHADOWBLUR }, ST.cam);
+ST.ka = maSeated(ST.figs, 250, 1320, 1.3, { thali: false });
+ST.ka.roti.setAttribute('opacity', 0);
+ST.ka.arm.setAttribute('d', 'M18,-250 Q100,-200 110,-140');
+// Narada muni: standing, calm, a top-knot and beard, his veena across his shoulder.
+ST.na = el('g', { transform: 'translate(820,1350) scale(1.3)' }, ST.figs);
+el('path', { d: 'M-56,0 C-60,-120 -56,-260 -44,-360 L44,-360 C56,-260 60,-120 56,0Z', ...shade }, ST.na);
+el('circle', { cx: 0, cy: -400, r: 42, ...shade }, ST.na);
+el('ellipse', { cx: 0, cy: -450, rx: 18, ry: 22, ...shade }, ST.na);
+el('path', { d: 'M-34,-386 C-40,-330 -10,-300 0,-296 C10,-300 40,-330 34,-386Z', ...shade }, ST.na);
+el('path', { d: 'M-42,-404 l-16,10 l14,6Z', ...shade }, ST.na);
+el('path', { d: 'M90,-460 L-90,-60', stroke: SHADE, 'stroke-width': 14, 'stroke-linecap': 'round', opacity: 0.78 }, ST.na);
+el('circle', { cx: 86, cy: -450, r: 40, ...shade }, ST.na);
+el('circle', { cx: -80, cy: -80, r: 52, ...shade }, ST.na);
+el('path', { d: 'M-20,-330 Q-70,-260 -40,-200', stroke: SHADE, 'stroke-width': 22, fill: 'none', 'stroke-linecap': 'round', opacity: 0.78 }, ST.na);
+ST.words = ripples(ST.cam, '#F4C452', 3);
+ST.halo = el('circle', { cx: 820, cy: 820, r: 90, fill: '#FFE7A8', opacity: 0, filter: SOFT }, ST.cam);
+ST.prahlad = el('g', { opacity: 0 }, ST.cam);
+el('circle', { r: 60, fill: '#FFE2A0', opacity: 0.6, filter: SOFT }, ST.prahlad);
+el('path', { d: 'M6,-20 C30,-18 34,10 18,22 C8,30 -10,28 -14,16 C-16,6 -8,0 -2,-2 C-16,-8 -14,-24 6,-20Z', fill: '#F4C452', stroke: '#8A5A12', 'stroke-width': 3 }, ST.prahlad);
+el('circle', { cx: 2, cy: -14, r: 14, fill: '#F4C452', stroke: '#8A5A12', 'stroke-width': 3 }, ST.prahlad);
+ST.lotus = el('g', { opacity: 0, filter: GLOW }, ST.cam);
+for (let k = 0; k < 8; k++) { const a = (k / 8) * Math.PI * 2; el('ellipse', { cx: Math.cos(a) * 46, cy: Math.sin(a) * 46, rx: 40, ry: 16, fill: '#F29AAA', stroke: '#8A2A3A', 'stroke-width': 3, transform: `rotate(${(a * 180) / Math.PI} ${Math.cos(a) * 46} ${Math.sin(a) * 46})` }, ST.lotus); }
+el('circle', { r: 26, fill: '#F4C452', stroke: '#8A5A12', 'stroke-width': 3 }, ST.lotus);
+// The boy devotee: a small figure with folded hands in a golden aura.
+ST.boy = el('g', { opacity: 0 }, ST.cam);
+el('circle', { cx: 0, cy: -200, r: 230, fill: '#FFE2A0', opacity: 0.55, filter: SOFT }, ST.boy);
+dotsAlong(ST.boy, ellipsePath(0, -200, 200, 200), '#E2A93E', 22, 4);
+const boyG = el('g', { filter: SHADOWBLUR }, ST.boy);
+el('path', { d: 'M-50,0 C-54,-100 -50,-200 -38,-260 L38,-260 C50,-200 54,-100 50,0Z', ...shade }, boyG);
+el('circle', { cx: 0, cy: -300, r: 40, ...shade }, boyG);
+el('ellipse', { cx: 0, cy: -344, rx: 12, ry: 14, ...shade }, boyG);
+el('path', { d: 'M-30,-230 Q-10,-200 0,-170 M30,-230 Q10,-200 0,-170 M0,-170 L0,-240', stroke: SHADE, 'stroke-width': 18, fill: 'none', 'stroke-linecap': 'round', opacity: 0.78 }, boyG);
+
+// ---------------- the womb ----------------
+W.wink = el('g', { opacity: 0 }, B.head);
+el('ellipse', { cx: -36, cy: -200, rx: 24, ry: 27, fill: SKIN }, W.wink);
+el('path', { d: 'M-56,-200 q20,14 40,0', stroke: INK, 'stroke-width': 6, fill: 'none', 'stroke-linecap': 'round' }, W.wink);
+W.listen = ripples(W.front, '#F4C452', 3);
+W.ask = popText(W.front, 'कथा?', 80, '#FFD25E');
+W.bat = el('g', { opacity: 0, filter: CUT }, W.front);
+el('path', { d: 'M-10,-150 L10,-150 L18,60 C18,80 -18,80 -18,60Z', fill: '#E8C38A', stroke: INK, 'stroke-width': 4 }, W.bat);
+el('rect', { x: -7, y: -230, width: 14, height: 84, fill: '#7A4A2A', stroke: INK, 'stroke-width': 3 }, W.bat);
+el('circle', { cx: 60, cy: 30, r: 26, fill: '#C9353A', stroke: INK, 'stroke-width': 4 }, W.bat);
+
+// ---------------- scenes ----------------
+const SCENES = {
+  shadow: { root: S.root, draw(t) {
+    const [z, cx, cy] = keyed(t, [[0, [1.0, 540, 1060]], [at('tv'), [1.15, 320, 1040], 0.6], [at('dadi'), [1.0, 640, 1100], 0.6], [at('off'), [1.0, 480, 1060], 0.6]]);
+    shoot(S.cam, z + Math.sin(t * 0.5) * 0.005, cx, cy);
+    setNight(0.6);
+    // The TV: flickering red and blue while the serial shouts; black once Papa switches it off.
+    const off = t >= at('off') + 0.6;
+    const flick = Math.sin(t * 17) > 0;
+    S.screen.setAttribute('fill', off ? '#1A1A22' : flick ? '#E84A3A' : '#3A6AE8');
+    S.screenGlow.setAttribute('fill', flick ? '#E84A3A' : '#3A6AE8');
+    S.screenGlow.setAttribute('opacity', off ? 0 : 0.35);
+    S.pops.forEach((p, i) => p.at(150 + i * 70, 860 - i * 60, off ? 0 : ((t * 0.7 + i / 3) % 1)));
+    // Papa: remote in hand at the TV; on "off" he presses it, then turns to listen.
+    const press = ease(clamp((t - at('off')) / 0.6));
+    S.pa.arm.setAttribute('d', `M-30,-276 Q-110,-${lerp(240, 280, press)} ${lerp(-170, -190, press)},-${lerp(220, 290, press)}`);
+    // Maa: hand on her belly, annoyed at the noise (a 😤), then reading a story.
+    S.angry.at(930, 820, t < at('listen') ? ((t * 0.5) % 1) : 0);
+    const reading = t >= at('stories');
+    S.book.setAttribute('opacity', reading ? 1 : 0);
+    S.book.setAttribute('transform', 'translate(740,1090) scale(1.2) rotate(8)');
+    S.ma.arm.setAttribute('d', reading ? 'M18,-250 Q120,-200 140,-150' : 'M18,-250 Q120,-180 120,-120');
+    // Dadi: comes in on "dadi", finger up; later sings a bhajan with golden rings and notes.
+    const dOn = Math.max(clamp((t - at('dadi') + 0.3) / 0.4) * clamp((at('listen') - t) / 0.4), clamp((t - at('stories') + 0.3) / 0.4));
+    S.dadi.g.setAttribute('opacity', dOn.toFixed(2));
+    S.dadi.point(t < at('listen') ? ease(beatK('dadi', t, 0.5)) : 0.2, t);
+    S.bhajan.at(660, 760, reading ? ((t - at('stories')) * 0.8) % 1 : 0, 200);
+    S.notes.forEach((n, i) => {
+      const k = ((t * 0.45 + i / 3) % 1);
+      n.setAttribute('x', 600 + i * 50 + Math.sin(k * 6) * 20); n.setAttribute('y', 700 - k * 200);
+      n.setAttribute('opacity', (reading ? Math.sin(k * Math.PI) : 0).toFixed(2));
+    });
+    const [lx, ly, lr] = keyed(t, [[0, [400, 1020, 640]], [at('tv'), [200, 980, 480], 0.5], [at('dadi'), [640, 950, 560], 0.5], [at('off'), [520, 1080, 640], 0.5]]);
+    S.lamp.setAttribute('cx', lx); S.lamp.setAttribute('cy', ly);
+    return [lx, ly, lr];
+  } },
+  womb: { root: W.root, draw(t) {
+    const [z, cx, cy] = keyed(t, [[0, [1.25, 470, 1000]], [at('payoff'), [1.35, 460, 980], 0.6]]);
+    const toScreen = shoot(W.cam, z, cx, cy);
+    wombBase(t);
+    cordFlow(t, 0.5, 0);
+    setEyes(1, t);
+    // "Shall I tell you a story?": a finger up, golden rings; the payoff: a wink and a tiny cricket bat.
+    const tell = t >= at('listen') && t < at('tale');
+    setArm(tell ? -200 : t >= at('payoff') ? -240 : -178, tell ? -220 : t >= at('payoff') ? -180 : -40);
+    W.listen.at(BABY.x - 40, BABY.y - 120, VARIANT === 'b' && t < endOf('hook') ? ((t * 0.7) % 1) : tell ? ((t - at('listen')) * 0.8) % 1 : 0, 300);
+    W.ask.at(BABY.x - 260, BABY.y - 430, tell ? clamp((t - at('listen')) / 1.4) : 0);
+    const wink = t >= at('payoff') + 0.8 && t < at('payoff') + 2.2;
+    W.wink.setAttribute('opacity', wink ? 1 : 0);
+    const bat = backOut(clamp((t - at('payoff') - 0.3) / 0.5));
+    W.bat.setAttribute('opacity', clamp(bat).toFixed(2));
+    W.bat.setAttribute('transform', `translate(${BABY.x - 330},${BABY.y - 240}) rotate(${-30 + Math.sin(t * 6) * 8}) scale(${0.9 * bat})`);
+    B.mouth.setAttribute('opacity', 0); B.smile.setAttribute('opacity', 1);
+    W.babyGlow.setAttribute('opacity', (0.6 + 0.1 * Math.sin(t * 1.4)).toFixed(2));
+    const [sx, sy] = toScreen(BABY.x - 60, BABY.y - 120);
+    return [sx, sy, 460 * z];
+  } },
+  story: { root: ST.root, draw(t) {
+    const [z, cx, cy] = keyed(t, [[0, [1.0, 540, 1060]], [at('hear'), [1.25, 380, 1140], 0.8], [at('remember'), [1.3, 380, 1140], 0.6], [at('bhakt'), [1.0, 540, 1060], 0.8]]);
+    shoot(ST.cam, z, cx, cy);
+    // Narada's words reach Kayadhu, and through her the baby in her womb.
+    const speaking = t >= at('narada') && t < at('bhakt');
+    ST.words.at(820 - 1.3 * 40, 1350 - 1.3 * 400, speaking ? ((t - at('narada')) * 0.8) % 1 : 0, 460);
+    ST.halo.setAttribute('opacity', (speaking ? 0.5 + 0.2 * Math.sin(t * 3) : 0).toFixed(2));
+    const bx = 250 + 1.3 * 95, by = 1320 - 1.3 * 118;
+    const pr = clamp((t - at('tale') - 0.4) / 0.6) * (1 - clamp((t - at('bhakt')) / 0.4));
+    ST.prahlad.setAttribute('opacity', pr.toFixed(2));
+    ST.prahlad.setAttribute('transform', `translate(${bx},${by}) scale(${1 + 0.08 * Math.sin(t * 3)})`);
+    // He remembers every word: a lotus opens over the womb.
+    const lo = backOut(clamp((t - at('remember') - 0.3) / 0.6)) * (1 - clamp((t - at('bhakt')) / 0.4));
+    ST.lotus.setAttribute('opacity', clamp(lo).toFixed(2));
+    ST.lotus.setAttribute('transform', `translate(${bx},${by - 170}) scale(${lo}) rotate(${t * 20})`);
+    // The greatest devotee: the boy, hands folded, in a golden aura; the grown-ups fade back.
+    const boy = ease(clamp((t - at('bhakt')) / 0.8));
+    ST.boy.setAttribute('opacity', boy.toFixed(2));
+    ST.boy.setAttribute('transform', 'translate(540,1300) scale(1.3)');
+    ST.figs.setAttribute('opacity', (1 - 0.75 * boy).toFixed(2));
+    return t >= at('bhakt') ? [540, 1040, 520] : t >= at('hear') ? [bx, by, 380] : [540, 1000, 620];
+  } },
+};
+runReel(SCENES);
+</script>
+</body>
+</html>

@@ -1,5 +1,7 @@
 # "माँ, सुनो ना…": a pregnancy series narrated by the baby
 
+**Now posting on the explain-how channel**, with Garbh Sanskar stories in the same series. There are two formats: the explainer (`EPISODES.md`) and the comic, ghar-ka-kalesh version (`MASTI.md`). Episode 7 exists in both, as a head-to-head test.
+
 A new channel, separate from the rishi-and-children story channel. An unborn baby talks to its mother each week: what it's doing in there, how food reaches it, why it kicks, what it hears. The scripts are in Hindi for tier 2/3 audiences, and every episode is fully animated.
 
 The ten scripts are in `EPISODES.md`. They use the same `BEATS` format as the story reels (`content/reels/*/reel.html` on branch `claude/admiring-clarke-8mijsq`), so each one can go straight into a `reel.html`.
@@ -149,3 +151,21 @@ SOCIAL_NARRATOR=baby SOCIAL_TTS_PYTHON=python3 npm run social:reel -- content/re
 - **No doctor has reviewed the scripts.** The end cards say where the facts come from but don't claim "डॉक्टर से जाँची गई" ("checked by a doctor"); add that line only once one has.
 - **The voice is synthetic.**
 - **Episode 9 shows Kanha as his peacock feather and flute in a blue light, not a drawn face:** code-drawn art could make a deity look careless, and STYLE.md says deities are never comic.
+
+## The comic (masti) format
+
+Explainers lose tier 2/3 viewers, so there's a second format, set out in full in `MASTI.md`. The baby is a cheeky commentator on the family's drama:
+- **The cast:** Maa, Papa (paunch, snoring, phone), Dadi (old beliefs; corrected, never mocked), Bua, and ASHA didi (the hero).
+- **How an episode works:** it opens on a fight, not a fact; there's a gag every 8–10 seconds; the fact is the punchline that settles the argument.
+- **The comment prompt** asks viewers to tag someone.
+- **The facts** are exactly as accurate as in the explainers.
+
+**Built:**
+- `maa-suno-na-07-karvat-masti` (episode 7);
+- `maa-suno-na-garbh-prahlad` (the first Garbh Sanskar story).
+
+**What the kit adds for this format:**
+- `papaLying`, `dadiStanding`, `samosa`, `trafficLight` and `popText` in `kit.js`;
+- snore, horn and boing sounds in `music.py`.
+
+Render the comic episodes with `SOCIAL_BABY_SPEED=1.02`, for a quicker, cheekier voice.
