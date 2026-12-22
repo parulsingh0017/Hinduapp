@@ -710,38 +710,95 @@ function policeman(parent, x, y, sc = 1) {
     },
   };
 }
-// Orchha's Ram Raja temple, which was a queen's palace: a wide two-storey palace front with arched windows and
-// chhatris (domed kiosks) on the roof, the tall spires of the Chaturbhuj temple behind it, the Betwa river in front.
+// Orchha's Ram Raja temple, drawn from photos of the real front: a white-washed palace with saffron-orange
+// ornament. A tall central gateway: a big scalloped (multi-foil) arch over a glowing doorway, orange bulb ornaments
+// either side, a deep eave on brackets, a row of arched windows above, and a semicircular latticed crown with small
+// orange domes and a yellow flag. Maroon sandstone at the base, two old cannons flanking the steps, a black-and-white
+// chequered floor, and long white wings with orange-framed windows on both sides.
 function orchhaTemple(parent) {
   const g = el('g', {}, parent);
-  const back = nagaraTemple(g, 1, { flag: true });
-  back.g.setAttribute('transform', 'translate(700,1120) scale(0.95)');
-  const stone = { fill: '#E2C79A', stroke: INK, 'stroke-width': 4, 'stroke-linejoin': 'round' };
-  el('path', { d: 'M120,1500 L960,1500 L960,1120 L120,1120Z', ...stone }, g);
-  el('path', { d: 'M100,1120 L980,1120 L980,1096 L100,1096Z', fill: '#C9A878', stroke: INK, 'stroke-width': 4 }, g);
-  for (let r = 0; r < 2; r++) for (let c = 0; c < 7; c++) {
-    const x = 170 + c * 115, y = 1170 + r * 160;
-    el('path', { d: `M${x},${y + 110} L${x},${y + 40} C${x},${y} ${x + 60},${y} ${x + 60},${y + 40} L${x + 60},${y + 110}Z`, fill: c === 3 && r === 1 ? '#FFD27A' : '#5A3A22', stroke: INK, 'stroke-width': 3 }, g);
-  }
-  [180, 400, 680, 900].forEach((cx) => {
-    el('path', { d: `M${cx - 50},1096 L${cx - 50},1040 L${cx + 50},1040 L${cx + 50},1096Z`, ...stone }, g);
-    el('path', { d: `M${cx - 62},1040 C${cx - 60},980 ${cx + 60},980 ${cx + 62},1040Z`, fill: '#E8D2A8', stroke: INK, 'stroke-width': 4 }, g);
-    el('path', { d: `M${cx},986 L${cx},960`, stroke: INK, 'stroke-width': 4 }, g);
-    el('circle', { cx, cy: 956, r: 7, fill: GOLD, stroke: INK, 'stroke-width': 2 }, g);
+  const W = '#F7F1E6', Wd = '#E6DCCB', O = '#E2763A', Ol = '#F3B07A', Od = '#B8562A', M = '#8A3A2A';
+  const ink = { stroke: INK, 'stroke-width': 3.5, 'stroke-linejoin': 'round' };
+  // side wings
+  [[-160, 340], [740, 1240]].forEach(([x0, x1]) => {
+    el('path', { d: `M${x0},1500 L${x0},1010 L${x1},1010 L${x1},1500Z`, fill: W, ...ink }, g);
+    for (let x = x0 + 12; x < x1 - 10; x += 34) el('path', { d: `M${x},1010 l0,-16 l20,0 l0,16`, fill: W, ...ink }, g);
+    for (let row = 0; row < 2; row++) {
+      const y = 1080 + row * 170;
+      el('path', { d: `M${x0},${y - 20} L${x1},${y - 20} L${x1},${y - 6} L${x0},${y - 6}Z`, fill: O, ...ink }, g);
+      for (let x = x0 + 50; x < x1 - 60; x += 110) {
+        el('path', { d: `M${x},${y + 90} L${x},${y + 30} C${x},${y + 4} ${x + 50},${y + 4} ${x + 50},${y + 30} L${x + 50},${y + 90}Z`, fill: '#3A2416', stroke: O, 'stroke-width': 9 }, g);
+      }
+    }
   });
-  dotsAlong(g, 'M120,1494 L960,1494', '#FFF4E2', 18, 3, 0.7);
-  el('path', { d: 'M480,1096 L480,960', stroke: INK, 'stroke-width': 5 }, g);
-  const flag = el('path', { fill: SAFFRON, stroke: INK, 'stroke-width': 3 }, g);
-  // the Betwa
-  const river = el('path', { fill: '#5A7AA8', opacity: 0.9 }, g);
+  // the lit stone courtyard in front
+  el('rect', { x: -400, y: 1500, width: 1900, height: 900, fill: '#B8A88E' }, g);
+  el('ellipse', { cx: 540, cy: 1560, rx: 520, ry: 120, fill: '#FFE2A8', opacity: 0.35, filter: SOFT }, g);
+  // maroon sandstone base across the whole front
+  el('rect', { x: -200, y: 1430, width: 1480, height: 90, fill: M, ...ink }, g);
+  // the central gateway block
+  el('path', { d: 'M300,1500 L300,860 L780,860 L780,1500Z', fill: W, ...ink }, g);
+  // upper storey: arched windows between orange pilasters, a latticed semicircular crown, small orange domes
+  el('rect', { x: 300, y: 860, width: 480, height: 200, fill: Wd, ...ink }, g);
+  for (let k = 0; k < 5; k++) {
+    const x = 330 + k * 86;
+    el('rect', { x: x - 10, y: 900, width: 10, height: 150, fill: O }, g);
+    el('path', { d: `M${x + 6},1050 L${x + 6},950 C${x + 6},916 ${x + 66},916 ${x + 66},950 L${x + 66},1050Z`, fill: '#2A1A10', stroke: O, 'stroke-width': 8 }, g);
+  }
+  el('path', { d: 'M330,860 C330,660 750,660 750,860Z', fill: W, ...ink }, g);
+  el('path', { d: 'M370,860 C370,710 710,710 710,860Z', fill: Ol, stroke: O, 'stroke-width': 10 }, g);
+  for (let x = 390; x < 700; x += 40) el('path', { d: `M${x},862 L${x},${860 - Math.sqrt(Math.max(0, 170 * 170 - (x - 540) * (x - 540))) * 0.85}`, stroke: O, 'stroke-width': 5 }, g);
+  for (let y = 760; y < 860; y += 34) el('path', { d: `M372,${y} L708,${y}`, stroke: O, 'stroke-width': 4, opacity: 0.8 }, g);
+  [[330, 880], [750, 880], [430, 760], [650, 760]].forEach(([cx, cy], k) => {
+    const r = k < 2 ? 46 : 30;
+    el('path', { d: `M${cx - r},${cy} C${cx - r},${cy - r * 1.4} ${cx + r},${cy - r * 1.4} ${cx + r},${cy}Z`, fill: O, ...ink }, g);
+    el('path', { d: `M${cx},${cy - r * 1.05} L${cx},${cy - r * 1.4}`, stroke: INK, 'stroke-width': 3 }, g);
+    el('circle', { cx, cy: cy - r * 1.45, r: 6, fill: GOLD, stroke: INK, 'stroke-width': 2 }, g);
+  });
+  // the deep eave on brackets
+  el('path', { d: 'M230,1080 L850,1080 L800,1112 L280,1112Z', fill: O, ...ink }, g);
+  for (let x = 300; x < 790; x += 44) el('path', { d: `M${x},1112 l10,26 l10,-26`, fill: Od, ...ink }, g);
+  // ground floor: orange bulb ornaments either side, the scalloped arch, the glowing doorway
+  [370, 710].forEach((cx) => {
+    el('rect', { x: cx - 56, y: 1150, width: 112, height: 280, fill: Ol, stroke: O, 'stroke-width': 6 }, g);
+    el('path', { d: `M${cx - 50},1250 C${cx - 60},1180 ${cx + 60},1180 ${cx + 50},1250 C${cx + 40},1270 ${cx - 40},1270 ${cx - 50},1250Z`, fill: O, ...ink }, g);
+    el('path', { d: `M${cx},1176 L${cx},1156`, stroke: INK, 'stroke-width': 3 }, g);
+    el('path', { d: `M${cx - 36},1330 L${cx - 36},1290 C${cx - 36},1270 ${cx + 36},1270 ${cx + 36},1290 L${cx + 36},1330Z`, fill: '#3A2416', stroke: O, 'stroke-width': 6 }, g);
+  });
+  el('path', { d: 'M430,1430 L430,1250 C430,1150 650,1150 650,1250 L650,1430Z', fill: O, ...ink }, g);
+  // scallops around the arch
+  for (let k = 0; k <= 12; k++) { const a = Math.PI + (k / 12) * Math.PI; el('circle', { cx: 540 + Math.cos(a) * 104, cy: 1250 + Math.sin(a) * 100, r: 13, fill: Od, stroke: INK, 'stroke-width': 2 }, g); }
+  el('path', { d: 'M460,1430 L460,1260 C460,1180 620,1180 620,1260 L620,1430Z', fill: '#F2C45A', stroke: Od, 'stroke-width': 6 }, g);
+  el('path', { d: 'M490,1430 L490,1280 C490,1230 590,1230 590,1280 L590,1430Z', fill: '#2A1A10', ...ink }, g);
+  const glow = el('path', { d: 'M500,1430 L500,1300 C500,1260 580,1260 580,1300 L580,1430Z', fill: '#FFC86A', opacity: 0.55, filter: GLOW }, g);
+  // a toran of marigolds across the doorway
+  for (let k = 0; k < 9; k++) { const x = 470 + k * 17.5, y = 1240 + Math.sin((k / 8) * Math.PI) * 14; el('circle', { cx: x, cy: y, r: 7, fill: k % 2 ? '#F2A93A' : '#E8632E', stroke: INK, 'stroke-width': 1.5 }, g); }
+  // steps and a chequered floor
+  el('path', { d: 'M440,1430 L640,1430 L660,1460 L420,1460Z', fill: '#E8E0D2', ...ink }, g);
+  el('path', { d: 'M410,1460 L670,1460 L690,1490 L390,1490Z', fill: '#E8E0D2', ...ink }, g);
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 14; c++) if ((r + c) % 2 === 0) el('rect', { x: 330 + c * 30, y: 1496 + r * 22, width: 30, height: 22, fill: '#1E1410' }, g);
+  // the two cannons flanking the steps: Ram is the king of Orchha
+  [[300, -1], [780, 1]].forEach(([cx, dir]) => {
+    const cn = el('g', { transform: `translate(${cx},1500) scale(${dir},1)` }, g);
+    el('circle', { cx: -20, cy: -16, r: 22, fill: '#6B4A2A', stroke: INK, 'stroke-width': 3 }, cn);
+    el('path', { d: 'M-50,-46 L80,-30 L80,-10 L-50,-20Z', fill: '#2A2A2E', ...ink }, cn);
+    el('circle', { cx: 80, cy: -20, r: 11, fill: '#2A2A2E', ...ink }, cn);
+  });
+  // festival lights along the crown, the eave and the wings' rooflines (they twinkle)
+  const lights = el('g', {}, g);
+  const lightPaths = ['M330,858 C330,664 750,664 750,858', 'M230,1078 L850,1078', 'M-160,1008 L340,1008', 'M740,1008 L1240,1008', 'M300,1150 L300,1430', 'M780,1150 L780,1430'];
+  lightPaths.forEach((d) => dotsAlong(lights, d, '#FFE28A', 22, 4.5));
+  lights.setAttribute('filter', GLOW);
+  // the yellow flag on top
+  el('path', { d: 'M540,690 L540,560', stroke: INK, 'stroke-width': 5 }, g);
+  const flag = el('path', { fill: '#F2C94A', stroke: INK, 'stroke-width': 3 }, g);
+  dotsAlong(g, 'M300,1428 L780,1428', '#FFF4E2', 16, 3, 0.7);
   return {
     g,
     animate(t) {
-      flag.setAttribute('d', `M480,960 Q${530},${968 + Math.sin(t * 6) * 8} ${580},${976 + Math.sin(t * 6 + 1) * 10} L480,1006Z`);
-      back.wave(t, 1);
-      let d = 'M-200,1560';
-      for (let x = -200; x <= 1300; x += 40) d += ` L${x},${1560 + Math.sin(x / 70 + t * 2) * 8}`;
-      river.setAttribute('d', d + ' L1300,1800 L-200,1800Z');
+      flag.setAttribute('d', `M540,560 Q${580},${568 + Math.sin(t * 6) * 8} ${630},${576 + Math.sin(t * 6 + 1) * 10} L540,610Z`);
+      glow.setAttribute('opacity', (0.45 + 0.15 * Math.sin(t * 3)).toFixed(2));
+      lights.setAttribute('opacity', (0.75 + 0.25 * Math.sin(t * 4)).toFixed(2));
     },
   };
 }

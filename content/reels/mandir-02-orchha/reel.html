@@ -191,7 +191,7 @@ const SCENES = {
   } },
   temple: { root: T.root, draw(t) {
     // Camera: the temple at dusk; in on the police line for the salute; up to the royal symbols; the meter and stamp.
-    const [z, cx, cy] = keyed(t, [[0, [0.95, 540, 1180]], [at('gov'), [1.25, 540, 1500], 0.8], [at('why'), [1.05, 540, 1100], 0.8], [at('verdict'), [1.0, 540, 1080], 0.8]]);
+    const [z, cx, cy] = keyed(t, [[0, [1.12, 540, 1160]], [at('gov'), [1.35, 540, 1420], 0.8], [at('why'), [1.12, 540, 1060], 0.8], [at('verdict'), [1.05, 540, 1080], 0.8]]);
     shoot(T.cam, z, cx, cy);
     T.sky.twinkle(t);
     T.temple.animate(t);
