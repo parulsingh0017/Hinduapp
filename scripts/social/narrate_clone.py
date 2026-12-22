@@ -159,6 +159,15 @@ def synth(voice_dir, lines_path, out_dir):
                     if score2 > score:
                         x, score = x2, score2
                 x = trim(x, SR); report.append((text0, score))
+                # Cloned slower so no words drop, then sped back up without changing pitch (after the cache).
+                if pace < 1.0:
+                    import subprocess, tempfile
+                    from animate_voice import read, write
+                    with tempfile.TemporaryDirectory() as tmp:
+                        a, b = os.path.join(tmp, "a.wav"), os.path.join(tmp, "b.wav")
+                        write(a, x, SR)
+                        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a, "-af", f"atempo={1 + (1 - pace) * 0.6:.3f}", b], check=True)
+                        x = trim(read(b)[0], SR)
                 # CLONE_ANIMATE=chacha=1.8:1.5:1.07 livens a character cloned from a calm sample: wider pitch swings,
                 # a little higher and quicker (animate_voice.py). Applied after the cache, so no re-cloning is needed.
                 for spec in filter(None, os.environ.get("CLONE_ANIMATE", "").split(",")):
