@@ -131,7 +131,12 @@ def main():
                                        "seed": seed, "speed": vo["speed"] if vo else float(s.get("speed", 1.0)),
                                        "nfe": int(s.get("nfe", 32)), "out": out}) + "\n")
             f5.stdin.flush()
-            ans = f5.stdout.readline().strip()
+            ans = ""
+            while not (ans == "ok" or ans.startswith("error:")):   # F5 prints its own progress lines too
+                line = f5.stdout.readline()
+                if not line:
+                    raise RuntimeError("F5 helper stopped")
+                ans = line.strip()
             if ans != "ok":
                 raise RuntimeError("F5: " + ans)
             y, sr = sf.read(out, dtype="float32"); os.remove(out)
