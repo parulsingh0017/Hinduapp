@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><title>पाँच और पचास · आवाज़ से शब्द</title></head>
+<body>
+<script type="module">
+import { setupReel, ramp, lerp, hash, backOut, cl, rr, glow, label, ease } from "/channels/tools/reel-lib.js";
+import { K, R, kidWorld, realWorld, night, chintu, bubble, tile, block, shared, overlay, bigStyle } from "/channels/paanch-aur-pachaas/lib.js";
+
+// a fake spectrogram: columns of coloured cells, energy shaped per "syllable"
+function spectro(ctx, x, y, w, h, upto, t, { cols = 48, rows = 18, noise = 0 } = {}) {
+  const cw = w / cols, ch = h / rows;
+  for (let c = 0; c < cols * upto; c++) {
+    const syl = Math.floor(c / 8), f0 = 3 + (hash(syl) * 6 | 0);
+    for (let r = 0; r < rows; r++) {
+      const harm = [f0, f0 * 2, f0 * 3].some((f) => Math.abs(r - f) < 1) ? 1 : 0;
+      const gap = c % 8 > 6 ? 0.1 : 1;
+      const v = Math.min(1, harm * gap * (0.6 + 0.4 * hash(c * 31 + r)) + noise * hash(c * 7 + r * 13 + Math.floor(t * 8)));
+      ctx.fillStyle = `hsl(${lerp(250, 40, v)},90%,${lerp(14, 60, v)}%)`;
+      ctx.fillRect(x + c * cw, y + h - (r + 1) * ch, cw + 0.5, ch + 0.5);
+    }
+  }
+}
+function wave(ctx, x, y, w, amp, t, color) { ctx.strokeStyle = color; ctx.lineWidth = 5; ctx.beginPath(); for (let i = 0; i <= 200; i++) { const q = i / 200, e = Math.abs(Math.sin(q * Math.PI * 6)); ctx.lineTo(x + q * w, y + Math.sin(q * 90 + t * 10) * amp * e); } ctx.stroke(); }
+
+const scenes = {
+  ...shared,
+  mic(ctx, s) {
+    const { W, H, t, lt } = s;
+    night(ctx, W, H, t);
+    ctx.fillStyle = "#1B1F2A"; rr(ctx, 300, 520, 480, 860, 56); ctx.fill(); ctx.fillStyle = "#F4F6FA"; rr(ctx, 320, 550, 440, 800, 40); ctx.fill();
+    const words = "कल सुबह दूध लाना है".split(" "); const n = Math.floor(ramp(lt, 0.4, 2.2) * words.length);
+    label(ctx, words.slice(0, n).join(" "), W / 2, 700, { size: 46, color: K.ink });
+    wave(ctx, 360, 1000, 360, 60, t, K.coral);
+    ctx.fillStyle = K.coral; ctx.beginPath(); ctx.arc(W / 2, 1220, 60, 0, Math.PI * 2); ctx.fill(); label(ctx, "🎤", W / 2, 1224, { size: 60 });
+    label(ctx, "👂?", 880, 560, { size: 90, alpha: ramp(lt, 2.4, 2.8) });
+  },
+  draw(ctx, s) {
+    const { W, H, t, lt, k, bt } = s;
+    kidWorld(ctx, W, H, t);
+    chintu(ctx, 200, 1240, 0.55, t, { look: 1 });
+    // a paper where Chintu paints the voice: high = up, low = down
+    ctx.fillStyle = K.paper; rr(ctx, 150, 560, 780, 420, 26); ctx.fill();
+    spectro(ctx, 180, 590, 720, 360, k === 0 ? ramp(lt, 0.4, 3.0) : 1, t);
+    label(ctx, "⬆ ऊँची", 1000, 600, { size: 30, color: K.ink, align: "right" }); label(ctx, "⬇ धीमी", 1000, 960, { size: 30, color: K.ink, align: "right" });
+    if (k >= 1) ["क", "ल", "सु", "ब", "ह"].forEach((c, i) => label(ctx, c, 225 + i * 120, 1030, { size: 56, font: "Baloo", color: K.coral, alpha: ramp(bt, 0.4 + i * 0.25, 0.7 + i * 0.25) }));
+  },
+  spectro(ctx, s) {
+    const { W, H, t, lt } = s;
+    realWorld(ctx, W, H, t);
+    label(ctx, "🎤", 160, 700, { size: 80 });
+    wave(ctx, 240, 700, 640, 50, t, R.teal);
+    label(ctx, "0.12  -0.40  0.88  0.05 …", W / 2, 820, { size: 34, font: "Tiro", weight: 400, color: R.dim, alpha: ramp(lt, 0.8, 1.2) });
+    spectro(ctx, 160, 900, 760, 300, ramp(lt, 1.6, 4.0), t);
+    label(ctx, "समय →", 920, 1240, { size: 30, color: R.dim, align: "right" });
+  },
+  guess(ctx, s) {
+    const { W, H, t, lt, k, bt } = s;
+    realWorld(ctx, W, H, t);
+    spectro(ctx, 160, 560, 760, 220, 1, t, { cols: 40, rows: 12 });
+    if (k === 0) {
+      [["कल", 0.92], ["काल", 0.05], ["खल", 0.03]].forEach(([w, v], i) => {
+        const y = 900 + i * 110, g = ease.easeOutCubic(ramp(lt, 0.4 + i * 0.15, 1.4 + i * 0.15));
+        label(ctx, w, 240, y, { size: 50, font: "Tiro", weight: 400, color: R.chalk });
+        ctx.fillStyle = "rgba(242,242,242,0.08)"; rr(ctx, 340, y - 24, 520, 48, 12); ctx.fill(); ctx.fillStyle = i === 0 ? R.gold : R.teal; rr(ctx, 340, y - 24, 520 * v * g, 48, 12); ctx.fill();
+      });
+      label(ctx, "उदाहरण", W / 2, 1250, { size: 30, color: R.dim });
+    } else {
+      // the same sound, two words; the sentence picks
+      tile(ctx, W / 2, 900, "मुझे पानी … है", R.chalk, { size: 46, w: 560 });
+      [["पीना", "#3DDC97", "✓"], ["पिना", R.coral, "✗"]].forEach(([w, c, m], i) => { const a = ramp(bt, 0.4 + i * 0.4, 0.8 + i * 0.4); tile(ctx, 360 + i * 360, 1080, w + " " + m, c, { size: 46, w: 260, a }); });
+    }
+  },
+  noise(ctx, s) {
+    const { W, H, t, lt } = s;
+    realWorld(ctx, W, H, t);
+    spectro(ctx, 160, 600, 760, 300, 1, t, { noise: 0.7 * ramp(lt, 0.4, 1.4) });
+    ["🚗📢", "⏩", "Hi + हाय"].forEach((w, i) => label(ctx, w, 220 + i * 320, 1040, { size: 52, color: R.chalk, alpha: ramp(lt, 0.8 + i * 0.4, 1.1 + i * 0.4) }));
+    label(ctx, "कल सुबह ढूँढ लाना ❓", W / 2, 1200, { size: 44, color: R.coral, alpha: ramp(lt, 2.2, 2.6) });
+  },
+  meta(ctx, s) {
+    const { W, H, t, lt } = s;
+    realWorld(ctx, W, H, t);
+    // the narration's own words being ticked off one by one
+    const lines = ["इस वीडियो की आवाज़", "हर शब्द", "सही बोला गया"];
+    lines.forEach((w, i) => { const a = ramp(lt, 0.4 + i * 0.6, 0.8 + i * 0.6); tile(ctx, W / 2 - 60, 680 + i * 150, w, R.chalk, { size: 44, w: 560, a }); label(ctx, "✓", W / 2 + 300, 680 + i * 150, { size: 64, color: "#3DDC97", alpha: ramp(lt, 0.8 + i * 0.6, 1.0 + i * 0.6) }); });
+    label(ctx, "🤖👂", W / 2, 1180, { size: 80 });
+  },
+  next(ctx, s) {
+    const { W, H, t, lt } = s;
+    kidWorld(ctx, W, H, t);
+    chintu(ctx, W / 2, 920, 1.0, t, { mood: "happy" });
+    bubble(ctx, W / 2 + 120, 640, 380, 140, "चाँद पनीर का है!", { size: 40, tail: "left", a: ramp(lt, 0.4, 0.8) });
+    label(ctx, "🤥", 260, 640, { size: 100, alpha: ramp(lt, 1.0, 1.4) });
+  },
+};
+
+await setupReel({
+  scenes, bgm: "bento_warm", bgmGain: 0.14, bg: R.bg,
+  theme: { bigColor: "#FFFFFF", bigStroke: "rgba(34,48,74,0.75)", subHi: "#FFD349" },
+  bigStyle, ...overlay("AI कभी कभी बातें क्यों बना देता है?", "स्रोत: Radford et al., Whisper (2022) · Google AI Blog (2019)"),
+});
+</script>
+</body></html>

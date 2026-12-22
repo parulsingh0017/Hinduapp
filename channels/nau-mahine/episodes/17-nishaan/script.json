@@ -1,0 +1,72 @@
+{
+ "id": "nau-mahine-17-nishaan",
+ "title": "आपकी उँगलियों के निशान, पेट में कैसे बने?",
+ "week": "10–17 हफ़्ते",
+ "reviewed_by": null,
+ "voice": {
+  "exaggeration": 0.5,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "tempo": 1.1,
+  "pitch": 1
+ },
+ "sources": [
+  "Fingerprint ridges begin forming around week 10–12 of pregnancy and their pattern is set by about week 17: Wertheim, Embryology and morphology of friction ridge skin, in The Fingerprint Sourcebook (US NIJ, 2011), ch. 3.",
+  "Ridges start as waves from a few starting points on the fingertip pad and spread until they meet, in a Turing-type pattern controlled by WNT, EDAR and BMP signals: Glover et al., Cell 2023.",
+  "Identical twins share DNA but have different fingerprints, because pressure, finger-pad shape and position in the womb also shape the ridges: Jain, Prabhakar & Pankanti, Pattern Recognition 2002; Kücken & Newell, J Theor Biol 2005."
+ ],
+ "beats": [
+  {
+   "scene": "hook",
+   "text": "दुनिया में अरबों लोग हैं। पर आपकी उँगली के निशान, किसी और के पास नहीं।",
+   "big": "800 करोड़ में सिर्फ़ आप"
+  },
+  {
+   "scene": "hook",
+   "text": "और ये निशान, आपके पैदा होने से, क़रीब पाँच महीने पहले बन चुके थे।",
+   "big": "पैदा होने से पहले"
+  },
+  {
+   "scene": "pad",
+   "text": "क़रीब दस हफ़्ते पर, आपकी उँगलियों के सिरे पर, छोटी गद्दियाँ थीं।",
+   "big": "10 हफ़्ते"
+  },
+  {
+   "scene": "waves",
+   "text": "उन पर, कुछ जगहों से, लकीरें लहरों की तरह फैलनी शुरू हुईं। जैसे तालाब में, कंकड़ फेंकने पर।",
+   "big": "लहरें"
+  },
+  {
+   "scene": "waves",
+   "text": "जहाँ लहरें आपस में टकराईं, वहीं बने, घुमाव, चक्र और फंदे।",
+   "big": "चक्र · फंदा · मेहराब"
+  },
+  {
+   "scene": "set",
+   "text": "क़रीब सत्रह हफ़्ते तक, ये डिज़ाइन, पक्का हो चुका था। उम्र भर के लिए।",
+   "big": "17 हफ़्ते: पक्का"
+  },
+  {
+   "scene": "twins",
+   "text": "मज़ेदार बात: जुड़वाँ बच्चों का डीएनए एक जैसा हो, तो भी उनके निशान, अलग होते हैं।",
+   "big": "जुड़वाँ भी अलग"
+  },
+  {
+   "scene": "twins",
+   "text": "क्योंकि पेट में हर उँगली का दबाव, जगह और आकार, थोड़ा अलग था।",
+   "big": "दबाव + जगह"
+  },
+  {
+   "scene": "close",
+   "text": "तो अगली बार फ़ोन पर उँगली रखें, तो याद रखिए। ये पासवर्ड, आपने पेट में बनाया था।",
+   "big": "पेट का पासवर्ड",
+   "pause": 0.8
+  },
+  {
+   "scene": "next",
+   "text": "अगले वीडियो में: छोटे बच्चे, हर चीज़ मुँह में क्यों डालते हैं?",
+   "big": "सब मुँह में?"
+  }
+ ],
+ "tail": 3.0
+}

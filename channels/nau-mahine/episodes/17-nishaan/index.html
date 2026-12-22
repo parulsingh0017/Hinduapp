@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><title>नौ महीने · उँगलियों के निशान</title></head>
+<body>
+<script type="module">
+import { setupReel, ramp, lerp, hash, backOut, cl, rr, glow, label, ease } from "/channels/tools/reel-lib.js";
+import { C, sparkles, endCard, paper, womb } from "/channels/nau-mahine/lib.js";
+
+const SKIN = "#F7C79C", RIDGE = "#B9755A";
+// Fingerprint drawn as ridge lines growing out from wave centres. type: whorl | loop | arch. grow 0–1.
+function print(ctx, x, y, s, type, grow, seed = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.fillStyle = SKIN; ctx.beginPath(); ctx.ellipse(0, 0, 200, 260, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.save(); ctx.beginPath(); ctx.ellipse(0, 0, 196, 256, 0, 0, Math.PI * 2); ctx.clip();
+  ctx.strokeStyle = RIDGE; ctx.lineWidth = 6; ctx.lineCap = "round";
+  const n = 18, wob = (i) => 1 + (hash(i + seed * 31) - 0.5) * 0.08;
+  for (let i = 1; i <= n; i++) {
+    const r = i * 15 * wob(i);
+    if (r > grow * 300) break;
+    ctx.beginPath();
+    if (type === "whorl") ctx.ellipse(0, 10, r * 0.85, r * 1.05, 0.15 + seed * 0.1, 0, Math.PI * 2);
+    else if (type === "loop") { const w = r * 0.55, top = 40 - r * 0.9; ctx.moveTo(-30 - w, 280); ctx.lineTo(-30 - w, 40); ctx.ellipse(-30, 40, w, r * 0.9, 0, Math.PI, 2 * Math.PI); ctx.lineTo(-30 + w, 280); }
+    else { const yy = 200 - i * 22; ctx.moveTo(-220, yy); ctx.quadraticCurveTo(0, yy - 90 * Math.min(1, i / 8), 220, yy); }
+    ctx.stroke();
+  }
+  ctx.restore(); ctx.restore();
+}
+
+const scenes = {
+  hook(ctx, s) {
+    const { W, H, t, lt, k } = s;
+    paper(ctx, W, H);
+    if (k === 0) {
+      // a crowd of tiny prints, then one big highlighted print
+      for (let i = 0; i < 40; i++) { const x = 140 + (i % 8) * 115, y = 560 + Math.floor(i / 8) * 130; ctx.globalAlpha = 0.35; print(ctx, x, y, 0.18, ["whorl", "loop", "arch"][i % 3], 1, i); ctx.globalAlpha = 1; }
+      const a = backOut(ramp(lt, 1.4, 2.0, (q) => q));
+      if (a > 0) { glow(ctx, W / 2, 860, 260, "rgba(255,211,73,0.5)"); print(ctx, W / 2, 860, 0.9 * a, "whorl", 1, 7); }
+    } else {
+      womb(ctx, W, H, t, 0.3);
+      print(ctx, W / 2, 880, 0.9, "whorl", 1, 7);
+    }
+  },
+  pad(ctx, s) {
+    const { W, H, t, lt } = s;
+    womb(ctx, W, H, t, 0.2);
+    // a tiny hand with swollen fingertip pads
+    ctx.fillStyle = "#F7A072"; ctx.beginPath(); ctx.ellipse(W / 2, 1000, 170, 150, 0, 0, Math.PI * 2); ctx.fill();
+    for (let i = 0; i < 5; i++) { const a = -2.6 + i * 0.4, x = W / 2 + Math.cos(a) * 220, y = 1000 + Math.sin(a) * 220; ctx.strokeStyle = "#F7A072"; ctx.lineWidth = 60; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(W / 2 + Math.cos(a) * 110, 1000 + Math.sin(a) * 110); ctx.lineTo(x, y); ctx.stroke();
+      const p = 1 + 0.08 * Math.sin(t * 3 + i); glow(ctx, x, y, 50 * p, "rgba(255,211,73,0.55)", ramp(lt, 0.6, 1.2)); ctx.fillStyle = "#FFC49C"; ctx.beginPath(); ctx.arc(x, y, 34 * p, 0, Math.PI * 2); ctx.fill(); }
+  },
+  waves(ctx, s) {
+    const { W, H, t, lt, k, bt, dur } = s;
+    paper(ctx, W, H);
+    if (k === 0) {
+      // ripples from three points on a pad, like stones in a pond
+      ctx.fillStyle = SKIN; ctx.beginPath(); ctx.ellipse(W / 2, 880, 300, 380, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.save(); ctx.beginPath(); ctx.ellipse(W / 2, 880, 296, 376, 0, 0, Math.PI * 2); ctx.clip();
+      [[W / 2, 820], [W / 2 - 180, 1100], [W / 2 + 180, 1100]].forEach(([cx, cy], j) => {
+        const g = ramp(lt, 0.2 + j * 0.5, 3.6, (q) => q);
+        for (let i = 1; i < 7; i++) { const r = i * 26; if (r > g * 420) break; ctx.strokeStyle = RIDGE; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke(); }
+      });
+      ctx.restore();
+    } else {
+      [["whorl", "चक्र"], ["loop", "फंदा"], ["arch", "मेहराब"]].forEach(([ty, w], i) => {
+        const a = ramp(bt, 0.2 + i * 0.5, 0.6 + i * 0.5), y = 640 + i * 230;
+        ctx.globalAlpha = a; print(ctx, 380, y, 0.42, ty, 1, i); ctx.globalAlpha = 1;
+        label(ctx, w, 680, y, { size: 56, color: C.rose, alpha: a });
+      });
+    }
+  },
+  set(ctx, s) {
+    const { W, H, t, lt } = s;
+    paper(ctx, W, H);
+    print(ctx, W / 2, 860, 0.95, "loop", 1, 3);
+    // a stamp drops on it: "पक्का"
+    const a = ramp(lt, 0.8, 1.1), sc = lerp(2, 1, ease.easeOutCubic(a));
+    ctx.save(); ctx.translate(W / 2 + 160, 640); ctx.rotate(-0.2); ctx.scale(sc, sc); ctx.globalAlpha = a; ctx.strokeStyle = "#E5484D"; ctx.lineWidth = 8; rr(ctx, -150, -55, 300, 110, 14); ctx.stroke(); label(ctx, "उम्र भर", 0, 4, { size: 52, color: "#E5484D" }); ctx.restore();
+  },
+  twins(ctx, s) {
+    const { W, H, t, lt, k, bt } = s;
+    paper(ctx, W, H);
+    // two babies with the same DNA, but different prints below
+    [300, 780].forEach((x, i) => {
+      ctx.fillStyle = "#F7A072"; ctx.beginPath(); ctx.arc(x, 650, 90, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#3A2A3A"; ctx.beginPath(); ctx.arc(x - 30, 640, 9, 0, Math.PI * 2); ctx.arc(x + 30, 640, 9, 0, Math.PI * 2); ctx.fill();
+      label(ctx, "🧬", x, 790, { size: 64 });
+      print(ctx, x, 1030, 0.5, i === 0 ? "whorl" : "loop", ramp(lt, 0.8, 2.0), i);
+      if (k >= 1) { const a = ramp(bt, 0.2 + i * 0.4, 0.6 + i * 0.4); ctx.strokeStyle = `rgba(255,87,112,${a})`; ctx.lineWidth = 5; ctx.setLineDash([10, 8]); ctx.beginPath(); ctx.arc(x, 1030, 150 + 10 * Math.sin(t * 3 + i), 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]); label(ctx, i === 0 ? "⬇ दबाव" : "↔ जगह", x, 1220, { size: 40, color: C.rose, alpha: a }); }
+    });
+    label(ctx, "=", W / 2, 790, { size: 80, font: "Baloo", color: C.rose }); label(ctx, "≠", W / 2, 1030, { size: 90, font: "Baloo", color: "#E5484D", alpha: ramp(lt, 1.8, 2.2) });
+  },
+  close(ctx, s) {
+    const { W, H, t, lt } = s;
+    paper(ctx, W, H);
+    // a phone with a fingerprint sensor glowing, then unlock
+    ctx.fillStyle = "#1B1F2A"; rr(ctx, 330, 520, 420, 800, 50); ctx.fill(); ctx.fillStyle = "#2B3550"; rr(ctx, 350, 550, 380, 740, 36); ctx.fill();
+    const open = ramp(lt, 1.6, 2.0);
+    label(ctx, open > 0.5 ? "🔓" : "🔒", W / 2, 760, { size: 110 });
+    glow(ctx, W / 2, 1130, 110, "rgba(61,220,151,0.6)", 0.6 + 0.4 * Math.sin(t * 4));
+    print(ctx, W / 2, 1130, 0.3, "whorl", 1, 7);
+    sparkles(ctx, W / 2, 900, ramp(lt, 1.8, 2.8, (q) => q), 12, 260, C.gold);
+  },
+  next(ctx, s) {
+    const { W, H, t, lt } = s;
+    paper(ctx, W, H);
+    // a baby face with a toy heading to its mouth
+    ctx.fillStyle = SKIN; ctx.beginPath(); ctx.arc(W / 2, 900, 200, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#3A2A3A"; ctx.beginPath(); ctx.arc(W / 2 - 70, 860, 20, 0, Math.PI * 2); ctx.arc(W / 2 + 70, 860, 20, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#8A3A3A"; ctx.beginPath(); ctx.ellipse(W / 2, 980, 50, 36, 0, 0, Math.PI * 2); ctx.fill();
+    const p = (Math.sin(t * 2) + 1) / 2; ["🧸", "🔑", "🦶"].forEach((e, i) => label(ctx, e, lerp(W / 2 + 300 - i * 40, W / 2 + 60, p * (i === Math.floor(t / 2) % 3 ? 1 : 0.2)), 760 + i * 180, { size: 90 }));
+  },
+};
+
+await setupReel({
+  scenes, bgm: "minimal_pad", bgmGain: 0.15, bg: C.deep,
+  theme: { bigColor: C.rose, subHi: C.gold, bigStroke: "rgba(255,244,230,0.9)" },
+  bigStyle: (b) => (b.scene === "pad" || (b.scene === "hook" && b.big === "पैदा होने से पहले")) ? { color: C.cream, stroke: "rgba(74,23,48,0.65)" } : {},
+  overlay(ctx, { t, W, H, script: sc }) {
+    label(ctx, "नौ महीने", W - 90, 270, { size: 34, color: "rgba(122,46,74,0.7)", align: "right" });
+    endCard(ctx, W, H, t, sc, "स्रोत: The Fingerprint Sourcebook, अध्याय 3 · Glover et al., Cell 2023");
+  },
+});
+</script>
+</body></html>

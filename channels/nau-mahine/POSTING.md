@@ -314,3 +314,23 @@ Post at 9–10 PM IST: first-time mothers search at night. Make the first commen
 स्रोत: National Sleep Foundation 2015 · AAP · Grigg-Damberger 2016
 #sleep #newborn #didyouknow #hindi #naumahine
 ```
+
+## 17 · आपकी उँगलियों के निशान, पेट में कैसे बने?
+
+**Caption**
+```
+800 करोड़ लोग, और आपकी उँगली के निशान किसी और के पास नहीं 👆 जुड़वाँ के पास भी नहीं!
+
+ये निशान पैदा होने से क़रीब 5 महीने पहले बन चुके थे:
+• ~10 हफ़्ते: उँगलियों के सिरों पर छोटी गद्दियाँ
+• फिर कुछ जगहों से लकीरें लहरों की तरह फैलीं, जैसे तालाब में कंकड़ 🌊
+• जहाँ लहरें टकराईं, वहीं बने चक्र, फंदे और मेहराब
+• ~17 हफ़्ते: डिज़ाइन उम्र भर के लिए पक्का
+
+अगली बार फ़ोन पर उँगली रखें, याद रखिए: ये पासवर्ड आपने पेट में बनाया था 🔓
+
+👇 आपकी उँगली पर चक्र है, फंदा या मेहराब?
+
+स्रोत: The Fingerprint Sourcebook, अध्याय 3 · Glover et al., Cell 2023
+#fingerprints #bodyfacts #didyouknow #hindi #naumahine
+```

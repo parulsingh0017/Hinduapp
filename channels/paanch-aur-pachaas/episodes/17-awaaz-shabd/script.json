@@ -1,0 +1,93 @@
+{
+ "id": "paanch-aur-pachaas-17-awaaz-shabd",
+ "title": "फ़ोन आपकी आवाज़ को शब्दों में कैसे बदलता है?",
+ "voice": {
+  "exaggeration": 0.55,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "tempo": 1.1,
+  "pitch": 1
+ },
+ "sources": [
+  "Speech recognisers turn audio into a spectrogram (a picture of sound over time) and a neural network predicts the text: Radford et al., Robust Speech Recognition via Large-Scale Weak Supervision (Whisper), 2022 — trained on 680,000 hours of audio.",
+  "Voice typing can run on the phone itself, without the internet: Google AI Blog, An All-Neural On-Device Speech Recognizer (2019).",
+  "Accuracy drops with background noise, accents and mixed languages that were rare in training data: Radford et al. 2022, section on robustness."
+ ],
+ "beats": [
+  {
+   "world": "hook",
+   "scene": "mic",
+   "text": "आप बोलते हैं, और फ़ोन लिख देता है। पर फ़ोन के कान तो हैं नहीं। तो वो सुनता कैसे है?",
+   "big": "फ़ोन के कान?"
+  },
+  {
+   "world": "kid",
+   "scene": "five",
+   "text": "पहले, पाँच साल वालों के लिए।",
+   "say": "सबसे पहले, पाँच साल वालों के लिए।",
+   "big": "5"
+  },
+  {
+   "world": "kid",
+   "scene": "draw",
+   "text": "चिंटू आपकी आवाज़ की, एक तस्वीर बनाता है। ऊँची आवाज़, ऊपर। धीमी आवाज़, नीचे।",
+   "big": "आवाज़ की तस्वीर"
+  },
+  {
+   "world": "kid",
+   "scene": "draw",
+   "text": "हर अक्षर की तस्वीर, थोड़ी अलग दिखती है। चिंटू ने लाखों तस्वीरें देखी हैं, तो वो पहचान लेता है।",
+   "big": "लाखों तस्वीरें"
+  },
+  {
+   "world": "switch",
+   "scene": "fifty",
+   "text": "अब वही बात, पचास साल वालों के लिए।",
+   "big": "50",
+   "cut": true,
+   "sfx": "sub_drop",
+   "sfxGain": 0.6,
+   "pause": 0.6
+  },
+  {
+   "world": "real",
+   "scene": "spectro",
+   "text": "माइक आवाज़ को नंबरों में बदलता है। फिर AI उसकी तस्वीर बनाता है, जिसे स्पेक्ट्रोग्राम कहते हैं।",
+   "say": "माइक आवाज़ को नंबरों में बदलता है। फिर ए आई उसकी तस्वीर बनाता है, जिसे स्पेक्ट्रोग्राम कहते हैं।",
+   "big": "स्पेक्ट्रोग्राम"
+  },
+  {
+   "world": "real",
+   "scene": "guess",
+   "text": "फिर वो अंदाज़ा लगाता है, कौन सा शब्द है। और आसपास के शब्द देखकर, ग़लती सुधारता है।",
+   "big": "आवाज़ + संदर्भ"
+  },
+  {
+   "world": "real",
+   "scene": "guess",
+   "text": "जैसे, दो शब्द एक जैसे सुनाई दें, तो वो पूरा वाक्य देखकर चुनता है।",
+   "big": "वाक्य देखकर"
+  },
+  {
+   "world": "real",
+   "scene": "noise",
+   "text": "शोर, तेज़ बोलना, या हिंदी अंग्रेज़ी मिलाकर बोलना, इसे मुश्किल बना देता है।",
+   "big": "शोर = ग़लती"
+  },
+  {
+   "world": "real",
+   "scene": "meta",
+   "text": "मज़ेदार बात: इस वीडियो की आवाज़ भी, एक AI ने सुनकर जाँची है। कि हर शब्द, सही बोला गया।",
+   "say": "मज़ेदार बात: इस वीडियो की आवाज़ भी, एक ए आई ने सुनकर जाँची है। कि हर शब्द, सही बोला गया।",
+   "big": "AI ने जाँचा"
+  },
+  {
+   "world": "kid",
+   "scene": "next",
+   "text": "अगले वीडियो में: AI कभी कभी, बातें बना क्यों देता है?",
+   "say": "अगले वीडियो में: ए आई कभी कभी, बातें बना क्यों देता है?",
+   "big": "बातें बनाना?"
+  }
+ ],
+ "tail": 3.0
+}
