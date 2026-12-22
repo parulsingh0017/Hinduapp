@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><title>नौ महीने · पहली लात</title></head>
+<body>
+<script type="module">
+import { setupReel, ramp, lerp, hash, backOut, cl, rr, glow, label, ease } from "/channels/tools/reel-lib.js";
+import { C, womb, camera, embryo7, embryo10, card, sparkles, endCard, channelMark } from "/channels/nau-mahine/lib.js";
+
+const paper = (ctx, W, H) => { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#FFF1E6"); g.addColorStop(1, "#F6CDBF"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); };
+function butterfly(ctx, x, y, s, t) {
+  const f = Math.abs(Math.sin(t * 9));
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.fillStyle = "rgba(255,211,73,0.9)"; ctx.beginPath(); ctx.ellipse(-30 * f - 10, -10, 34 * f + 6, 44, -0.4, 0, Math.PI * 2); ctx.fill(); ctx.beginPath(); ctx.ellipse(30 * f + 10, -10, 34 * f + 6, 44, 0.4, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#7A2E4A"; rr(ctx, -5, -40, 10, 70, 5); ctx.fill(); ctx.restore();
+}
+
+const scenes = {
+  early(ctx, s) {
+    const { W, H, t, lt, k } = s;
+    womb(ctx, W, H, t, 1);
+    // a tiny early embryo that wriggles; nobody feels it yet
+    const w = Math.sin(t * 6) * 0.12;
+    ctx.save(); ctx.translate(W / 2, 900); ctx.rotate(w); ctx.translate(-W / 2, -900); embryo7(ctx, W / 2, 900, 0.9, t); ctx.restore();
+    if (k >= 1) { const a = ramp(s.bt, 0.2, 0.6); ctx.globalAlpha = a; ctx.fillStyle = C.cream; rr(ctx, 300, 1180, 480, 110, 30); ctx.fill(); label(ctx, "माँ: अभी कुछ नहीं 🤷‍♀️", W / 2, 1236, { size: 38, color: C.rose }); ctx.globalAlpha = 1; }
+  },
+  when(ctx, s) {
+    const { W, H, t, lt, k } = s;
+    paper(ctx, W, H);
+    // a week ruler 0–40 with the window 16–24 shaded; second-time mothers' marker slightly earlier
+    const x0 = 120, x1 = 960, y = 880, wx = (w) => lerp(x0, x1, w / 40);
+    ctx.strokeStyle = C.rose; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke();
+    [0, 10, 20, 30, 40].forEach((w) => { ctx.beginPath(); ctx.moveTo(wx(w), y - 14); ctx.lineTo(wx(w), y + 14); ctx.stroke(); label(ctx, String(w), wx(w), y + 50, { size: 32, color: C.rose, weight: 600 }); });
+    ctx.globalAlpha = ramp(lt, 0.3, 0.8); ctx.fillStyle = "rgba(255,87,112,0.3)"; rr(ctx, wx(18), y - 90, wx(24) - wx(18), 70, 14); ctx.fill();
+    label(ctx, "पहली बार", (wx(18) + wx(24)) / 2, y - 130, { size: 34, color: C.rose }); ctx.globalAlpha = 1;
+    if (k >= 1) { ctx.globalAlpha = ramp(s.bt, 0.3, 0.8); ctx.fillStyle = "rgba(198,146,198,0.45)"; rr(ctx, wx(16), y + 90, wx(20) - wx(16), 70, 14); ctx.fill(); label(ctx, "दूसरी बार", (wx(16) + wx(20)) / 2, y + 200, { size: 34, color: "#7A4A8A" }); ctx.globalAlpha = 1; }
+    label(ctx, "हफ़्ता", x1, y - 60, { size: 30, color: "#8A5A6A", align: "right" });
+  },
+  flutter(ctx, s) {
+    const { W, H, t, lt } = s;
+    womb(ctx, W, H, t, 1);
+    embryo10(ctx, W / 2, 940, 1.1, t);
+    for (let i = 0; i < 4; i++) { const a = t * 0.8 + i * 1.6; butterfly(ctx, W / 2 + Math.cos(a) * 300, 900 + Math.sin(a * 1.3) * 260, 0.9, t + i); }
+    for (let i = 0; i < 14; i++) { const p = ((t * 0.2 + hash(i)) % 1); ctx.strokeStyle = `rgba(255,245,235,${0.7 * (1 - p)})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(200 + hash(i + 3) * 680, 1300 - p * 700, 6 + hash(i + 1) * 12, 0, Math.PI * 2); ctx.stroke(); }
+  },
+  placenta(ctx, s) {
+    const { W, H, t, lt } = s;
+    paper(ctx, W, H);
+    // a side view: belly wall, a cushion-like placenta in front, the baby behind it; kicks softened
+    ctx.fillStyle = "#F2B9A6"; ctx.beginPath(); ctx.ellipse(W / 2, 900, 380, 420, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#FFE3D3"; ctx.beginPath(); ctx.ellipse(W / 2, 900, 340, 380, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#C45A6E"; ctx.beginPath(); ctx.ellipse(W / 2 + 230, 900, 90, 230, 0, 0, Math.PI * 2); ctx.fill();
+    embryo10(ctx, W / 2 - 60, 920, 0.95, t);
+    const kick = Math.max(0, Math.sin(t * 3)) ** 6; ctx.strokeStyle = `rgba(122,46,74,${0.6 * kick})`; ctx.lineWidth = 6; for (let i = 0; i < 2; i++) { ctx.beginPath(); ctx.arc(W / 2 + 320, 900, 30 + i * 22 + kick * 10, -0.6, 0.6); ctx.stroke(); }
+    label(ctx, "प्लेसेंटा", W / 2 + 230, 1180, { size: 36, color: C.rose });
+    label(ctx, "पेट की तरफ़ →", W / 2 + 200, 600, { size: 32, color: "#8A5A6A" });
+  },
+  grow(ctx, s) {
+    const { W, H, t, lt, dur } = s;
+    womb(ctx, W, H, t, 1);
+    const g = ramp(lt, 0.2, dur - 0.2, (q) => q);
+    const kick = Math.max(0, Math.sin(t * 4)) ** 4 * g;
+    embryo10(ctx, W / 2 + kick * 26, 920 - kick * 12, lerp(1.0, 1.3, g), t);
+    if (kick > 0.4) sparkles(ctx, W / 2 + 150, 1100, (kick - 0.4) / 0.6, 10, 160, C.gold);
+    butterfly(ctx, 300, 700, 0.8 * (1 - g), t);
+  },
+  myth(ctx, s) {
+    const { W, H, t, lt, k } = s;
+    paper(ctx, W, H);
+    // a line of movement through the weeks that stays up at the end, crossed with a "myth" stamp
+    ctx.strokeStyle = C.lilac; ctx.lineWidth = 12; ctx.lineCap = "round"; ctx.beginPath();
+    const p = ramp(lt, 0.3, 1.8, (q) => q);
+    for (let i = 0; i <= 100 * p; i++) { const x = 140 + i * 8, v = Math.min(1, i / 40) * (0.8 + 0.1 * Math.sin(i / 4)); const y = 1100 - v * 380; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+    ctx.stroke();
+    ctx.setLineDash([16, 14]); ctx.strokeStyle = "rgba(255,87,112,0.7)"; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(700, 780); ctx.lineTo(940, 1060); ctx.stroke(); ctx.setLineDash([]);
+    const st = backOut(ramp(lt, 1.6, 2.0, (q) => q), 2.2);
+    ctx.save(); ctx.translate(820, 980); ctx.rotate(-0.2); ctx.scale(st, st); ctx.globalAlpha = cl(st); ctx.strokeStyle = C.coral; ctx.lineWidth = 8; rr(ctx, -150, -50, 300, 100, 14); ctx.stroke(); label(ctx, "मिथक", 0, 4, { size: 60, font: "Baloo", color: C.coral }); ctx.restore();
+    label(ctx, "हफ़्ते →", 940, 1170, { size: 32, color: "#8A5A6A", align: "right" });
+    if (k >= 1) { ctx.globalAlpha = ramp(s.bt, 0.2, 0.6); ctx.fillStyle = C.coral; rr(ctx, 250, 540, 580, 100, 50); ctx.fill(); label(ctx, "📞 उसी दिन, अस्पताल", W / 2, 592, { size: 40, color: "#fff" }); ctx.globalAlpha = 1; }
+  },
+  close(ctx, s) {
+    const { W, H, t, lt } = s;
+    womb(ctx, W, H, t, 1);
+    glow(ctx, W / 2, 900, 380, "rgba(255,240,220,0.6)");
+    embryo10(ctx, W / 2, 920, 1.2, t);
+    butterfly(ctx, W / 2 + 240, 680 + Math.sin(t * 2) * 30, 1.2, t);
+  },
+  next(ctx, s) {
+    const { W, H, t, lt } = s;
+    womb(ctx, W, H, t, 1);
+    const br = 1 + 0.04 * Math.sin(t * 2.4);
+    ctx.save(); ctx.translate(W / 2, 920); ctx.scale(br, br); ctx.translate(-W / 2, -920); embryo10(ctx, W / 2, 920, 1.25, t); ctx.restore();
+    for (let i = 0; i < 3; i++) { const q = ((t * 0.4 + i / 3) % 1); ctx.strokeStyle = `rgba(170,220,255,${0.7 * (1 - q)})`; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(W / 2 - 150, 840, 30 + q * 120, Math.PI * 0.6, Math.PI * 1.4); ctx.stroke(); }
+  },
+};
+
+await setupReel({
+  scenes, bgm: "minimal_pad", bgmGain: 0.15, bg: C.deep,
+  theme: { bigColor: C.cream, subHi: C.gold, bigStroke: "rgba(74,23,48,0.65)" },
+  bigStyle: (b) => ["when", "placenta", "myth"].includes(b.scene) ? { color: C.rose, stroke: "rgba(255,244,230,0.9)" } : {},
+  overlay(ctx, { t, W, H, script: sc }) {
+    channelMark(ctx, W, sc);
+    endCard(ctx, W, H, t, sc, "स्रोत: de Vries et al. 1982 · NHS · RCOG");
+  },
+});
+</script>
+</body></html>

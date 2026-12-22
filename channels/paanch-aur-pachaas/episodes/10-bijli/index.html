@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><title>पाँच और पचास · बिजली</title></head>
+<body>
+<script type="module">
+import { setupReel, ramp, lerp, hash, backOut, cl, rr, glow, label, ease } from "/channels/tools/reel-lib.js";
+import { K, R, kidWorld, realWorld, night, chintu, bubble, tile, block, shared, overlay, bigStyle } from "/channels/paanch-aur-pachaas/lib.js";
+
+function rack(ctx, x, y, t, i) {
+  ctx.fillStyle = "#1B2240"; rr(ctx, x - 70, y - 150, 140, 300, 10); ctx.fill();
+  for (let r = 0; r < 8; r++) { const on = Math.sin(t * 8 + r * 1.7 + i * 2.3) > 0.2; ctx.fillStyle = on ? R.teal : "rgba(46,196,182,0.2)"; rr(ctx, x - 50, y - 130 + r * 34, 100, 22, 4); ctx.fill(); }
+}
+
+const scenes = {
+  ...shared,
+  japan(ctx, s) {
+    const { W, H, t, lt, k } = s;
+    night(ctx, W, H, t);
+    // two equal bars: data centres by 2030, Japan today
+    const g = ease.easeOutCubic(ramp(lt, 0.4, 2.0));
+    [["डेटा सेंटर · 2030", R.gold, 280], ["जापान · आज", "#FF7A7A", 800]].forEach(([w, c, x]) => {
+      ctx.fillStyle = c; rr(ctx, x - 110, 1130 - 560 * g, 220, 560 * g, 18); ctx.fill();
+      label(ctx, w, x, 1180, { size: 36, color: "#fff" });
+    });
+    label(ctx, "≈", W / 2, 900, { size: 120, color: "#fff", alpha: ramp(lt, 1.8, 2.2) });
+    if (k >= 1) label(ctx, "⚡", W / 2, 600, { size: 140, alpha: ramp(s.bt, 0.1, 0.4) });
+  },
+  bulbs(ctx, s) {
+    const { W, H, t, lt, k } = s;
+    kidWorld(ctx, W, H, t);
+    // a head-shaped cluster of bulbs, more of them per beat
+    const n = [60, 90, 140][Math.min(k, 2)];
+    for (let i = 0; i < n; i++) {
+      const a = hash(i) * Math.PI * 2, r = Math.sqrt(hash(i + 1)) * (220 + k * 40), x = W / 2 + Math.cos(a) * r * 1.15, y = 820 + Math.sin(a) * r * 0.8;
+      const on = (k >= 1 ? Math.sin(t * 7 + i * 1.3) > 0.1 : i % 5 === 0);
+      if (on) glow(ctx, x, y, 28, "rgba(255,220,90,0.8)");
+      ctx.fillStyle = on ? K.sun : "rgba(255,255,255,0.7)"; ctx.beginPath(); ctx.arc(x, y, 11, 0, Math.PI * 2); ctx.fill();
+    }
+    chintu(ctx, 860, 1330, 0.5, t, { look: -1 });
+    if (k >= 2) label(ctx, "⚡ ⚡ ⚡", W / 2, 1230, { size: 70, alpha: ramp(s.bt, 0.3, 0.7) });
+  },
+  gpus(ctx, s) {
+    const { W, H, t, lt, k } = s;
+    realWorld(ctx, W, H, t);
+    // racks in rows, receding
+    for (let row = 0; row < 3; row++) for (let i = 0; i < 5; i++) { ctx.save(); const sc = 1 - row * 0.2; ctx.translate(W / 2 + (i - 2) * 180 * sc, 700 + row * 170); ctx.scale(sc, sc); rack(ctx, 0, 0, t, i + row * 5); ctx.restore(); }
+    if (k >= 1) { const h = (s.bt * 0.5) % 1; label(ctx, "दिन · रात · दिन · रात", W / 2, 1240, { size: 40, color: R.gold, alpha: ramp(s.bt, 0.2, 0.6) }); void h; }
+  },
+  queries(ctx, s) {
+    const { W, H, t, lt } = s;
+    realWorld(ctx, W, H, t);
+    // many phones sending questions into a building, each with a small spark
+    for (let i = 0; i < 18; i++) {
+      const p = ((t * 0.35 + hash(i)) % 1), sx = 120 + (i % 6) * 170, sy = 1240 + Math.floor(i / 6) * 0;
+      const x = lerp(sx, W / 2, p), y = lerp(sy, 680, p);
+      ctx.fillStyle = `rgba(242,242,242,${1 - p})`; rr(ctx, x - 14, y - 22, 28, 44, 6); ctx.fill();
+      if (p > 0.85) glow(ctx, W / 2, 680, 60, "rgba(255,183,3,0.8)", (p - 0.85) / 0.15);
+    }
+    ctx.fillStyle = "#1B2240"; rr(ctx, W / 2 - 160, 560, 320, 220, 16); ctx.fill(); label(ctx, "डेटा सेंटर", W / 2, 670, { size: 40, color: R.chalk });
+  },
+  cool(ctx, s) {
+    const { W, H, t, lt } = s;
+    realWorld(ctx, W, H, t);
+    rack(ctx, 300, 880, t, 1); rack(ctx, 460, 880, t, 2);
+    for (let i = 0; i < 5; i++) { const q = ((t * 0.6 + i / 5) % 1); ctx.strokeStyle = `rgba(251,86,7,${0.7 * (1 - q)})`; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(380 + Math.sin(q * 8 + i) * 20, 700 - q * 160); ctx.lineTo(380 + Math.sin(q * 8 + i + 1) * 20, 680 - q * 160); ctx.stroke(); }
+    // water pipes and a fan
+    ctx.strokeStyle = "#4AA8FF"; ctx.lineWidth = 18; ctx.beginPath(); ctx.moveTo(560, 1060); ctx.lineTo(820, 1060); ctx.lineTo(820, 760); ctx.stroke();
+    ctx.save(); ctx.translate(820, 700); ctx.rotate(t * 6); ctx.fillStyle = R.chalk; for (let b = 0; b < 4; b++) { ctx.rotate(Math.PI / 2); ctx.beginPath(); ctx.ellipse(0, -40, 16, 40, 0, 0, Math.PI * 2); ctx.fill(); } ctx.restore();
+    label(ctx, "💧 पानी", 700, 1130, { size: 40, color: "#8CC8FF" });
+  },
+  race(ctx, s) {
+    const { W, H, t, lt, dur } = s;
+    realWorld(ctx, W, H, t);
+    // two lines over the years: work per unit of power rising, demand rising faster
+    const x0 = 140, x1 = 940, y0 = 1180, y1 = 560, p = ramp(lt, 0.3, dur - 0.4, (q) => q);
+    ctx.strokeStyle = R.dim; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x0, y1); ctx.lineTo(x0, y0); ctx.lineTo(x1, y0); ctx.stroke();
+    const line = (f, c) => { ctx.strokeStyle = c; ctx.lineWidth = 8; ctx.beginPath(); for (let i = 0; i <= 100 * p; i++) { const u = i / 100, x = lerp(x0, x1, u), y = lerp(y0, y1, f(u)); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); };
+    line((u) => 0.1 + 0.45 * u, R.teal); line((u) => 0.08 + 0.85 * u * u, R.coral);
+    label(ctx, "चिप्स की बचत", 560, 900, { size: 36, color: R.teal, alpha: p }); label(ctx, "माँग", 840, 620, { size: 40, color: R.coral, alpha: p });
+    label(ctx, "आकार उदाहरण · IEA 2025", W / 2, 1240, { size: 30, color: R.dim });
+  },
+  next(ctx, s) {
+    const { W, H, t, lt } = s;
+    kidWorld(ctx, W, H, t);
+    // a video frame with a face that glitches
+    ctx.fillStyle = "#22304A"; rr(ctx, 220, 560, 640, 460, 24); ctx.fill();
+    const gl = Math.sin(t * 9) > 0.7 ? 14 : 0;
+    ctx.fillStyle = "#C68863"; ctx.beginPath(); ctx.arc(540 + gl, 760, 120, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#22304A"; ctx.beginPath(); ctx.arc(540 - gl, 720, 126, Math.PI, 0); ctx.fill();
+    if (gl) { ctx.fillStyle = "rgba(255,87,112,0.5)"; ctx.fillRect(220, 740, 640, 18); }
+    ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.moveTo(500, 950); ctx.lineTo(500, 1000); ctx.lineTo(545, 975); ctx.fill();
+    label(ctx, "?", 800, 620, { size: 90, font: "Baloo", color: K.sun });
+    chintu(ctx, 860, 1320, 0.5, t, { look: -1 });
+  },
+};
+
+await setupReel({
+  scenes, bgm: "bento_warm", bgmGain: 0.14, bg: R.bg,
+  theme: { bigColor: "#FFFFFF", bigStroke: "rgba(34,48,74,0.75)", subHi: "#FFD349" },
+  bigStyle, ...overlay("AI से बना फ़र्ज़ी वीडियो कैसे पहचानें?", "स्रोत: IEA, Energy and AI (2025)"),
+});
+</script>
+</body></html>

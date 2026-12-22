@@ -1,0 +1,27 @@
+{
+ "id": "paanch-aur-pachaas-10-bijli",
+ "title": "AI को इतनी बिजली क्यों चाहिए?",
+ "voice": { "exaggeration": 0.55, "cfg_weight": 0.4, "temperature": 0.7, "tempo": 1.1 },
+ "sources": [
+  "Data centres used about 415 TWh (about 1.5% of global electricity) in 2024, projected to about 945 TWh by 2030, slightly more than Japan's total electricity use today, with AI the biggest driver: International Energy Agency, Energy and AI, April 2025.",
+  "Training large models uses thousands of GPUs for weeks to months: e.g. Meta, The Llama 3 Herd of Models, 2024 (about 16,000 H100 GPUs).",
+  "Cooling data centres uses electricity and water: Li, Yang, Islam & Ren, Making AI Less 'Thirsty', 2023; IEA, Energy and AI, 2025.",
+  "Chips are getting more efficient each generation, while demand rises faster: IEA, Energy and AI, 2025."
+ ],
+ "beats": [
+  { "world": "hook", "scene": "japan", "text": "इस दशक के आख़िर तक, दुनिया के डेटा सेंटर, क़रीब उतनी बिजली खाएँगे, जितनी आज पूरा जापान।", "big": "जापान जितनी बिजली" },
+  { "world": "hook", "scene": "japan", "text": "और इसकी सबसे बड़ी वजह है, AI।", "say": "और इसकी सबसे बड़ी वजह है, ए आई।", "big": "वजह: AI" },
+  { "world": "kid", "scene": "five", "text": "पहले, पाँच साल वालों के लिए।", "say": "सबसे पहले, पाँच साल वालों के लिए।", "big": "5" },
+  { "world": "kid", "scene": "bulbs", "text": "चिंटू का दिमाग़, लाखों छोटे बल्बों जैसा है।", "big": "लाखों बल्ब" },
+  { "world": "kid", "scene": "bulbs", "text": "हर सवाल पर, ढेर सारे बल्ब, एक साथ जलते बुझते हैं।", "big": "जलते बुझते" },
+  { "world": "kid", "scene": "bulbs", "text": "और जितना बड़ा दिमाग़, उतने ज़्यादा बल्ब, उतनी ज़्यादा बिजली।", "big": "बड़ा = ज़्यादा बिजली" },
+  { "world": "switch", "scene": "fifty", "text": "अब वही बात, पचास साल वालों के लिए।", "big": "50", "cut": true, "sfx": "sub_drop", "sfxGain": 0.6, "pause": 0.6 },
+  { "world": "real", "scene": "gpus", "text": "AI चलता है ख़ास चिप्स पर, जिन्हें GPU कहते हैं। बड़े डेटा सेंटरों में, हज़ारों एक साथ।", "say": "ए आई चलता है ख़ास चिप्स पर, जिन्हें जी पी यू कहते हैं। बड़े डेटा सेंटरों में, हज़ारों एक साथ।", "big": "हज़ारों चिप्स" },
+  { "world": "real", "scene": "gpus", "text": "एक बड़ा मॉडल सिखाने में, ये चिप्स, महीनों तक दिन रात चलते हैं।", "big": "महीनों तक" },
+  { "world": "real", "scene": "queries", "text": "फिर करोड़ों लोग, हर दिन सवाल पूछते हैं। हर जवाब में, थोड़ी सी बिजली।", "big": "हर जवाब = बिजली" },
+  { "world": "real", "scene": "cool", "text": "चिप्स गरम होती हैं, तो उन्हें ठंडा रखने में भी, बिजली और पानी लगता है।", "big": "ठंडक भी" },
+  { "world": "real", "scene": "race", "text": "अच्छी ख़बर: चिप्स हर साल, कम बिजली में ज़्यादा काम करना सीख रही हैं। पर माँग, उससे भी तेज़ बढ़ रही है।", "big": "दौड़ जारी" },
+  { "world": "kid", "scene": "next", "text": "अगले वीडियो में: AI से बना फ़र्ज़ी वीडियो, कैसे पहचानें?", "say": "अगले वीडियो में: ए आई से बना फ़र्ज़ी वीडियो, कैसे पहचानें?", "big": "फ़र्ज़ी वीडियो?" }
+ ],
+ "tail": 3.0
+}

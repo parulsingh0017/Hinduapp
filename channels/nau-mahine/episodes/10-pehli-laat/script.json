@@ -1,0 +1,26 @@
+{
+ "id": "nau-mahine-10-pehli-laat",
+ "title": "पहली लात कब महसूस होती है?",
+ "week": "16–24",
+ "reviewed_by": null,
+ "voice": { "exaggeration": 0.5, "cfg_weight": 0.4, "temperature": 0.7, "tempo": 1.1 },
+ "sources": [
+  "Fetal movements begin at about 7–8 weeks of pregnancy: de Vries, Visser & Prechtl, Early Human Development 1982.",
+  "Movements are usually first felt between about 16 and 24 weeks, often as fluttering; they should not slow down towards the end of pregnancy; report reduced movements the same day: NHS, Your baby's movements; RCOG Green-top Guideline 57.",
+  "Women who have been pregnant before often notice movements earlier; an anterior placenta can make movements harder to feel at first: RCOG patient information; Williams Obstetrics, 26th ed."
+ ],
+ "beats": [
+  { "scene": "early", "text": "आपका बच्चा, सातवें आठवें हफ़्ते से ही, हिलने लगता है।", "big": "7–8 हफ़्ते" },
+  { "scene": "early", "text": "पर आप इसे महसूस करती हैं, कई हफ़्तों बाद।", "big": "कई हफ़्ते बाद" },
+  { "scene": "when", "text": "ज़्यादातर माँओं को, पहली हलचल, क़रीब पाँचवें महीने के आसपास महसूस होती है।", "big": "18–24 हफ़्ते" },
+  { "scene": "when", "text": "जो पहले माँ बन चुकी हैं, उन्हें अक्सर थोड़ा पहले। क्योंकि वो इसे पहचान जाती हैं।", "big": "थोड़ा पहले" },
+  { "scene": "flutter", "text": "पहली हलचल, लात जैसी नहीं लगती। तितली जैसी फड़फड़ाहट, या पेट में बुलबुले।", "big": "तितली 🦋" },
+  { "scene": "placenta", "text": "अगर प्लेसेंटा पेट के आगे की तरफ़ हो, तो हलचल थोड़ी देर से महसूस हो सकती है। ये भी सामान्य है।", "big": "आगे प्लेसेंटा" },
+  { "scene": "grow", "text": "फिर ये फड़फड़ाहट, धीरे धीरे, पक्की लातें बन जाती है।", "big": "पक्की लातें" },
+  { "scene": "myth", "text": "और एक ग़लतफ़हमी। आख़िरी हफ़्तों में भी, बच्चे की हलचल कम नहीं होनी चाहिए।", "big": "कम नहीं होनी चाहिए" },
+  { "scene": "myth", "text": "हलचल कम लगे, तो उसी दिन, अस्पताल को बताइए।", "sfx": "chime", "sfxGain": 0.3 },
+  { "scene": "close", "text": "तो जब पहली बार वो तितली फड़फड़ाए, समझ लीजिए, आपके बच्चे ने, पहली बार दरवाज़ा खटखटाया है।", "big": "पहली दस्तक", "pause": 0.8 },
+  { "scene": "next", "text": "अगले वीडियो में: बच्चा साँस लेने की प्रैक्टिस, कैसे करता है?", "big": "साँस" }
+ ],
+ "tail": 3.0
+}
