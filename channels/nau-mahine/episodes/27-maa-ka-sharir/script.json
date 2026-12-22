@@ -1,29 +1,81 @@
 {
  "id": "nau-mahine-27-maa-ka-sharir",
  "title": "प्रेगनेंसी में माँ के शरीर में डेढ़ गुना ख़ून!",
- "hook": ["प्रेगनेंसी में माँ के शरीर में…", "डेढ़ गुना ख़ून!"],
+ "hook": [
+  "प्रेगनेंसी में माँ के शरीर में…",
+  "डेढ़ गुना ख़ून!"
+ ],
  "week": "पूरे नौ महीने",
  "reviewed_by": null,
- "voice": { "exaggeration": 0.65, "cfg_weight": 0.4, "temperature": 0.7, "tempo": 1.08, "child": { "pitch": 320, "formant": 1.17, "range": 1.3 } },
+ "voice": {
+  "exaggeration": 0.65,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "tempo": 1.08,
+  "child": {
+   "pitch": 320,
+   "formant": 1.17,
+   "range": 1.3
+  }
+ },
  "sources": [
   "Blood volume rises by about 40–50%, cardiac output by about 30–50%, and kidney filtration by about 50% in pregnancy: Williams Obstetrics, 26th ed., ch. 4; Soma-Pillay et al., Cardiovascular Journal of Africa 2016.",
   "The uterus grows from about 70 g and a few millilitres of space to about 1 kg holding about 5 litres at term: Williams Obstetrics, 26th ed., ch. 4.",
   "The hormone relaxin and others loosen ligaments in pregnancy: NHS, Pelvic pain in pregnancy.",
-  "Foot arch height and stiffness fall and foot length increases in pregnancy, and the change appeared permanent in 60–70% of women studied: Segal et al., Am J Phys Med Rehabil 2013.",
+  "Foot arch height and stiffness fall and foot length increases in pregnancy and the loss of arch height appears permanent (PMID 23117268): Segal et al., Am J Phys Med Rehabil 2013.",
   "Pregnancy changes grey matter in brain areas used for social understanding, for at least two years: Hoekzema et al., Nature Neuroscience 2017.",
   "Images are AI-generated illustrations."
  ],
  "beats": [
-  { "scene": "mom", "text": "मम्मी, मेरे लिए, आपका शरीर, पूरा का पूरा बदल गया!", "sfx": "sub_drop", "sfxGain": 0.5 },
-  { "scene": "blood", "text": "आपके शरीर में, क़रीब डेढ़ गुना ख़ून बन गया। ताकि मुझ तक, खाना और ऑक्सीजन पहुँचे।", "week": "1.5 गुना ख़ून" },
-  { "scene": "heart", "text": "आपका दिल, हर मिनट, पहले से बहुत ज़्यादा ख़ून, पंप करने लगा।", "week": "दिल: +30–50%" },
-  { "scene": "fruit", "text": "और मेरा घर, यानी बच्चेदानी, पहले एक नाशपाती जितनी थी। नौ महीने में, तरबूज़ जितनी हो गई!", "week": "नाशपाती → तरबूज़" },
-  { "scene": "bathroom", "text": "आपकी किडनी भी, क़रीब आधा ज़्यादा काम करने लगीं। इसीलिए, बार बार बाथरूम!", "week": "बार बार बाथरूम" },
-  { "scene": "mom", "text": "आपके जोड़, थोड़े ढीले हो गए, ताकि मेरे लिए, जगह बन सके।" },
-  { "scene": "feet", "text": "और मज़ेदार बात: कई मम्मियों के पैर का साइज़, हमेशा के लिए, बढ़ जाता है!", "week": "पैर का साइज़ ↑" },
-  { "scene": "brain", "text": "वैज्ञानिकों ने देखा, माँ का दिमाग़ भी बदलता है। शायद, मुझे समझने के लिए।", "week": "दिमाग़ भी!" },
-  { "scene": "love", "text": "तो आज, अपनी माँ को, ज़रा ज़्यादा प्यार से देखिए। उन्होंने आपके लिए, अपना पूरा शरीर बदल दिया था।", "pause": 0.8 },
-  { "scene": "mom", "text": "अगले वीडियो में: नवजात को सबसे साफ़, बस माँ का चेहरा दिखता है!" }
+  {
+   "scene": "mom",
+   "text": "मम्मी, मेरे लिए, आपका शरीर, पूरा का पूरा बदल गया!",
+   "sfx": "sub_drop",
+   "sfxGain": 0.5
+  },
+  {
+   "scene": "blood",
+   "text": "आपके शरीर में, क़रीब डेढ़ गुना ख़ून बन गया। ताकि मुझ तक, खाना और ऑक्सीजन पहुँचे।",
+   "week": "1.5 गुना ख़ून"
+  },
+  {
+   "scene": "heart",
+   "text": "आपका दिल, हर मिनट, पहले से बहुत ज़्यादा ख़ून, पंप करने लगा।",
+   "week": "दिल: +30–50%"
+  },
+  {
+   "scene": "fruit",
+   "text": "और मेरा घर, यानी बच्चेदानी, पहले एक नाशपाती जितनी थी। नौ महीने में, तरबूज़ जितनी हो गई!",
+   "week": "नाशपाती → तरबूज़"
+  },
+  {
+   "scene": "bathroom",
+   "text": "आपकी किडनी भी, क़रीब आधा ज़्यादा काम करने लगीं। इसीलिए, बार बार बाथरूम!",
+   "week": "बार बार बाथरूम"
+  },
+  {
+   "scene": "mom",
+   "text": "आपके जोड़, थोड़े ढीले हो गए, ताकि मेरे लिए, जगह बन सके।"
+  },
+  {
+   "scene": "feet",
+   "text": "और मज़ेदार बात: कई मम्मियों के पैर, प्रेगनेंसी के बाद, हमेशा के लिए, थोड़े लंबे और चपटे हो जाते हैं!",
+   "week": "पैर लंबे, चपटे"
+  },
+  {
+   "scene": "brain",
+   "text": "वैज्ञानिकों ने देखा, माँ का दिमाग़ भी बदलता है। शायद, मुझे समझने के लिए।",
+   "week": "दिमाग़ भी!"
+  },
+  {
+   "scene": "love",
+   "text": "तो आज, अपनी माँ को, ज़रा ज़्यादा प्यार से देखिए। उन्होंने आपके लिए, अपना पूरा शरीर बदल दिया था।",
+   "pause": 0.8
+  },
+  {
+   "scene": "mom",
+   "text": "अगले वीडियो में: नवजात को सबसे साफ़, बस माँ का चेहरा दिखता है!"
+  }
  ],
  "tail": 3.0
 }

@@ -20,7 +20,7 @@ torch.set_num_threads(os.cpu_count() or 4)
 tts = F5TTS(model="F5TTS_Small",
             ckpt_file=hf_hub_download("SPRINGLab/F5-Hindi-24KHz", "model_2500000.safetensors"),
             vocab_file=hf_hub_download("SPRINGLab/F5-Hindi-24KHz", "vocab.txt"),
-            vocoder_local_path=os.path.dirname(hf_hub_download("charactr/vocos-mel-24khz", "config.yaml")),
+            vocoder_local_path=os.path.dirname([hf_hub_download("charactr/vocos-mel-24khz", f) for f in ("pytorch_model.bin", "config.yaml")][-1]),
             device="cpu")
 print("ready", flush=True)
 for line in sys.stdin:

@@ -1,28 +1,81 @@
 {
  "id": "nau-mahine-30-bina-aansu",
  "title": "नवजात रोते हैं, पर आँसू नहीं आते!",
- "hook": ["नवजात रोते हैं…", "पर आँसू नहीं आते!"],
+ "hook": [
+  "नवजात रोते हैं…",
+  "पर आँसू नहीं आते!"
+ ],
  "week": "0–3 महीने",
  "reviewed_by": null,
- "voice": { "exaggeration": 0.65, "cfg_weight": 0.4, "temperature": 0.7, "tempo": 1.08, "child": { "pitch": 320, "formant": 1.17, "range": 1.3 } },
+ "voice": {
+  "exaggeration": 0.65,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "tempo": 1.08,
+  "child": {
+   "pitch": 320,
+   "formant": 1.17,
+   "range": 1.3
+  }
+ },
  "sources": [
   "Newborns make enough basal tears to keep the eyes moist, but crying tears often appear only after a few weeks to about 2–3 months: American Academy of Ophthalmology, EyeSmart.",
   "Blocked tear ducts are common in newborns and usually open by themselves in the first year; see a doctor if the eye is red, swollen or has thick discharge: NHS, Blocked tear duct in babies.",
-  "Adults could not reliably tell from the sound alone why a baby was crying (hunger, discomfort, isolation), but pain cries stood out: Lockhart-Bouron et al., Nature Communications 2022.",
-  "Crying peaks at around 6 weeks of age and then falls: Wolke, Bilgin & Samara, Journal of Pediatrics 2017.",
-  "Images are AI-generated illustrations."
+  "Images are AI-generated illustrations.",
+  "Neither machine learning nor trained adult listeners could reliably tell the cause of crying (discomfort, hunger, isolation) from the cry: Lockhart-Bouron et al., Communications Psychology 2023 (PMID 39242685).",
+  "Pain cries carry rough, chaotic 'nonlinear' sounds, and adults rate cries with them as more painful: Philosophical Transactions of the Royal Society B 2025, 380:20240023.",
+  "Fussing and crying run at about 2 hours a day (117–133 min) in the first 6 weeks and drop to about 68 minutes by 10–12 weeks; no universal peak at 6 weeks: Wolke, Bilgin & Samara, J Pediatr 2017 (PMID 28385295)."
  ],
  "beats": [
-  { "scene": "cry", "text": "मम्मी, मेरे रोने में, शोर पूरा था, पर आँसू, एक भी नहीं!", "sfx": "sub_drop", "sfxGain": 0.5 },
-  { "scene": "factory", "text": "नाटक नहीं था! मेरी आँसू बनाने वाली छोटी फ़ैक्ट्री, अभी तैयार हो रही थी।", "week": "आँसू की फ़ैक्ट्री" },
-  { "scene": "factory", "text": "आँखें गीली रखने लायक़ पानी बनता है। पर रोने वाले आँसू, अक्सर कुछ हफ़्तों से, दो तीन महीने में आते हैं।", "week": "2–3 महीने" },
-  { "scene": "dad", "text": "तब तक, मेरी आवाज़ ही, मेरी भाषा थी। भूख, नींद, गीला डायपर, या बस गोद!", "week": "रोना = भाषा" },
-  { "scene": "dad", "text": "मज़ेदार बात: एक रिसर्च में, ज़्यादातर बड़े, बस आवाज़ सुनकर, ये नहीं बता पाए, कि बच्चा भूखा है, या बस अकेला।", "week": "बड़े भी कन्फ़्यूज़!" },
-  { "scene": "cry", "text": "पर दर्द वाला रोना, सबसे अलग पहचान में आया।" },
-  { "scene": "night", "text": "और रोना, क़रीब छह हफ़्ते पर, सबसे ज़्यादा होता है। फिर, धीरे धीरे कम।", "week": "6 हफ़्ते: सबसे ज़्यादा" },
-  { "scene": "doctor", "text": "पर आँख लाल हो, सूज जाए, या गाढ़ा चिपचिपा पानी आए, तो डॉक्टर को दिखाइए।", "week": "तब डॉक्टर" },
-  { "scene": "momtear", "text": "तो आपके पहले आँसू, आपकी आँखों में नहीं, आपकी माँ की आँखों में थे।", "pause": 0.8 },
-  { "scene": "cry", "text": "अगले वीडियो में: पेट में, मुझे हिचकी क्यों आती है?" }
+  {
+   "scene": "cry",
+   "text": "मम्मी, मेरे रोने में, शोर पूरा था, पर आँसू, एक भी नहीं!",
+   "sfx": "sub_drop",
+   "sfxGain": 0.5
+  },
+  {
+   "scene": "factory",
+   "text": "नाटक नहीं था! मेरी आँसू बनाने वाली छोटी फ़ैक्ट्री, अभी तैयार हो रही थी।",
+   "week": "आँसू की फ़ैक्ट्री"
+  },
+  {
+   "scene": "factory",
+   "text": "आँखें गीली रखने लायक़ पानी बनता है। पर रोने वाले आँसू, अक्सर कुछ हफ़्तों से, दो तीन महीने में आते हैं।",
+   "week": "2–3 महीने"
+  },
+  {
+   "scene": "dad",
+   "text": "तब तक, मेरी आवाज़ ही, मेरी भाषा थी। भूख, नींद, गीला डायपर, या बस गोद!",
+   "week": "रोना = भाषा"
+  },
+  {
+   "scene": "dad",
+   "text": "मज़ेदार बात: एक रिसर्च में, ज़्यादातर बड़े, बस आवाज़ सुनकर, ये नहीं बता पाए, कि बच्चा भूखा है, या बस अकेला।",
+   "week": "बड़े भी कन्फ़्यूज़!"
+  },
+  {
+   "scene": "cry",
+   "text": "पर दर्द वाले रोने की आवाज़, खुरदुरी और टूटी टूटी होती है। और बड़े, उसे जल्दी पकड़ लेते हैं।"
+  },
+  {
+   "scene": "night",
+   "text": "पहले छह हफ़्ते, रोज़ क़रीब दो घंटे रोना, आम बात है। फिर, दो तीन महीने में, ये कम होने लगता है।",
+   "week": "रोज़ ~2 घंटे"
+  },
+  {
+   "scene": "doctor",
+   "text": "पर आँख लाल हो, सूज जाए, या गाढ़ा चिपचिपा पानी आए, तो डॉक्टर को दिखाइए।",
+   "week": "तब डॉक्टर"
+  },
+  {
+   "scene": "momtear",
+   "text": "तो आपके पहले आँसू, आपकी आँखों में नहीं, आपकी माँ की आँखों में थे।",
+   "pause": 0.8
+  },
+  {
+   "scene": "cry",
+   "text": "अगले वीडियो में: पेट में, मुझे हिचकी क्यों आती है?"
+  }
  ],
  "tail": 3.0
 }
