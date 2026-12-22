@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>माँ, सुनो ना… हफ़्ता 16: माँ, तुम्हारी चाय…</title>
+<!--
+  Episode 2 of the baby-narrated pregnancy series (docs/reels/maa-suno-na/EPISODES.md). Week 16: the mother needs
+  more iron (her blood grows by about half); chai with meals holds iron back, so keep it an hour before or after;
+  lemon, amla and orange help; the calcium tablet goes at a different time from the iron one; ask ASHA didi how much.
+  No doses are given. Render: SOCIAL_NARRATOR=baby SOCIAL_TTS_PYTHON=python3 npm run social:reel -- content/reels/maa-suno-na-02-chai --narrate <kokoro dir> [--variant b]
+-->
+<link rel="stylesheet" href="../maa-suno-na-kit/kit.css">
+</head>
+<body>
+<svg id="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="layer" id="spot"></div>
+<div class="layer" id="grain"></div>
+<div class="layer" id="vignette"></div>
+<div class="layer" id="endcard" style="opacity:0">
+  <div class="t0">हर हफ़्ते, बच्चे की ज़ुबानी</div>
+  <div class="t1">माँ, सुनो ना…</div>
+  <div class="t2">हफ़्ता 16 · माँ, तुम्हारी चाय…</div>
+  <div class="q">☕ चाय वाली मम्मियाँ, कमेंट में हाथ उठाओ!<br>दिन में कितनी चाय?</div>
+  <div class="src">जानकारी: एनीमिया मुक्त भारत (स्वास्थ्य मंत्रालय) और ICMR-NIN</div>
+</div>
+<div class="layer"><div id="badge"><svg width="46" height="40" viewBox="-23 -20 46 40" style="position:static;width:46px;height:40px">
+  <circle r="16" fill="#B9CC6A" stroke="#4A5A1E" stroke-width="2.5"/><path d="M0,-16 l2,-4 l6,0" stroke="#4A5A1E" stroke-width="2.5" fill="none"/>
+  <circle cx="-5" cy="-5" r="4" fill="#E4EFA8" opacity=".8"/></svg>
+  <span>हफ़्ता 16 · मेरा साइज़: <b>अमरूद</b></span></div></div>
+<div class="layer"><div id="cap"></div></div>
+
+<script>
+// Every line is the baby speaking. scene: womb | shadow (the mother's world on the wall).
+const VARIANT = location.hash === '#b' ? 'b' : 'a';
+const HOOK = {
+  a: { text: 'माँ, तुम्हारी चाय… मेरा आयरन चुरा लेती है!', key: 'चाय' },
+  b: { text: 'माँ, वो लाल गोली रोज़ लेती हो ना? उसके साथ एक गड़बड़ हो रही है।', key: 'गोली' },
+}[VARIANT];
+const BEATS = [
+  { scene: 'womb', beat: 'hook', ...HOOK, sfx: 'pop' },
+  { scene: 'womb', beat: 'blood', text: 'मेरे लिए खून बनाने में', key: 'खून' },
+  { scene: 'womb', beat: 'iron', text: 'तुम्हें बहुत आयरन चाहिए।', key: 'आयरन', sfx: 'flow' },
+  { scene: 'shadow', beat: 'grow', text: 'प्रेग्नेंसी में तुम्हारा खून लगभग डेढ़ गुना हो जाता है!', key: 'डेढ़', sfx: 'water' },
+  { scene: 'shadow', beat: 'asha', text: 'इसीलिए आशा दीदी ने लाल गोली दी है।', key: 'लाल', sfx: 'pop' },
+  { scene: 'shadow', beat: 'chai', text: 'पर जब तुम खाने के साथ चाय पीती हो —', key: 'चाय' },
+  { scene: 'womb', beat: 'grab', text: 'चाय आयरन को पकड़ लेती है,', key: 'पकड़', sfx: 'whoosh' },
+  { scene: 'womb', beat: 'short', text: 'और वो मुझ तक पूरा नहीं पहुँचता।', key: 'पूरा' },
+  { scene: 'shadow', beat: 'keep', text: 'चाय छोड़नी नहीं है, माँ —', key: 'छोड़नी' },
+  { scene: 'shadow', beat: 'hour', text: 'बस खाने से एक घंटा पहले या बाद।', key: 'घंटा', sfx: 'tick' },
+  { scene: 'shadow', beat: 'lemon', text: 'गोली के साथ नींबू, आँवला, संतरा —', key: 'नींबू', sfx: 'shimmer' },
+  { scene: 'womb', beat: 'help', text: 'ये आयरन को मुझ तक पहुँचाते हैं।', key: 'पहुँचाते', sfx: 'flow' },
+  { scene: 'shadow', beat: 'two', text: 'और कैल्शियम की गोली, आयरन के साथ नहीं।', key: 'साथ', sfx: 'pop' },
+  { scene: 'shadow', beat: 'ask', text: 'कितनी लेनी है, आशा दीदी से पूछना।', key: 'पूछना' },
+  { scene: 'womb', beat: 'payoff', text: 'एक घंटे का फ़र्क — मेरे लिए बड़ा फ़र्क।', key: 'फ़र्क', silence: true },
+];
+const CAP_Y = { womb: 360, shadow: 1380 };
+const EP = { endLen: 3.4 };
+</script>
+<script src="../maa-suno-na-kit/kit.js"></script>
+<script>
+// ---------------- this episode's pieces ----------------
+// Iron: red-gold beads running down the cord. Chai: a cup whose steam curls into little brown hands that catch them.
+W.beads = [];
+for (let i = 0; i < 14; i++) W.beads.push(el('circle', { r: 13, fill: '#D9483A', stroke: '#6E1418', 'stroke-width': 3, opacity: 0, filter: GLOW }, W.front));
+W.cup = el('g', { opacity: 0 }, W.front);
+el('path', { d: 'M-60,-40 L60,-40 L48,40 C44,56 -44,56 -48,40Z', fill: '#F4E4CC', stroke: INK, 'stroke-width': 5 }, W.cup);
+el('path', { d: 'M-52,-24 L52,-24', stroke: '#A0622E', 'stroke-width': 18 }, W.cup);
+el('path', { d: 'M58,-20 C96,-20 96,30 50,30', stroke: INK, 'stroke-width': 7, fill: 'none' }, W.cup);
+dotsAlong(W.cup, 'M-44,14 L44,14', '#C9763A', 14, 3);
+W.hands = [0, 1].map(() => {
+  const g = el('g', { opacity: 0 }, W.front);
+  el('path', { d: 'M0,0 C-10,-40 30,-60 20,-100', stroke: '#B07A52', 'stroke-width': 16, fill: 'none', 'stroke-linecap': 'round', opacity: 0.85 }, g);
+  el('circle', { cx: 20, cy: -110, r: 22, fill: '#B07A52', opacity: 0.9 }, g);
+  [-20, -4, 12].forEach((dx) => el('path', { d: `M${20 + dx},-124 l${dx * 0.3},-22`, stroke: '#B07A52', 'stroke-width': 10, 'stroke-linecap': 'round' }, g));
+  return g;
+});
+W.fruits = [['#D6E05A', '#6E7A1E'], ['#8FBF5A', '#3E5A1E'], ['#F29A3A', '#8A4A12']].map(([f, s]) => {
+  const g = el('g', { opacity: 0 }, W.front);
+  el('circle', { r: 30, fill: f, stroke: s, 'stroke-width': 4 }, g);
+  el('circle', { cx: -9, cy: -9, r: 9, fill: '#FFFFFF', opacity: 0.4 }, g);
+  return g;
+});
+W.clockIcon = el('g', { opacity: 0, filter: CUT }, W.front);
+el('circle', { r: 70, fill: '#FFF4E2', stroke: INK, 'stroke-width': 5 }, W.clockIcon);
+el('path', { d: 'M0,0 L0,-46 M0,0 L34,0', stroke: INK, 'stroke-width': 7, 'stroke-linecap': 'round' }, W.clockIcon);
+const ironT = tag(W.cam, 'आयरन', 380, 760);
+
+// The shadow play: the mother at her meal, ASHA didi with the red tablets, a pot of blood growing by half, the
+// chai cup moving an hour away, fruits, and the two tablets kept apart. Coloured things are the ones that matter.
+S.ma = maSeated(S.figs, 300, 1170, 1.45);
+S.asha = el('g', { opacity: 0 }, S.figs);
+el('path', { d: 'M-50,-420 C-66,-330 -78,-180 -90,0 L90,0 C80,-160 74,-300 56,-380 C50,-410 30,-422 -50,-420Z', ...shade }, S.asha);
+el('circle', { cx: 0, cy: -470, r: 48, ...shade }, S.asha);
+el('path', { d: 'M-46,-482 l-18,14 l16,6Z', ...shade }, S.asha);
+el('path', { d: 'M56,-500 C20,-540 -50,-530 -58,-488 L-44,-484 C-30,-512 10,-516 40,-494 C80,-420 96,-300 96,-170 L114,-170 C116,-320 92,-440 56,-500Z', ...shade }, S.asha);
+el('path', { d: 'M40,-400 L80,-220', stroke: SHADE, 'stroke-width': 8, opacity: 0.78 }, S.asha);
+el('rect', { x: 60, y: -240, width: 70, height: 80, rx: 10, ...shade }, S.asha);
+S.ashaArm = el('path', { stroke: SHADE, 'stroke-width': 24, 'stroke-linecap': 'round', fill: 'none', opacity: 0.78, d: 'M-20,-400 Q-90,-330 -150,-300' }, S.asha);
+S.strip = el('g', { opacity: 0 }, S.cam);
+el('rect', { x: -60, y: -22, width: 120, height: 44, rx: 8, fill: '#E8E4DA', stroke: INK, 'stroke-width': 3 }, S.strip);
+[-36, -12, 12, 36].forEach((dx) => el('ellipse', { cx: dx, cy: 0, rx: 9, ry: 12, fill: '#C9353A', stroke: '#6E1418', 'stroke-width': 2 }, S.strip));
+S.ask = el('text', { 'font-family': 'Tiro', 'font-size': 110, fill: '#FFF4E2', stroke: INK, 'stroke-width': 4, opacity: 0 }, S.cam);
+S.ask.textContent = '?';
+// Two pots: one full, and a half: the blood grows by about half.
+S.pots = [0, 1].map((i) => {
+  const g = el('g', { opacity: 0, filter: CUT }, S.cam);
+  el('path', { d: 'M-70,-40 C-90,40 -60,110 0,112 C60,110 90,40 70,-40 C60,-70 40,-74 30,-90 L-30,-90 C-40,-74 -60,-70 -70,-40Z', fill: '#C98A3A', stroke: INK, 'stroke-width': 5 }, g);
+  const clip = el('clipPath', { id: `potclip${i}` }, defs);
+  el('path', { d: 'M-66,-40 C-86,40 -58,106 0,108 C58,106 86,40 66,-40Z' }, clip);
+  const fill = el('rect', { x: -100, y: 110, width: 200, height: 0, fill: '#C9353A', 'clip-path': `url(#potclip${i})` }, g);
+  dotsAlong(g, 'M-60,-60 L60,-60', '#FFF1DC', 14, 3);
+  return { g, fill };
+});
+S.cup = el('g', { opacity: 0 }, S.cam);
+el('path', { d: 'M-44,-30 L44,-30 L36,30 C32,42 -32,42 -36,30Z', ...shade }, S.cup);
+el('path', { d: 'M42,-14 C70,-14 70,22 36,22', stroke: SHADE, 'stroke-width': 7, fill: 'none', opacity: 0.78 }, S.cup);
+S.steam = [0, 1, 2].map(() => el('path', { stroke: '#FFFFFF', 'stroke-width': 7, fill: 'none', 'stroke-linecap': 'round', opacity: 0 }, S.cam));
+S.clock = clockShadow(S.figs, 840, 640, 72);
+S.fruits = [['#D6E05A', '#6E7A1E', 'नींबू'], ['#8FBF5A', '#3E5A1E', 'आँवला'], ['#F29A3A', '#8A4A12', 'संतरा']].map(([f, s, name], i) => {
+  const g = el('g', { opacity: 0, filter: CUT }, S.cam);
+  el('circle', { r: 56, fill: f, stroke: s, 'stroke-width': 5 }, g);
+  el('circle', { cx: -16, cy: -18, r: 15, fill: '#FFFFFF', opacity: 0.4 }, g);
+  dotsAlong(g, ellipsePath(0, 0, 40, 40), s, 12, 2.4, 0.5);
+  const tx = el('text', { y: 110, 'text-anchor': 'middle', 'font-family': 'Mukta', 'font-weight': 700, 'font-size': 40, fill: '#6B1E18' }, g);
+  tx.textContent = name;
+  return g;
+});
+S.tabs = [['#F6F2EA', 'कैल्शियम'], ['#C9353A', 'आयरन']].map(([f, name]) => {
+  const g = el('g', { opacity: 0, filter: CUT }, S.cam);
+  el('ellipse', { rx: 50, ry: 66, fill: f, stroke: INK, 'stroke-width': 5 }, g);
+  el('path', { d: 'M-40,0 L40,0', stroke: INK, 'stroke-width': 3, opacity: 0.4 }, g);
+  const tx = el('text', { y: 120, 'text-anchor': 'middle', 'font-family': 'Mukta', 'font-weight': 700, 'font-size': 40, fill: '#6B1E18' }, g);
+  tx.textContent = name;
+  return g;
+});
+S.apart = el('g', { opacity: 0 }, S.cam);
+el('path', { d: 'M-40,0 L-80,0 M-62,-18 L-80,0 L-62,18 M40,0 L80,0 M62,-18 L80,0 L62,18', stroke: '#6B1E18', 'stroke-width': 8, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, S.apart);
+
+// ---------------- scenes ----------------
+const SCENES = {
+  womb: { root: W.root, draw(t) {
+    // Camera: on the baby for the hook; along the cord as the iron comes down and the chai catches it; back on the
+    // baby when the fruits bring it through; wide for the payoff.
+    const [z, cx, cy] = keyed(t, [
+      [0, [1.3, 470, 1000]],
+      [at('iron'), [1.15, 660, 1150], 1.2],
+      [at('grab'), [1.3, 720, 1150], 1.0],
+      [at('help'), [1.12, 600, 1120], 1.0],
+      [at('payoff'), [0.95, 540, 1000], 2.0],
+    ]);
+    const toScreen = shoot(W.cam, z, cx, cy);
+    wombBase(t);
+    cordFlow(t, 0.35, 0);
+    setEyes(0, t);
+    // Iron beads down the cord; on "grab" the chai hands catch most of them mid-way; with the fruits, all get through.
+    const L = W.cord.getTotalLength();
+    const beadsOn = t >= at('iron') ? clamp((t - at('iron')) / 0.5) : 0;
+    const caught = t >= at('grab') && t < at('help') ? ease(beatK('grab', t, 0.8)) : 0;
+    const handsAt = W.cord.getPointAtLength(L * 0.45);
+    W.beads.forEach((d, i) => {
+      let p = ((i / W.beads.length) + (t - at('iron')) * 0.18) % 1;
+      const stop = caught && i % 3 !== 0;
+      if (stop) p = Math.min(p, 0.53 + (i % 4) * 0.012);
+      const q = W.cord.getPointAtLength(L * (1 - p));
+      d.setAttribute('cx', q.x + (stop && p >= 0.53 ? Math.sin(i) * 26 : 0)); d.setAttribute('cy', q.y + (stop && p >= 0.53 ? Math.cos(i) * 20 : 0));
+      d.setAttribute('opacity', (beadsOn * (t >= at('payoff') ? 1 : 1)).toFixed(2));
+    });
+    // The chai cup and its steam-hands, beside the cord.
+    const cupOn = clamp(caught * 2) * (VARIANT === 'a' || t > at('grab') ? 1 : 1);
+    const hookCup = VARIANT === 'a' ? Math.sin(clamp((t - 0.3) / Math.max(1, endOf('hook') - 0.3)) * Math.PI) : 0;
+    const cupK = Math.max(cupOn, hookCup);
+    W.cup.setAttribute('opacity', cupK.toFixed(2));
+    const nearFace = t < endOf('hook') ? 1 : 0;
+    const cupX = nearFace ? BABY.x + 170 : handsAt.x + 190, cupY = nearFace ? BABY.y - 330 : handsAt.y + 40;
+    W.cup.setAttribute('transform', `translate(${cupX},${cupY}) scale(${1.2 + 0.03 * Math.sin(t * 3)})`);
+    W.hands.forEach((h, i) => {
+      const reach = Math.max(caught, hookCup);
+      h.setAttribute('opacity', reach.toFixed(2));
+      h.setAttribute('transform', `translate(${cupX - 30 + i * 50},${cupY - 50}) rotate(${-50 - i * 20 + Math.sin(t * 4 + i) * 8}) scale(${0.6 + 0.5 * reach})`);
+    });
+    // The fruits escort the beads down on "help".
+    W.fruits.forEach((f, i) => {
+      const k = t >= at('help') ? clamp((t - at('help')) / 2.2 - i * 0.12) : 0;
+      const q = W.cord.getPointAtLength(L * (1 - ease(k) * 0.95));
+      f.setAttribute('transform', `translate(${q.x + 52},${q.y - 20}) scale(${backOut(clamp(k * 4))})`);
+      f.setAttribute('opacity', (k > 0 ? 1 - ease((t - at('payoff')) / 0.8) : 0).toFixed(2));
+    });
+    // The baby: arms crossed, pouting, while the iron is caught; smiling when it arrives.
+    const sulk = caught;
+    setArm(lerp(-178, -60, sulk), lerp(-40, 40, sulk));
+    B.mouth.setAttribute('opacity', t >= at('help') + 0.6 ? 0 : 1);
+    B.smile.setAttribute('opacity', t >= at('help') + 0.6 ? 1 : 0);
+    B.brows.setAttribute('d', sulk > 0.5 ? 'M-160,-230 q22,-4 44,6 M-62,-224 q22,-10 44,-6' : 'M-160,-236 q22,-12 44,0 M-62,-240 q22,-12 44,0');
+    W.babyGlow.setAttribute('opacity', (0.45 + 0.35 * clamp((t - at('help') - 1) / 1.5) - 0.2 * sulk).toFixed(2));
+    placeTag(ironT, t, t >= at('iron') ? beatK('iron', t, 0.5) * (1 - beatK('grab', t, 0.3)) : 0);
+    // The payoff: a clock, one hour on, glowing over the baby.
+    const ck = backOut(beatK('payoff', t, 0.7));
+    W.clockIcon.setAttribute('opacity', clamp(ck).toFixed(2));
+    W.clockIcon.setAttribute('transform', `translate(${BABY.x - 280},${BABY.y - 420}) scale(${ck}) rotate(${Math.sin(t) * 3})`);
+    const [lx, ly, lr] = keyed(t, [[0, [430, 990, 420]], [at('iron'), [660, 1200, 560], 0.8], [at('grab'), [760, 1200, 420], 0.8], [at('help'), [560, 1100, 600], 1.0], [at('payoff'), [520, 1000, 640], 1.6]]);
+    const [sx, sy] = toScreen(lx, ly);
+    return [sx, sy, lr * z];
+  } },
+  shadow: { root: S.root, draw(t) {
+    const [z, cx, cy] = keyed(t, [[0, [1.0, 540, 980]], [at('two'), [1.0, 540, 900], 0.8]]);
+    shoot(S.cam, z + Math.sin(t * 0.5) * 0.005, cx, cy);
+    // Who is on the wall: the mother at her meal for most of it; ASHA didi for "asha" and "ask".
+    const ashaOn = Math.max(clamp((t - at('asha') + 0.2) / 0.4) * clamp((at('chai') - t) / 0.4), clamp((t - at('ask') + 0.2) / 0.4));
+    S.asha.setAttribute('opacity', ashaOn.toFixed(2));
+    S.asha.setAttribute('transform', 'translate(800,1300) scale(1.3)');
+    const maOn = clamp((at('two') - t) / 0.4) + clamp((t - at('ask') + 0.2) / 0.4);
+    S.ma.g.setAttribute('opacity', clamp(maOn).toFixed(2));
+    // Her hand: to her mouth with the chai on "chai"; resting otherwise.
+    const sip = t >= at('chai') && t < endOf('chai') ? Math.max(0, Math.sin((t - at('chai')) * 2.4)) : 0;
+    S.ma.arm.setAttribute('d', `M18,-250 Q${lerp(120, 80, sip)},${lerp(-170, -240, sip)} ${lerp(150, 70, sip)},${lerp(-80, -310, sip)}`);
+    S.ma.roti.setAttribute('opacity', 0);
+    // The pots: one fills, then a second fills halfway.
+    const g1 = clamp((t - at('grow') - 0.3) / 1.0), g2 = clamp((t - at('grow') - 1.4) / 0.9);
+    const potsOn = clamp((t - at('grow')) / 0.3) * clamp((at('asha') - t) / 0.3);
+    S.pots.forEach((p, i) => {
+      p.g.setAttribute('opacity', potsOn.toFixed(2));
+      p.g.setAttribute('transform', `translate(${i ? 780 : 560},760) scale(1.3)`);
+      const lvl = i ? 0.5 * ease(g2) : ease(g1);
+      p.fill.setAttribute('y', (110 - 200 * lvl).toFixed(1)); p.fill.setAttribute('height', (200 * lvl).toFixed(1));
+    });
+    // The tablet strip, in colour, held out by ASHA didi.
+    S.strip.setAttribute('opacity', (ashaOn * (t < at('chai') ? 1 : 0)).toFixed(2));
+    S.strip.setAttribute('transform', `translate(${800 - 1.3 * 150},${1300 - 1.3 * 300}) scale(1.6) rotate(-8)`);
+    S.ask.setAttribute('opacity', (t >= at('ask') ? clamp((t - at('ask') - 0.3) / 0.3) : 0).toFixed(2));
+    S.ask.setAttribute('x', 560); S.ask.setAttribute('y', 760 + Math.sin(t * 3) * 8);
+    // The chai cup: beside her thali, then it slides an hour away as the clock's hand moves.
+    const away = ease(clamp((t - at('hour') - 0.4) / 1.2));
+    const cupOn = clamp((t - at('chai') + 0.2) / 0.4) * clamp((at('lemon') - t) / 0.4);
+    const cx0 = 300 + 1.45 * 250, cy0 = 1170 - 1.45 * 70;
+    S.cup.setAttribute('opacity', cupOn.toFixed(2));
+    S.cup.setAttribute('transform', `translate(${lerp(cx0, 860, away)},${lerp(cy0, 900, away)}) scale(1.3)`);
+    S.steam.forEach((s, i) => {
+      const x = lerp(cx0, 860, away) - 30 + i * 30, y = lerp(cy0, 900, away) - 60;
+      s.setAttribute('d', `M${x},${y} q${-14 + Math.sin(t * 3 + i) * 10},-30 0,-60 q${14},-30 0,-60`);
+      s.setAttribute('opacity', (cupOn * 0.6).toFixed(2));
+    });
+    S.clock.g.setAttribute('opacity', (clamp((t - at('keep') + 0.2) / 0.4) * clamp((at('lemon') - t) / 0.4)).toFixed(2));
+    S.clock.set(1 + ease(clamp((t - at('hour') - 0.4) / 1.2)));
+    // Fruits pop up one by one with their names.
+    S.fruits.forEach((f, i) => {
+      const k = backOut(clamp((t - at('lemon') - i * 0.55) / 0.5));
+      f.setAttribute('opacity', (clamp(k) * clamp((at('help') + 0.2 - t) / 0.4)).toFixed(2));
+      f.setAttribute('transform', `translate(${500 + i * 200},760) scale(${1.35 * k})`);
+    });
+    // The two tablets: side by side, then pushed apart.
+    const apart = ease(clamp((t - at('two') - 0.8) / 0.9));
+    S.tabs.forEach((g, i) => {
+      const on = clamp((t - at('two')) / 0.4) * clamp((at('ask') - t) / 0.4);
+      g.setAttribute('opacity', on.toFixed(2));
+      g.setAttribute('transform', `translate(${540 + (i ? 1 : -1) * lerp(70, 230, apart)},900) scale(1.4)`);
+    });
+    S.apart.setAttribute('opacity', (apart * clamp((at('ask') - t) / 0.4)).toFixed(2));
+    S.apart.setAttribute('transform', 'translate(540,900) scale(1.4)');
+    const [lx, ly, lr] = keyed(t, [[0, [600, 900, 600]], [at('asha'), [680, 950, 600], 0.8], [at('chai'), [520, 980, 560], 0.8], [at('lemon'), [540, 820, 600], 0.8], [at('two'), [540, 900, 520], 0.8], [at('ask'), [640, 950, 640], 0.8]]);
+    S.lamp.setAttribute('cx', lx); S.lamp.setAttribute('cy', ly);
+    return [lx, ly, lr];
+  } },
+};
+runReel(SCENES);
+</script>
+</body>
+</html>

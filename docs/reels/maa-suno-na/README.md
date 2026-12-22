@@ -125,7 +125,7 @@ Each episode is drawn in code and rendered to a 1080×1920 MP4 with the baby's v
 | `content/reels/maa-suno-na-kit/` | What every episode shares: `kit.js` (the womb, the baby, the cord and placenta, the shadow-play figures, the camera, light, captions and timeline), `kit.css`, and `music.py` (the soundtrack) |
 | `content/reels/maa-suno-na-NN-name/` | One episode: `reel.html` (its lines, hooks A and B, and its own scenes) and a `music.py` that uses the kit's |
 
-**Built so far:** episodes 1 (खाना), 4 (लात) and 7 (करवट), the first test week's three episodes, each with both hooks.
+**Built so far:** weeks 1 and 2 of the test: episodes 1 (खाना), 4 (लात), 7 (करवट), 2 (चाय), 5 (स्वाद) and 9 (रंग), each with both hooks.
 
 **Render one** (needs ffmpeg, Playwright's Chromium, `pip install "sherpa-onnx==1.13.8" numpy`, and the Kokoro model `kokoro-multi-lang-v1_0` from the sherpa-onnx "tts-models" GitHub release):
 
@@ -148,4 +148,5 @@ SOCIAL_NARRATOR=baby SOCIAL_TTS_PYTHON=python3 npm run social:reel -- content/re
 **Not done yet:**
 - **No doctor has reviewed the scripts.** The end cards say where the facts come from but don't claim "डॉक्टर से जाँची गई" ("checked by a doctor"); add that line only once one has.
 - **The voice is synthetic.**
-- **Episodes 2, 3, 5, 6, 8, 9 and 10** are written but not built.
+- **Episodes 3, 6, 8 and 10** are written but not built.
+- **Episode 9 shows Kanha as his peacock feather and flute in a blue light, not a drawn face:** code-drawn art could make a deity look careless, and STYLE.md says deities are never comic.

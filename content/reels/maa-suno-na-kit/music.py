@@ -127,6 +127,17 @@ def sfx(kind):
             i = int(k * 0.55 * SR)
             s[i:i + len(c)] += c
         return s
+    if kind == "flute":  # a soft bansuri phrase: breathy, with a little vibrato (Sa Re Ga Pa, falling back to Ga)
+        notes = [(587.3, 0.35), (659.3, 0.35), (740.0, 0.45), (880.0, 0.7), (740.0, 0.9)]
+        out = []
+        for f, d in notes:
+            tt = np.arange(int(d * SR)) / SR
+            vib = 1 + 0.006 * np.sin(2 * np.pi * 5.5 * tt) * np.clip(tt / 0.25, 0, 1)
+            tone = np.sin(2 * np.pi * np.cumsum(f * vib) / SR) + 0.25 * np.sin(2 * np.pi * np.cumsum(2 * f * vib) / SR)
+            breath = lowpass(rng.standard_normal(len(tt)), 3000) * 0.15
+            e = np.minimum(1, tt / 0.06) * np.minimum(1, (d - tt) / 0.08)
+            out.append((tone + breath) * e)
+        return np.concatenate(out) * 0.09
     if kind == "heartbeat":
         return thump(50, 0.4, 0.1) * 0.6
     if kind == "water":

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>माँ, सुनो ना… हफ़्ता 32: केसर से रंग?</title>
+<!--
+  Episode 9 of the baby-narrated pregnancy series (docs/reels/maa-suno-na/EPISODES.md). Week 32: a baby's skin colour
+  is set by both parents' genes from the first day; saffron milk, coconut water or oranges don't change it. Milk is
+  good (calcium), coconut water is good (water). "कान्हा भी तो साँवले थे" (Krishna was dark too), shown with
+  his peacock feather and flute, not a drawn face. Dadi is loved, never mocked.
+  Render: SOCIAL_NARRATOR=baby SOCIAL_TTS_PYTHON=python3 npm run social:reel -- content/reels/maa-suno-na-09-rang --narrate <kokoro dir> [--variant b]
+-->
+<link rel="stylesheet" href="../maa-suno-na-kit/kit.css">
+</head>
+<body>
+<svg id="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="layer" id="spot"></div>
+<div class="layer" id="grain"></div>
+<div class="layer" id="vignette"></div>
+<div class="layer" id="endcard" style="opacity:0">
+  <div class="t0">हर हफ़्ते, बच्चे की ज़ुबानी</div>
+  <div class="t1">माँ, सुनो ना…</div>
+  <div class="t2">हफ़्ता 32 · केसर से रंग?</div>
+  <div class="q">👇 कमेंट में बताइए:<br>प्रेग्नेंसी में कौन-सी बात सुनी, जो सच नहीं निकली?</div>
+  <div class="src">जानकारी: त्वचा का रंग माता-पिता दोनों के जीन से तय होता है (NIH MedlinePlus)</div>
+</div>
+<div class="layer"><div id="badge"><svg width="44" height="44" viewBox="-22 -22 44 44" style="position:static;width:44px;height:44px">
+  <circle r="18" fill="#8A5A2E" stroke="#3E2410" stroke-width="2.5"/><circle cx="-4" cy="-6" r="2.5" fill="#3E2410"/><circle cx="4" cy="-6" r="2.5" fill="#3E2410"/><circle cx="0" cy="2" r="2.5" fill="#3E2410"/></svg>
+  <span>हफ़्ता 32 · मेरा साइज़: <b>बड़ा नारियल</b></span></div></div>
+<div class="layer"><div id="cap"></div></div>
+
+<script>
+// Every line is the baby speaking. scene: womb | shadow (dadi, the mother, the things on the shelf) | genes | kanha.
+const VARIANT = location.hash === '#b' ? 'b' : 'a';
+const HOOK = {
+  a: { scene: 'womb', text: 'माँ, केसर वाला दूध पीने से — मेरा रंग नहीं बदलेगा।', key: 'केसर' },
+  b: { scene: 'shadow', text: 'दादी कहती हैं नारियल पानी पियो, बच्चा गोरा होगा… माँ, सच सुनोगी?', key: 'सच' },
+}[VARIANT];
+const BEATS = [
+  { beat: 'hook', ...HOOK, sfx: 'pop' },
+  { scene: 'genes', beat: 'day1', text: 'मेरा रंग तो पहले दिन ही तय हो गया था —', key: 'पहले', sfx: 'shimmer' },
+  { scene: 'genes', beat: 'genes', text: 'तुम्हारे और पापा के जीन से।', key: 'जीन', sfx: 'flow' },
+  { scene: 'womb', beat: 'like', text: 'जैसे आँखों का रंग, बालों का रंग,', key: 'आँखों' },
+  { scene: 'womb', beat: 'skin', text: 'वैसे ही त्वचा का रंग।', key: 'त्वचा' },
+  { scene: 'shadow', beat: 'list', text: 'केसर, नारियल पानी, संतरा —', key: 'केसर', sfx: 'pop' },
+  { scene: 'womb', beat: 'no', text: 'कोई भी मेरा रंग नहीं बदलता।', key: 'नहीं', sfx: 'thump' },
+  { scene: 'shadow', beat: 'milk', text: 'दूध अच्छा है, उससे मेरी हड्डियाँ बनती हैं।', key: 'हड्डियाँ', sfx: 'shimmer' },
+  { scene: 'shadow', beat: 'coco', text: 'नारियल पानी अच्छा है, तुम्हें पानी मिलता है।', key: 'पानी', sfx: 'water' },
+  { scene: 'womb', beat: 'mine', text: 'पर मेरा रंग? वो तो मेरा है।', key: 'मेरा' },
+  { scene: 'kanha', beat: 'kanha', text: 'कान्हा भी तो साँवले थे, माँ!', key: 'साँवले', sfx: 'flute' },
+  { scene: 'womb', beat: 'payoff', text: 'मुझे देखकर बस मुस्कुरा देना। रंग मत देखना।', key: 'मुस्कुरा', silence: true },
+];
+const CAP_Y = { womb: 360, shadow: 1380, genes: 360, kanha: 360 };
+const EP = { endLen: 3.4 };
+</script>
+<script src="../maa-suno-na-kit/kit.js"></script>
+<script>
+// ---------------- this episode's pieces ----------------
+// Coloured streams (saffron, coconut, orange) that bounce off the womb wall: "boing".
+W.streams = ['#E8962E', '#F4F0E4', '#F29A3A'].map((c) => el('path', { stroke: c, 'stroke-width': 30, fill: 'none', 'stroke-linecap': 'round', opacity: 0, filter: GLOW }, W.front));
+W.boing = el('text', { 'font-family': 'Tiro', 'font-size': 80, fill: '#FFF4E2', stroke: INK, 'stroke-width': 4, opacity: 0, 'text-anchor': 'middle' }, W.front);
+W.boing.textContent = 'टप!';
+W.glowEyes = el('ellipse', { rx: 120, ry: 44, fill: '#FFE7A8', opacity: 0, filter: SOFT }, W.front);
+W.glowHair = el('circle', { r: 60, fill: '#FFE7A8', opacity: 0, filter: SOFT }, W.front);
+W.glowSkin = el('ellipse', { rx: 330, ry: 380, fill: '#FFE7A8', opacity: 0, filter: SOFT }, W.back);
+W.mine = el('g', { opacity: 0, filter: GLOW }, W.front);
+for (let i = 0; i < 10; i++) { const a = (i / 10) * Math.PI * 2; el('path', { d: `M${Math.cos(a) * 360},${Math.sin(a) * 400} l${Math.cos(a) * 40},${Math.sin(a) * 40}`, stroke: '#FFE7A8', 'stroke-width': 10, 'stroke-linecap': 'round' }, W.mine); }
+
+// Genes: a strand of light from the mother and one from papa twist together into a rangoli spiral.
+const G = { root: el('g', { opacity: 0 }) };
+G.cam = el('g', {}, G.root);
+el('rect', { x: -400, y: -400, width: 1900, height: 2700, fill: radial('genesbg', [[0, '#FFE9CF'], [0.6, '#F6C09E'], [1, '#C9685A']], '50%', '50%', '65%') }, G.cam);
+dotsAlong(G.cam, ellipsePath(540, 1000, 420, 420), '#FFF4E2', 26, 4, 0.7);
+G.figs = el('g', { filter: SHADOWBLUR }, G.cam);
+G.ma = maSeated(G.figs, 180, 1500, 1.0, { thali: false });
+G.pa = paSeated(G.figs, 900, 1500, 1.0); G.pa.g.setAttribute('opacity', 1);
+G.ma.arm.setAttribute('d', 'M18,-250 Q120,-170 150,-80'); G.ma.roti.setAttribute('opacity', 0);
+G.pa.arm.setAttribute('d', 'M-30,-276 Q-90,-200 -120,-120');
+G.strands = [['#FFD25E', 0], ['#F29A9A', Math.PI]].map(([c, ph]) => ({ path: el('path', { stroke: c, 'stroke-width': 14, fill: 'none', 'stroke-linecap': 'round', filter: GLOW }, G.cam), ph, beads: [] }));
+G.rungs = el('g', {}, G.cam);
+G.flower = el('g', { opacity: 0 }, G.cam);
+for (let k = 0; k < 12; k++) { const a = (k / 12) * Math.PI * 2; el('ellipse', { cx: 540 + Math.cos(a) * 90, cy: 900 + Math.sin(a) * 90, rx: 44, ry: 18, fill: k % 2 ? '#FFD25E' : '#F29A9A', stroke: INK, 'stroke-width': 3, transform: `rotate(${(a * 180) / Math.PI} ${540 + Math.cos(a) * 90} ${900 + Math.sin(a) * 90})` }, G.flower); }
+el('circle', { cx: 540, cy: 900, r: 46, fill: '#FFF4E2', stroke: INK, 'stroke-width': 3 }, G.flower);
+dotsAlong(G.flower, ellipsePath(540, 900, 170, 170), '#FFF4E2', 18, 4);
+
+// The shadow play: dadi and the mother, and the things on the shelf in colour.
+S.ma = maSeated(S.figs, 260, 1180, 1.35, { thali: false });
+S.ma.roti.setAttribute('opacity', 0);
+S.dadi = el('g', { transform: 'translate(820,1180) scale(-1.35,1.35)' }, S.figs);
+el('ellipse', { cx: 30, cy: -26, rx: 160, ry: 42, ...shade }, S.dadi);
+el('path', { d: 'M-60,-56 C-96,-150 -70,-240 -20,-262 L30,-262 C56,-240 64,-160 70,-60Z', ...shade }, S.dadi);
+el('circle', { cx: 30, cy: -300, r: 48, ...shade }, S.dadi);
+el('path', { d: 'M76,-310 l16,12 l-14,6Z', ...shade }, S.dadi);
+el('path', { d: 'M-26,-344 C10,-374 66,-364 80,-324 L66,-318 C50,-350 10,-354 -16,-332 C-60,-280 -80,-180 -68,-80 L-88,-80 C-104,-200 -70,-300 -26,-344Z', ...shade }, S.dadi);
+el('path', { d: 'M40,-240 Q120,-190 140,-120', stroke: SHADE, 'stroke-width': 24, fill: 'none', 'stroke-linecap': 'round', opacity: 0.78 }, S.dadi);
+el('path', { d: 'M150,-130 L170,10', stroke: SHADE, 'stroke-width': 10, 'stroke-linecap': 'round', opacity: 0.78 }, S.dadi);
+function glass(c) { const g = el('g', { opacity: 0, filter: CUT }, S.cam); el('path', { d: 'M-40,-70 L40,-70 L32,70 L-32,70Z', fill: '#EEF2F4', stroke: INK, 'stroke-width': 5, opacity: 0.9 }, g); el('path', { d: 'M-36,-30 L36,-30 L32,66 L-32,66Z', fill: c }, g); return g; }
+function coconut() { const g = el('g', { opacity: 0, filter: CUT }, S.cam); el('circle', { r: 62, fill: '#7A4A22', stroke: INK, 'stroke-width': 5 }, g); el('path', { d: 'M-50,-30 q50,-30 100,0', stroke: '#5A3212', 'stroke-width': 6, fill: 'none' }, g); el('path', { d: 'M10,-60 L30,-110', stroke: '#E8D8A0', 'stroke-width': 8 }, g); return g; }
+function orange() { const g = el('g', { opacity: 0, filter: CUT }, S.cam); el('circle', { r: 56, fill: '#F29A3A', stroke: '#8A4A12', 'stroke-width': 5 }, g); el('path', { d: 'M0,-56 l10,-16 l20,4', stroke: '#4A7A2E', 'stroke-width': 6, fill: 'none' }, g); el('circle', { cx: -16, cy: -16, r: 14, fill: '#FFFFFF', opacity: 0.35 }, g); return g; }
+S.items = [glass('#F2B544'), coconut(), orange()];
+S.itemNames = ['केसर वाला दूध', 'नारियल पानी', 'संतरा'].map((s) => { const tx = el('text', { 'text-anchor': 'middle', 'font-family': 'Mukta', 'font-weight': 700, 'font-size': 36, fill: '#6B1E18', opacity: 0 }, S.cam); tx.textContent = s; return tx; });
+S.milk = glass('#FBF8F2');
+S.bones = [];
+for (let i = 0; i < 10; i++) S.bones.push(el('circle', { r: 10, fill: '#FFFFFF', stroke: '#C9A86A', 'stroke-width': 2, opacity: 0, filter: GLOW }, S.cam));
+S.wave = el('path', { fill: '#7AB8E0', opacity: 0, filter: SOFT }, S.cam);
+S.hearts = [];
+for (let i = 0; i < 3; i++) { const h = el('path', { d: 'M0,10 C-30,-14 -16,-36 0,-20 C16,-36 30,-14 0,10Z', fill: '#E8632E', opacity: 0 }, S.cam); S.hearts.push(h); }
+
+// Kanha: his peacock feather and flute in a soft blue light, drawn as a temple mural would ornament them.
+const K = { root: el('g', { opacity: 0 }) };
+K.cam = el('g', {}, K.root);
+el('rect', { x: -400, y: -400, width: 1900, height: 2700, fill: radial('kanhabg', [[0, '#3E5A9A'], [0.55, '#25386E'], [1, '#141E40']], '50%', '48%', '65%') }, K.cam);
+K.glow = el('circle', { cx: 540, cy: 900, r: 380, fill: '#7FA6E8', opacity: 0.45, filter: SOFT }, K.cam);
+dotsAlong(K.cam, ellipsePath(540, 900, 430, 430), '#F4C452', 26, 4, 0.8);
+dotsAlong(K.cam, ellipsePath(540, 900, 460, 460), '#F4C452', 34, 3, 0.5);
+K.feather = el('g', {}, K.cam);
+el('path', { d: 'M0,360 C-10,200 -6,40 0,-260', stroke: '#E8D8A0', 'stroke-width': 8, fill: 'none' }, K.feather);
+for (let i = 0; i < 26; i++) { const y = 300 - i * 20; const w = 40 + Math.sin((i / 26) * Math.PI) * 120; el('path', { d: `M0,${y} C${-w * 0.6},${y - 30} ${-w},${y - 60} ${-w * 0.9},${y - 80} M0,${y} C${w * 0.6},${y - 30} ${w},${y - 60} ${w * 0.9},${y - 80}`, stroke: i % 2 ? '#2E8A6E' : '#3EA07E', 'stroke-width': 7, fill: 'none', opacity: 0.9 }, K.feather); }
+el('ellipse', { cx: 0, cy: -150, rx: 110, ry: 140, fill: '#2E9A7E', stroke: '#1E5A4A', 'stroke-width': 5 }, K.feather);
+el('ellipse', { cx: 0, cy: -140, rx: 74, ry: 96, fill: '#D9A23A', stroke: '#8A5A12', 'stroke-width': 4 }, K.feather);
+el('ellipse', { cx: 0, cy: -132, rx: 46, ry: 60, fill: '#2A4AA8', stroke: '#14246A', 'stroke-width': 4 }, K.feather);
+el('ellipse', { cx: 0, cy: -126, rx: 22, ry: 30, fill: '#0E1A3E' }, K.feather);
+dotsAlong(K.feather, ellipsePath(0, -150, 96, 124), '#F4E4A8', 14, 3, 0.9);
+K.flute = el('g', {}, K.cam);
+el('rect', { x: -330, y: -16, width: 660, height: 32, rx: 16, fill: '#C98A3A', stroke: '#5A3212', 'stroke-width': 5 }, K.flute);
+[-200, -140, -80, -20, 40, 100].forEach((x) => el('circle', { cx: x, cy: 0, r: 7, fill: '#3E2410' }, K.flute));
+[-280, 250].forEach((x) => { el('rect', { x, y: -18, width: 30, height: 36, fill: '#A3362B', stroke: '#5A3212', 'stroke-width': 3 }, K.flute); });
+el('path', { d: 'M270,16 C290,60 270,110 250,150 M280,16 C310,70 300,120 290,160', stroke: '#F4C452', 'stroke-width': 6, fill: 'none' }, K.flute);
+K.notes = [0, 1, 2].map(() => { const tx = el('text', { 'font-size': 70, fill: '#F4C452', opacity: 0, 'font-family': 'serif' }, K.cam); tx.textContent = '♪'; return tx; });
+
+// ---------------- scenes ----------------
+const SCENES = {
+  womb: { root: W.root, draw(t) {
+    // Camera: on the face; wide as the streams bounce off; close for "mine" and the last smile.
+    const [z, cx, cy] = keyed(t, [
+      [0, [1.25, 470, 1020]],
+      [at('like'), [1.35, 440, 960], 1.0],
+      [at('no'), [1.0, 540, 1040], 0.8],
+      [at('mine'), [1.2, 480, 1020], 1.0],
+      [at('payoff'), [1.45, 450, 980], 1.6],
+    ]);
+    const toScreen = shoot(W.cam, z, cx, cy);
+    wombBase(t);
+    cordFlow(t, 0.5, 0);
+    setEyes(1, t);
+    // At the end the baby looks straight at us.
+    B.pupils.forEach((p) => p.setAttribute('transform', t >= at('payoff') ? 'translate(-4,2)' : `translate(${Math.sin(t * 0.7) * 3},0)`));
+    // Streams pour toward the baby and bounce off the wall (hook a, and "no").
+    const pour = (s, d = 1.8) => (t >= s && t < s + d ? (t - s) / d : -1);
+    const k = VARIANT === 'a' && t < endOf('hook') ? pour(0.6, Math.max(1.5, endOf('hook') - 0.8)) : pour(at('no'), Math.max(1.5, endOf('no') - at('no')));
+    W.streams.forEach((p, i) => {
+      if (k < 0 || (VARIANT === 'a' && t < endOf('hook') && i > 0)) { p.setAttribute('opacity', 0); return; }
+      const sx = 120 + i * 60, sy = 520 + i * 40, wx = 300 + i * 30, wy = 800 + i * 60;
+      const reach = ease(clamp(k * 2)), back = ease(clamp(k * 2 - 1));
+      const ex = lerp(sx, wx, reach) - back * 160, ey = lerp(sy, wy, reach) - back * 120;
+      p.setAttribute('d', `M${sx},${sy} Q${(sx + ex) / 2 + 60},${(sy + ey) / 2 - 80} ${ex},${ey}`);
+      p.setAttribute('opacity', (Math.sin(k * Math.PI) * 0.9).toFixed(2));
+    });
+    const bo = k > 0.45 && k < 0.85 ? Math.sin(((k - 0.45) / 0.4) * Math.PI) : 0;
+    W.boing.setAttribute('x', 330); W.boing.setAttribute('y', 760); W.boing.setAttribute('opacity', bo.toFixed(2));
+    // The baby shakes its head on "no".
+    const shakeHead = t >= at('no') && t < endOf('no') ? Math.sin((t - at('no')) * 12) * 6 * (1 - clamp((t - at('no')) / 1.6)) : 0;
+    B.head.setAttribute('transform', `rotate(${shakeHead} -70 -40)`);
+    // "Like the colour of eyes, of hair, so the colour of skin": a soft light on each as it's named.
+    const by = BABY.y + Math.sin(t * 1.1) * 10;
+    W.glowEyes.setAttribute('cx', BABY.x - 84); W.glowEyes.setAttribute('cy', by - 198);
+    W.glowEyes.setAttribute('opacity', (Math.sin(clamp((t - at('like')) / 1.2) * Math.PI) * 0.7).toFixed(2));
+    W.glowHair.setAttribute('cx', BABY.x - 76); W.glowHair.setAttribute('cy', by - 340);
+    W.glowHair.setAttribute('opacity', (Math.sin(clamp((t - at('like') - 1.0) / 1.2) * Math.PI) * 0.8).toFixed(2));
+    W.glowSkin.setAttribute('cx', BABY.x); W.glowSkin.setAttribute('cy', BABY.y - 40);
+    W.glowSkin.setAttribute('opacity', (Math.sin(clamp((t - at('skin')) / Math.max(1, endOf('skin') - at('skin'))) * Math.PI) * 0.6).toFixed(2));
+    // "It's mine": proud rays, chin up.
+    const mine = Math.sin(clamp((t - at('mine')) / Math.max(1.2, endOf('mine') - at('mine'))) * Math.PI);
+    W.mine.setAttribute('opacity', mine.toFixed(2));
+    W.mine.setAttribute('transform', `translate(${BABY.x - 20},${BABY.y - 60}) rotate(${t * 10})`);
+    const happy = t >= at('mine') || (t >= at('like') && t < at('no'));
+    B.mouth.setAttribute('opacity', happy ? 0 : 1); B.smile.setAttribute('opacity', happy ? 1 : 0);
+    setArm(-178 - 30 * mine, -40 - 60 * mine);
+    W.babyGlow.setAttribute('opacity', (0.55 + 0.25 * clamp((t - at('payoff')) / 1)).toFixed(2));
+    const [lx, ly, lr] = keyed(t, [[0, [460, 980, 420]], [at('like'), [440, 900, 380], 0.8], [at('no'), [440, 960, 560], 0.6], [at('mine'), [480, 1000, 520], 0.8], [at('payoff'), [450, 960, 380], 1.2]]);
+    const [sx, sy] = toScreen(lx, ly);
+    return [sx, sy, lr * z];
+  } },
+  genes: { root: G.root, draw(t) {
+    shoot(G.cam, 1.0 + 0.04 * clamp((t - at('day1')) / 4), 540, 980);
+    // Two strands: from her and from papa, meeting in the middle and twisting into a spiral, then a rangoli flower.
+    const meet = ease(clamp((t - at('day1') - 0.2) / 1.6));
+    const twist = clamp((t - at('genes')) / 1.6);
+    G.rungs.innerHTML = '';
+    G.strands.forEach((s, si) => {
+      let d = '';
+      for (let i = 0; i <= 40; i++) {
+        const u = i / 40;
+        const fromX = si ? lerp(780, 540, u) : lerp(300, 540, u), fromY = lerp(1180, 900, u);
+        const hx = 540 + Math.sin(u * Math.PI * 4 + t * 2 + s.ph) * 110, hy = lerp(1300, 520, u);
+        const x = lerp(fromX, hx, twist), y = lerp(fromY, hy, twist);
+        if (u > meet + 0.02 && twist === 0) break;
+        d += `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)} `;
+        if (si === 1 && twist > 0.5 && i % 3 === 0) {
+          const x2 = 540 + Math.sin(u * Math.PI * 4 + t * 2) * 110;
+          el('line', { x1: x, y1: y, x2, y2: y, stroke: '#FFF4E2', 'stroke-width': 6, opacity: ((twist - 0.5) * 2).toFixed(2) }, G.rungs);
+        }
+      }
+      s.path.setAttribute('d', d);
+      s.path.setAttribute('opacity', (1 - ease(clamp((t - endOf('genes') + 0.6) / 0.5))).toFixed(2));
+    });
+    const fl = backOut(clamp((t - endOf('genes') + 0.7) / 0.6));
+    G.flower.setAttribute('opacity', clamp(fl).toFixed(2));
+    G.flower.setAttribute('transform', `rotate(${t * 15} 540 900)`);
+    return [540, 920, 560];
+  } },
+  shadow: { root: S.root, draw(t) {
+    shoot(S.cam, 1.0 + Math.sin(t * 0.5) * 0.005, 540, 980);
+    // Dadi holds out a coconut in variant b's hook; the mother listens.
+    S.ma.arm.setAttribute('d', `M18,-250 Q120,-170 ${lerp(150, 110, clamp((t - at('coco')) / 0.6))},${lerp(-80, -130, clamp((t - at('coco')) / 0.6))}`);
+    // The shelf items appear with their names on "list" (and dadi's coconut in hook b).
+    S.items.forEach((g, i) => {
+      const hookB = VARIANT === 'b' && i === 1 && t < endOf('hook') ? clamp((t - 0.6) / 0.5) : 0;
+      const on = t >= at('list') ? backOut(clamp((t - at('list') - i * 0.5) / 0.5)) * clamp((at('no') - t) / 0.3) : 0;
+      const k = Math.max(on, hookB);
+      g.setAttribute('opacity', clamp(k).toFixed(2));
+      g.setAttribute('transform', hookB > 0 ? `translate(${820 - 1.35 * 160},${1180 - 1.35 * 160}) scale(0.9)` : `translate(${330 + i * 210},560) scale(${k * 1.2})`);
+      S.itemNames[i].setAttribute('x', 330 + i * 210); S.itemNames[i].setAttribute('y', 690);
+      S.itemNames[i].setAttribute('opacity', clamp(on).toFixed(2));
+    });
+    // Milk: a glass, and white beads (calcium) building bones. Coconut water: a cool wave over the mother.
+    const milk = clamp((t - at('milk')) / 0.4) * clamp((at('coco') - t) / 0.3);
+    S.milk.setAttribute('opacity', milk.toFixed(2));
+    S.milk.setAttribute('transform', 'translate(560,760) scale(1.3)');
+    S.bones.forEach((b, i) => {
+      const k = clamp((t - at('milk') - 0.5 - i * 0.12) / 0.8);
+      b.setAttribute('cx', lerp(560, 330 + 1.35 * 40, k)); b.setAttribute('cy', lerp(800, 1180 - 1.35 * 120 + i * 6, k));
+      b.setAttribute('opacity', (milk * Math.sin(k * Math.PI)).toFixed(2));
+    });
+    const wave = clamp((t - at('coco')) / 0.6) * clamp((at('mine') - t) / 0.4);
+    let d = 'M0,1300';
+    for (let x = 0; x <= 1080; x += 40) d += ` L${x},${lerp(1300, 700, wave) + Math.sin(x / 80 + t * 3) * 20}`;
+    S.wave.setAttribute('d', d + ' L1080,1300Z'); S.wave.setAttribute('opacity', (0.45 * wave).toFixed(2));
+    S.items[1].setAttribute('opacity', Math.max(+S.items[1].getAttribute('opacity'), wave).toFixed(2));
+    if (wave > 0) S.items[1].setAttribute('transform', 'translate(560,760) scale(1.2)');
+    // Small hearts over dadi and the mother: she means well.
+    S.hearts.forEach((h, i) => {
+      const k = VARIANT === 'b' && t < endOf('hook') + 0.2 ? clamp((t - 1.2 - i * 0.3) / 0.6) : 0;
+      h.setAttribute('transform', `translate(${560 + i * 60},${860 - 60 * k}) scale(1.4)`);
+      h.setAttribute('opacity', (Math.sin(k * Math.PI) * 0.9).toFixed(2));
+    });
+    return [560, 960, 600];
+  } },
+  kanha: { root: K.root, draw(t) {
+    const k = clamp((t - at('kanha')) / Math.max(1.5, endOf('kanha') - at('kanha')));
+    shoot(K.cam, 1.0 + 0.06 * ease(k), 540, 940);
+    K.feather.setAttribute('transform', `translate(540,880) rotate(${Math.sin(t * 0.8) * 4}) scale(${0.95 + 0.05 * ease(k)})`);
+    K.flute.setAttribute('transform', `translate(540,1290) rotate(-8)`);
+    K.glow.setAttribute('opacity', (0.4 + 0.15 * Math.sin(t * 2)).toFixed(2));
+    K.notes.forEach((n, i) => {
+      const kk = ((t - at('kanha')) * 0.5 + i / 3) % 1;
+      n.setAttribute('x', 760 + i * 30 + Math.sin(kk * 6) * 20); n.setAttribute('y', 1240 - kk * 300);
+      n.setAttribute('opacity', (t >= at('kanha') ? Math.sin(kk * Math.PI) : 0).toFixed(2));
+    });
+    return [540, 940, 640];
+  } },
+};
+runReel(SCENES);
+</script>
+</body>
+</html>

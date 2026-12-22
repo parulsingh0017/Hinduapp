@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>माँ, सुनो ना… हफ़्ता 24: तुम्हारी दाल का स्वाद</title>
+<!--
+  Episode 5 of the baby-narrated pregnancy series (docs/reels/maa-suno-na/EPISODES.md). Week 24: the baby lives in
+  amniotic fluid (गर्भजल) and swallows it; the smell of the mother's food reaches it, and those tastes feel familiar
+  after birth. So keep the thali colourful. Ends on a joke about karela.
+  Render: SOCIAL_NARRATOR=baby SOCIAL_TTS_PYTHON=python3 npm run social:reel -- content/reels/maa-suno-na-05-swaad --narrate <kokoro dir> [--variant b]
+-->
+<link rel="stylesheet" href="../maa-suno-na-kit/kit.css">
+</head>
+<body>
+<svg id="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="layer" id="spot"></div>
+<div class="layer" id="grain"></div>
+<div class="layer" id="vignette"></div>
+<div class="layer" id="endcard" style="opacity:0">
+  <div class="t0">हर हफ़्ते, बच्चे की ज़ुबानी</div>
+  <div class="t1">माँ, सुनो ना…</div>
+  <div class="t2">हफ़्ता 24 · तुम्हारी दाल का स्वाद</div>
+  <div class="q">👇 कमेंट में बताइए:<br>प्रेग्नेंसी में सबसे ज़्यादा किसका मन करता था?</div>
+  <div class="src">जानकारी: ACOG और Mennella व साथी (2001), गर्भ में स्वाद पर शोध</div>
+</div>
+<div class="layer"><div id="badge"><svg width="40" height="44" viewBox="-20 -22 40 44" style="position:static;width:40px;height:44px">
+  <ellipse rx="11" ry="19" fill="#F2C94A" stroke="#7A5A12" stroke-width="2.5"/>
+  <path d="M-6,-12 h12 M-7,-4 h14 M-7,4 h14 M-6,12 h12" stroke="#C99A1E" stroke-width="2.5"/>
+  <path d="M-10,8 C-18,0 -18,-14 -8,-20 M10,8 C18,0 18,-14 8,-20" stroke="#6E8A2E" stroke-width="3" fill="none"/></svg>
+  <span>हफ़्ता 24 · मेरा साइज़: <b>भुट्टा</b></span></div></div>
+<div class="layer"><div id="cap"></div></div>
+
+<script>
+// Every line is the baby speaking. scene: womb | shadow (the mother cooking, on the wall).
+const VARIANT = location.hash === '#b' ? 'b' : 'a';
+const HOOK = {
+  a: { text: 'माँ, कल तुमने जो लहसुन वाली दाल खाई — उसकी खुशबू मुझ तक आई!', key: 'खुशबू' },
+  b: { text: 'माँ, मुझे पेट के अंदर भी रोज़ पानी पीना पड़ता है!', key: 'पानी' },
+}[VARIANT];
+const BEATS = [
+  { scene: 'womb', beat: 'hook', ...HOOK, sfx: 'pop' },
+  { scene: 'womb', beat: 'water', text: 'मेरे चारों तरफ़ एक पानी है —', key: 'पानी', sfx: 'water' },
+  { scene: 'womb', beat: 'name', text: 'इसे गर्भजल कहते हैं।', key: 'गर्भजल', sfx: 'pop' },
+  { scene: 'womb', beat: 'dive', text: 'इसमें मेरी डुबकियाँ चलती रहती हैं,', key: 'डुबकियाँ', sfx: 'whoosh' },
+  { scene: 'womb', beat: 'sip', text: 'और मैंने इसके घूँट भी लिए हैं!', key: 'घूँट', sfx: 'pop' },
+  { scene: 'shadow', beat: 'cook', text: 'तुम जो खाती हो, उसकी हल्की-सी खुशबू', key: 'खुशबू', sfx: 'shimmer' },
+  { scene: 'womb', beat: 'drift', text: 'इस पानी में भी आ जाती है।', key: 'पानी', sfx: 'water' },
+  { scene: 'womb', beat: 'list', text: 'लहसुन, सौंफ, गाजर —', key: 'सौंफ', sfx: 'pop' },
+  { scene: 'womb', beat: 'know', text: 'मुझे सब पता चलता है!', key: 'पता', sfx: 'shimmer' },
+  { scene: 'womb', beat: 'later', text: 'और जो स्वाद मैंने यहाँ चखे,', key: 'स्वाद' },
+  { scene: 'womb', beat: 'familiar', text: 'बाहर आकर वो जाने-पहचाने लगेंगे।', key: 'जाने-पहचाने' },
+  { scene: 'shadow', beat: 'thali', text: 'तो माँ, थाली रंग-बिरंगी रखना —', key: 'रंग-बिरंगी', sfx: 'shimmer' },
+  { scene: 'shadow', beat: 'foods', text: 'हरी सब्ज़ी, दाल, फल।', key: 'सब्ज़ी' },
+  { scene: 'womb', beat: 'payoff', text: 'ताकि बड़े होकर मैं करेले पर नखरे न करूँ!', key: 'करेले', silence: true },
+];
+const CAP_Y = { womb: 360, shadow: 1380 };
+const EP = { endLen: 3.4 };
+</script>
+<script src="../maa-suno-na-kit/kit.js"></script>
+<script>
+// ---------------- this episode's pieces ----------------
+// Little food drawings, in colour: garlic, fennel, carrot, karela.
+function garlic(p) { const g = el('g', {}, p); el('path', { d: 'M0,-46 C10,-30 44,-20 44,10 C44,40 20,50 0,50 C-20,50 -44,40 -44,10 C-44,-20 -10,-30 0,-46Z', fill: '#FBF4E6', stroke: INK, 'stroke-width': 4 }, g); el('path', { d: 'M0,-40 C-10,0 -8,30 0,50 M0,-40 C14,0 16,30 10,48 M-24,-10 C-30,20 -20,40 -14,48', stroke: '#C9B89A', 'stroke-width': 3, fill: 'none' }, g); return g; }
+function fennel(p) { const g = el('g', {}, p); for (let i = 0; i < 7; i++) el('ellipse', { cx: -30 + (i % 4) * 20, cy: -10 + Math.floor(i / 4) * 24, rx: 7, ry: 15, fill: '#8FAF4A', stroke: '#3E5A1E', 'stroke-width': 2.5, transform: `rotate(${i * 25 - 60} ${-30 + (i % 4) * 20} ${-10 + Math.floor(i / 4) * 24})` }, g); return g; }
+function carrot(p) { const g = el('g', {}, p); el('path', { d: 'M-16,-40 L16,-40 L2,60 Z', fill: '#EE8A2E', stroke: INK, 'stroke-width': 4, 'stroke-linejoin': 'round' }, g); el('path', { d: 'M-6,-20 l10,0 M-4,0 l8,0 M-2,20 l6,0', stroke: '#B85A12', 'stroke-width': 3 }, g); el('path', { d: 'M0,-40 l-16,-30 M0,-40 l0,-36 M0,-40 l16,-30', stroke: '#5A8A2E', 'stroke-width': 8, 'stroke-linecap': 'round' }, g); return g; }
+function karela(p) { const g = el('g', {}, p); el('path', { d: 'M-90,0 C-80,-30 60,-36 96,-6 C100,0 100,6 96,10 C60,36 -80,30 -90,0Z', fill: '#5E9A3A', stroke: INK, 'stroke-width': 4 }, g); for (let i = 0; i < 14; i++) el('circle', { cx: -70 + i * 12, cy: (i % 2 ? -10 : 8), r: 6, fill: '#7EBA52' }, g); el('path', { d: 'M96,2 l20,-6', stroke: '#3E5A1E', 'stroke-width': 6, 'stroke-linecap': 'round' }, g); return g; }
+
+W.garbh = tag(W.cam, 'गर्भजल', 280, 800);
+W.bubbles = [];
+for (let i = 0; i < 16; i++) W.bubbles.push({ c: el('circle', { r: 6 + rnd() * 10, fill: 'none', stroke: '#FFF6E8', 'stroke-width': 3, opacity: 0 }, W.front), x: 200 + rnd() * 680, p: rnd() });
+// Smell wisps: soft coloured curls that drift in through the wall to the baby's nose, each carrying its food.
+const WISPS = [['#F6EBD2', garlic], ['#A9CF6A', fennel], ['#F4A04A', carrot]];
+W.wisps = WISPS.map(([c, draw]) => {
+  const g = el('g', { opacity: 0 }, W.front);
+  el('path', { d: 'M-140,40 C-100,-30 -40,60 0,0 C40,-60 100,30 140,-30', stroke: c, 'stroke-width': 26, fill: 'none', 'stroke-linecap': 'round', opacity: 0.75, filter: GLOW }, g);
+  const icon = draw(g); icon.setAttribute('transform', 'translate(0,-10) scale(0.9)');
+  return g;
+});
+W.ring = WISPS.map(([c, draw]) => { const g = el('g', { opacity: 0, filter: CUT }, W.front); draw(g); return g; });
+W.karela = el('g', { opacity: 0, filter: CUT }, W.front); karela(W.karela);
+W.thumb = el('g', { opacity: 0 }, W.front);
+el('circle', { r: 32, fill: SKIN, stroke: INK, 'stroke-width': 4 }, W.thumb);
+el('ellipse', { cx: -4, cy: -42, rx: 12, ry: 24, fill: SKIN, stroke: INK, 'stroke-width': 4 }, W.thumb);
+W.teeth = el('path', { d: 'M-112,-136 L-64,-136 L-64,-120 L-112,-120Z M-100,-136 L-100,-120 M-88,-136 L-88,-120 M-76,-136 L-76,-120', fill: '#FFFFFF', stroke: INK, 'stroke-width': 3, opacity: 0 }, B.head);
+W.cheeks = [-150, -20].map((cx) => el('circle', { cx, cy: -140, r: 34, fill: SKIN, stroke: INK, 'stroke-width': 3, opacity: 0 }, B.head));
+
+// The shadow play: the mother seated at a chulha, stirring the kadhai; coloured curls of smell rise from it.
+S.ma = maSeated(S.figs, 300, 1170, 1.45, { thali: false });
+S.chulha = el('g', {}, S.figs);
+el('path', { d: 'M560,1170 L560,1080 C560,1060 760,1060 760,1080 L760,1170Z', ...shade }, S.chulha);
+el('path', { d: 'M590,1060 C600,1010 720,1010 730,1060Z', ...shade }, S.chulha);
+el('path', { d: 'M576,1056 L744,1056', stroke: SHADE, 'stroke-width': 10, opacity: 0.78 }, S.chulha);
+S.flame = el('path', { fill: '#FF9A3A', opacity: 0.85, filter: GLOW }, S.cam);
+S.smells = WISPS.map(([c]) => el('path', { stroke: c, 'stroke-width': 22, fill: 'none', 'stroke-linecap': 'round', opacity: 0, filter: GLOW }, S.cam));
+// The colourful thali, in colour: green sabzi, yellow dal, red-orange fruit, rotis.
+S.thali = el('g', { opacity: 0, filter: CUT }, S.cam);
+el('ellipse', { rx: 230, ry: 70, fill: '#D9D4CC', stroke: INK, 'stroke-width': 5 }, S.thali);
+el('ellipse', { rx: 200, ry: 56, fill: '#ECE8E0' }, S.thali);
+[['#5E9A3A', -120, -6], ['#F2C24A', 0, -14], ['#E8632E', 120, -6]].forEach(([c, x, y]) => { el('ellipse', { cx: x, cy: y, rx: 58, ry: 24, fill: '#C9C4BA', stroke: INK, 'stroke-width': 3 }, S.thali); el('ellipse', { cx: x, cy: y - 4, rx: 48, ry: 16, fill: c }, S.thali); });
+el('ellipse', { cx: 0, cy: 34, rx: 70, ry: 16, fill: '#E8B46A', stroke: INK, 'stroke-width': 3 }, S.thali);
+S.labels = ['सब्ज़ी', 'दाल', 'फल'].map((s, i) => { const tx = el('text', { x: 360 + i * 120 + 120, y: 860, 'text-anchor': 'middle', 'font-family': 'Mukta', 'font-weight': 700, 'font-size': 38, fill: '#6B1E18', opacity: 0 }, S.cam); tx.textContent = s; return tx; });
+
+// ---------------- scenes ----------------
+const SCENES = {
+  womb: { root: W.root, draw(t) {
+    // Camera: in on the face; wide as the water and the somersault; in close for the sip and the smells; wide for
+    // the ring of foods; in on the face for the karela joke.
+    const [z, cx, cy] = keyed(t, [
+      [0, [1.35, 450, 1000]],
+      [at('water'), [1.0, 540, 1060], 1.2],
+      [at('sip'), [1.45, 440, 980], 0.8],
+      [at('drift'), [1.15, 500, 1000], 1.0],
+      [at('later'), [1.0, 520, 1040], 1.0],
+      [at('payoff'), [1.35, 450, 1000], 1.2],
+    ]);
+    const toScreen = shoot(W.cam, z, cx, cy);
+    wombBase(t);
+    cordFlow(t, 0.4, 0);
+    setEyes(0, t);
+    // The somersault: one slow roll through the water on "dive".
+    const roll = ease(clamp((t - at('dive') - 0.2) / Math.max(1.5, endOf('dive') - at('dive') - 0.1)));
+    W.baby.setAttribute('transform', `translate(${BABY.x},${BABY.y + Math.sin(t * 1.1) * 10}) rotate(${Math.sin(t * 0.6) * 2.5 + 360 * roll} 0 -60)`);
+    // Bubbles rise while the water is named.
+    const bub = clamp((t - at('water')) / 0.5) * clamp((at('sip') - t) / 0.5);
+    W.bubbles.forEach((b) => {
+      const k = ((t * 0.12 + b.p) % 1);
+      b.c.setAttribute('cx', b.x + Math.sin(k * 9 + b.p * 6) * 20); b.c.setAttribute('cy', 1600 - k * 1100);
+      b.c.setAttribute('opacity', (bub * Math.sin(k * Math.PI) * 0.8).toFixed(2));
+    });
+    placeTag(W.garbh, t, t >= at('name') ? beatK('name', t, 0.5) * (1 - beatK('sip', t, 0.3)) : 0);
+    // Sip: cheeks puff, then a gulp. Variant b's hook sips too.
+    const sipK = Math.max(Math.sin(clamp((t - at('sip') - 0.3) / 1.0) * Math.PI), VARIANT === 'b' ? Math.sin(clamp((t - 1.0) / 1.0) * Math.PI) : 0);
+    W.cheeks.forEach((c) => { c.setAttribute('opacity', (sipK > 0.2 ? 1 : 0)); c.setAttribute('r', (22 + 14 * sipK).toFixed(1)); });
+    // Smells arrive at the nose one by one: the hook (garlic, variant a), "drift" (all three), "list" (one by one).
+    const nose = [BABY.x - 88, BABY.y - 160];
+    W.wisps.forEach((g, i) => {
+      let k = 0;
+      if (VARIANT === 'a' && i === 0 && t < endOf('hook')) k = clamp((t - 0.4) / 2.0);
+      if (t >= at('drift') && t < at('list')) k = clamp((t - at('drift')) / 1.6 - i * 0.15) * 0.6;
+      if (t >= at('list') && t < at('later')) k = clamp((t - at('list') - i * 0.7) / 0.9);
+      const x = lerp(nose[0] - 520 + i * 40, nose[0] - 90, ease(k)), y = lerp(nose[1] - 260 + i * 140, nose[1] - 10, ease(k));
+      g.setAttribute('transform', `translate(${x},${y}) scale(${lerp(1, 0.55, ease(k))})`);
+      g.setAttribute('opacity', (k > 0 && k < 1 ? Math.min(1, k * 4) : k >= 1 ? 1 - clamp((t - (at('list') + i * 0.7 + 0.9)) / 0.4) : 0).toFixed(2));
+    });
+    // Faces for each smell: garlic (a wrinkled nose, then a grin), fennel ("mm"), carrot (eyebrows up).
+    const which = t >= at('list') && t < at('know') ? Math.floor((t - at('list')) / 0.7) : -1;
+    const grin = t >= at('know') && t < at('payoff') || (VARIANT === 'a' && t > 2.4 && t < endOf('hook'));
+    B.smile.setAttribute('opacity', grin || which >= 0 ? 1 : 0);
+    B.mouth.setAttribute('opacity', grin || which >= 0 ? 0 : 1);
+    const up = which === 2 ? 14 : 0;
+    B.brows.setAttribute('d', `M-160,${-236 - up} q22,-12 44,0 M-62,${-240 - up} q22,-12 44,0`);
+    // The ring of familiar foods.
+    const ring = clamp((t - at('later')) / 0.8) * clamp((at('payoff') - t) / 0.5);
+    W.ring.forEach((g, i) => {
+      const a = -Math.PI / 2 + (i - 1) * 0.9 + Math.sin(t * 0.6) * 0.05;
+      g.setAttribute('transform', `translate(${BABY.x - 40 + Math.cos(a) * 380},${BABY.y - 80 + Math.sin(a) * 380}) scale(${backOut(clamp((t - at('later') - i * 0.2) / 0.5)) * 1.1})`);
+      g.setAttribute('opacity', ring.toFixed(2));
+    });
+    // The karela joke: it floats in, the baby looks at it, then at us, and gives a brave thumbs-up through gritted teeth.
+    const kIn = ease(clamp((t - at('payoff')) / 1.2));
+    W.karela.setAttribute('opacity', kIn.toFixed(2));
+    W.karela.setAttribute('transform', `translate(${lerp(BABY.x + 460, BABY.x + 120, kIn)},${BABY.y - 420 + Math.sin(t * 1.5) * 8}) rotate(${-14 + Math.sin(t) * 4}) scale(1.1)`);
+    const brave = clamp((t - at('payoff') - 1.3) / 0.3);
+    W.teeth.setAttribute('opacity', brave.toFixed(2));
+    if (brave > 0) { B.smile.setAttribute('opacity', 0); B.mouth.setAttribute('opacity', 0); }
+    W.thumb.setAttribute('opacity', brave.toFixed(2));
+    W.thumb.setAttribute('transform', `translate(${BABY.x - 230},${BABY.y - 120 - 20 * backOut(brave)}) scale(${0.9 + 0.1 * brave})`);
+    setArm(-178 - 50 * brave, -40 - 80 * brave);
+    W.babyGlow.setAttribute('opacity', (0.55 + 0.1 * Math.sin(t * 1.4)).toFixed(2));
+    const [lx, ly, lr] = keyed(t, [[0, [440, 960, 420]], [at('water'), [540, 1060, 640], 1.0], [at('sip'), [440, 980, 380], 0.6], [at('drift'), [420, 960, 520], 0.8], [at('later'), [520, 1000, 620], 0.8], [at('payoff'), [500, 900, 460], 1.0]]);
+    const [sx, sy] = toScreen(lx, ly);
+    return [sx, sy, lr * z];
+  } },
+  shadow: { root: S.root, draw(t) {
+    shoot(S.cam, 1.0 + Math.sin(t * 0.5) * 0.005, 540, 980);
+    // Stirring the kadhai; the flame flickers; three coloured curls of smell rise and drift off to the side.
+    const stir = t < at('thali') ? Math.sin(t * 5) : 0;
+    S.ma.arm.setAttribute('d', `M18,-250 Q140,${-210 + stir * 10} ${200 + stir * 22},${-80 + stir * 6}`);
+    S.ma.roti.setAttribute('opacity', 0);
+    S.flame.setAttribute('d', `M620,1150 C630,${1110 - Math.sin(t * 13) * 8} 650,${1120 + Math.sin(t * 9) * 6} 660,1150 C670,${1115 + Math.sin(t * 11) * 8} 690,${1120 - Math.sin(t * 7) * 6} 700,1150Z`);
+    S.flame.setAttribute('opacity', t < at('thali') ? 0.85 : 0);
+    S.smells.forEach((p, i) => {
+      const k = ((t * 0.35 + i / 3) % 1);
+      const x0 = 640 + i * 20, y0 = 1000 - k * 420;
+      p.setAttribute('d', `M${x0},${y0 + 120} C${x0 - 60},${y0 + 60} ${x0 + 60},${y0 + 20} ${x0 + Math.sin(k * 6 + i) * 40},${y0 - 60}`);
+      p.setAttribute('opacity', (t < at('thali') ? Math.sin(k * Math.PI) * 0.85 : 0).toFixed(2));
+    });
+    S.chulha.setAttribute('opacity', (1 - clamp((t - at('thali')) / 0.4)).toFixed(2));
+    // The colourful thali appears; its three parts are named one by one.
+    const th = backOut(clamp((t - at('thali')) / 0.6));
+    S.thali.setAttribute('opacity', clamp(th).toFixed(2));
+    S.thali.setAttribute('transform', `translate(600,1110) scale(${th})`);
+    S.labels.forEach((l, i) => l.setAttribute('opacity', clamp((t - at('foods') - i * 0.6) / 0.3).toFixed(2)));
+    S.labels.forEach((l, i) => { l.setAttribute('x', 480 + i * 120); l.setAttribute('y', 1240); });
+    return [600, 1000, 560];
+  } },
+};
+runReel(SCENES);
+</script>
+</body>
+</html>
