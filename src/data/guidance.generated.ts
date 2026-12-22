@@ -33,4 +33,12 @@ export const GUIDANCE: Record<string, { dur: number; audio: number }> = {
   "आज का दिन ख़त्म हुआ। जो हुआ, हो गया। जो कल होगा, कल देखेंगे। अभी बस यह रात है।": { dur: 17.72, audio: require('../../content/meditation/08a290e0a1.mp3') },
   "कल्पना कीजिए, आप यमुना के किनारे हैं। पूरा चाँद है। पानी पर चाँदी बिखरी है।": { dur: 9.04, audio: require('../../content/meditation/513ab749a9.mp3') },
   "रेत ठंडी और मुलायम है। आप उस पर लेट जाते हैं। ऊपर कदंब का पेड़, उसके फूलों की हल्की खुशबू।": { dur: 8.32, audio: require('../../content/meditation/7ab9adcc32.mp3') },
+  "दूर से बाँसुरी की आवाज़ आ रही है। धीमी, बहुत धीमी। जैसे कोई आपके लिए ही बजा रहा हो।": { dur: 10.02, audio: require('../../content/meditation/fa535c8530.mp3') },
+  "पैर भारी हो रहे हैं। रेत में धँसते हुए। ढीले।": { dur: 5.1, audio: require('../../content/meditation/3ef286c6a6.mp3') },
+  "पिंडलियाँ, घुटने… सब ढीले। जैसे यमुना का पानी धीरे-धीरे थकान बहा ले जा रहा है।": { dur: 6.77, audio: require('../../content/meditation/010fa1ba17.mp3') },
+  "कमर, पेट… ढीले। हाथ… भारी। उँगलियाँ… ढीली।": { dur: 10.76, audio: require('../../content/meditation/cd8d1deb4c.mp3') },
+  "कंधे… गर्दन… जबड़ा… ढीला। माथा… शांत।": { dur: 7.24, audio: require('../../content/meditation/44f9895957.mp3') },
+  "बाँसुरी अब पास है। कान्हा पेड़ के नीचे बैठे हैं। वे मुस्कुराते हैं: सो जाओ, मैं जाग रहा हूँ।": { dur: 15.85, audio: require('../../content/meditation/a44288ff39.mp3') },
+  "राधे… राधे…": { dur: 3.08, audio: require('../../content/meditation/111da66173.mp3') },
+  "हर साँस के साथ… और गहरे… और गहरे…": { dur: 3.65, audio: require('../../content/meditation/64aad33b7a.mp3') },
 };
