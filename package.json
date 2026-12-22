@@ -32,6 +32,7 @@
     "expo-status-bar": "~58.0.6",
     "expo-symbols": "~58.0.5",
     "expo-system-ui": "~58.0.7",
+    "expo-video": "~58.0.14",
     "expo-web-browser": "~58.1.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
@@ -69,7 +70,8 @@
     "verify:media": "tsx scripts/verify-media.ts",
     "preview:web": "node scripts/preview-web.mjs",
     "import-assets": "python3 scripts/import_assets.py",
-    "kathas": "tsx scripts/build-kathas.ts"
+    "kathas": "tsx scripts/build-kathas.ts",
+    "guidance": "tsx scripts/build-guidance.ts"
   },
   "private": true
 }

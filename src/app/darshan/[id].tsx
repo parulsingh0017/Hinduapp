@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { TempleArt } from '@/components/TempleArt';
 import { Icon, IconBtn, Row, Txt } from '@/components/ui';
 import { YouTubeEmbed } from '@/components/YouTubeEmbed';
+import { canEmbedVideo } from '@/lib/canEmbed';
 import { liveUrl, templeById } from '@/data/media';
 import { openExternal } from '@/lib/open';
 import { useApp } from '@/lib/store';
@@ -21,7 +22,7 @@ export default function Darshan() {
   if (!temple) return null;
   const src = temple.sources[srcIdx];
   // An official channel plays right here, in the app; only temples without one fall back to YouTube.
-  const embed = src.kind === 'channel';
+  const embed = src.kind === 'channel' && canEmbedVideo();
 
   return (
     <View style={{ flex: 1, backgroundColor: '#140806' }}>
@@ -47,15 +48,19 @@ export default function Darshan() {
               <View style={styles.posterBtn}>
                 <Icon name="logo-youtube" size={22} color="#fff" />
                 <Txt size={16} weight="bold" color="#fff">
-                  {hi ? 'आरती के वीडियो देखें' : 'Watch aarti videos'}
+                  {src.kind === 'channel' ? (hi ? 'लाइव दर्शन देखें' : 'Watch live darshan') : hi ? 'आरती के वीडियो देखें' : 'Watch aarti videos'}
                 </Txt>
               </View>
             </Pressable>
           )}
         </View>
-        {src.kind === 'channel' ? (
+        {embed ? (
           <Txt size={13} color="rgba(246,230,207,0.6)" onPress={() => openExternal(liveUrl(src))} style={{ marginTop: 8 }}>
             {hi ? 'वीडियो नहीं चल रहा? YouTube ऐप में खोलें' : 'Not playing? Open in the YouTube app'}
+          </Txt>
+        ) : src.kind === 'channel' ? (
+          <Txt size={13} color="rgba(246,230,207,0.6)" style={{ marginTop: 8 }}>
+            {hi ? 'इस झलक में वीडियो YouTube पर खुलेगा। फ़ोन ऐप में यहीं चलता है।' : 'In this preview the video opens on YouTube. In the phone app it plays right here.'}
           </Txt>
         ) : null}
 

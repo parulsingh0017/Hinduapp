@@ -1,6 +1,7 @@
 import type { Bi } from '@/lib/astro/names';
 
 import { GEN_JOURNEYS } from './generated-assets';
+import { PHOTOS } from './photos';
 import { ART, mandirDeity } from './visuals';
 
 const painting = (id: string) => mandirDeity(id)!.image;
@@ -422,7 +423,27 @@ const PRACTICES: Meditation[] = [
   },
 ];
 
-export const MEDITATIONS: Meditation[] = [...JOURNEYS, ...PRACTICES].map((m) => (GEN_JOURNEYS[m.id] ? { ...m, art: GEN_JOURNEYS[m.id], artFocus: 0.2 } : m));
+/** Modern photos of real murtis in place of the old paintings: [photo id, vertical focus]. */
+const MODERN: Record<string, [string, number]> = {
+  'hanuman-saath': ['hanuman-ram-in-heart', 0.2],
+  'maa-ki-god': ['durga-close', 0.25],
+  'vrindavan-neend': ['radha-krishna-iskcon', 0.25],
+  'apno-ke-liye': ['ganesha-lalbaug', 0.3],
+  kedarnath: ['shiva-shrine', 0.35],
+  aabhar: ['lakshmi-altar', 0.3],
+  shanti: ['vishnu-lotus', 0.3],
+  shvasa: ['ganesha-pink-idol', 0.3],
+  'anulom-vilom': ['hanuman-brass', 0.3],
+  bhramari: ['durga-pandal', 0.3],
+  'om-dhyana': ['mahakal-shringar', 0.3],
+};
+const modern = (m: Meditation): Meditation => {
+  const pick = MODERN[m.id];
+  const photo = pick && PHOTOS.find((ph) => ph.id === pick[0]);
+  return photo ? { ...m, art: photo.src, artFocus: pick[1] } : m;
+};
+
+export const MEDITATIONS: Meditation[] = [...JOURNEYS, ...PRACTICES].map((m) => (GEN_JOURNEYS[m.id] ? { ...m, art: GEN_JOURNEYS[m.id], artFocus: 0.2 } : modern(m)));
 export const meditationById = (id: string) => MEDITATIONS.find((m) => m.id === id);
 
 export const BACKGROUNDS = [
