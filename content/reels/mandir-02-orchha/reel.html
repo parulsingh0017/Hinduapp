@@ -39,7 +39,7 @@ const HOOK = {
   b: C('भगवान राम राजा हैं… और राजा को रोज़ पुलिस की सलामी मिलती है!', 'भगवान राम'),
 }[VARIANT];
 const BEATS = [
-  { scene: 'fwd', beat: 'hook', ...HOOK, sfx: 'pop' },
+  { scene: 'temple', beat: 'hook', ...HOOK, hideBubble: true, sfx: 'pop' },
   { scene: 'aangan', beat: 'doubt', ...P('हीही! चाचा जी, राम जी तो सबके राजा हैं… पर पुलिस की सलामी? ये पक्का फ़ॉरवर्ड है!', 'पुलिस') },
   { scene: 'aangan', beat: 'bet', ...C('चल पिंकी, शर्त लगा ले!', 'शर्त', { sfx: 'stamp' }) },
   { scene: 'aangan', beat: 'pstake', ...P('डन! गलत निकला, तो आपका एक हफ़्ता फ़ॉरवर्ड बंद!', 'बंद') },
@@ -61,21 +61,11 @@ const BEATS = [
   { scene: 'aangan', beat: 'rematch', ...P('अगली शर्त, चाचा जी?', 'शर्त') },
   { scene: 'aangan', beat: 'deal', ...C('हाँ हाँ, पक्की शर्त!', 'शर्त', { sfx: 'stamp' }) },
 ];
-const CAP_Y = { fwd: 372, aangan: 372, card: 372, temple: 372, story: 372 };
+const CAP_Y = { aangan: 372, card: 372, temple: 372, story: 372 };
 const EP = { endLen: 4.0 };
 </script>
 <script src="../mandir-kit/kit.js"></script>
 <script>
-// ---------------- the forward, full screen on Chacha's phone ----------------
-const F = { root: el('g') };
-F.cam = el('g', {}, F.root);
-el('rect', { x: -400, y: -400, width: 1900, height: 2700, fill: '#2A1E16' }, F.cam);
-F.phone = forwardPhone(F.cam);
-F.sym = ramRajaSymbols(F.phone.art);
-F.sym.setAttribute('transform', 'translate(400,880) scale(0.78)');
-F.cop = policeman(F.phone.art, 760, 1220, 0.72);
-F.phone.setCaption('🚩 जय श्री राम 🚩', 'भगवान राम को रोज़ पुलिस सलामी!');
-
 // ---------------- the courtyard ----------------
 const A = { root: el('g', { opacity: 0 }) };
 A.cam = el('g', {}, A.root);
@@ -111,6 +101,18 @@ T.sym = ramRajaSymbols(T.cam);
 T.meter = mysteryMeter(T.cam);
 T.stamp = verdictStamp(T.cam, 'sach');
 T.gov = tag(T.cam, 'भारत सरकार · पर्यटन', 540, 880);
+// The first frame: the claim in big words over the glowing temple and the saluting police, marked as a forward.
+T.hookSym = el('g', { opacity: 0 }, T.cam);
+ramRajaSymbols(T.hookSym).setAttribute('transform', 'scale(0.42)');
+T.title = el('g', { opacity: 0 }, T.root);
+el('rect', { x: 0, y: 300, width: 1080, height: 340, fill: '#0E1426', opacity: 0.55, filter: SOFT }, T.title);
+const fw = el('g', { transform: 'translate(540,350)' }, T.title);
+el('rect', { x: -250, y: -30, width: 500, height: 58, rx: 29, fill: '#EDE3D2', opacity: 0.92 }, fw);
+el('text', { y: 10, 'text-anchor': 'middle', 'font-family': 'Mukta', 'font-weight': 500, 'font-size': 32, fill: '#5A5248' }, fw).textContent = '↪↪ कई बार फ़ॉरवर्ड किया गया';
+const t1 = el('text', { x: 540, y: 480, 'text-anchor': 'middle', 'font-family': 'Tiro', 'font-size': 112, fill: '#F4C452', stroke: '#1E1410', 'stroke-width': 10, 'paint-order': 'stroke' }, T.title);
+t1.textContent = 'भगवान राम को';
+const t2 = el('text', { x: 540, y: 600, 'text-anchor': 'middle', 'font-family': 'Tiro', 'font-size': 92, fill: '#FFF6E8', stroke: '#1E1410', 'stroke-width': 9, 'paint-order': 'stroke' }, T.title);
+t2.textContent = 'रोज़ पुलिस सलामी! 🚩';
 
 // ---------------- the story, as a mural: the queen, the idol that would not move, the king ----------------
 const St = { root: el('g', { opacity: 0 }) };
@@ -155,14 +157,6 @@ ramRajaSymbols(St.chhatra).setAttribute('transform', 'scale(0.55)');
 const SHOT = { chacha: [1.75, 330, 1480], pinky: [1.75, 780, 1480], wide: [1.12, 540, 1430] };
 const CAM_KEYS = [[0, SHOT.chacha]].concat(TL.filter((l) => l.scene === 'aangan').map((l) => [l.start - 0.05, l.beat === 'deal' ? SHOT.wide : SHOT[l.voice] || SHOT.wide, 0.28]));
 const SCENES = {
-  fwd: { root: F.root, draw(t) {
-    // The forward fills the screen, then the camera pulls back a little as Chacha's thumb holds the phone.
-    const k = clamp(t / Math.max(1, endOf('hook')));
-    shoot(F.cam, lerp(1.08, 0.98, ease(k)), 540, 1000);
-    F.cop.pose(t, clamp((t - 0.5) / 0.6));
-    F.sym.setAttribute('transform', `translate(400,880) scale(${0.78 + 0.02 * Math.sin(t * 2)})`);
-    return [540, 900, 700];
-  } },
   aangan: { root: A.root, draw(t) {
     const [z, cx, cy] = keyed(t, CAM_KEYS);
     shoot(A.cam, z, cx, cy);
@@ -191,13 +185,17 @@ const SCENES = {
   } },
   temple: { root: T.root, draw(t) {
     // Camera: the temple at dusk; in on the police line for the salute; up to the royal symbols; the meter and stamp.
-    const [z, cx, cy] = keyed(t, [[0, [1.12, 540, 1160]], [at('gov'), [1.35, 540, 1420], 0.8], [at('why'), [1.12, 540, 1060], 0.8], [at('verdict'), [1.05, 540, 1080], 0.8]]);
+    const hook = t < endOf('hook') + 0.3;
+    const [z, cx, cy] = hook ? [lerp(0.84, 0.9, clamp(t / Math.max(1, endOf('hook')))), 540, 1150] : keyed(t, [[at('place'), [1.12, 540, 1160]], [at('gov'), [1.35, 540, 1420], 0.8], [at('why'), [1.12, 540, 1060], 0.8], [at('verdict'), [1.05, 540, 1080], 0.8]]);
     shoot(T.cam, z, cx, cy);
     T.sky.twinkle(t);
     T.temple.animate(t);
-    const sal = t >= at('gov') ? clamp((t - at('gov') - 0.6) / 0.5) : 0;
+    const sal = hook ? 1 : t >= at('gov') ? clamp((t - at('gov') - 0.6) / 0.5) : 0;
     T.cops.forEach((c) => c.pose(t, sal));
-    T.cops.forEach((c) => c.g.setAttribute('opacity', (t >= at('gov') - 0.2 ? 1 : 0)));
+    T.cops.forEach((c) => c.g.setAttribute('opacity', (hook || t >= at('gov') - 0.2 ? 1 : 0)));
+    T.title.setAttribute('opacity', hook ? 1 : 0);
+    T.hookSym.setAttribute('opacity', hook ? 1 : 0);
+    T.hookSym.setAttribute('transform', `translate(540,${1110 + Math.sin(t * 2) * 6})`);
     T.flash.setAttribute('opacity', (t >= at('gov') + 1.1 && t < at('gov') + 1.35 ? 1 : 0));
     placeTag(T.gov, t, t >= at('gov') ? beatK('gov', t, 0.5) * (1 - beatK('ha', t, 0.4)) : 0);
     const why = Math.sin(clamp((t - at('why')) / Math.max(1.2, endOf('why') - at('why'))) * Math.PI);
@@ -208,7 +206,7 @@ const SCENES = {
     T.meter.g.setAttribute('transform', 'translate(540,860) scale(0.8)');
     T.meter.set(t, 1, t >= at('stamp') ? clamp((t - at('stamp')) / 0.6) : 0);
     T.stamp.at(540, 1250, t >= at('stamp') ? clamp((t - at('stamp')) / 0.7) : 0);
-    return t >= at('verdict') ? [540, 1000, 560] : t >= at('gov') && t < at('why') ? [540, 1500, 520] : [540, 1150, 660];
+    return hook ? [540, 1050, 760] : t >= at('verdict') ? [540, 1000, 560] : t >= at('gov') && t < at('why') ? [540, 1500, 520] : [540, 1150, 660];
   } },
   story: { root: St.root, draw(t) {
     shoot(St.cam, 1.0, 540, 1080);

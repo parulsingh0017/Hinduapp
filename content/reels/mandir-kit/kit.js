@@ -141,7 +141,7 @@ const endEl = document.getElementById('endcard'), badgeEl = document.getElementB
 function caption(t) {
   const l = TL.find((x) => t >= x.start && t < x.end + 0.15);
   if (!l || t >= END_START) { capEl.style.opacity = 0; if (window.chachaBubble) chachaBubble(null, t); return; }
-  if (l.bubble) { capEl.style.opacity = 0; capEl.dataset.line = ''; if (window.chachaBubble) chachaBubble(l, t); return; }
+  if (l.bubble) { capEl.style.opacity = 0; capEl.dataset.line = ''; if (window.chachaBubble) chachaBubble(l.hideBubble ? null : l, t); return; }
   if (window.chachaBubble) chachaBubble(null, t);
   const html = l.text.replace(l.key, `<span class="k">${l.key}</span>`);
   if (capEl.dataset.line !== String(l.start)) { capEl.innerHTML = html; capEl.dataset.line = String(l.start); }
@@ -665,11 +665,11 @@ function ramRajaSymbols(parent) {
   el('path', { d: 'M-80,50 L-90,-50 L-45,-10 L0,-80 L45,-10 L90,-50 L80,50Z', fill: GOLD, stroke: INK, 'stroke-width': 5, 'stroke-linejoin': 'round' }, g);
   [-45, 0, 45].forEach((x, i) => el('circle', { cx: x, cy: i === 1 ? 0 : 14, r: 11, fill: i === 1 ? '#C8283A' : '#3E6FB0', stroke: INK, 'stroke-width': 2 }, g));
   dotsAlong(g, 'M-78,40 L78,40', '#FFF4D6', 14, 3);
-  // the bow and an arrow, crossed behind
-  el('path', { d: 'M-250,-60 Q-300,120 -200,270', stroke: '#8A5A22', 'stroke-width': 12, fill: 'none', 'stroke-linecap': 'round' }, g);
-  el('path', { d: 'M-250,-60 L-200,270', stroke: '#F2E2A0', 'stroke-width': 3 }, g);
-  el('path', { d: 'M-260,250 L240,-40', stroke: '#6B4220', 'stroke-width': 8, 'stroke-linecap': 'round' }, g);
-  el('path', { d: 'M240,-40 l-34,2 l14,-30Z', fill: '#C9C4BA', stroke: INK, 'stroke-width': 3 }, g);
+  // a pair of chamaras (royal fly-whisks) either side: the signs of a king
+  [-1, 1].forEach((sd) => {
+    el('path', { d: `M${sd * 170},120 L${sd * 210},-60`, stroke: '#8A5A22', 'stroke-width': 10, 'stroke-linecap': 'round' }, g);
+    el('path', { d: `M${sd * 210},-60 C${sd * 260},-120 ${sd * 250},-200 ${sd * 210},-230 C${sd * 170},-200 ${sd * 160},-120 ${sd * 210},-60Z`, fill: '#FFF8E8', stroke: INK, 'stroke-width': 3 }, g);
+  });
   return g;
 }
 // A policeman in khaki, front-on, at "present arms": rifle upright in front of him. salute(k): 0 at ease … 1 presenting.
