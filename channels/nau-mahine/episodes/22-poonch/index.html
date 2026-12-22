@@ -29,18 +29,28 @@ function still(ctx, s, k, { zoom = 0.08, dx = 0, beat = 0 } = {}) {
 // a tail. tail = 1 full tail, 0 gone. hi = how strongly the tail is highlighted.
 function embryo(ctx, x, y, sc, t, { tail = 1, hi = 0 } = {}) {
   ctx.save(); ctx.translate(x, y + Math.sin(t * 1.2) * 8); ctx.scale(sc, sc);
-  const N = 70, end = lerp(0.72, 1, tail);
-  const pts = [];
-  for (let i = 0; i <= N; i++) { const u = i / N * end, a = lerp(-2.3, 3.6, u), rad = lerp(80, 34, u); pts.push([Math.cos(a) * rad * 1.15, Math.sin(a) * rad * 1.05 + 10, lerp(70, 6, Math.pow(u, 0.85)), u]); }
-  if (hi > 0) { ctx.save(); ctx.shadowColor = `rgba(255,220,120,${hi})`; ctx.shadowBlur = 40; pts.filter((p) => p[3] > 0.72).forEach(([px, py, r]) => { ctx.fillStyle = `rgba(255,220,140,${0.6 * hi})`; ctx.beginPath(); ctx.arc(px, py, r + 8, 0, Math.PI * 2); ctx.fill(); }); ctx.restore(); }
+  // An open C: the head at the top left, the back curving round the right, and the tail sticking out at the
+  // bottom left, so it is plain to see.
+  const N = 80, pts = [];
+  for (let i = 0; i <= N; i++) {
+    const u = i / N; if (u > lerp(0.74, 1, tail)) break;
+    const a = lerp(-2.4, 2.35, u), rad = lerp(70, 95, Math.sin(u * Math.PI));
+    let px = Math.cos(a) * rad * 1.05, py = Math.sin(a) * rad * 1.2;
+    if (u > 0.74) { const q = (u - 0.74) / 0.26; px -= q * q * 70; py += q * 25; }
+    pts.push([px, py, u < 0.74 ? lerp(62, 44, u / 0.74) : lerp(40, 7, (u - 0.74) / 0.26), u]);
+  }
   pts.forEach(([px, py, r]) => { const g = ctx.createRadialGradient(px - r * 0.3, py - r * 0.3, r * 0.1, px, py, r); g.addColorStop(0, "#FFD3BD"); g.addColorStop(1, "#E58C72"); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.fill(); });
-  // little vertebra marks along the tail
-  if (tail > 0.2) pts.filter((p, i) => p[3] > 0.74 && i % 4 === 0).forEach(([px, py, r]) => { ctx.fillStyle = "rgba(160,70,60,0.45)"; ctx.beginPath(); ctx.arc(px, py, Math.max(2, r * 0.35), 0, Math.PI * 2); ctx.fill(); });
-  const hg = ctx.createRadialGradient(-60, -110, 10, -40, -80, 95); hg.addColorStop(0, "#FFE0CF"); hg.addColorStop(1, "#E58C72");
-  ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(-40, -80, 92, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = "#5A2232"; ctx.beginPath(); ctx.arc(-78, -68, 13, 0, Math.PI * 2); ctx.fill();
-  glow(ctx, -20, 30, 46, "rgba(255,80,90,0.7)", 0.6 + 0.4 * Math.sin(t * 12));
-  ctx.fillStyle = "#E08A70"; ctx.beginPath(); ctx.ellipse(-92, 28, 24, 15, -0.8, 0, Math.PI * 2); ctx.fill(); ctx.beginPath(); ctx.ellipse(-36, 104, 22, 13, -0.2, 0, Math.PI * 2); ctx.fill();
+  if (hi > 0) { ctx.save(); ctx.strokeStyle = `rgba(255,214,80,${hi})`; ctx.lineWidth = 7; ctx.shadowColor = "rgba(255,214,80,0.9)"; ctx.shadowBlur = 24;
+    pts.filter((p) => p[3] > 0.74).forEach(([px, py, r]) => { ctx.beginPath(); ctx.arc(px, py, r + 5, 0, Math.PI * 2); ctx.stroke(); }); ctx.restore();
+    pts.filter((p) => p[3] > 0.74).forEach(([px, py, r]) => { const g = ctx.createRadialGradient(px, py, 0, px, py, r); g.addColorStop(0, "#FFE3C9"); g.addColorStop(1, "#F09A78"); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.fill(); }); }
+  if (tail > 0.2) pts.filter((p, i) => p[3] > 0.76 && i % 3 === 0).forEach(([px, py, r]) => { ctx.fillStyle = "rgba(160,70,60,0.5)"; ctx.beginPath(); ctx.arc(px, py, Math.max(2, r * 0.32), 0, Math.PI * 2); ctx.fill(); });
+  // head
+  const hx = -62, hy = -105, hg = ctx.createRadialGradient(hx - 25, hy - 30, 10, hx, hy, 100); hg.addColorStop(0, "#FFE0CF"); hg.addColorStop(1, "#E58C72");
+  ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(hx, hy, 98, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#5A2232"; ctx.beginPath(); ctx.arc(hx - 40, hy + 10, 13, 0, Math.PI * 2); ctx.fill();
+  // heart glow in the chest, limb buds
+  glow(ctx, -52, 40, 46, "rgba(255,80,90,0.7)", 0.6 + 0.4 * Math.sin(t * 12));
+  ctx.fillStyle = "#E08A70"; ctx.beginPath(); ctx.ellipse(-28, 30, 26, 15, -0.6, 0, Math.PI * 2); ctx.fill(); ctx.beginPath(); ctx.ellipse(10, 110, 24, 14, 0.3, 0, Math.PI * 2); ctx.fill();
   ctx.restore();
 }
 function blurBg(ctx, s) {
@@ -55,7 +65,7 @@ const scenes = {
     blurBg(ctx, s); const p = punch(s);
     const hi = s.k >= 1 ? 0.5 + 0.5 * Math.sin(s.t * 4) : 0.4 + 0.3 * Math.sin(s.t * 4);
     embryo(ctx, s.W / 2 + 20, 900, 2.6 * p, s.t, { tail: 1, hi });
-    const a = ramp(s.lt, 0.6, 1.0); label(ctx, "← पूँछ", s.W / 2 + 250, 1110, { size: 56, color: "#FFF1D6", alpha: a });
+    const a = ramp(s.lt, 0.6, 1.0); label(ctx, "पूँछ →", s.W / 2 - 330, 1150, { size: 56, color: "#FFF1D6", alpha: a });
   },
   fade: (ctx, s) => { blurBg(ctx, s); const g = ease.easeInOutCubic(ramp(s.lt, 0.5, s.dur - 0.4)); embryo(ctx, s.W / 2 + 20, 900, 2.6, s.t, { tail: 1 - g, hi: 0.6 * (1 - g) }); },
   spine: (ctx, s) => { still(ctx, s, "spine", { zoom: 0.1 }); glow(ctx, s.W / 2, 1330, 90 + 20 * Math.sin(s.t * 4), "rgba(255,170,60,0.55)"); },
