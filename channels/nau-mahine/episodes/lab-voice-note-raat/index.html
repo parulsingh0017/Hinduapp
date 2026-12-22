@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><title>रात 11:47, माँ को एक वॉइस नोट</title></head>
+<body>
+<script type="module">
+// voice-note-raat v3: a night-mode chat with माँ, 11:47 pm. Everything is drawn in code: a generic messenger
+// screen in our own palette (no logo, no app name, not WhatsApp's colours), bubbles, ticks, typing dots, no
+// keyboard (v3: the room goes to 20 % larger text), a voice note whose waveform comes from the founder's real recording (script.json "wave") and a live
+// transcript (script.json "vnWords"). No images and no faces.
+// Instagram safe zones: the newest bubble never sits below y≈1440 and the daughter's bubbles end at x=940,
+// clear of the like/comment/share column. No crop zooms: the chat area alone breathes by at most 2.5 %, and the
+// header and input bar never scale. The transcript is a karaoke reveal: a word appears only when it is spoken.
+import { setupReel, ramp, lerp, hash, cl, rr, ease } from "/channels/tools/reel-lib.js";
+
+const S = await (await fetch("script.json")).json();
+const CH = S.chat, TY = S.typing, WAVE = S.wave, VW = S.vnWords, VND = S.vnDur || 6.8;
+const W = 1080, H = 1920;
+const CHAT_TOP = 230, CHAT_BOT = 1500, BASE = 1468;
+const IN_Y = 1514, IN_H = 108, KB_Y = 1640;
+const ME_R = 940, MAA_L = 40;
+const BW = 850, PADX = 32, PADY = 22, LH = 80, FS = 60, MFS = 30;
+const VBW = 780, TFS = 48, TLH = 64;
+const eo = ease.easeOutCubic, eio = ease.easeInOutCubic, lin = (x) => x;
+const COL = { bar: "#0A0E10", head: "#141A1E", bg: "#0E1316", me: "#2F3D5B", maa: "#23292E", text: "#ECEFF1", meta: "#8F99A0",
+  tick: "#8F99A0", blue: "#5BC0F8", accent: "#F2A541", played: "#F4F6FA", unplayed: "#77839C", heart: "#E5484D", gold: "#FFD76A",
+  pill: "#1D2429", kb: "#161B1F", key: "#2A3237", keyTxt: "#9AA3A9" };
+const seg = new Intl.Segmenter("hi", { granularity: "grapheme" });
+const graphemes = (s) => [...seg.segment(s)].map((x) => x.segment);
+const VN = CH.find((m) => m.type === "voice"), VN_AT = VN.play;
+
+/* ---------------- icons (paths only, no emoji glyphs) ---------------- */
+function heart(ctx, x, y, s, color) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s / 32, s / 32); ctx.beginPath();
+  ctx.moveTo(0, 11); ctx.bezierCurveTo(-3, 8, -16, 1, -16, -6); ctx.bezierCurveTo(-16, -13, -8, -16, 0, -8);
+  ctx.bezierCurveTo(8, -16, 16, -13, 16, -6); ctx.bezierCurveTo(16, 1, 3, 8, 0, 11); ctx.closePath();
+  ctx.fillStyle = color; ctx.fill(); ctx.restore();
+}
+function ticks(ctx, x, y, color) {
+  ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = 3; ctx.lineCap = "round"; ctx.lineJoin = "round";
+  for (const dx of [-11, 0]) { ctx.beginPath(); ctx.moveTo(x - 24 + dx, y); ctx.lineTo(x - 18 + dx, y + 6); ctx.lineTo(x - 6 + dx, y - 7); ctx.stroke(); }
+  ctx.restore();
+}
+function micIcon(ctx, x, y, s, color) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s / 40, s / 40); ctx.fillStyle = color; ctx.strokeStyle = color; ctx.lineWidth = 3.6; ctx.lineCap = "round";
+  rr(ctx, -7, -18, 14, 25, 7); ctx.fill();
+  ctx.beginPath(); ctx.arc(0, -2, 12, 0.15, Math.PI - 0.15); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0, 10); ctx.lineTo(0, 17); ctx.stroke(); ctx.restore();
+}
+function sendIcon(ctx, x, y, s, color) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s / 40, s / 40); ctx.fillStyle = color; ctx.beginPath();
+  ctx.moveTo(-15, -15); ctx.lineTo(18, 0); ctx.lineTo(-15, 15); ctx.lineTo(-10, 2); ctx.lineTo(4, 0); ctx.lineTo(-10, -2); ctx.closePath(); ctx.fill(); ctx.restore();
+}
+function playIcon(ctx, x, y, playing, color) {
+  ctx.save(); ctx.fillStyle = color;
+  if (playing) { rr(ctx, x - 13, y - 17, 9, 34, 3); ctx.fill(); rr(ctx, x + 4, y - 17, 9, 34, 3); ctx.fill(); }
+  else { ctx.beginPath(); ctx.moveTo(x - 11, y - 19); ctx.lineTo(x + 17, y); ctx.lineTo(x - 11, y + 19); ctx.closePath(); ctx.fill(); }
+  ctx.restore();
+}
+function fwdArrow(ctx, x, y, color) {
+  ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = 2.6; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.beginPath();
+  ctx.moveTo(x, y + 7); ctx.quadraticCurveTo(x + 2, y - 3, x + 14, y - 3); ctx.moveTo(x + 9, y - 9); ctx.lineTo(x + 15, y - 3); ctx.lineTo(x + 9, y + 3); ctx.stroke(); ctx.restore();
+}
+
+/* ---------------- measuring and the item list ---------------- */
+function wrapWords(ctx, text, maxW) {
+  const words = text.split(/\s+/).filter(Boolean), lines = [[]]; let w = 0;
+  const sp = ctx.measureText(" ").width;
+  for (const word of words) {
+    const ww = ctx.measureText(word).width;
+    if (lines[lines.length - 1].length && w + sp + ww > maxW) { lines.push([]); w = 0; }
+    lines[lines.length - 1].push(word); w += (w ? sp : 0) + ww;
+  }
+  return lines.map((l) => l.join(" "));
+}
+// balanced wrap: the narrowest width that keeps the same number of lines (no one-word orphan on the last line)
+function wrapBalanced(ctx, text, maxW) {
+  const base = wrapWords(ctx, text, maxW);
+  if (base.length < 2) return base;
+  let best = base;
+  for (let w = maxW - 10; w > maxW * 0.5; w -= 10) {
+    const l = wrapWords(ctx, text, w);
+    if (l.length !== base.length) break;
+    best = l;
+  }
+  return best;
+}
+
+let ITEMS = null;
+function build(ctx) {
+  const items = [{ kind: "day", from: "sys", t: 0, pre: true, w: 120, h: 56 }];
+  for (const m of CH) {
+    const it = { ...m, kind: m.type };
+    if (m.type === "text") {
+      ctx.font = `600 ${FS}px Mukta`;
+      it.lines = wrapBalanced(ctx, m.text, BW - 2 * PADX - (m.heart ? 56 : 0));
+      const hw = m.heart ? 56 : 0;
+      const lw0 = Math.max(...it.lines.map((l) => ctx.measureText(l).width)), last = ctx.measureText(it.lines[it.lines.length - 1]).width + hw;
+      it.lastW = last - hw;
+      const lw = Math.max(lw0, last);
+      ctx.font = `600 ${MFS}px Mukta`;
+      const tw = ctx.measureText(m.time).width + (m.from === "me" ? 44 : 0);
+      it.inline = last + 26 + tw <= BW - 2 * PADX;
+      it.w = Math.max(lw, it.inline ? last + 26 + tw : tw) + 2 * PADX;
+      it.fwdH = m.fwd ? 40 : 0;
+      if (m.fwd) it.w = Math.max(it.w, 320);
+      it.w = Math.max(it.w, lw + 2 * PADX);
+      it.h = 2 * PADY + it.lines.length * LH + (it.inline ? 0 : 34) + it.fwdH;
+    } else if (m.type === "voice") { it.w = VBW; it.h = 160; }
+    items.push(it);
+    if (m.type === "voice") {
+      ctx.font = `800 ${TFS}px Mukta`;
+      const sp = ctx.measureText(" ").width;
+      const flow = (maxW) => {
+        const lines = [[]]; let x = 0;
+        VW.forEach(([wd, wt], i) => {
+          const ww = ctx.measureText(wd).width;
+          if (x && x + ww > maxW) { lines.push([]); x = 0; }
+          lines[lines.length - 1].push({ wd, wt, x, i }); x += ww + sp;
+        });
+        return lines;
+      };
+      let lines = flow(VBW - 56);
+      for (let mw = VBW - 66; mw > VBW * 0.5; mw -= 10) { const l = flow(mw); if (l.length !== lines.length) break; lines = l; }
+      items.push({ kind: "transcript", from: "me", t: m.t, pre: m.pre, w: VBW, h: 36 + lines.length * TLH, lines });
+    }
+  }
+  for (const [a, b] of TY) items.push({ kind: "typing", from: "maa", t: a, t1: b, w: 184, h: 100 });
+  items.sort((a, b) => (a.pre === b.pre ? a.t - b.t : a.pre ? -1 : 1));
+  let prev = null;
+  for (const it of items) {
+    it.gap = it.kind === "transcript" ? 8 : it.kind === "day" ? 30 : prev && prev.from === it.from ? 10 : 26;
+    it.tail = it.kind !== "typing" && it.kind !== "transcript" && it.kind !== "day" && (!prev || prev.from !== it.from);
+    if (it.kind === "typing") it.tail = true;
+    if (it.kind !== "typing") prev = it;
+  }
+  ITEMS = items;
+}
+
+function layout(t, scroll = 0) {
+  const vis = ITEMS.filter((it) => it.pre || (t >= it.t && (it.kind !== "typing" || t < it.t1 + 0.1)));
+  const st = vis.map((it) => {
+    const fin = it.pre ? 1 : eo(ramp(t, it.t, it.t + 0.25, lin));
+    const fout = it.kind === "typing" ? ramp(t, it.t1, it.t1 + 0.1, lin) : 0;
+    return { it, fin, fout, f: fin * (1 - fout) };
+  });
+  let cur = BASE + scroll;
+  for (let i = st.length - 1; i >= 0; i--) {
+    const s = st[i];
+    s.bottom = cur + (s.it.h + 14) * (1 - s.fin);
+    s.top = s.bottom - s.it.h;
+    cur -= (s.it.h + s.it.gap) * s.f;
+  }
+  return st;
+}
+const find = (st, key) => st.find((s) => s.it.key === key);
+const xOf = (it) => (it.kind === "day" ? (W - it.w) / 2 : it.from === "me" ? ME_R - it.w : MAA_L);
+
+/* ---------------- drawing ---------------- */
+function bubbleShape(ctx, x, y, w, h, from, tail) {
+  rr(ctx, x, y, w, h, 26); ctx.fill();
+  if (tail) {
+    ctx.beginPath();
+    if (from === "me") { ctx.moveTo(x + w - 30, y); ctx.lineTo(x + w + 16, y); ctx.quadraticCurveTo(x + w + 4, y + 10, x + w - 2, y + 34); ctx.closePath(); }
+    else { ctx.moveTo(x + 30, y); ctx.lineTo(x - 16, y); ctx.quadraticCurveTo(x - 4, y + 10, x + 2, y + 34); ctx.closePath(); }
+    ctx.fill();
+  }
+}
+function drawBubbleBg(ctx, x, y, w, h, from, tail, glowA = 0) {
+  ctx.save();
+  if (glowA > 0) {   // a warm halo on the bubble that matters, instead of zooming the screen
+    ctx.shadowColor = `rgba(242,165,65,${0.55 * glowA})`; ctx.shadowBlur = 38; ctx.fillStyle = from === "me" ? COL.me : COL.maa;
+    bubbleShape(ctx, x, y, w, h, from, tail);
+  }
+  ctx.shadowColor = "rgba(0,0,0,0.35)"; ctx.shadowOffsetY = 2; ctx.shadowBlur = 4;
+  ctx.fillStyle = from === "me" ? COL.me : COL.maa;
+  bubbleShape(ctx, x, y, w, h, from, tail);
+  if (glowA > 0) { ctx.shadowColor = "transparent"; ctx.strokeStyle = `rgba(242,165,65,${0.7 * glowA})`; ctx.lineWidth = 2.5; rr(ctx, x, y, w, h, 26); ctx.stroke(); }
+  ctx.restore();
+}
+function meta(ctx, it, x1, yb, t) {
+  ctx.save(); ctx.font = `600 ${MFS}px Mukta`; ctx.fillStyle = COL.meta; ctx.textAlign = "right"; ctx.textBaseline = "alphabetic";
+  if (it.from === "me") {
+    const read = it.pre || t >= it.t + 0.6;
+    ticks(ctx, x1 - PADX + 10, yb - 10, read ? COL.blue : COL.tick);
+    ctx.fillText(it.time, x1 - PADX - 36, yb);
+  } else ctx.fillText(it.time, x1 - PADX + 6, yb);
+  ctx.restore();
+}
+
+let FLASH = 0;
+function drawItem(ctx, s, t, opts = {}) {
+  const it = s.it;
+  const a = it.pre ? 1 : ramp(t, it.t, it.t + 0.18, lin) * (1 - s.fout);
+  if (a <= 0) return;
+  const sc = it.pre ? 1 : lerp(0.92, 1, eo(ramp(t, it.t, it.t + 0.18, lin)));
+  const x = xOf(it), y = s.top;
+  ctx.save(); ctx.globalAlpha *= a;
+  const ax = it.from === "me" ? x + it.w : x, ay = y + it.h;
+  ctx.translate(ax, ay); ctx.scale(sc, sc); ctx.translate(-ax, -ay);
+  const g = opts.glow ?? (it.glow ? Math.max(0, 1 - ramp(t, it.t + 1.4, it.t + 3.0, lin)) * ramp(t, it.t, it.t + 0.3, lin) : 0);
+
+  if (it.kind === "day") {
+    ctx.fillStyle = COL.pill; rr(ctx, x, y, it.w, it.h, 16); ctx.fill();
+    ctx.font = "600 30px Mukta"; ctx.fillStyle = "#9AA3A8"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("आज", W / 2, y + it.h / 2 + 2);
+  } else if (it.kind === "text") {
+    drawBubbleBg(ctx, x, y, it.w, it.h, it.from, it.tail, g);
+    let ty = y + PADY;
+    if (it.fwd) {
+      fwdArrow(ctx, x + PADX, ty + 16, COL.meta);
+      ctx.font = "italic 600 26px Mukta"; ctx.fillStyle = COL.meta; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic"; ctx.fillText("फ़ॉरवर्ड किया गया", x + PADX + 24, ty + 26);
+      ty += it.fwdH;
+    }
+    ctx.font = `600 ${FS}px Mukta`; ctx.fillStyle = COL.text; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    it.lines.forEach((ln, i) => ctx.fillText(ln, x + PADX, ty + i * LH + 58));
+    if (it.heart) heart(ctx, x + PADX + it.lastW + 34, ty + (it.lines.length - 1) * LH + 40, 38, COL.heart);
+    if ((it.key === "khana" || it.key === "haan") && FLASH > 0) {
+      ctx.save(); ctx.globalAlpha = FLASH; ctx.shadowColor = "rgba(255,214,0,0.8)"; ctx.shadowBlur = 40;
+      ctx.fillStyle = "rgba(255,214,0,0.30)"; bubbleShape(ctx, x, y, it.w, it.h, it.from, it.tail);
+      ctx.strokeStyle = "rgba(255,214,0,0.95)"; ctx.lineWidth = 3; rr(ctx, x, y, it.w, it.h, 26); ctx.stroke(); ctx.restore();
+    }
+    meta(ctx, it, x + it.w, y + it.h - 15, t);
+  } else if (it.kind === "voice") {
+    const playing = t >= VN_AT && t < VN_AT + VND;
+    drawBubbleBg(ctx, x, y, it.w, it.h, it.from, it.tail, playing ? 0.55 + 0.15 * Math.sin(t * 4) : Math.max(0, 0.6 * (1 - ramp(t, VN_AT + VND, VN_AT + VND + 0.8, lin))) * (t >= VN_AT ? 1 : 0.9));
+    const cy = y + 66, p = cl((t - VN_AT) / VND, 0, 1);
+    playIcon(ctx, x + 56, cy, playing, "#C9D2E3");
+    const bx = x + 106;
+    WAVE.forEach((v, i) => {
+      const hh = Math.max(8, 74 * v), pl = (i + 0.5) / WAVE.length <= p;
+      ctx.fillStyle = pl ? COL.played : COL.unplayed; rr(ctx, bx + i * 14.5, cy - hh / 2, 8, hh, 4); ctx.fill();
+    });
+    ctx.fillStyle = COL.accent; ctx.beginPath(); ctx.arc(bx + p * (36 * 14.5 - 6), cy, 13, 0, Math.PI * 2); ctx.fill();
+    const heard = t >= it.readAt, ax2 = x + 706;
+    ctx.fillStyle = "#4A5875"; ctx.beginPath(); ctx.arc(ax2, cy, 38, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#9FB0CC"; ctx.beginPath(); ctx.arc(ax2, cy - 8, 12.5, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(ax2, cy + 21, 21, 14, 0, Math.PI, 0); ctx.fill();
+    ctx.save(); ctx.fillStyle = COL.me; ctx.beginPath(); ctx.arc(ax2 - 28, cy + 25, 15, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    micIcon(ctx, ax2 - 28, cy + 26, 24, heard ? COL.blue : "#8FD3A8");
+    ctx.font = `600 ${MFS}px Mukta`; ctx.fillStyle = COL.meta; ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
+    const el = playing ? `0:0${Math.min(7, Math.floor(t - VN_AT))}` : it.dur;
+    ctx.fillText(el, bx - 4, y + it.h - 14);
+    meta(ctx, it, x + it.w, y + it.h - 15, t);
+  } else if (it.kind === "transcript") {
+    // karaoke reveal: nothing is printed before it is said (no spoiler); each word fades up as she says it
+    if (t < VW[0][1] - 0.3) { ctx.restore(); return; }
+    ctx.fillStyle = "rgba(255,255,255,0.07)"; rr(ctx, x, y, it.w, it.h, 20); ctx.fill();
+    let cur = -1; VW.forEach(([, wt], i) => { if (t >= wt - 0.05) cur = i; });
+    const done = t >= VN_AT + VND + 0.2;
+    it.lines.forEach((ln, li) => ln.forEach(({ wd, wt, x: wx, i }) => {
+      const wa = ramp(t, wt - 0.06, wt + 0.12, lin);
+      if (wa <= 0) return;
+      ctx.save(); ctx.globalAlpha *= wa;
+      ctx.font = `${i === cur && !done ? 800 : 600} ${TFS}px Mukta`; ctx.fillStyle = i === cur && !done ? "#FFFFFF" : "#DCE1E5";
+      ctx.textAlign = "left"; ctx.textBaseline = "alphabetic"; ctx.fillText(wd, x + 28 + wx, y + 18 + li * TLH + 50 + (1 - wa) * 8);
+      ctx.restore();
+    }));
+  } else if (it.kind === "typing") {
+    drawBubbleBg(ctx, x, y, it.w, it.h, "maa", true);
+    for (let k = 0; k < 3; k++) {
+      const ph = Math.max(0, Math.sin((t - it.t - k * 0.15) * Math.PI * 2 / 0.9));
+      ctx.fillStyle = ph > 0.3 ? "#C3CBD0" : "#6E787F";
+      ctx.beginPath(); ctx.arc(x + 52 + k * 40, y + it.h / 2 - 11 * ph, 8.5, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+
+let DOODLES = null;
+function doodles(ctx) {
+  if (!DOODLES) {
+    DOODLES = [];
+    for (let i = 0; i < 60; i++) {
+      const gx = i % 6, gy = Math.floor(i / 6);
+      DOODLES.push({ x: 90 + gx * 180 + (hash(i) - 0.5) * 110, y: CHAT_TOP + 60 + gy * 126 + (hash(i + 31) - 0.5) * 80,
+        k: Math.floor(hash(i + 7) * 4), s: 22 + hash(i + 13) * 16, r: (hash(i + 3) - 0.5) * 1.2 });
+    }
+  }
+  ctx.save(); ctx.strokeStyle = "rgba(255,255,255,0.045)"; ctx.lineWidth = 3; ctx.lineJoin = "round"; ctx.lineCap = "round";
+  for (const d of DOODLES) {
+    ctx.save(); ctx.translate(d.x, d.y); ctx.rotate(d.r); const s = d.s; ctx.beginPath();
+    if (d.k === 0) { ctx.arc(0, 0, s, 0.6, Math.PI * 2 - 0.6); ctx.arc(s * 0.45, 0, s * 0.72, Math.PI * 2 - 0.95, 0.95, true); ctx.closePath(); }
+    else if (d.k === 1) { for (let j = 0; j < 10; j++) { const r2 = j % 2 ? s * 0.45 : s, an = -Math.PI / 2 + j * Math.PI / 5; ctx.lineTo(Math.cos(an) * r2, Math.sin(an) * r2); } ctx.closePath(); }
+    else if (d.k === 2) { const q = s / 16; ctx.moveTo(0, 11 * q); ctx.bezierCurveTo(-3 * q, 8 * q, -16 * q, q, -16 * q, -6 * q); ctx.bezierCurveTo(-16 * q, -13 * q, -8 * q, -16 * q, 0, -8 * q); ctx.bezierCurveTo(8 * q, -16 * q, 16 * q, -13 * q, 16 * q, -6 * q); ctx.bezierCurveTo(16 * q, q, 3 * q, 8 * q, 0, 11 * q); }
+    else { for (let j = 0; j < 5; j++) { const an = j * Math.PI * 2 / 5; ctx.moveTo(0, 0); ctx.ellipse(Math.cos(an) * s * 0.55, Math.sin(an) * s * 0.55, s * 0.45, s * 0.25, an, 0, Math.PI * 2); } }
+    ctx.stroke(); ctx.restore();
+  }
+  ctx.restore();
+}
+
+const typingAt = (t) => TY.some(([a, b]) => t >= a && t < b);
+function clockAt(t) { let c = S.clock[0][1]; for (const [a, v] of S.clock) if (t >= a) c = v; return c; }
+
+function statusAndHeader(ctx, t) {
+  ctx.fillStyle = COL.bar; ctx.fillRect(0, 0, W, 64);
+  ctx.font = "600 32px Mukta"; ctx.fillStyle = "#E6E9EB"; ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillText(clockAt(t), 40, 34);
+  ctx.fillStyle = "#E6E9EB";
+  for (let i = 0; i < 4; i++) { const h = 8 + i * 5; rr(ctx, 868 + i * 11, 44 - h, 7, h, 2); ctx.fill(); }
+  ctx.strokeStyle = "#E6E9EB"; ctx.lineWidth = 2.5; rr(ctx, 930, 22, 46, 24, 5); ctx.stroke();
+  ctx.fillRect(978, 29, 4, 10); ctx.fillStyle = "#F2C14E"; rr(ctx, 934, 26, 13, 16, 3); ctx.fill();
+  ctx.font = "600 26px Mukta"; ctx.fillStyle = "#E6E9EB"; ctx.textAlign = "right"; ctx.fillText("18%", 1046, 35);
+
+  ctx.fillStyle = COL.head; ctx.fillRect(0, 64, W, 166);
+  ctx.fillStyle = "rgba(255,255,255,0.05)"; ctx.fillRect(0, 228, W, 2);
+  ctx.strokeStyle = "#E6E9EB"; ctx.lineWidth = 5; ctx.lineCap = "round"; ctx.lineJoin = "round";
+  ctx.beginPath(); ctx.moveTo(78, 147); ctx.lineTo(36, 147); ctx.moveTo(54, 127); ctx.lineTo(34, 147); ctx.lineTo(54, 167); ctx.stroke();
+  ctx.fillStyle = COL.accent; ctx.beginPath(); ctx.arc(150, 147, 48, 0, Math.PI * 2); ctx.fill();
+  ctx.font = "800 40px Baloo"; ctx.fillStyle = "#2A1A08"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("माँ", 150, 152);
+  ctx.font = "800 46px Mukta"; ctx.fillStyle = "#F1F3F4"; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic"; ctx.fillText("माँ", 220, 140);
+  const nw = ctx.measureText("माँ").width; heart(ctx, 220 + nw + 26, 124, 30, COL.heart);
+  ctx.font = "600 30px Mukta";
+  const ty = typingAt(t);
+  ctx.fillStyle = ty ? "#8FD3A8" : "rgba(255,255,255,0.62)";
+  ctx.fillText(ty ? "टाइप कर रही हैं…" : "ऑनलाइन", 220, 192);
+  ctx.strokeStyle = "#E6E9EB"; ctx.lineWidth = 4; rr(ctx, 846, 131, 40, 30, 6); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(890, 141); ctx.lineTo(908, 131); ctx.lineTo(908, 161); ctx.lineTo(890, 151); ctx.closePath(); ctx.stroke();
+  ctx.fillStyle = "#E6E9EB"; for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.arc(1010, 129 + i * 18, 4.5, 0, Math.PI * 2); ctx.fill(); }
+}
+
+// input text (each grapheme = one tap in mix.py); an entry with "erase" is typed, then deleted (no send)
+function inputState(t) {
+  for (const inp of S.input) {
+    if (t >= inp.t0 - 0.4 && t < inp.send) {
+      const g = graphemes(inp.text), G = g.length - inp.pre;
+      let n = inp.pre + Math.round(G * cl((t - inp.t0) / (inp.t1 - inp.t0), 0, 1));
+      if (inp.erase && t >= inp.erase[0]) n = Math.round(g.length * (1 - cl((t - inp.erase[0]) / (inp.erase[1] - inp.erase[0]), 0, 1)));
+      return { text: g.slice(0, n).join("") };
+    }
+  }
+  return { text: "" };
+}
+const recording = (t) => S.record && t >= S.record[0] && t < S.record[1];
+
+function inputBar(ctx, t) {
+  ctx.fillStyle = COL.bg; ctx.fillRect(0, CHAT_BOT, W, KB_Y - CHAT_BOT);
+  // no keyboard: the phone's own dark navigation area (Instagram's caption sits over this part anyway)
+  ctx.fillStyle = COL.bar; ctx.fillRect(0, KB_Y, W, H - KB_Y);
+  ctx.fillStyle = "rgba(255,255,255,0.10)"; rr(ctx, W / 2 - 80, KB_Y + 34, 160, 8, 4); ctx.fill();
+  const y0 = IN_Y, h = IN_H, cy = y0 + h / 2;
+  const { text } = inputState(t), rec = recording(t);
+  ctx.fillStyle = COL.pill; rr(ctx, 30, y0, 840, h, 54); ctx.fill();
+  if (rec) {
+    const el = Math.min(7, 1 + Math.floor((t - S.record[0]) / (S.record[1] - S.record[0]) * 7));
+    ctx.fillStyle = `rgba(229,72,77,${0.55 + 0.45 * Math.abs(Math.sin(t * 5))})`; ctx.beginPath(); ctx.arc(76, cy, 14, 0, Math.PI * 2); ctx.fill();
+    ctx.font = "600 44px Mukta"; ctx.fillStyle = COL.text; ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillText(`0:0${el}`, 110, cy + 3);
+    ctx.font = "600 36px Mukta"; ctx.fillStyle = "#6F7A81"; ctx.fillText("रिकॉर्ड हो रहा है…", 250, cy + 3);
+  } else if (text) {
+    ctx.save(); rr(ctx, 30, y0, 840, h, 54); ctx.clip();
+    ctx.font = "600 48px Mukta"; ctx.fillStyle = COL.text; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    const tw = ctx.measureText(text).width, x0 = Math.min(110, 830 - tw);
+    ctx.fillText(text, x0, cy + 3);
+    if (Math.floor(t * 2.2) % 2 === 0) { ctx.fillStyle = COL.accent; ctx.fillRect(x0 + tw + 4, cy - 28, 3.5, 56); }
+    ctx.restore();
+  } else {
+    ctx.font = "600 44px Mukta"; ctx.fillStyle = "#6F7A81"; ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillText("संदेश", 110, cy + 3);
+    if (inputState(t + 0.4).text === "" && S.input.some((i) => t >= i.t0 - 0.4 && t < i.t0)) {
+      if (Math.floor(t * 2.2) % 2 === 0) { ctx.fillStyle = COL.accent; ctx.fillRect(108, cy - 28, 3.5, 56); }
+    }
+    ctx.save(); ctx.strokeStyle = "#6F7A81"; ctx.lineWidth = 3.5; rr(ctx, 790, cy - 16, 44, 34, 7); ctx.stroke(); ctx.beginPath(); ctx.arc(812, cy + 1, 9, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+  }
+  if (!rec) {
+    ctx.save(); ctx.strokeStyle = "#6F7A81"; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.arc(70, cy, 21, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = "#6F7A81"; ctx.beginPath(); ctx.arc(63, cy - 5, 2.8, 0, Math.PI * 2); ctx.arc(77, cy - 5, 2.8, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(70, cy + 1, 11, 0.4, Math.PI - 0.4); ctx.stroke(); ctx.restore();
+  }
+  const br = rec ? 62 : 54;
+  ctx.fillStyle = COL.accent; ctx.beginPath(); ctx.arc(962, cy, br, 0, Math.PI * 2); ctx.fill();
+  if (text) sendIcon(ctx, 965, cy, 44, "#2A1A08"); else micIcon(ctx, 962, cy, rec ? 52 : 46, "#2A1A08");
+}
+
+/* ---------------- breathing (no crop zooms) and the callback scroll ---------------- */
+function zoomAt(t) {   // the chat area alone, about its own centre; never more than 2.5 %
+  const { up } = S.scroll;
+  return 1 + 0.025 * eio(ramp(t, 3, 24, lin)) * (1 - eio(ramp(t, up[0] - 0.5, up[0], lin)));
+}
+let SCROLL_D = null;
+function scrollAt(t) {
+  const { up, down } = S.scroll;
+  if (t < up[0] || t > down[1]) return 0;
+  if (SCROLL_D === null) { const s = find(layout(up[0], 0), "khana"); SCROLL_D = 760 - (s.top + s.bottom) / 2; }
+  return SCROLL_D * (eio(ramp(t, up[0], up[1], lin)) - eio(ramp(t, down[0], down[1], lin)));
+}
+function flashAt(t) {
+  const [a, b] = S.scroll.flash;
+  return ramp(t, a, a + 0.3, lin) * (1 - ramp(t, b - 0.4, b, lin));
+}
+
+let LAST = null;
+const scenes = {
+  chat: (ctx, s) => {
+    const t = s.t;
+    if (!ITEMS) build(ctx);
+    FLASH = flashAt(t);
+    const st = layout(t, scrollAt(t)); LAST = { st, t };
+    const z = zoomAt(t), cy = (CHAT_TOP + CHAT_BOT) / 2;
+    ctx.fillStyle = COL.bg; ctx.fillRect(0, 0, W, H);
+    ctx.save();
+    ctx.beginPath(); ctx.rect(0, CHAT_TOP, W, CHAT_BOT - CHAT_TOP); ctx.clip();
+    ctx.translate(W / 2, cy); ctx.scale(z, z); ctx.translate(-W / 2, -cy);
+    doodles(ctx);
+    const hide = t >= S.end ? S.endKeep : [];   // the end card redraws these, sharp
+    for (const x of st) if (x.bottom > CHAT_TOP - 60 && x.top < CHAT_BOT + 60 && !hide.includes(x.it.key)) drawItem(ctx, x, t);
+    ctx.restore();
+    inputBar(ctx, t);
+    statusAndHeader(ctx, t);
+  },
+};
+
+/* ---------------- hook and end card ---------------- */
+function fitText(ctx, text, x, y, maxW) {
+  const m = ctx.measureText(text).width, f = Math.min(1, maxW / m);
+  ctx.save(); ctx.translate(x, y); ctx.scale(f, f); ctx.fillText(text, 0, 0); ctx.restore();
+}
+function hookPill(ctx, t) {   // two large lines only, then the chat is the hook
+  const [o0, o1] = S.hookCard.out;
+  if (t > o1) return;
+  const a = 1 - ramp(t, o0, o1, lin);
+  ctx.save(); ctx.globalAlpha = a;
+  ctx.shadowColor = "rgba(0,0,0,0.55)"; ctx.shadowBlur = 40; ctx.shadowOffsetY = 8;
+  ctx.fillStyle = "#FFF3DC"; rr(ctx, 60, 330, W - 120, 260, 38); ctx.fill();
+  ctx.shadowColor = "transparent";
+  ctx.font = "800 70px Baloo"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = "#1D1A16";
+  fitText(ctx, S.hookCard.lines[0], W / 2, 418, 900);
+  ctx.fillStyle = "#B4480A";
+  fitText(ctx, S.hookCard.lines[1], W / 2, 508, 900);
+  ctx.restore();
+}
+function endCard(ctx, t) {
+  const T0 = S.end;
+  if (t < T0 || !LAST) return;
+  const d = ramp(t, T0, T0 + 0.6, lin);
+  ctx.save();
+  // the rest of the chat goes soft and dark; माँ's last three bubbles are drawn on top, sharp
+  ctx.save(); ctx.globalAlpha = d; ctx.filter = "blur(12px)"; ctx.drawImage(ctx.canvas, 0, 0, W, H); ctx.restore();
+  ctx.fillStyle = `rgba(4,7,9,${0.9 * d})`; ctx.fillRect(0, 0, W, H);
+  // माँ's last three bubbles stay sharp and rise to the upper middle
+  const keep = S.endKeep.map((k) => find(LAST.st, k)).filter(Boolean);
+  if (keep.length) {
+    const top0 = keep[0].top, bot0 = keep[keep.length - 1].bottom, targetTop = 600;
+    const m = eio(ramp(t, T0 + 0.1, T0 + 1.0, lin)), dy = (targetTop - top0) * m;
+    for (const s of keep) { ctx.save(); ctx.translate(0, dy); drawItem(ctx, s, t, { glow: 0.5 * m }); ctx.restore(); }
+    const yb = targetTop + (bot0 - top0);
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    const up = (t0) => { const p = eo(ramp(t, t0, t0 + 0.5, lin)); ctx.globalAlpha = p; return (1 - p) * 24; };
+    ctx.font = "800 78px Baloo"; ctx.fillStyle = "#FFFFFF"; let o = up(T0 + 1.0); fitText(ctx, "अपनी माँ को भेजिए।", W / 2, yb + 150 + o, 900);
+    ctx.font = "800 60px Baloo"; ctx.fillStyle = COL.gold; o = up(T0 + 1.5); fitText(ctx, "फिर बताइए, उन्होंने क्या लिखा।", W / 2, yb + 250 + o, 900);
+    ctx.font = "600 34px Mukta"; ctx.fillStyle = "rgba(255,255,255,0.88)"; o = up(T0 + 2.0);
+    ctx.fillText("कहानी काल्पनिक, रिसर्च असली", W / 2, yb + 365 + o);
+    ctx.font = "600 31px Mukta"; ctx.fillStyle = "rgba(255,255,255,0.78)";
+    ctx.fillText("Bianchi et al., PNAS 1996 · Kinder et al., Cell 2017", W / 2, yb + 413 + o);
+    ctx.font = "800 54px Baloo"; ctx.fillStyle = COL.accent; o = up(T0 + 2.2); ctx.fillText("नौ महीने", W / 2, yb + 505 + o);
+  }
+  ctx.restore();
+}
+
+await setupReel({
+  scenes, bg: COL.bg, subtitles: false, theme: { fade: 0.01 },
+  overlay(ctx, { t }) { hookPill(ctx, t); endCard(ctx, t); },
+});
+</script>
+</body></html>

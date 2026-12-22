@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><title>हिल मत, माँ। बस हो गया।</title></head>
+<body>
+<script type="module">
+import { setupReel, ramp, lerp, hash, cl, glow, ease } from "/channels/tools/reel-lib.js";
+
+// "चोटी": a braid across 28 years. Four gouache picture-book paintings, all seen from behind (no faces),
+// unified by one paper grain, one warm vignette and one grade. Dialogue only as small film subtitles.
+// 1998: the mother braids the little girl's hair. 2008: the school ribbon. 2019: jasmine on the wedding day.
+// आज: the daughter braids her grey-haired mother's hair and says the mother's own line back.
+
+// ---- Kalam (Indian Type Foundry, SIL OFL 1.1) for the handwritten year stamps ----
+const DEV = "U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF";
+const LAT = "U+0000-00FF,U+2000-206F,U+2190-21FF,U+2200-22FF";
+await Promise.all([400, 700].flatMap((w) => [["devanagari", DEV], ["latin", LAT]].map(async ([sub, range]) => {
+  const f = new FontFace("Kalam", `url(/channels/fonts/kalam-${sub}-${w}-normal.woff2)`, { weight: String(w), unicodeRange: range });
+  await f.load(); document.fonts.add(f);
+})));
+
+const KEYS = ["aangan1998", "school2008", "shaadi2019", "aaj2026"];   // scene 5 pushes into aaj2026 (same mother, her grey braid)
+const IMG = {};
+await Promise.all(KEYS.map((k) => new Promise((ok, bad) => { const im = new Image(); im.onload = ok; im.onerror = bad; im.src = `img/${k}.jpg`; IMG[k] = im; })));
+const script = await (await fetch("script.json")).json();
+const W = 1080, H = 1920;
+
+// ---- one paper grain for every scene (pre-rendered once) ----
+const grain = document.createElement("canvas"); grain.width = W; grain.height = H;
+{
+  const g = grain.getContext("2d");
+  for (let i = 0; i < 26000; i++) {
+    const light = hash(i * 2.17) > 0.55;
+    g.fillStyle = light ? "rgba(255,246,228,0.9)" : "rgba(60,36,18,0.9)";
+    const s = 1 + (hash(i * 5.3) > 0.72 ? 1 : 0);
+    g.fillRect(hash(i * 3.1) * W, hash(i * 7.9 + 1) * H, s, s);
+  }
+  g.lineCap = "round";
+  for (let i = 0; i < 420; i++) {
+    const x = hash(i * 11.3) * W, y = hash(i * 6.1 + 3) * H, a = hash(i * 2.9) * Math.PI, l = 12 + hash(i * 1.3) * 40;
+    g.strokeStyle = hash(i * 4.4) > 0.5 ? "rgba(70,45,20,0.7)" : "rgba(255,240,215,0.7)"; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + Math.cos(a) * l * 0.5 + 4, y + Math.sin(a) * l * 0.5 - 4, x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke();
+  }
+}
+const GRAIN_A = 0.10;
+
+// cover-fit an image at zoom z, moving the view centre from the image centre towards (fx, fy) as it zooms
+function paint(ctx, k, z, fx, fy, zmax, dx = 0) {
+  const im = IMG[k];
+  const base = Math.max(W / im.width, H / im.height);
+  const sc = base * z, iw = im.width * sc, ih = im.height * sc;
+  const q = zmax > 1 ? cl((z - 1) / (zmax - 1), 0, 1) : 0;
+  const cx = lerp(0.5, fx, q), cy = lerp(0.5, fy, q);
+  const x = Math.min(0, Math.max(W - iw, W / 2 - cx * iw + dx)), y = Math.min(0, Math.max(H - ih, H / 2 - cy * ih));
+  ctx.drawImage(im, x, y, iw, ih);
+  return (u, v) => [x + u * iw, y + v * ih];      // image fraction → screen
+}
+// the shared finish over every painting: grain, warm vignette, slight warm grade
+function finish(ctx) {
+  ctx.save(); ctx.globalAlpha = GRAIN_A; ctx.drawImage(grain, 0, 0); ctx.restore();
+  const v = ctx.createRadialGradient(W / 2, H * 0.48, H * 0.28, W / 2, H * 0.5, H * 0.78);
+  v.addColorStop(0, "rgba(40,15,5,0)"); v.addColorStop(1, "rgba(40,15,5,0.45)");
+  ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.globalCompositeOperation = "soft-light"; ctx.fillStyle = "rgba(255,190,120,0.06)"; ctx.fillRect(0, 0, W, H); ctx.restore();
+}
+const sm = (x) => (1 - Math.cos(Math.PI * cl(x, 0, 1))) / 2;   // ease-in-out sine
+const F = {   // Ken Burns focus points, per painting (image fractions)
+  aangan1998: [0.45, 0.6], shaadi2019: [0.5, 0.45], aaj2026: [0.45, 0.5], braid: [0.34, 0.47],
+};
+
+const scenes = {
+  aangan1998: (ctx, s) => { const z = lerp(1.0, 1.06, sm(s.lt / 7.6)); paint(ctx, "aangan1998", z, ...F.aangan1998, 1.06); finish(ctx); },
+  school2008: (ctx, s) => { paint(ctx, "school2008", 1.04, 0.5, 0.5, 1.04, lerp(-30, 30, sm(s.lt / 6.0))); finish(ctx); },
+  shaadi2019: (ctx, s) => { const z = lerp(1.03, 1.08, sm(s.lt / 6.2)); paint(ctx, "shaadi2019", z, ...F.shaadi2019, 1.08); finish(ctx); },   // from 1.03: keeps a painted-in signature mark out of frame
+  // the role reversal: a slow push for 3 s, then the frame freezes from 20.4 so the callback line lands
+  aaj2026: (ctx, s) => { const z = lerp(1.02, 1.05, sm(s.lt / 3.0)); paint(ctx, "aaj2026", z, ...F.aaj2026, 1.05); finish(ctx); },
+  // the closing shot: the same painting, pushing in on the mother's grey braid while a warm glow grows from it
+  choticlose: (ctx, s) => {
+    const z = lerp(1.10, 1.30, sm(s.lt / 7.6)); const at = paint(ctx, "aaj2026", z, ...F.braid, 1.30);
+    const [bx, by] = at(...F.braid);
+    glow(ctx, bx, by, 380, `rgba(255,214,150,${(0.22 * ramp(s.lt, 1, 5)).toFixed(3)})`);
+    finish(ctx);
+  },
+  end: (ctx, s) => {
+    ctx.fillStyle = "#F6EBDD"; ctx.fillRect(0, 0, W, H);
+    ctx.save(); ctx.globalAlpha = 0.16; ctx.drawImage(grain, 0, 0); ctx.restore();
+    const v = ctx.createRadialGradient(W / 2, H * 0.48, H * 0.3, W / 2, H * 0.5, H * 0.8);
+    v.addColorStop(0, "rgba(150,100,60,0)"); v.addColorStop(1, "rgba(150,100,60,0.16)");
+    ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+    const line = (txt, font, color, y, t0) => {
+      const a = ramp(s.t, t0, t0 + 0.4); if (a <= 0) return;
+      ctx.save(); ctx.globalAlpha = a; ctx.font = font; ctx.fillStyle = color; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      const fit = Math.min(1, 960 / ctx.measureText(txt).width);
+      ctx.translate(W / 2, y + 16 * (1 - a)); ctx.scale(fit, fit); ctx.fillText(txt, 0, 0); ctx.restore();
+    };
+    line("जिसने आपकी पहली चोटी बनाई,", "800 66px Baloo", "#7A2E4A", 860, 31.3);
+    line("उन्हें भेजिए।", "800 66px Baloo", "#7A2E4A", 960, 31.7);
+    line("AI से बनी तस्वीरें · स्रोत: Bianchi et al., PNAS 1996 · Kinder et al., Cell 2017", "600 28px Mukta", "#8A5A6A", 1480, 32.0);
+    line("नौ महीने", "800 40px Baloo", "#7A2E4A", 1580, 32.0);
+  },
+};
+
+// ---- overlay ----
+function softText(ctx, txt, x, y, { font, color = "#FFF3DF", align = "center", alpha = 1, shadow = "rgba(20,8,2,0.7)", blur = 14, oy = 3, rot = 0, skew = 0 }) {
+  if (alpha <= 0) return;
+  ctx.save(); ctx.globalAlpha = alpha; ctx.font = font; ctx.textAlign = align; ctx.textBaseline = "middle";
+  ctx.translate(x, y); if (rot) ctx.rotate(rot); if (skew) ctx.transform(1, 0, -skew, 1, 0, 0);
+  const fit = align === "center" ? Math.min(1, 980 / ctx.measureText(txt).width) : 1; ctx.scale(fit, fit);
+  ctx.shadowColor = shadow; ctx.shadowBlur = blur; ctx.shadowOffsetY = oy;
+  ctx.fillStyle = color; ctx.fillText(txt, 0, 0);
+  ctx.restore();
+}
+const SUB_Y = 1560, SUB_LH = 72, BAND_A = window.BAND_A || 0.35;
+
+function overlay(ctx, { t }) {
+  if (t >= 31.2 + 0.8) return;
+  const img = 1 - ramp(t, 31.2, 31.9);           // everything on the paintings fades with the end-card dissolve
+  ctx.save(); ctx.globalAlpha = img;
+  // soft dark band behind the subtitle area
+  const b = ctx.createLinearGradient(0, 1380, 0, 1760);
+  b.addColorStop(0, "rgba(0,0,0,0)"); b.addColorStop(0.45, `rgba(0,0,0,${BAND_A})`); b.addColorStop(0.7, `rgba(0,0,0,${BAND_A})`); b.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = b; ctx.fillRect(0, 1380, W, 380);
+
+  // (1) the year, handwritten
+  for (const [a, z, yr] of script.years) {
+    const al = Math.min(a === 0 ? 1 : ramp(t, a + 0.4, a + 0.8), 1 - ramp(t, z, z + 0.5));   // "1998" is on frame 0
+    softText(ctx, yr, 90, 240, { font: "700 72px Kalam", align: "left", alpha: al, rot: -0.04, shadow: "rgba(20,8,2,0.6)", blur: 12 });
+  }
+  // (2) the opening line
+  softText(ctx, "हर इतवार की सुबह…", W / 2, 380, { font: "800 62px Baloo", alpha: 1 - ramp(t, 2.6, 3.0), blur: 18 });
+  // (3) subtitles, film-style
+  for (const [a, z, txt] of script.subs) {
+    const al = Math.min(a === 0 ? 1 : ramp(t, a, a + 0.2), 1 - ramp(t, z - 0.25, z));   // the first line is up on frame 0
+    if (al <= 0) continue;
+    const br = txt.startsWith("(");
+    const lines = txt.split("|");
+    lines.forEach((ln, i) => softText(ctx, ln, W / 2, SUB_Y + (i - (lines.length - 1) / 2) * SUB_LH, {
+      font: "600 54px Mukta", color: br ? "#F1E4D2" : "#FFFFFF", alpha: al * (br ? 0.9 : 1),
+      shadow: "rgba(0,0,0,0.75)", blur: 10, oy: 3, skew: br ? 0.08 : 0 }));
+  }
+  // (4) the science line
+  const sa = Math.min(ramp(t, 24.8, 25.4), 1 - ramp(t, 30.4, 31.0));
+  if (sa > 0) {
+    const tb = ctx.createLinearGradient(0, 220, 0, 500);
+    tb.addColorStop(0, "rgba(0,0,0,0)"); tb.addColorStop(0.5, `rgba(20,8,2,${0.32 * sa})`); tb.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = tb; ctx.fillRect(0, 220, W, 280);
+    softText(ctx, "पेट में माँ और बच्चे की कुछ कोशिकाएँ", W / 2, 330, { font: "600 44px Mukta", alpha: sa });
+    softText(ctx, "आपस में बदल जाती हैं, और सालों-साल रहती हैं।", W / 2, 392, { font: "600 44px Mukta", alpha: sa });
+  }
+  // (5) the AI label and (6) the page name
+  softText(ctx, "AI से बनी तस्वीरें", 90, 1730, { font: "600 26px Mukta", color: "rgba(255,240,230,0.6)", align: "left", blur: 6, oy: 1 });
+  softText(ctx, "नौ महीने", W - 90, 200, { font: "600 30px Mukta", color: "rgba(255,240,230,0.65)", align: "right", blur: 6, oy: 1 });
+  ctx.restore();
+}
+
+await setupReel({ scenes, bg: "#2A1A12", subtitles: false, theme: { fade: 0.8 }, overlay, bgmGain: 0.0001 });
+</script>
+</body></html>

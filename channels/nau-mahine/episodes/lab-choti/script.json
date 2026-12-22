@@ -1,0 +1,35 @@
+{
+ "id": "nau-mahine-lab-choti",
+ "title": "हिल मत, माँ। बस हो गया।",
+ "format": "choti: a braid across 28 years, then the roles reverse. Painterly AI illustrations, faces never shown; dialogue only as film subtitles; one closing line in the founder's real voice.",
+ "hook": [],
+ "advice": false,
+ "reviewed_by": null,
+ "voice": { "note": "The founder's own recording (consent 22 Dec), one closing line cut from 25b. Not in git." },
+ "sources": [
+  "Fetal cells persist in the mother for decades; found up to 27 years after birth: Bianchi et al., PNAS 1996 (PMID 8570620).",
+  "Cells also pass from mother to child and persist (maternal microchimerism): Kinder et al., Cell 2017.",
+  "Images are AI-generated illustrations."
+ ],
+ "caption": "हर इतवार की वो चोटी… जिसने आपकी पहली चोटी बनाई, उन्हें भेजिए ❤️",
+ "beats": [
+  { "scene": "aangan1998", "text": "" },
+  { "scene": "school2008", "text": "" },
+  { "scene": "shaadi2019", "text": "" },
+  { "scene": "aaj2026", "text": "" },
+  { "scene": "choticlose", "text": "" },
+  { "scene": "end", "text": "" }
+ ],
+ "subs": [
+  [0.0, 2.4, "— ऊई माँ! धीरे!"],
+  [2.6, 5.6, "— हिल मत। बस हो गया।"],
+  [7.4, 9.4, "— माँ, लेट हो रही हूँ!"],
+  [9.6, 11.8, "— रिबन तो ठीक से बँधवा ले।"],
+  [12.6, 14.8, "(उस दिन माँ कुछ नहीं बोलीं।)"],
+  [15.0, 17.2, "(बस चोटी बनाती रहीं।)"],
+  [18.0, 20.0, "— ऊई! धीरे!"],
+  [20.4, 24.2, "— हिल मत, माँ। बस हो गया।"],
+  [26.7, 31.1, "आज भी उनका एक हिस्सा आपके अंदर है,|और आपका एक हिस्सा उनके अंदर।"]
+ ],
+ "years": [[0, 6.8, "1998"], [6.8, 12.0, "2008"], [12.0, 17.4, "2019"], [17.4, 24.4, "आज"]]
+}

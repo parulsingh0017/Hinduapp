@@ -1,0 +1,361 @@
+{
+ "id": "nau-mahine-lab-voice-note-raat",
+ "title": "रात 11:47, माँ को एक वॉइस नोट",
+ "format": "voice-note-raat v3: a night-mode chat with माँ (own palette, no app branding). A new mother puts her baby to sleep, misses her own mother and sends her a real voice note at 11:47 pm. माँ answers with certainty, a memory and food. The daughter starts to type 'हाँ माँ' again, deletes it and tells the truth; माँ: 'पता था।'. No images, no faces.",
+ "hook": [],
+ "advice": false,
+ "reviewed_by": null,
+ "voice": {
+  "note": "The founder's own raw recording (consent 22 Dec), first two clauses, natural timing, her own inhale before 'माँ,', a handling rustle and phone-mic room tone, phone tint. Not in git."
+ },
+ "sources": [
+  "Bianchi et al., PNAS 1996 (PMID 8570620): fetal cells found in mothers' blood up to 27 years after birth.",
+  "Kinder et al., Cell 2017: maternal cells persist in the offspring (maternal microchimerism)."
+ ],
+ "caption": "बेटी को सुलाकर, रात 11:47 पर माँ को ये वॉइस नोट भेजा… आपकी माँ क्या लिखतीं? उन्हें भेजिए और कमेंट में बताइए।",
+ "beats": [
+  {
+   "scene": "chat",
+   "text": ""
+  }
+ ],
+ "chat": [
+  {
+   "t": 0,
+   "from": "maa",
+   "text": "खाना खाया?",
+   "time": "9:12 pm",
+   "type": "text",
+   "pre": true,
+   "key": "khana"
+  },
+  {
+   "t": 0,
+   "from": "me",
+   "text": "हाँ माँ",
+   "time": "9:40 pm",
+   "type": "text",
+   "pre": true,
+   "key": "haan"
+  },
+  {
+   "t": 0.35,
+   "from": "me",
+   "text": "गुड़िया अभी सोई…",
+   "time": "11:47 pm",
+   "type": "text"
+  },
+  {
+   "t": 1.3,
+   "from": "me",
+   "text": "उसे सुलाते सुलाते आज आपकी बहुत याद आई माँ",
+   "time": "11:47 pm",
+   "type": "text"
+  },
+  {
+   "t": 3.0,
+   "from": "me",
+   "text": "",
+   "time": "11:47 pm",
+   "type": "voice",
+   "dur": "0:07",
+   "play": 3.15,
+   "readAt": 10.5,
+   "key": "vn"
+  },
+  {
+   "t": 13.3,
+   "from": "maa",
+   "text": "क्या बोल रही है पगली",
+   "time": "11:48 pm",
+   "type": "text",
+   "key": "pagli"
+  },
+  {
+   "t": 14.8,
+   "from": "me",
+   "text": "सच्ची माँ! आज पढ़ा…",
+   "time": "11:48 pm",
+   "type": "text"
+  },
+  {
+   "t": 15.6,
+   "from": "me",
+   "text": "बच्चे के कुछ सेल माँ के अंदर 27 साल बाद तक मिले हैं। और माँ के, बच्चे में भी।",
+   "time": "11:48 pm",
+   "type": "text",
+   "key": "sci"
+  },
+  {
+   "t": 18.7,
+   "from": "maa",
+   "text": "ये तो मुझे डॉक्टरों से पहले पता था",
+   "time": "11:49 pm",
+   "type": "text",
+   "key": "pata",
+   "glow": true
+  },
+  {
+   "t": 22.9,
+   "from": "maa",
+   "text": "नौ महीने तेरी हर करवट गिनी है मैंने",
+   "time": "11:49 pm",
+   "type": "text",
+   "key": "karwat",
+   "glow": true
+  },
+  {
+   "t": 25.2,
+   "from": "maa",
+   "text": "अब सो जा",
+   "time": "11:50 pm",
+   "type": "text",
+   "key": "so"
+  },
+  {
+   "t": 26.7,
+   "from": "maa",
+   "text": "और खाना खाया था?",
+   "time": "11:50 pm",
+   "type": "text",
+   "key": "last",
+   "glow": true
+  },
+  {
+   "t": 32.1,
+   "from": "me",
+   "text": "नहीं खाया माँ… अभी खाती हूँ",
+   "time": "11:50 pm",
+   "type": "text",
+   "key": "sach",
+   "heart": true
+  },
+  {
+   "t": 33.4,
+   "from": "maa",
+   "text": "पता था।",
+   "time": "11:50 pm",
+   "type": "text",
+   "key": "patatha",
+   "glow": true
+  }
+ ],
+ "typing": [
+  [
+   10.6,
+   11.7
+  ],
+  [
+   12.4,
+   13.2
+  ],
+  [
+   16.5,
+   18.6
+  ],
+  [
+   21.2,
+   22.8
+  ],
+  [
+   24.6,
+   25.1
+  ],
+  [
+   32.6,
+   33.3
+  ]
+ ],
+ "input": [
+  {
+   "pre": 0,
+   "t0": 13.9,
+   "t1": 14.7,
+   "text": "सच्ची माँ! आज पढ़ा…",
+   "send": 14.8
+  },
+  {
+   "pre": 0,
+   "t0": 29.7,
+   "t1": 30.15,
+   "text": "हाँ माँ",
+   "erase": [
+    30.6,
+    30.95
+   ],
+   "send": 30.95
+  },
+  {
+   "pre": 0,
+   "t0": 31.15,
+   "t1": 32.0,
+   "text": "नहीं खाया माँ… अभी खाती हूँ",
+   "send": 32.1
+  }
+ ],
+ "clock": [
+  [
+   0,
+   "11:47"
+  ],
+  [
+   13.3,
+   "11:48"
+  ],
+  [
+   18.7,
+   "11:49"
+  ],
+  [
+   25.2,
+   "11:50"
+  ]
+ ],
+ "wave": [
+  0.169,
+  0.191,
+  0.197,
+  0.161,
+  0.491,
+  1.0,
+  0.331,
+  0.161,
+  0.62,
+  0.48,
+  0.535,
+  0.342,
+  0.288,
+  0.357,
+  0.31,
+  0.455,
+  0.361,
+  0.766,
+  0.429,
+  0.382,
+  0.427,
+  0.372,
+  0.33,
+  0.527,
+  0.502,
+  0.612,
+  0.365,
+  0.423,
+  0.329,
+  0.442,
+  0.509,
+  0.498,
+  0.331,
+  0.352,
+  0.269,
+  0.249
+ ],
+ "vnWords": [
+  [
+   "माँ,",
+   4.06
+  ],
+  [
+   "आपका",
+   4.58
+  ],
+  [
+   "एक",
+   5.1
+  ],
+  [
+   "हिस्सा",
+   5.42
+  ],
+  [
+   "आज",
+   5.86
+  ],
+  [
+   "भी",
+   6.28
+  ],
+  [
+   "मेरे",
+   6.42
+  ],
+  [
+   "अंदर",
+   6.76
+  ],
+  [
+   "है,",
+   7.08
+  ],
+  [
+   "और",
+   7.34
+  ],
+  [
+   "मेरा",
+   7.64
+  ],
+  [
+   "एक",
+   7.94
+  ],
+  [
+   "हिस्सा",
+   8.2
+  ],
+  [
+   "आज",
+   8.56
+  ],
+  [
+   "भी",
+   8.96
+  ],
+  [
+   "आपके",
+   9.14
+  ],
+  [
+   "अंदर",
+   9.48
+  ],
+  [
+   "है।",
+   9.82
+  ]
+ ],
+ "vnDur": 6.978,
+ "scroll": {
+  "up": [
+   27.6,
+   28.0
+  ],
+  "flash": [
+   28.0,
+   29.1
+  ],
+  "down": [
+   29.1,
+   29.5
+  ]
+ },
+ "end": 34.9,
+ "duration": 38.0,
+ "record": [
+  2.0,
+  2.95
+ ],
+ "hookCard": {
+  "lines": [
+   "बेटी को सुलाकर, रात 11:47 पर",
+   "माँ को ये वॉइस नोट भेजा…"
+  ],
+  "out": [
+   2.2,
+   2.5
+  ]
+ },
+ "endKeep": [
+  "pata",
+  "karwat"
+ ]
+}
