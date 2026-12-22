@@ -12,3 +12,15 @@ Rule (see STYLE.md, "Variety"): no deity twice in a row, a new lesson and a new 
 | Wed 13 Jan 2027 | मकर संक्रांति, गंगा की कहानी (`2027-makar-sankranti`) | Ganga, Shiva | patience and effort | Himalaya, Ganga | built |
 
 Ideas not yet placed: Dhruv's star (Vishnu; find the Pole Star tonight), Shravan Kumar (parents; sad ending, older kids).
+
+## Experiments (A/B), in the shared playbook's format
+
+Playbook: `docs/reels/TESTING.md` and `docs/reels/experiments.csv` on branch `claude/lucid-ptolemy-d4y34x`
+(another session's). Copy these rows into that log when the branches meet. Render B with `--variant b`.
+
+| date | series | reel | variable | version_a | version_b | hypothesis | posting_method | call |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-23 | bargad-baithak | 2026-12-kubera-potli | hook line | question: बच्चों ने पूछा, क्या कोई गणेश जी का पेट भर सकता है? | claim: गणेश जी ने सोने की थालियाँ भी खा लीं… फिर भी भूखे! | A claim about the payoff in the first second holds more viewers past 3 s than a question (mirror of forward-chacha 01, where A is the claim) | Trial Reels, 30 min apart, 7–9 PM IST | pending |
+
+Read at 24 h and 72 h, per version: reach, skip rate, average watch time (length 74 s), sends, saves, comments, follows.
+Call it only with 500+ reach each; the winner must be 30% better on skip rate and no worse on sends per reach.

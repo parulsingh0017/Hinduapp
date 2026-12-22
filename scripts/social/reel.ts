@@ -27,7 +27,7 @@ type Line = { scene: string; text: string; start: number; end: number; bubble?: 
 type Reel = { fps: number; duration: number; lines: Line[]; runs: { scene: string; start: number; end: number }[] };
 
 const args = process.argv.slice(2);
-const dir = args.find((a) => !a.startsWith('--') && !['--voice', '--narrate', '--clone'].includes(args[args.indexOf(a) - 1]));
+const dir = args.find((a) => !a.startsWith('--') && !['--voice', '--narrate', '--clone', '--variant'].includes(args[args.indexOf(a) - 1]));
 if (!dir || !existsSync(join(dir, 'reel.html'))) {
   console.error('Usage: npm run social:reel -- <reel folder with reel.html> [--voice narration.m4a] [--keep-frames]');
   process.exit(1);
@@ -49,7 +49,9 @@ if (voice && !existsSync(voice)) {
   console.error(`Voice file not found: ${voice}`);
   process.exit(1);
 }
-const name = basename(resolve(dir));
+// --variant b renders the reel's B version for an A/B test (reel.html reads window.VARIANT); it gets its own output folder.
+const variant = args.includes('--variant') ? args[args.indexOf('--variant') + 1] : '';
+const name = basename(resolve(dir)) + (variant && variant !== 'a' ? `-${variant}` : '');
 const out = join('social-out', 'reels', name);
 const frames = join(out, 'frames');
 rmSync(frames, { recursive: true, force: true });
@@ -66,6 +68,7 @@ async function main() {
     const errors: string[] = [];
     page.on('pageerror', (e: Error) => errors.push(e.message));
     const url = pathToFileURL(resolve(dir!, 'reel.html')).href;
+    if (variant) await page.addInitScript(`window.VARIANT = ${JSON.stringify(variant)};`);
     const reuse = args.includes('--reuse-narration') && existsSync(join(out, 'narration', 'durations.json'));
     if (kokoro && reuse) {
       // Same spoken lines as last time (only pictures or captions changed): keep the narration.

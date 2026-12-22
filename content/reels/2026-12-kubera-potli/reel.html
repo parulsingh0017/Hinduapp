@@ -68,7 +68,10 @@ svg { position: absolute; inset: 0; width: 1080px; height: 1920px; filter: satur
 // Sounds of things touching (bites, plates, landings) aren't on beats: they're REEL.cues, on the frame of contact.
 const BEATS = [
   // Cold open: the girl's question over the story's most surprising picture, so the first second stops the scroll.
-  { scene: 'feast', flash: true, text: 'बच्चों ने पूछा, क्या कोई गणेश जी का पेट भर सकता है?', key: 'पेट' },  // the rishi tells their question (no generated child voices)
+  // A/B test (content/reels/CALENDAR.md, Experiments): A asks the children's question, B makes a claim. Only this line differs.
+  window.VARIANT === 'b'
+    ? { scene: 'feast', flash: true, text: 'गणेश जी ने सोने की थालियाँ भी खा लीं… फिर भी भूखे!', key: 'थालियाँ' }
+    : { scene: 'feast', flash: true, text: 'बच्चों ने पूछा, क्या कोई गणेश जी का पेट भर सकता है?', key: 'पेट' },  // the rishi tells their question (no generated child voices)
   { scene: 'morning', text: 'अरे हाँ! पर सोने से नहीं…', key: 'सोने' },
   { scene: 'morning', beat: 'dive', text: 'सुनो कैसे।', key: 'सुनो', sfx: 'bell' },
   { scene: 'palace', text: 'धन के देवता कुबेर', key: 'कुबेर', sfx: 'shimmer' },
