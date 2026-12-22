@@ -173,13 +173,14 @@ def main():
         # A cloned take can start with words that aren't ours (F5 sometimes repeats the end of its reference
         # clip): start the take at the first heard word that matches our first word.
         start = None
+        sim = lambda a, b: difflib.SequenceMatcher(None, a, norm(b)).ratio() >= 0.6
         if words and want:
-            for i, w in enumerate(words[:6]):
-                if i > 0 and difflib.SequenceMatcher(None, want[0], norm(w.word)).ratio() >= 0.6:
-                    start = max(0.0, w.start - 0.06)
-                    break
-                if difflib.SequenceMatcher(None, want[0], norm(w.word)).ratio() >= 0.6:
-                    break
+            # Anchor on our first word; if the model swallowed it (short words like "और", "तो" often go), on the second.
+            hit = next((i for i, w in enumerate(words[:6]) if sim(want[0], w.word)), None)
+            if hit is None and len(want) > 1:
+                hit = next((i for i, w in enumerate(words[:7]) if sim(want[1], w.word)), None)
+            if hit:
+                start = max(0.0, words[hit].start - 0.06)
         return score, heard, end, start
 
     timeline, report, pieces, t = [], [], [], LEAD_IN
