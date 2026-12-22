@@ -26,8 +26,16 @@ A claim with no one to argue with isn't a hook. Every case opens as a fight with
 ## Voices
 
 - **Every line is spoken by a character, with no narrator.** A beat with `bubble` and `voice: 'chacha'` or `'bunty'` is shown in that character's bubble: Chacha's on the left with a saffron label, Bunty's on the right with a blue one.
-- **Chacha's voice:** the cloned Rishi voice once the man's sample is recorded (`SOCIAL_CLONE_FOR=chacha`, see `scripts/social/narrate.py`). Until then, Kokoro `hm_psi` stands in.
-- **Bunty's voice:** Kokoro `hm_omega`, raised 3 semitones and quick.
+- **Both voices are cloned from real recordings** with F5-Hindi (`scripts/social/narrate_clone.py`). The samples stay out of git because they're real people's voices.
+  - **Chacha:** the Rishi's own voice, 9.6 s of his voice note. In it he says this is his voice and it may be copied for the Rishi; keep that note with the files as his consent. Saved as `chacha.wav` with `chacha.txt`.
+  - **Pinky:** 11.5 s of the female sample, saved as `pinky.wav` with `pinky.txt`.
+- **Render with:**
+  ```sh
+  SOCIAL_CLONE_FOR=chacha,pinky SOCIAL_CLONE_VOICES=<folder with the samples> SOCIAL_CLONE_PYTHON=<python with f5-tts> CLONE_NFE=16 CLONE_TRIES=2 CLONE_GOOD=0.8 SOCIAL_TTS_PYTHON=python3 npm run social:reel -- content/reels/mandir-01-ramappa --narrate <kokoro dir>
+  ```
+- **On a CPU, each cloned line takes minutes.**
+  - `CLONE_NFE=16` (half the default steps) and `CLONE_TRIES=2` keep it bearable.
+  - Takes are cached by text and sample, so re-renders reuse them.
 
 ## Respect rules
 

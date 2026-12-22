@@ -92,9 +92,11 @@ def synth(voice_dir, lines_path, out_dir):
             print(f"   cached: {float(c['score']):.2f}")
             return c["wav"], float(c["score"])
         best, best_score = None, -1
-        for attempt in range(3):
+        # CLONE_NFE (default 32) and CLONE_TRIES (default 3) trade quality for speed on a CPU; CLONE_GOOD is the
+        # Whisper match that ends the retries early (default 0.88).
+        for attempt in range(int(os.environ.get("CLONE_TRIES", "3"))):
             wav, sr, _ = tts.infer(ref_file=ref[who][0], ref_text=ref[who][1], gen_text=" " + spoken(text),
-                                   nfe_step=32, speed=speed, remove_silence=False, seed=1000 + attempt)
+                                   nfe_step=int(os.environ.get("CLONE_NFE", "32")), speed=speed, remove_silence=False, seed=1000 + attempt)
             heard = asr({"raw": np.asarray(wav, dtype=np.float32), "sampling_rate": sr},
                         generate_kwargs={"language": "hindi", "task": "transcribe"})["text"]
             score = difflib.SequenceMatcher(None, norm(text), norm(heard)).ratio()
@@ -106,7 +108,7 @@ def synth(voice_dir, lines_path, out_dir):
             print(f"   try {attempt + 1}: {score:.2f} heard «{heard.strip()}»")
             if score > best_score:
                 best, best_score = np.asarray(wav, dtype=np.float32), score
-            if score >= 0.88:
+            if score >= float(os.environ.get("CLONE_GOOD", "0.88")):
                 break
         np.savez(hit, wav=best, score=best_score)
         return best, best_score
