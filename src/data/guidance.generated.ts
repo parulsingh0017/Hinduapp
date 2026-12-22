@@ -68,4 +68,13 @@ export const GUIDANCE: Record<string, { dur: number; audio: number }> = {
   "हर हर महादेव। धीरे से आँखें खोलिए।": { dur: 7.05, audio: require('../../content/meditation/2314744d96.mp3') },
   "आराम से बैठिए। दिन भर की भाग-दौड़ के बाद ये पाँच मिनट आपके हैं। आँखें बंद।": { dur: 7.75, audio: require('../../content/meditation/76b4771725.mp3') },
   "आज के दिन को धीरे-धीरे पीछे की ओर देखिए। सुबह उठने से लेकर अभी तक।": { dur: 7.68, audio: require('../../content/meditation/8f43e033c5.mp3') },
+  "कोई एक छोटी चीज़ याद कीजिए जो अच्छी हुई। चाय का पहला घूँट। किसी का फ़ोन। धूप। कुछ भी।": { dur: 14.67, audio: require('../../content/meditation/065bdf4ca9.mp3') },
+  "उसे मन में पकड़िए, और कहिए: धन्यवाद प्रभु।": { dur: 3.99, audio: require('../../content/meditation/ac541b9c92.mp3') },
+  "अब दूसरी। कोई इंसान जिसने आज आपके लिए कुछ किया। छोटा-सा भी।": { dur: 9.18, audio: require('../../content/meditation/6f34da5f96.mp3') },
+  "उनका चेहरा देखिए, और मन में कहिए: धन्यवाद।": { dur: 5.6, audio: require('../../content/meditation/84c39477fe.mp3') },
+  "और तीसरी, अपने लिए। आज आपने क्या अच्छा किया? किसी को सहा, किसी की मदद की, या बस हार नहीं मानी।": { dur: 10.6, audio: require('../../content/meditation/738c8b039d.mp3') },
+  "उसके लिए भी धन्यवाद। जो मिला है, उसे देखना भी भक्ति है।": { dur: 7.77, audio: require('../../content/meditation/fc5e678a7d.mp3') },
+  "सियावर रामचंद्र की जय।": { dur: 1.88, audio: require('../../content/meditation/b78a135fd5.mp3') },
+  "आँखें खोलिए। अच्छी नींद लीजिए।": { dur: 5.02, audio: require('../../content/meditation/90bff0e2bc.mp3') },
+  "जब तैयार हों, धीरे से आँखें खोलिए।": { dur: 2.73, audio: require('../../content/meditation/307e3e500d.mp3') },
 };
