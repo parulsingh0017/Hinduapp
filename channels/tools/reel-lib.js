@@ -127,9 +127,11 @@ export async function setupReel(cfg) {
 
   // 2–3 words at a time (theme.subMode = "chunk"): the spoken word in yellow, the rest white, thick black outline.
   function drawChunk(ctx, b, t) {
-    const words = b.text.split(/\s+/).filter(Boolean);
+    // Prefer the words that were actually spoken (timeline "spoken": [[word, time], ...], from narrate.py).
+    const sp = (b.spoken && b.spoken.length) ? b.spoken : null;
+    const words = sp ? sp.map((x) => x[0]) : b.text.split(/\s+/).filter(Boolean);
     const tl = (b.words && b.words.length) ? b.words : null;
-    const startOf = (j) => tl ? tl[Math.round(j * (tl.length - 1) / Math.max(1, words.length - 1))] : b.start + (b.end - b.start) * j / words.length;
+    const startOf = (j) => sp ? sp[j][1] : tl ? tl[Math.round(j * (tl.length - 1) / Math.max(1, words.length - 1))] : b.start + (b.end - b.start) * j / words.length;
     // group into chunks of up to 3 words / 16 letters, breaking after punctuation
     const chunks = []; let cur = [];
     words.forEach((w, j) => { cur.push(j); const len = cur.map((q) => words[q].length).reduce((x, y) => x + y, 0);

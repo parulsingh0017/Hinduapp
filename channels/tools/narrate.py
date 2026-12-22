@@ -237,9 +237,26 @@ def main():
         start = t
         # Word start times (for one-word-at-a-time captions), from the final audio.
         segs, _ = asr.transcribe(to16k(x), language="hi", word_timestamps=True, beam_size=1)
-        wt = [round(start + w.start, 3) for sg in segs for w in (sg.words or [])]
+        heardw = [w for sg in segs for w in (sg.words or [])]
+        wt = [round(start + w.start, 3) for w in heardw]
+        # Captions show what was actually said: walk the line's own (correctly spelled) words in order and keep
+        # each one only if the take really has it, timed to when it is said. Words the voice dropped are left out.
+        cap = beat.get("text", text).split()
+        spoken, j = [], 0
+        for wd in cap:
+            nw = norm(wd)
+            if not nw:
+                continue
+            best = None
+            for k in range(j, min(j + 4, len(heardw))):
+                r = difflib.SequenceMatcher(None, nw, norm(heardw[k].word)).ratio()
+                if r >= 0.5 and (best is None or r > best[1]):
+                    best = (k, r)
+            if best:
+                spoken.append([wd, round(start + heardw[best[0]].start, 3)])
+                j = best[0] + 1
         t += len(x) / SR
-        timeline.append({"i": i, "start": round(start, 3), "end": round(t, 3), "words": wt})
+        timeline.append({"i": i, "start": round(start, 3), "end": round(t, 3), "words": wt, "spoken": spoken})
         pieces.append((start, x))
         report.append({"i": i, "text": text, "heard": heard, "match": round(score, 2)})
         ends_sentence = text.rstrip("\"'”").endswith(("।", "?", "!", "."))
