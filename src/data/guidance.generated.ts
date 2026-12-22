@@ -41,4 +41,11 @@ export const GUIDANCE: Record<string, { dur: number; audio: number }> = {
   "बाँसुरी अब पास है। कान्हा पेड़ के नीचे बैठे हैं। वे मुस्कुराते हैं: सो जाओ, मैं जाग रहा हूँ।": { dur: 15.85, audio: require('../../content/meditation/a44288ff39.mp3') },
   "राधे… राधे…": { dur: 3.08, audio: require('../../content/meditation/111da66173.mp3') },
   "हर साँस के साथ… और गहरे… और गहरे…": { dur: 3.65, audio: require('../../content/meditation/64aad33b7a.mp3') },
+  "आराम से बैठिए। हथेलियाँ गोद में, ऊपर की ओर। आँखें बंद।": { dur: 7.26, audio: require('../../content/meditation/95c35a4e30.mp3') },
+  "जिनकी चिंता है, उनका चेहरा मन में लाइए। माँ, पिता, बच्चा, जीवनसाथी, दोस्त, कोई भी।": { dur: 7.67, audio: require('../../content/meditation/2df7602ed3.mp3') },
+  "उन्हें वैसे देखिए जैसे वे हँसते हुए दिखते हैं। स्वस्थ। ख़ुश।": { dur: 7.08, audio: require('../../content/meditation/7dce60987d.mp3') },
+  "अब कल्पना कीजिए, उनके पीछे गणपति खड़े हैं। विघ्नहर्ता। उनका एक हाथ आशीर्वाद में उठा है।": { dur: 8.72, audio: require('../../content/meditation/eed0b28867.mp3') },
+  "मन में कहिए: हे गणपति, इनके रास्ते के सारे विघ्न हर लो।": { dur: 5.89, audio: require('../../content/meditation/9d66393aad.mp3') },
+  "आपकी हथेलियों में एक छोटा-सा दीया है। गर्म। आप उसे उनकी ओर बढ़ाते हैं।": { dur: 8.06, audio: require('../../content/meditation/bf6be71339.mp3') },
+  "दीये की रोशनी उन्हें घेर रही है। जहाँ दर्द है, वहाँ यह रोशनी पहुँच रही है। जहाँ डर है, वहाँ भी।": { dur: 11.71, audio: require('../../content/meditation/11817ae4be.mp3') },
 };
