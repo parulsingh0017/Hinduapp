@@ -349,57 +349,68 @@ window.chachaBubble = (l, t) => {
   bubbleEl.style.transformOrigin = side === 'left' ? '15% 100%' : '85% 100%';
   bubbleEl.style.transform = `scale(${0.85 + 0.15 * backOut(k)})`;
 };
-// Chacha himself: a 50-something North Indian uncle. No cap: a receding salt-and-pepper hairline, a thick moustache,
-// reading glasses on his nose, a red roli tilak with rice grains, a rudraksha mala, a cream kurta-pyjama over a
-// paunch, a red-and-white checked gamchha on one shoulder, a red-yellow kalava on his wrist, chappals, and his phone
-// held high. No green anywhere. mood: 'proud' | 'shock' | 'sheepish'.
+// Chacha himself: a 50-something North Indian uncle, drawn after a real person (the user's photos, with their OK):
+// a round warm face with deep brown skin, a bald crown with short grey-black hair at the sides, thin rectangular
+// glasses, a thick black moustache and a wide smile. Hindu markers: a red roli tilak with rice grains, a rudraksha
+// mala, a red-yellow kalava. A white band-collar kurta, a red-and-white checked gamchha on one shoulder, chappals,
+// his phone held high. No green anywhere. mood: 'proud' | 'shock' | 'sheepish'. safa: 1 puts on a red festive safa.
 function chacha(parent, x, y, sc = 1) {
   const g = el('g', { 'data-cut': 1 }, parent);
-  const skin = '#B97A4F', skinD = '#9A603A', kurta = '#F4EEDF', kurtaD = '#D9D0BC';
+  const skin = '#8F5B3A', skinD = '#6E4126', kurta = '#F8F5EE', kurtaD = '#DCD4C4';
   const ink = { stroke: INK, 'stroke-width': 4, 'stroke-linejoin': 'round' };
   // pyjama legs and chappals
-  el('path', { d: 'M-58,-80 L-64,-8 L-20,-8 L-12,-80Z M12,-80 L20,-8 L64,-8 L58,-80Z', fill: '#FBF8F2', ...ink }, g);
-  el('path', { d: 'M-80,-8 L-14,-8 L-14,6 L-84,6Z M14,-8 L80,-8 L84,6 L14,6Z', fill: '#6B3A1E', ...ink }, g);
-  // kurta over a round belly, side slits, buttons
-  el('path', { d: 'M-96,-310 C-130,-250 -136,-150 -112,-62 L-8,-62 L-6,-84 L6,-84 L8,-62 L112,-62 C136,-150 130,-250 96,-310 C60,-336 -60,-336 -96,-310Z', fill: kurta, ...ink }, g);
-  el('path', { d: 'M-108,-210 C-70,-160 70,-160 108,-210', stroke: kurtaD, 'stroke-width': 8, fill: 'none', opacity: 0.8 }, g);
-  el('path', { d: 'M0,-326 L0,-230', stroke: kurtaD, 'stroke-width': 5 }, g);
-  [-300, -276, -252].forEach((yy) => el('circle', { cx: 0, cy: yy, r: 5, fill: '#C9A24A', stroke: INK, 'stroke-width': 2 }, g));
+  el('path', { d: 'M-54,-80 L-60,-8 L-18,-8 L-10,-80Z M10,-80 L18,-8 L60,-8 L54,-80Z', fill: '#FBF8F2', ...ink }, g);
+  el('path', { d: 'M-76,-8 L-12,-8 L-12,6 L-80,6Z M12,-8 L76,-8 L80,6 L12,6Z', fill: '#6B3A1E', ...ink }, g);
+  // a white kurta with a band collar, a slight middle-age belly, buttons
+  el('path', { d: 'M-90,-312 C-118,-250 -122,-150 -102,-62 L-8,-62 L-6,-84 L6,-84 L8,-62 L102,-62 C122,-150 118,-250 90,-312 C56,-336 -56,-336 -90,-312Z', fill: kurta, ...ink }, g);
+  el('path', { d: 'M-98,-200 C-64,-162 64,-162 98,-200', stroke: kurtaD, 'stroke-width': 7, fill: 'none', opacity: 0.8 }, g);
+  el('path', { d: 'M0,-318 L0,-226', stroke: kurtaD, 'stroke-width': 5 }, g);
+  el('path', { d: 'M-30,-336 L-28,-314 L28,-314 L30,-336', fill: kurta, ...ink }, g);
+  [-298, -274, -250].forEach((yy) => el('circle', { cx: 0, cy: yy, r: 5, fill: '#C9A24A', stroke: INK, 'stroke-width': 2 }, g));
   // gamchha: red-and-white check over the left shoulder, hanging down the front
   const gm = el('g', {}, g);
-  el('path', { d: 'M-96,-320 C-60,-340 -20,-336 -6,-318 L-34,-150 L-84,-156 Z', fill: '#C0392B', ...ink }, gm);
-  [0, 1, 2, 3, 4, 5].forEach((k) => el('path', { d: `M${-90 + k * 2},${-300 + k * 26} L${-14 - k * 4},${-300 + k * 26}`, stroke: '#FBF0E4', 'stroke-width': 5, opacity: 0.85 }, gm));
-  [0, 1, 2].forEach((k) => el('path', { d: `M${-78 + k * 20},-326 L${-70 + k * 16},-156`, stroke: '#FBF0E4', 'stroke-width': 5, opacity: 0.85 }, gm));
-  [-80, -66, -52, -38].forEach((fx) => el('path', { d: `M${fx},-154 l-2,18`, stroke: '#C0392B', 'stroke-width': 4 }, gm));
+  el('path', { d: 'M-90,-320 C-60,-340 -34,-336 -30,-318 L-40,-150 L-84,-156 Z', fill: '#C0392B', ...ink }, gm);
+  [0, 1, 2, 3, 4, 5].forEach((k) => el('path', { d: `M${-84 + k * 2},${-300 + k * 26} L${-34 - k * 1},${-300 + k * 26}`, stroke: '#FBF0E4', 'stroke-width': 5, opacity: 0.85 }, gm));
+  [0, 1].forEach((k) => el('path', { d: `M${-72 + k * 20},-326 L${-68 + k * 16},-156`, stroke: '#FBF0E4', 'stroke-width': 5, opacity: 0.85 }, gm));
+  [-78, -64, -50].forEach((fx) => el('path', { d: `M${fx},-154 l-2,18`, stroke: '#C0392B', 'stroke-width': 4 }, gm));
   // rudraksha mala
-  for (let k = 0; k < 15; k++) { const a = Math.PI * (0.15 + 0.7 * (k / 14)); el('circle', { cx: Math.cos(a) * 46, cy: -318 + Math.sin(a) * 40, r: 6, fill: '#6B3A1E', stroke: INK, 'stroke-width': 1.5 }, g); }
-  // head
+  for (let k = 0; k < 15; k++) { const a = Math.PI * (0.15 + 0.7 * (k / 14)); el('circle', { cx: Math.cos(a) * 46, cy: -312 + Math.sin(a) * 40, r: 6, fill: '#6B3A1E', stroke: INK, 'stroke-width': 1.5 }, g); }
+  // head: round and full, a broad jaw
   const head = el('g', {}, g);
-  el('rect', { x: -20, y: -350, width: 40, height: 30, fill: skin }, head);
-  el('ellipse', { cx: -72, cy: -404, rx: 14, ry: 20, fill: skin, ...ink }, head);
-  el('ellipse', { cx: 72, cy: -404, rx: 14, ry: 20, fill: skin, ...ink }, head);
-  el('ellipse', { cx: 0, cy: -410, rx: 70, ry: 80, fill: skin, ...ink }, head);
-  el('path', { d: 'M-40,-470 C-20,-486 20,-486 40,-470', stroke: skinD, 'stroke-width': 5, fill: 'none', opacity: 0.6 }, head);
-  // receding salt-and-pepper hair: sides and back only, a few strands on top
-  el('path', { d: 'M-70,-400 C-76,-450 -60,-470 -46,-470 C-56,-440 -58,-420 -56,-392Z M70,-400 C76,-450 60,-470 46,-470 C56,-440 58,-420 56,-392Z', fill: '#4A4440', stroke: INK, 'stroke-width': 3 }, head);
-  el('path', { d: 'M-66,-440 q6,-10 12,0 M58,-444 q6,-10 12,0', stroke: '#C9C4BE', 'stroke-width': 3, fill: 'none' }, head);
-  el('path', { d: 'M-16,-488 q10,-10 22,-2 M4,-490 q10,-8 18,2', stroke: '#6A6460', 'stroke-width': 3, fill: 'none' }, head);
-  // tilak: a red vertical stroke with rice grains
-  el('path', { d: 'M0,-462 L0,-432', stroke: '#C8283A', 'stroke-width': 9, 'stroke-linecap': 'round' }, head);
-  el('ellipse', { cx: 0, cy: -438, rx: 3, ry: 5, fill: '#FFF8E8' }, head);
-  el('ellipse', { cx: -4, cy: -446, rx: 2.5, ry: 4, fill: '#FFF8E8', transform: 'rotate(-20 -4 -446)' }, head);
-  const brows = el('path', { stroke: '#3A3430', 'stroke-width': 7, fill: 'none', 'stroke-linecap': 'round' }, head);
+  el('rect', { x: -22, y: -350, width: 44, height: 28, fill: skin }, head);
+  el('ellipse', { cx: -74, cy: -402, rx: 14, ry: 20, fill: skin, ...ink }, head);
+  el('ellipse', { cx: 74, cy: -402, rx: 14, ry: 20, fill: skin, ...ink }, head);
+  el('path', { d: 'M0,-490 C46,-490 76,-460 76,-412 C76,-372 56,-336 0,-334 C-56,-336 -76,-372 -76,-412 C-76,-460 -46,-490 0,-490Z', fill: skin, ...ink }, head);
+  // bald crown with a shine; short grey-black hair at the sides, cropped close
+  el('ellipse', { cx: -16, cy: -470, rx: 26, ry: 8, fill: '#FFFFFF', opacity: 0.22, transform: 'rotate(-12 -16 -470)' }, head);
+  el('path', { d: 'M-76,-404 C-80,-438 -72,-458 -58,-468 C-64,-446 -66,-426 -64,-400Z M76,-404 C80,-438 72,-458 58,-468 C64,-446 66,-426 64,-400Z', fill: '#2E2A28', stroke: INK, 'stroke-width': 2.5 }, head);
+  el('path', { d: 'M-72,-430 l4,-8 M-70,-414 l4,-8 M70,-432 l-4,-8 M72,-416 l-4,-8', stroke: '#8A847E', 'stroke-width': 2.5, opacity: 0.7, 'stroke-linecap': 'round' }, head);
+  // a festive red safa, worn only for celebrations
+  const safa = el('g', { opacity: 0 }, head);
+  el('path', { d: 'M-80,-440 C-84,-496 -40,-524 4,-522 C52,-520 86,-494 80,-440 C40,-458 -40,-458 -80,-440Z', fill: '#D2232A', ...ink }, safa);
+  [0, 1, 2].forEach((k) => el('path', { d: `M${-76 + k * 4},${-458 - k * 20} C-30,${-476 - k * 20} 30,${-478 - k * 18} ${76 - k * 6},${-460 - k * 20}`, stroke: '#A3171D', 'stroke-width': 5, fill: 'none' }, safa));
+  el('path', { d: 'M-76,-446 C-40,-462 40,-462 78,-446', stroke: '#E8B23A', 'stroke-width': 6, fill: 'none' }, safa);
+  el('path', { d: 'M30,-510 C50,-560 90,-560 84,-520 C76,-540 56,-536 44,-506Z', fill: '#D2232A', ...ink }, safa);
+  el('path', { d: 'M40,-512 C56,-548 80,-548 80,-528', stroke: '#E8B23A', 'stroke-width': 4, fill: 'none' }, safa);
+  // tilak: a red vertical stroke with rice grains, on the high forehead
+  el('path', { d: 'M0,-462 L0,-434', stroke: '#C8283A', 'stroke-width': 9, 'stroke-linecap': 'round' }, head);
+  el('ellipse', { cx: 0, cy: -442, rx: 3, ry: 5, fill: '#FFF8E8' }, head);
+  el('ellipse', { cx: -4, cy: -450, rx: 2.5, ry: 4, fill: '#FFF8E8', transform: 'rotate(-20 -4 -450)' }, head);
+  const brows = el('path', { stroke: '#1E1A18', 'stroke-width': 7, fill: 'none', 'stroke-linecap': 'round' }, head);
   const eyes = el('g', {}, head);
-  el('circle', { cx: -26, cy: -410, r: 8, fill: '#2A1A12' }, eyes); el('circle', { cx: 26, cy: -410, r: 8, fill: '#2A1A12' }, eyes);
-  // reading glasses, low on the nose
-  el('circle', { cx: -26, cy: -404, r: 19, fill: '#FFFFFF', 'fill-opacity': 0.15, stroke: '#3A2A1E', 'stroke-width': 4 }, head);
-  el('circle', { cx: 26, cy: -404, r: 19, fill: '#FFFFFF', 'fill-opacity': 0.15, stroke: '#3A2A1E', 'stroke-width': 4 }, head);
-  el('path', { d: 'M-7,-406 q7,-5 14,0 M-45,-406 L-66,-412 M45,-406 L66,-412', stroke: '#3A2A1E', 'stroke-width': 4, fill: 'none' }, head);
-  el('path', { d: 'M-4,-392 q6,12 0,16', stroke: skinD, 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' }, head);
-  // a thick moustache, black going grey at the ends
-  el('path', { d: 'M-46,-362 C-36,-380 -10,-382 0,-372 C10,-382 36,-380 46,-362 C30,-368 14,-364 0,-360 C-14,-364 -30,-368 -46,-362Z', fill: '#2E2824', stroke: INK, 'stroke-width': 2 }, head);
-  el('path', { d: 'M-44,-364 q-4,4 -6,10 M44,-364 q4,4 6,10', stroke: '#9A948E', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' }, head);
-  const mouth = el('path', { stroke: '#7A2E22', 'stroke-width': 6, fill: 'none', 'stroke-linecap': 'round' }, head);
+  el('circle', { cx: -26, cy: -410, r: 7.5, fill: '#1E1410' }, eyes); el('circle', { cx: 26, cy: -410, r: 7.5, fill: '#1E1410' }, eyes);
+  // thin rectangular glasses
+  el('rect', { x: -48, y: -424, width: 40, height: 28, rx: 7, fill: '#FFFFFF', 'fill-opacity': 0.06, stroke: '#3A2E24', 'stroke-width': 3.5 }, head);
+  el('rect', { x: 8, y: -424, width: 40, height: 28, rx: 7, fill: '#FFFFFF', 'fill-opacity': 0.06, stroke: '#3A2E24', 'stroke-width': 3.5 }, head);
+  el('path', { d: 'M-8,-414 q8,-5 16,0 M-48,-414 L-70,-410 M48,-414 L70,-410', stroke: '#3A2E24', 'stroke-width': 3.5, fill: 'none' }, head);
+  el('path', { d: 'M-34,-420 l8,-3 M22,-420 l8,-3', stroke: '#FFFFFF', 'stroke-width': 3, opacity: 0.6, 'stroke-linecap': 'round' }, head);
+  // a broad nose
+  el('path', { d: 'M-2,-396 q-10,16 -2,20 q8,4 14,-2', stroke: skinD, 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' }, head);
+  // a thick black moustache, a little grey at the edges
+  el('path', { d: 'M-50,-360 C-42,-382 -12,-384 0,-374 C12,-384 42,-382 50,-360 C34,-366 14,-362 0,-358 C-14,-362 -34,-366 -50,-360Z', fill: '#1E1A18', stroke: INK, 'stroke-width': 2 }, head);
+  el('path', { d: 'M-46,-364 q-4,2 -6,6 M46,-364 q4,2 6,6', stroke: '#8A8480', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' }, head);
+  const teeth = el('path', { fill: '#FFFDF6', stroke: INK, 'stroke-width': 2 }, head);
+  const mouth = el('path', { stroke: '#5A2018', 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round' }, head);
   // the phone arm: kurta sleeve, a kalava at the wrist
   const armInk = el('path', { stroke: INK, 'stroke-width': 46, 'stroke-linecap': 'round', fill: 'none' }, g);
   const arm = el('path', { stroke: kurta, 'stroke-width': 38, 'stroke-linecap': 'round', fill: 'none' }, g);
@@ -414,9 +425,10 @@ function chacha(parent, x, y, sc = 1) {
   [-26, -12, 2, 16].forEach((yy, k) => el('rect', { x: k % 2 ? -12 : -14, y: yy, width: k % 2 ? 22 : 26, height: 8, rx: 3, fill: k % 2 ? '#F4C452' : '#9AB8DA' }, phone));
   return {
     g,
-    pose(t, { mood = 'proud', phoneUp = 1, bob = 1 } = {}) {
+    pose(t, { mood = 'proud', phoneUp = 1, bob = 1, safa: safaOn = 0 } = {}) {
       const b = Math.sin(t * 5) * 6 * bob;
       g.setAttribute('transform', `translate(${x},${y + (mood === 'proud' ? -Math.abs(b) : 0)}) scale(${sc})`);
+      safa.setAttribute('opacity', safaOn);
       const hx = lerp(100, 150, phoneUp), hy = lerp(-170, -450, phoneUp);
       const d = `M86,-300 Q${hx + 34},${(hy - 300) / 2 + 20} ${hx},${hy}`;
       arm.setAttribute('d', d); armInk.setAttribute('d', d);
@@ -424,8 +436,9 @@ function chacha(parent, x, y, sc = 1) {
       const ang = Math.atan2(hy + 300, hx - 86);
       kalava.setAttribute('transform', `translate(${hx - Math.cos(ang) * 22},${hy - Math.sin(ang) * 22}) rotate(${(ang * 180) / Math.PI + 90})`);
       phone.setAttribute('transform', `translate(${hx},${hy - 44}) rotate(${10 + Math.sin(t * 6) * 6 * phoneUp})`);
-      brows.setAttribute('d', mood === 'sheepish' ? 'M-46,-440 q18,8 32,4 M14,-436 q18,-4 32,-4' : mood === 'shock' ? 'M-46,-452 q18,-14 32,0 M14,-452 q18,-14 32,0' : 'M-46,-438 q18,-10 32,0 M14,-438 q18,-10 32,0');
-      mouth.setAttribute('d', mood === 'shock' ? 'M-12,-350 q12,22 24,0 q-12,-10 -24,0' : mood === 'sheepish' ? 'M-18,-348 q18,-6 36,4' : 'M-22,-352 Q0,-332 22,-352');
+      brows.setAttribute('d', mood === 'sheepish' ? 'M-46,-438 q18,8 32,4 M14,-434 q18,-4 32,-4' : mood === 'shock' ? 'M-46,-450 q18,-14 32,0 M14,-450 q18,-14 32,0' : 'M-46,-436 q18,-10 32,0 M14,-436 q18,-10 32,0');
+      teeth.setAttribute('d', mood === 'proud' ? 'M-24,-354 Q0,-352 24,-354 Q0,-330 -24,-354Z' : '');
+      mouth.setAttribute('d', mood === 'shock' ? 'M-12,-350 q12,22 24,0 q-12,-10 -24,0' : mood === 'sheepish' ? 'M-18,-348 q18,-6 36,4' : 'M-26,-354 Q0,-326 26,-354');
       head.setAttribute('transform', `rotate(${mood === 'sheepish' ? -8 : Math.sin(t * 3) * 3} 0 -340)`);
     },
   };

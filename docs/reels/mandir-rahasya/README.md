@@ -27,7 +27,7 @@ A claim with no one to argue with isn't a hook. Every case opens as a fight with
 
 - **Every line is spoken by a character, with no narrator.** A beat with `bubble` and `voice: 'chacha'` or `'bunty'` is shown in that character's bubble: Chacha's on the left with a saffron label, Bunty's on the right with a blue one.
 - **Both voices are cloned from real recordings** with F5-Hindi (`scripts/social/narrate_clone.py`). The samples stay out of git because they're real people's voices.
-  - **Chacha:** the Rishi's own voice, 9.6 s of his voice note. In it he says this is his voice and it may be copied for the Rishi; keep that note with the files as his consent. Saved as `chacha.wav` with `chacha.txt`.
+  - **Chacha:** cloned from a voice note recorded on 22 Dec 2026 in which the man reads the recording script with acted moods. It's cut into four samples, each with an exact transcript: `chacha.wav` (chatty), `chacha-excited.wav`, `chacha-proud.wav` and `chacha-sheepish.wav`. A line tagged `mood: 'excited'` (or `'proud'`, `'sheepish'`) is cloned from that mood's sample; a line with no mood uses `chacha.wav`. The samples are real people's voices, so they stay out of git.
   - **Pinky:** 11.5 s of the female sample, saved as `pinky.wav` with `pinky.txt`.
 - **Render with:**
   ```sh
@@ -37,6 +37,10 @@ A claim with no one to argue with isn't a hook. Every case opens as a fight with
 - **On a CPU, each cloned line takes minutes.**
   - `CLONE_NFE=16` (half the default steps) and `CLONE_TRIES=2` keep it bearable.
   - Takes are cached by text and sample, so re-renders reuse them.
+
+## Chacha's look
+
+Chacha is drawn after a real man, from photos the user shared and agreed to have used: a round, warm face with deep brown skin, a bald crown with short grey-black hair at the sides, thin rectangular glasses, a thick black moustache and a wide smile. He wears a white band-collar kurta, a red-and-white checked gamchha, a rudraksha mala, a red roli tilak with rice grains and a red-yellow kalava. No cap and no green, which read as non-Hindu on the first design. No janeu or shikha either, so he stays every family's uncle rather than one caste's. A red festive safa (`pose(t, { safa: 1 })`) is for celebrations. The photos are a drawing reference only and never appear in a video.
 
 ## Respect rules
 
