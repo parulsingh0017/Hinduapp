@@ -60,4 +60,12 @@ export const GUIDANCE: Record<string, { dur: number; audio: number }> = {
   "सूरज निकल रहा है। सामने बर्फ़ की चोटियाँ सुनहरी हो गई हैं। आप रुककर देखते हैं। बस देखते हैं।": { dur: 9.49, audio: require('../../content/meditation/986276c646.mp3') },
   "मोड़ के बाद, मंदिर। पत्थर का, पुराना, अडिग। पीछे केदार पर्वत, जैसे शिव स्वयं पहरा दे रहे हों।": { dur: 11.19, audio: require('../../content/meditation/abf1110535.mp3') },
   "आप सीढ़ियाँ चढ़ते हैं। नंदी के पास रुकते हैं। उनके कान में अपनी मनोकामना कहिए।": { dur: 7.25, audio: require('../../content/meditation/79bc81cc35.mp3') },
+  "अब गर्भगृह। दीयों की रोशनी। बीच में बाबा केदार की शिला। आप हाथ रखते हैं। पत्थर ठंडा है, पर हाथ गर्म हो रहे हैं।": { dur: 14.9, audio: require('../../content/meditation/3fdb337515.mp3') },
+  "मन में बोलिए: ॐ नमः शिवाय।": { dur: 4.58, audio: require('../../content/meditation/4c2735b3bf.mp3') },
+  "ॐ नमः शिवाय।": { dur: 3.02, audio: require('../../content/meditation/09dd746265.mp3') },
+  "जो कुछ साथ लाए थे, चिंता, थकान, कोई पुराना दुख, वह यहीं छोड़ दीजिए। बाबा सब ले लेते हैं।": { dur: 9.42, audio: require('../../content/meditation/ef29981153.mp3') },
+  "मंदिर से बाहर आइए। पहाड़ अब भी वहीं हैं। वे हमेशा रहेंगे, और आप जब चाहें, यहाँ लौट सकते हैं।": { dur: 10.78, audio: require('../../content/meditation/e158804c55.mp3') },
+  "हर हर महादेव। धीरे से आँखें खोलिए।": { dur: 7.05, audio: require('../../content/meditation/2314744d96.mp3') },
+  "आराम से बैठिए। दिन भर की भाग-दौड़ के बाद ये पाँच मिनट आपके हैं। आँखें बंद।": { dur: 7.75, audio: require('../../content/meditation/76b4771725.mp3') },
+  "आज के दिन को धीरे-धीरे पीछे की ओर देखिए। सुबह उठने से लेकर अभी तक।": { dur: 7.68, audio: require('../../content/meditation/8f43e033c5.mp3') },
 };
