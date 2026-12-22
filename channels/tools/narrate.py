@@ -95,6 +95,17 @@ def main():
         ref = os.path.join(HERE, "..", "voice", name + ".wav")
         ref_text = open(os.path.join(HERE, "..", "voice", name + ".txt")).read().strip()
     ref_sig = hashlib.sha1(open(ref, "rb").read()).hexdigest()[:12] + ("" if engine == "chatterbox" else ":" + engine)
+    # Several speakers (F5 only): script["voices"] = {"baby": {"ref": "bachcha_tight"}, "maa": {"ref": "maa"}} and
+    # each beat says "who". A beat without "who" uses the first voice.
+    voices = {}
+    for who, v in (script.get("voices") or {}).items():
+        w = os.path.join(HERE, "..", "voice", v["ref"] + ".wav")
+        voices[who] = {"ref": w, "text": open(os.path.join(HERE, "..", "voice", v["ref"] + ".txt")).read().strip(),
+                       "speed": float(v.get("speed", s.get("speed", 1.0))),
+                       "sig": hashlib.sha1(open(w, "rb").read()).hexdigest()[:12] + ":f5:" + str(v.get("speed", ""))}
+    if voices:
+        engine = "f5"
+    cur = {"who": None}
 
     import torch
     from chatterbox.mtl_tts import ChatterboxMultilingualTTS
@@ -115,8 +126,10 @@ def main():
                 while f5.stdout.readline().strip() != "ready":
                     pass
             out = tempfile.mktemp(suffix=".wav")
-            f5.stdin.write(json.dumps({"ref_wav": ref, "ref_text": ref_text, "text": spoken(text), "seed": seed,
-                                       "speed": float(s.get("speed", 1.0)), "nfe": int(s.get("nfe", 32)), "out": out}) + "\n")
+            vo = voices.get(cur["who"]) if voices else None
+            f5.stdin.write(json.dumps({"ref_wav": vo["ref"] if vo else ref, "ref_text": vo["text"] if vo else ref_text, "text": spoken(text),
+                                       "seed": seed, "speed": vo["speed"] if vo else float(s.get("speed", 1.0)),
+                                       "nfe": int(s.get("nfe", 32)), "out": out}) + "\n")
             f5.stdin.flush()
             ans = f5.stdout.readline().strip()
             if ans != "ok":
@@ -164,7 +177,9 @@ def main():
             t += dur
             continue
         retake = int(beat.get("retake", 0))  # bump to force a fresh take of just this beat
-        key = hashlib.sha1(json.dumps([ref_sig, text, ex, cfg, temp, 2] + ([retake] if retake else [])).encode()).hexdigest()[:16]
+        cur["who"] = beat.get("who") or (next(iter(voices)) if voices else None)
+        sig = voices[cur["who"]]["sig"] if voices else ref_sig
+        key = hashlib.sha1(json.dumps([sig, text, ex, cfg, temp, 2] + ([retake] if retake else [])).encode()).hexdigest()[:16]
         hit = os.path.join(cache, key + ".npz")
         if os.path.exists(hit):
             c = np.load(hit)
