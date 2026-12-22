@@ -170,7 +170,17 @@ def main():
                     if i >= len(want) - 1 and r >= 0.8:
                         break
             end = best[1]
-        return score, heard, end
+        # A cloned take can start with words that aren't ours (F5 sometimes repeats the end of its reference
+        # clip): start the take at the first heard word that matches our first word.
+        start = None
+        if words and want:
+            for i, w in enumerate(words[:6]):
+                if i > 0 and difflib.SequenceMatcher(None, want[0], norm(w.word)).ratio() >= 0.6:
+                    start = max(0.0, w.start - 0.06)
+                    break
+                if difflib.SequenceMatcher(None, want[0], norm(w.word)).ratio() >= 0.6:
+                    break
+        return score, heard, end, start
 
     timeline, report, pieces, t = [], [], [], LEAD_IN
     for i, beat in enumerate(script["beats"]):
@@ -194,8 +204,14 @@ def main():
             best = None
             for attempt in range(3):
                 raw = take(text, 101 + attempt * 17 + i + 1000 * retake)
-                score, heard, end = check(raw, text)
+                score, heard, end, start = check(raw, text)
                 cut = raw
+                if start:
+                    k0 = int(start * SR)
+                    raw = raw[k0:]
+                    end = end - start if end is not None and end > start else end
+                    cut = raw
+                    score, heard, end, _ = check(raw, text)
                 if end is not None:
                     cut = raw[: min(len(raw), int((end + 0.14) * SR))]
                     # Fade the cut so it never clicks.
