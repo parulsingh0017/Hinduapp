@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><title>नौ महीने · हड्डियाँ</title></head>
+<body>
+<script type="module">
+import { setupReel, ramp, lerp, hash, backOut, cl, rr, glow, label, ease } from "/channels/tools/reel-lib.js";
+import { C, sparkles, endCard } from "/channels/nau-mahine/lib.js";
+
+const paper = (ctx, W, H) => { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#FFF1E6"); g.addColorStop(1, "#F6CDBF"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); };
+const BONE = "#FFF8EE", EDGE = "#C9B79F";
+function bone(ctx, x, y, w, h, rot = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.fillStyle = BONE; ctx.strokeStyle = EDGE; ctx.lineWidth = 4; rr(ctx, -w / 2, -h / 2, w, h, Math.min(w, h) / 2); ctx.fill(); ctx.stroke(); ctx.restore(); }
+// A cartoon skeleton; `pieces` 1 = many separate bits (newborn), 0 = joined (adult).
+function skeleton(ctx, x, y, s, pieces, t) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  const gap = pieces * 10;
+  ctx.fillStyle = BONE; ctx.strokeStyle = EDGE; ctx.lineWidth = 5;
+  if (pieces > 0.5) { [[-40, -40], [40, -40], [0, 20]].forEach(([dx, dy], i) => { ctx.beginPath(); ctx.arc(dx * (1 + pieces * 0.15), -250 + dy * (1 + pieces * 0.15), 62, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }); }
+  else { ctx.beginPath(); ctx.arc(0, -260, 100, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
+  for (let i = 0; i < 9; i++) bone(ctx, 0, -130 + i * (34 + gap * 0.4), 40, 26);
+  for (let i = 0; i < 5; i++) { bone(ctx, -70 - gap, -100 + i * 34, 90, 16, 0.2); bone(ctx, 70 + gap, -100 + i * 34, 90, 16, -0.2); }
+  for (const side of [-1, 1]) {
+    const segs = pieces > 0.5 ? 3 : 1;
+    for (let i = 0; i < segs; i++) bone(ctx, side * (150 + gap), -120 + i * (200 / segs + gap), 28, 200 / segs - 6);
+    for (let i = 0; i < segs; i++) bone(ctx, side * (60 + gap), 230 + i * (260 / segs + gap), 34, 260 / segs - 6);
+  }
+  ctx.restore();
+}
+
+const scenes = {
+  hook(ctx, s) {
+    const { W, H, t, lt, k } = s;
+    paper(ctx, W, H);
+    const j = k >= 1 ? ease.easeInOutCubic(ramp(s.bt, 0, 1.4)) : 0;
+    skeleton(ctx, W / 2, 900, 1.05, 1 - j, t);
+    label(ctx, String(Math.round(lerp(300, 206, j))), W / 2, 1300, { size: 80, font: "Baloo", color: C.rose });
+  },
+  where(ctx, s) {
+    const { W, H, t, lt } = s;
+    paper(ctx, W, H);
+    label(ctx, "🔍", 300 + Math.sin(t * 2) * 120, 800 + Math.cos(t * 1.6) * 80, { size: 140 });
+    skeleton(ctx, W / 2 + 120, 920, 0.8, 1 - ramp(lt, 1.2, 2.4), t);
+  },
+  fuse(ctx, s) {
+    const { W, H, t, lt, dur } = s;
+    paper(ctx, W, H);
+    // three small bones slide together into one long bone
+    const j = ease.easeInOutCubic(ramp(lt, 0.4, dur - 0.6));
+    [-1, 0, 1].forEach((i) => bone(ctx, W / 2 + i * lerp(220, 130, j), 860, lerp(180, 270, j), 70));
+    if (j > 0.95) sparkles(ctx, W / 2, 860, ramp(lt, dur - 0.6, dur, (q) => q), 14, 300, C.gold);
+    label(ctx, j < 0.5 ? "बचपन" : "बड़े होकर", W / 2, 1080, { size: 44, color: C.rose });
+  },
+  knee(ctx, s) {
+    const { W, H, t, lt, k } = s;
+    paper(ctx, W, H);
+    // a leg with the kneecap drawn soft and pink (cartilage), turning into bone in beat 2
+    bone(ctx, W / 2, 720, 70, 300); bone(ctx, W / 2, 1080, 60, 300);
+    const hard = k >= 1 ? ease.easeInOutCubic(ramp(s.bt, 0.2, 1.2)) : 0;
+    const wob = (1 - hard) * Math.sin(t * 6) * 6;
+    ctx.fillStyle = hard > 0.5 ? BONE : "#F7B2C4"; ctx.strokeStyle = hard > 0.5 ? EDGE : "#E07A95"; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.ellipse(W / 2 + 50, 900, 52 + wob, 60 - wob, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    label(ctx, hard > 0.5 ? "हड्डी · 3–6 साल" : "नरम · जन्म", W / 2 + 260, 900, { size: 38, color: C.rose });
+  },
+  skull(ctx, s) {
+    const { W, H, t, lt, k } = s;
+    paper(ctx, W, H);
+    // a baby head from above: plates with gaps and a diamond soft spot that gently pulses
+    const cx = W / 2, cy = 880;
+    ctx.fillStyle = "#F7C79C"; ctx.beginPath(); ctx.ellipse(cx, cy, 280, 330, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#D99A6C"; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(cx, cy - 330); ctx.lineTo(cx, cy + 330); ctx.moveTo(cx - 270, cy - 60); ctx.lineTo(cx + 270, cy - 60); ctx.stroke();
+    const p = 1 + 0.06 * Math.sin(t * 4);
+    ctx.fillStyle = "#F7B2C4"; ctx.beginPath(); ctx.moveTo(cx, cy - 140 * p); ctx.lineTo(cx + 70 * p, cy - 60); ctx.lineTo(cx, cy + 20 * p); ctx.lineTo(cx - 70 * p, cy - 60); ctx.closePath(); ctx.fill();
+    label(ctx, "नरम जगह", cx + 230, cy - 200, { size: 36, color: C.rose, alpha: ramp(lt, 0.6, 1.0) });
+    if (k >= 1) { const g = 1 + 0.08 * ramp(s.bt, 0.3, 1.5); ctx.strokeStyle = "rgba(255,87,112,0.6)"; ctx.lineWidth = 6; ctx.setLineDash([12, 10]); ctx.beginPath(); ctx.ellipse(cx, cy, 300 * g, 350 * g, 0, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]); }
+  },
+  close(ctx, s) {
+    const { W, H, t, lt, dur } = s;
+    paper(ctx, W, H);
+    skeleton(ctx, W / 2, 900, 0.95, 1 - ease.easeInOutCubic(ramp(lt, 0.3, dur - 0.5)), t);
+    sparkles(ctx, W / 2, 800, ramp(lt, dur - 0.8, dur, (q) => q), 16, 420, C.gold);
+  },
+  next(ctx, s) {
+    const { W, H, t, lt } = s;
+    paper(ctx, W, H);
+    // a photo album page with blank first photos
+    ctx.fillStyle = "#C98A4B"; rr(ctx, 170, 560, 740, 560, 20); ctx.fill();
+    for (let i = 0; i < 4; i++) { const x = 230 + (i % 2) * 340, y = 600 + Math.floor(i / 2) * 250; ctx.fillStyle = "#FFF8EE"; rr(ctx, x, y, 280, 210, 8); ctx.fill(); label(ctx, i < 3 ? "?" : "🙂", x + 140, y + 110, { size: 80, font: "Baloo", color: i < 3 ? C.rose : "#22304A" }); }
+  },
+};
+
+await setupReel({
+  scenes, bgm: "minimal_pad", bgmGain: 0.15, bg: C.deep,
+  theme: { bigColor: C.rose, subHi: C.gold, bigStroke: "rgba(255,244,230,0.9)" },
+  overlay(ctx, { t, W, H, script: sc }) {
+    label(ctx, "नौ महीने", W - 90, 270, { size: 34, color: "rgba(122,46,74,0.7)", align: "right" });
+    endCard(ctx, W, H, t, sc, "स्रोत: Moore, अध्याय 14 · Gray's Anatomy · AAP");
+  },
+});
+</script>
+</body></html>

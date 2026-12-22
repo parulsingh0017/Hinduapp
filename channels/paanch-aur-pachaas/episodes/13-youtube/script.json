@@ -1,0 +1,25 @@
+{
+ "id": "paanch-aur-pachaas-13-youtube",
+ "title": "YouTube को कैसे पता, आप आगे क्या देखेंगे?",
+ "voice": { "exaggeration": 0.55, "cfg_weight": 0.4, "temperature": 0.7, "tempo": 1.1, "pitch": 1 },
+ "sources": [
+  "YouTube's recommender first picks a few hundred candidates using what similar viewers watched, then ranks them by predicted watch time: Covington, Adams & Sargin, Deep Neural Networks for YouTube Recommendations, RecSys 2016.",
+  "YouTube says it also uses likes, shares, 'not interested' and satisfaction surveys: YouTube, How YouTube's recommendations work (official blog, 2021).",
+  "You can pause or clear watch history and mark 'Not interested' to change recommendations: YouTube Help, Manage your recommendations."
+ ],
+ "beats": [
+  { "world": "hook", "scene": "feed", "text": "आपने एक बिल्ली का वीडियो देखा। अब आपका पूरा फ़ीड, बिल्लियों से भरा है।", "big": "🐈🐈🐈" },
+  { "world": "hook", "scene": "feed", "text": "YouTube को कैसे पता चला?", "say": "यूट्यूब को, ये कैसे पता चला?", "big": "कैसे पता?" },
+  { "world": "kid", "scene": "five", "text": "पहले, पाँच साल वालों के लिए।", "say": "सबसे पहले, पाँच साल वालों के लिए।", "big": "5" },
+  { "world": "kid", "scene": "shop", "text": "चिंटू एक मिठाई की दुकान चलाता है। वो देखता है, कौन बच्चा, कौन सी मिठाई, कितनी देर तक खाता है।", "big": "मिठाई की दुकान" },
+  { "world": "kid", "scene": "shop", "text": "और जो बच्चे आप जैसे हैं, उन्हें जो पसंद आया, वही वो आपको भी देता है।", "big": "आप जैसे बच्चे" },
+  { "world": "switch", "scene": "fifty", "text": "अब वही बात, पचास साल वालों के लिए।", "big": "50", "cut": true, "sfx": "sub_drop", "sfxGain": 0.6, "pause": 0.6 },
+  { "world": "real", "scene": "funnel", "text": "करोड़ों वीडियो में से, AI पहले, कुछ सौ वीडियो छाँटता है। उनमें से, जो आप जैसे लोगों ने देखे।", "say": "करोड़ों वीडियो में से, ए आई पहले, कुछ सौ वीडियो छाँटता है। उनमें से, जो आप जैसे लोगों ने देखे।", "big": "करोड़ों → सैकड़ों" },
+  { "world": "real", "scene": "rank", "text": "फिर अंदाज़ा लगाता है, कौन सा वीडियो, आप सबसे देर तक देखेंगे। वही सबसे ऊपर।", "big": "कितनी देर देखेंगे" },
+  { "world": "real", "scene": "signals", "text": "आप कितनी देर रुके, क्या लाइक किया, क्या आगे बढ़ा दिया। हर हरकत, एक सबूत है।", "big": "हर हरकत = सबूत" },
+  { "world": "real", "scene": "tip", "text": "पसंद बदलनी हो? वीडियो के मेन्यू में, दिलचस्पी नहीं है, दबाइए। या हिस्ट्री रोक दीजिए।", "big": "दिलचस्पी नहीं" },
+  { "world": "real", "scene": "tip", "text": "याद रखिए, फ़ीड आपको ख़ुश रखने के लिए नहीं, देखते रहने के लिए बना है।", "big": "देखते रहने के लिए" },
+  { "world": "kid", "scene": "next", "text": "अगले वीडियो में: फ़ोन आपका चेहरा, कैसे पहचानता है?", "big": "आपका चेहरा" }
+ ],
+ "tail": 3.0
+}

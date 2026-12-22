@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><title>पाँच और पचास · Autocorrect</title></head>
+<body>
+<script type="module">
+import { setupReel, ramp, lerp, hash, backOut, cl, rr, glow, label, ease } from "/channels/tools/reel-lib.js";
+import { K, R, kidWorld, realWorld, night, chintu, bubble, tile, block, shared, overlay, bigStyle } from "/channels/paanch-aur-pachaas/lib.js";
+
+// A phone showing a chat; `typed` appears letter by letter, then is "corrected".
+function phone(ctx, x, y, s, t, typed, shown, sent) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.fillStyle = "#1B1F2A"; rr(ctx, -230, -420, 460, 840, 56); ctx.fill(); ctx.fillStyle = "#ECE5DD"; rr(ctx, -210, -390, 420, 780, 38); ctx.fill();
+  if (sent) { ctx.fillStyle = "#DCF8C6"; rr(ctx, -40, -300, 230, 80, 16); ctx.fill(); label(ctx, sent, 75, -260, { size: 30, color: "#22304A", font: "Mukta", weight: 600 }); }
+  ctx.fillStyle = "#fff"; rr(ctx, -190, 150, 380, 70, 35); ctx.fill();
+  label(ctx, shown + ((t * 2) % 1 < 0.5 ? "|" : ""), -170, 186, { size: 30, color: "#22304A", align: "left", weight: 600 });
+  // a few keyboard rows
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 9 - r; c++) { ctx.fillStyle = "#fff"; rr(ctx, -190 + r * 20 + c * 42, 250 + r * 50, 36, 42, 6); ctx.fill(); }
+  ctx.restore();
+}
+
+const scenes = {
+  ...shared,
+  phone(ctx, s) {
+    const { W, H, t, lt, k } = s;
+    night(ctx, W, H, t);
+    const typed = "kal milte hain";
+    const n = Math.min(typed.length, Math.floor(lt * 9));
+    const fixed = k === 0 && lt > 2.2;
+    phone(ctx, W / 2, 900, 1.15, t, typed, k >= 1 ? "" : fixed ? "Kal mittens hain" : typed.slice(0, n), k >= 1 ? "Kal mittens hain" : "");
+    if (fixed) label(ctx, "🤦", W / 2 + 240, 560, { size: 100, alpha: ramp(lt, 2.3, 2.6) });
+  },
+  dict(ctx, s) {
+    const { W, H, t, lt, k, bt } = s;
+    kidWorld(ctx, W, H, t);
+    // a big dictionary; the word card "milte" isn't in it, "mittens" is
+    ctx.fillStyle = "#5B3A8A"; rr(ctx, 320, 560, 440, 520, 30); ctx.fill(); ctx.fillStyle = K.paper; rr(ctx, 340, 580, 400, 480, 18); ctx.fill();
+    label(ctx, "ENGLISH", 540, 640, { size: 46, font: "Baloo", color: "#5B3A8A" });
+    ["milk", "mitten", "mittens", "mile"].forEach((w, i) => label(ctx, w, 540, 730 + i * 70, { size: 40, color: K.ink, alpha: k >= 2 && w === "mittens" ? 1 : 0.7, weight: k >= 2 && w === "mittens" ? 800 : 600 }));
+    if (k >= 1) { const a = ramp(bt, 0.2, 0.6); block(ctx, 190, 820, "milte", K.coral, -0.1, a); if (a > 0.5) label(ctx, "❓", 190, 700, { size: 70, alpha: a }); }
+    if (k >= 2) { glow(ctx, 540, 870, 120, "rgba(255,211,73,0.6)", ramp(bt, 0.2, 0.6)); }
+    chintu(ctx, 880, 1300, 0.55, t, { look: -1 });
+  },
+  keys(ctx, s) {
+    const { W, H, t, lt } = s;
+    realWorld(ctx, W, H, t);
+    // a keyboard grid with a fuzzy touch circle between keys, and context words above
+    const keys = "qwertyuiop".split("");
+    keys.forEach((c, i) => { const x = 130 + i * 92, y = 900; const near = Math.abs(x - 560) < 120; ctx.fillStyle = near ? "rgba(46,196,182,0.35)" : R.bg2; rr(ctx, x - 40, y - 44, 80, 88, 10); ctx.fill(); ctx.strokeStyle = R.dim; ctx.lineWidth = 2; ctx.stroke(); label(ctx, c, x, y + 4, { size: 40, font: "Tiro", weight: 400, color: R.chalk }); });
+    glow(ctx, 560, 900, 110, "rgba(255,183,3,0.55)", ramp(lt, 0.4, 0.8));
+    const a = ramp(lt, 1.6, 2.0); tile(ctx, 330, 680, "kal", R.teal, { size: 44, a }); tile(ctx, 560, 680, "?", R.gold, { size: 44, a }); tile(ctx, 780, 680, "hain", R.teal, { size: 44, a });
+  },
+  scores(ctx, s) {
+    const { W, H, t, lt, k, bt } = s;
+    realWorld(ctx, W, H, t);
+    const rows = k === 0 ? [["mittens", 0.62, R.gold], ["milte", 0.05, R.coral], ["mitten", 0.2, R.teal]] : [["mittens", 0.62, R.gold], ["milte", 0.05, R.coral]];
+    rows.forEach(([w, p, c], i) => {
+      const y = 680 + i * 130, g = ease.easeOutCubic(ramp(lt, 0.3 + i * 0.12, 1.2 + i * 0.12));
+      label(ctx, w, 320, y, { size: 44, font: "Tiro", weight: 400, color: R.chalk, align: "right" });
+      ctx.fillStyle = "rgba(242,242,242,0.08)"; rr(ctx, 350, y - 28, 560, 56, 12); ctx.fill(); ctx.fillStyle = c; rr(ctx, 350, y - 28, Math.max(10, 560 * p * g), 56, 12); ctx.fill();
+    });
+    label(ctx, "सिर्फ़ English कीबोर्ड · उदाहरण", W / 2, 1060, { size: 32, color: R.dim });
+    if (k >= 1) { const a = ramp(bt, 0.3, 0.7); tile(ctx, W / 2, 1180, "हिंग्लिश शब्द = 'ग़लती'", R.coral, { size: 42, a }); }
+  },
+  tip(ctx, s) {
+    const { W, H, t, lt } = s;
+    realWorld(ctx, W, H, t);
+    // a settings list with a toggle switching on
+    ctx.fillStyle = "#F4F6FA"; rr(ctx, 170, 540, 740, 560, 30); ctx.fill();
+    label(ctx, "कीबोर्ड › भाषाएँ", 220, 610, { size: 38, color: "#22304A", align: "left" });
+    [["English", true], ["Hinglish (हिंदी, Latin)", ramp(lt, 1.0, 1.4) > 0.5], ["हिंदी", false]].forEach(([w, on], i) => {
+      const y = 720 + i * 120; label(ctx, w, 220, y, { size: 36, color: "#22304A", align: "left", weight: 600 });
+      ctx.fillStyle = on ? "#3DDC97" : "#C9D0DA"; rr(ctx, 760, y - 26, 100, 52, 26); ctx.fill(); ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(on ? 834 : 786, y, 22, 0, Math.PI * 2); ctx.fill();
+    });
+    if (lt > 1.1) glow(ctx, 810, 840, 90, "rgba(61,220,151,0.6)", ramp(lt, 1.1, 1.5));
+  },
+  learn(ctx, s) {
+    const { W, H, t, lt, dur } = s;
+    realWorld(ctx, W, H, t);
+    // the word "milte" moves into a personal dictionary card after a few undos
+    const n = Math.min(3, Math.floor(lt / 0.9));
+    for (let i = 0; i < 3; i++) tile(ctx, 230 + i * 300, 680, "↩ undo", i < n ? R.gold : R.dim, { size: 40, w: 220 });
+    ctx.fillStyle = R.bg2; ctx.strokeStyle = R.teal; ctx.lineWidth = 4; rr(ctx, 270, 860, 540, 260, 24); ctx.fill(); ctx.stroke();
+    label(ctx, "आपकी डिक्शनरी", W / 2, 910, { size: 38, color: R.teal });
+    const a = ramp(lt, 2.8, 3.3); tile(ctx, W / 2, 1020, "milte ✓", "#3DDC97", { size: 46, a });
+  },
+  next(ctx, s) {
+    const { W, H, t, lt } = s;
+    kidWorld(ctx, W, H, t);
+    // a column of video thumbnails scrolling
+    for (let i = 0; i < 5; i++) { const y = ((620 + i * 180 - lt * 120) % 900 + 900) % 900 + 480; ctx.fillStyle = ["#FF5770", "#5B8CFF", "#FFD349", "#4FB36B", "#B26BFF"][i]; rr(ctx, 300, y, 480, 150, 18); ctx.fill(); ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.moveTo(520, y + 50); ctx.lineTo(520, y + 100); ctx.lineTo(565, y + 75); ctx.fill(); }
+    chintu(ctx, 880, 1320, 0.5, t, { look: -1 });
+  },
+};
+
+await setupReel({
+  scenes, bgm: "bento_warm", bgmGain: 0.14, bg: R.bg,
+  theme: { bigColor: "#FFFFFF", bigStroke: "rgba(34,48,74,0.75)", subHi: "#FFD349" },
+  bigStyle, ...overlay("YouTube को कैसे पता, आप आगे क्या देखेंगे?", "स्रोत: Ouyang et al. (2017) · Gboard Help"),
+});
+</script>
+</body></html>

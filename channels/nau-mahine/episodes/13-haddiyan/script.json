@@ -1,0 +1,25 @@
+{
+ "id": "nau-mahine-13-haddiyan",
+ "title": "जन्म के वक़्त आपकी हड्डियाँ ज़्यादा क्यों थीं?",
+ "week": "जन्म",
+ "reviewed_by": null,
+ "voice": { "exaggeration": 0.5, "cfg_weight": 0.4, "temperature": 0.7, "tempo": 1.1, "pitch": 1 },
+ "sources": [
+  "A newborn's skeleton has around 270–300 separate bony parts, many still partly cartilage, which fuse into the adult's 206 bones: Moore, The Developing Human, 11th ed., ch. 14; Gray's Anatomy, 42nd ed.",
+  "The kneecap is cartilage at birth and turns to bone in early childhood (about 3–6 years): Gray's Anatomy, 42nd ed.",
+  "The skull plates are not yet joined, which lets the head mould during birth and the brain grow; the soft spots close by about 2 months (back) and about 12–18 months (front): American Academy of Pediatrics, HealthyChildren.org."
+ ],
+ "beats": [
+  { "scene": "hook", "text": "जब आप पैदा हुए थे, तो आपकी हड्डियाँ, आज से क़रीब सौ ज़्यादा थीं।", "big": "क़रीब 300" },
+  { "scene": "hook", "text": "आज आपके पास हैं, दो सौ छह।", "say": "और आज आपके पास हैं, दो सौ छह हड्डियाँ।", "big": "206" },
+  { "scene": "where", "text": "तो बाक़ी हड्डियाँ कहाँ गईं? कहीं नहीं गईं। वो जुड़ गईं।", "big": "जुड़ गईं" },
+  { "scene": "fuse", "text": "बचपन में, कई छोटी छोटी हड्डियाँ, धीरे धीरे आपस में जुड़कर, एक बड़ी हड्डी बन जाती हैं।" },
+  { "scene": "knee", "text": "और मज़ेदार बात: जन्म के वक़्त, आपकी घुटने की कटोरी, हड्डी थी ही नहीं। वो नरम थी।", "big": "नरम घुटना" },
+  { "scene": "knee", "text": "वो कई साल बाद, हड्डी बनी।" },
+  { "scene": "skull", "text": "आपका सिर भी कई टुकड़ों में था। इसीलिए नवजात बच्चे के सिर पर, नरम जगह होती है।", "big": "नरम जगह" },
+  { "scene": "skull", "text": "इससे जन्म के वक़्त सिर थोड़ा दब पाता है, और बाद में दिमाग़ को, बढ़ने की जगह मिलती है।", "big": "बढ़ने की जगह" },
+  { "scene": "close", "text": "तो आप बिखरे हुए टुकड़ों की तरह आए थे, और ख़ुद को जोड़कर, आज के आप बने।", "big": "ख़ुद को जोड़ा", "pause": 0.8 },
+  { "scene": "next", "text": "अगले वीडियो में: आपको बचपन, याद क्यों नहीं?", "big": "याद क्यों नहीं?" }
+ ],
+ "tail": 3.0
+}

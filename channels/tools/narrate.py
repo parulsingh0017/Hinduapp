@@ -41,12 +41,15 @@ def spoken(t):
     return re.sub(r"\s+", " ", t).strip()
 
 
-def stretch(x, tempo):
+def stretch(x, tempo, semitones=0.0):
+    """Speed up without changing pitch (atempo); optionally lift the pitch by a few semitones."""
     import subprocess, tempfile
+    p = 2 ** (semitones / 12)
+    af = f"atempo={tempo}" if not semitones else f"asetrate={int(SR * p)},aresample={SR},atempo={tempo / p:.5f}"
     with tempfile.TemporaryDirectory() as d:
         a, b = os.path.join(d, "a.wav"), os.path.join(d, "b.wav")
         sf.write(a, x, SR)
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", a, "-af", f"atempo={tempo}", b], check=True)
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", a, "-af", af, b], check=True)
         y, _ = sf.read(b, dtype="float32")
     return y
 
@@ -64,6 +67,7 @@ def main():
     s = script.get("voice", {})
     ex, cfg, temp = s.get("exaggeration", 0.5), s.get("cfg_weight", 0.4), s.get("temperature", 0.7)
     tempo = float(s.get("tempo", 1.0))  # faster delivery without changing pitch (ffmpeg atempo)
+    lift = float(s.get("pitch", 0.0))   # a small lift in semitones: the same voice, a little brighter
     ref_sig = hashlib.sha1(open(ref, "rb").read()).hexdigest()[:12]
 
     import torch
@@ -143,8 +147,8 @@ def main():
         on = np.argmax(a > 0.02 * a.max()) if a.max() > 0 else 0
         x = x[max(0, on - int(0.03 * SR)):]
         x = x / (np.abs(x).max() or 1) * 0.9
-        if tempo != 1.0:
-            x = stretch(x, tempo)
+        if tempo != 1.0 or lift:
+            x = stretch(x, tempo, lift)
         start = t
         t += len(x) / SR
         timeline.append({"i": i, "start": round(start, 3), "end": round(t, 3)})

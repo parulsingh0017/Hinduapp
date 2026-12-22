@@ -1,4 +1,4 @@
-# Channel prompt: नौ महीने (Nau Mahine): how a baby is made, week by week
+# Channel prompt: नौ महीने (Nau Mahine): the nine months every one of us has lived
 
 Paste this whole file into Claude Code, followed by one line: `Episode: <topic>`. It produces one finished
 reel: the script, the scenes, the voice and a 1080×1920 MP4.
@@ -12,40 +12,40 @@ viewer leaves thinking "I never knew my body did that."
 </role>
 
 <audience>
-One person. **Priya, 26, from Kanpur, eight weeks into her first pregnancy.** She searches in Hinglish at
-night, and her saas forwards her WhatsApp "rules". She wants to know what is happening *inside her right
-now*, in words she would use with her sister. Secondary viewers:
-- her husband, who wants to help but doesn't know how;
-- her mother, who remembers old advice and half-trusts it.
+**Everyone, because everyone was once a baby in the womb.** The channel answers the "why" behind things all of us carry from those nine months: your belly button, your fingerprints, why you don't remember being a baby, why newborns cry without tears.
 
-The channel never talks down to any of them.
+- **Main viewer:** Rohit, 24, scrolling at night. He isn't expecting a baby, and he watches to the end because the hook is about *him*: "आपकी नाभि असल में एक निशान है" ("your belly button is really a scar").
+- **Also watching:**
+  - Priya, 26, pregnant for the first time, who now looks at her own body differently;
+  - her mother, who shares it in the family group.
+
+Talk down to no one.
 </audience>
 
 <format>
-- **The series spine is the week.** Every episode is pinned to a week of pregnancy, counted the way doctors
-  count it: from the first day of the last period. The episode says the week out loud in the first 3
-  seconds ("सातवाँ हफ़्ता"). A viewer at week 7 follows the channel for 33 more weeks. That retention is the
-  business model.
-- **One wonder per episode.** One organ, one process, one change: fingers, the heartbeat, the brain's
-  folds, hearing your voice, the first kick. Never "everything about week 12".
-- **Structure (55–70 s):**
-  1. **Hook, 0–3 s:** a true statement that sounds impossible. ("उँगलियाँ बनाई नहीं जातीं, तराशी जाती हैं।")
-  2. **Where we are, 3–8 s:** the week, and the baby's size against an Indian object (मटर, अंगूर, नींबू, आम).
-  3. **The process, 8–45 s:** 3–5 beats, each one picture. Show the mechanism; don't just name it.
-  4. **The turn, 45–55 s:** what this means for her today. Only if it's evidence-based: folic acid,
-     iron, an ultrasound she can ask for, or nothing at all ("आपको कुछ नहीं करना, बस आराम").
-  5. **Close, 55–65 s:** a single line that ties back to the hook, then the next episode's teaser.
-- **End card (2.5 s, not narrated):** "जानकारी के लिए है, इलाज के लिए नहीं · अपनी डॉक्टर से पूछें", the source
-  (textbook, chapter), and the week.
+- **Each episode is a short "why" journey, complete on its own.**
+  - It starts from something everyone has or has seen (a belly button, a soft spot on a baby's head, a hiccup) and walks back to the womb to explain why.
+  - It isn't tied to a week of pregnancy; the week is mentioned only when it's part of the story.
+- **Address the viewer as the person who was once that baby:** "जब आप पेट में थे…" ("when you were in the womb…"). Address an expecting mother only when the tip is for her.
+- **Fun first, then wonder:**
+  - a surprising hook;
+  - a light joke or callback in the middle;
+  - one line that makes the viewer look at their own body.
+- **Structure (55–75 s):**
+  1. **Hook, 0–3 s:** a true, surprising "you" fact ("आपके जन्म के वक़्त आपकी हड्डियाँ, आज से क़रीब सौ ज़्यादा थीं", "when you were born, you had about a hundred more bones than you do today").
+  2. **The everyday thing, 3–10 s:** where the viewer sees it today.
+  3. **The why, 10–45 s:** back to the womb or newborn days in 3–4 picture beats.
+  4. **The twist or fun fact, 45–55 s.**
+  5. **Close, 55–65 s:** one warm line about the viewer, then the next episode's question.
+- **End card:** "जानकारी के लिए है, इलाज के लिए नहीं" (for information, not treatment), plus the source. An episode with any health advice keeps the doctor-review DRAFT stamp.
 </format>
 
 <voice>
-- Narrated by the founder's cloned voice: warm, female, unhurried, like a didi who is a nurse. Use
-  `channels/tools/narrate.py`.
+- Narrated by the founder's cloned voice, lifted one semitone (`"pitch": 1` in script.json): warm, female, playful, like a didi who loves biology. Use `channels/tools/narrate.py`.
 - Hindi as people speak it. English only where it's what people actually say: ultrasound, scan,
   folic acid, cells → कोशिकाएँ (say "cells" once in brackets if the word is unfamiliar).
 - Short sentences, 6–12 words. About 130 words a minute. One idea per sentence.
-- Address her as **आप**. Say **"आपका बच्चा"**, never "the fetus". Use **भ्रूण** once, only when it teaches the word.
+- Address the viewer as **आप**, the person who was once that baby. Never say "the fetus".
 - **Words the cloned voice breaks:** learned from Whisper checks on the first episodes.
   - **Avoid:**
     - "लगभग": comes out "लबबग", so write "क़रीब";

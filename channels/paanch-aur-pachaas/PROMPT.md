@@ -26,6 +26,17 @@ The 50-year-old is the real audience; the 5-year-old is the hook.
 Parents and teachers share it because it's the one explanation that works on both.
 </audience>
 
+<topics>
+**Pick AI that people meet every day, not AI as a field:**
+- why autocorrect fixes the wrong word;
+- how YouTube knows what you'll watch next;
+- how your phone recognises your face;
+- why AI can't count the r's in "strawberry";
+- how Google Maps knows there's traffic.
+
+The viewer should be able to test the episode on their own phone today.
+</topics>
+
 <format>
 **Length:** 60–80 s.
 
@@ -52,7 +63,7 @@ Parents and teachers share it because it's the one explanation that works on bot
 </format>
 
 <voice>
-- Narrated by the founder's cloned voice. The tone is **amused and conspiratorial**, as if sharing a secret,
+- Narrated by the founder's cloned voice, lifted one semitone (`"pitch": 1`). The tone is **amused and conspiratorial**, as if sharing a secret,
   never lecturing. Use `channels/tools/narrate.py`.
 - Hindi with the English words that are already Hindi: AI, ChatGPT, phone, computer, data. Say "मशीन"
   more than "मॉडल". The first time a technical word appears, explain it in the same breath:

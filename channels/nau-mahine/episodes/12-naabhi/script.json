@@ -1,0 +1,27 @@
+{
+ "id": "nau-mahine-12-naabhi",
+ "title": "आपकी नाभि क्यों है?",
+ "week": "जन्म",
+ "reviewed_by": null,
+ "voice": { "exaggeration": 0.5, "cfg_weight": 0.4, "temperature": 0.7, "tempo": 1.1, "pitch": 1 },
+ "sources": [
+  "The umbilical cord connects the fetus to the placenta; it has two arteries (carrying blood from the baby to the placenta) and one vein (bringing oxygen and nutrients), in a jelly with no pain nerves: Moore, The Developing Human, 11th ed., ch. 7.",
+  "After the cord is clamped and cut, the stump dries and falls off, usually within about 1–2 weeks: NHS, Your newborn's umbilical cord.",
+  "Whether a navel is an 'innie' or an 'outie' depends on how the skin heals, not on how the cord was cut: American Academy of Pediatrics, HealthyChildren.org."
+ ],
+ "beats": [
+  { "scene": "hook", "text": "आपके शरीर पर एक निशान है, जो क़रीब हर इंसान के पास है।", "big": "एक निशान" },
+  { "scene": "hook", "text": "आपकी नाभि।", "say": "और वो निशान है, आपकी नाभि।", "big": "नाभि" },
+  { "scene": "cord", "text": "जब आप पेट में थे, तो आप न खाना खाते थे, न साँस लेते थे।" },
+  { "scene": "cord", "text": "सब कुछ आता था, एक नली से। गर्भनाल।", "big": "गर्भनाल" },
+  { "scene": "veins", "text": "इसमें तीन नसें होती हैं। दो, आपका इस्तेमाल किया ख़ून माँ की तरफ़ भेजतीं, और एक, ताज़ा ख़ून और खाना आप तक लाती।", "big": "3 नसें" },
+  { "scene": "cut", "text": "जन्म के बाद, इसका काम ख़त्म। इसे बाँधकर काट देते हैं। और आपको दर्द भी नहीं होता, क्योंकि इसमें दर्द वाली नसें ही नहीं।", "big": "दर्द नहीं" },
+  { "scene": "stump", "text": "बचा हुआ छोटा टुकड़ा, एक दो हफ़्ते में, सूखकर गिर जाता है।", "big": "1–2 हफ़्ते" },
+  { "scene": "navel", "text": "और जो निशान रह जाता है, वही है आपकी नाभि।" },
+  { "scene": "myth", "text": "नाभि अंदर की तरफ़ हो या बाहर की, ये इस पर निर्भर नहीं, कि नाल कैसे काटी गई।", "big": "मिथक" },
+  { "scene": "myth", "text": "ये बस इस पर निर्भर है, कि त्वचा कैसे भरी।", "big": "त्वचा का कमाल" },
+  { "scene": "close", "text": "तो अगली बार अपनी नाभि देखें, तो याद रखिए। नौ महीने, आपका खाना यहीं से आता था।", "big": "पहला टिफ़िन", "pause": 0.8 },
+  { "scene": "next", "text": "अगले वीडियो में: जन्म के वक़्त, आपकी हड्डियाँ, आज से ज़्यादा क्यों थीं?", "big": "ज़्यादा हड्डियाँ?" }
+ ],
+ "tail": 3.0
+}

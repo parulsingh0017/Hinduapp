@@ -255,3 +255,17 @@ export function sperm(ctx, x, y, ang, s, t, seed = 0, color = "#F2F2F2") {
   for (let q = 1; q <= 10; q++) ctx.lineTo(-18 - q * 9, Math.sin(q * 0.9 + t * 12 + seed) * 8);
   ctx.stroke(); ctx.restore();
 }
+
+/* ---------- the grown-up viewer ---------- */
+// A friendly torso (t-shirt lifted) showing the navel; innie or outie.
+export function tummy(ctx, x, y, s, { skin = "#C68863", shirt = "#2E7D8C", outie = false, glowNavel = 0 } = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.fillStyle = skin; rr(ctx, -230, -260, 460, 560, 200); ctx.fill();
+  ctx.fillStyle = shirt; rr(ctx, -250, -330, 500, 230, 60); ctx.fill();
+  ctx.fillStyle = "rgba(255,255,255,0.18)"; rr(ctx, -250, -140, 500, 30, 14); ctx.fill();
+  if (glowNavel) glow(ctx, 0, 60, 120, "rgba(255,211,73,0.8)", glowNavel);
+  ctx.fillStyle = "#8A5238";
+  if (outie) { ctx.beginPath(); ctx.arc(0, 60, 22, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = "#B57552"; ctx.beginPath(); ctx.arc(-6, 54, 9, 0, Math.PI * 2); ctx.fill(); }
+  else { ctx.beginPath(); ctx.ellipse(0, 60, 12, 22, 0, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = "#A86E4C"; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(0, 50, 26, 0.3, Math.PI - 0.3); ctx.stroke(); }
+  ctx.restore();
+}
