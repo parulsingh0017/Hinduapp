@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>माँ, सुनो ना… हफ़्ता 12: मेरा खाना कहाँ से आता है?</title>
+<!--
+  Episode 1 of the baby-narrated pregnancy series (docs/reels/maa-suno-na). The unborn baby, 12 weeks old,
+  tells its mother how her food reaches it: through the cord (नाल) and the placenta (आँवल).
+  Inside the womb is all colour; the mother's world outside is a shadow play on the womb wall.
+  The baby is never a boy or a girl: in the drawing, the voice or the Hindi.
+  Render: SOCIAL_NARRATOR=baby SOCIAL_TTS_PYTHON=python3 npm run social:reel -- content/reels/maa-suno-na-01-khana --narrate <kokoro dir> [--variant b]
+  Variant a (default) and b differ only in the opening hook. window.render(t) draws the frame at t seconds.
+-->
+<link rel="stylesheet" href="../maa-suno-na-kit/kit.css">
+</head>
+<body>
+<svg id="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="layer" id="spot"></div>
+<div class="layer" id="grain"></div>
+<div class="layer" id="vignette"></div>
+<div class="layer" id="endcard" style="opacity:0">
+  <div class="t0">हर हफ़्ते, बच्चे की ज़ुबानी</div>
+  <div class="t1">माँ, सुनो ना…</div>
+  <div class="t2">हफ़्ता 12 · मेरा खाना कहाँ से आता है</div>
+  <div class="q">👇 कमेंट में बताइए:<br>आज आपकी थाली में क्या था?</div>
+  <div class="src" id="src">जानकारी: WHO और NHS (प्लेसेंटा, गर्भावस्था में धुआँ और तंबाकू)</div>
+</div>
+<div class="layer"><div id="badge"><svg width="46" height="40" viewBox="-23 -20 46 40" style="position:static;width:46px;height:40px">
+  <ellipse rx="19" ry="15" fill="#C9D84A" stroke="#4A5A1E" stroke-width="2.5"/><path d="M17,-3 l6,-4 l-1,6Z" fill="#4A5A1E"/>
+  <ellipse cx="-6" cy="-5" rx="6" ry="3" fill="#EEF5A8" opacity=".8"/></svg>
+  <span>हफ़्ता 12 · मेरा साइज़: <b>नींबू</b></span></div></div>
+<div class="layer"><div id="cap"></div></div>
+
+<script>
+
+// ---------------- the episode ----------------
+// Every line is the baby speaking. key: the word in gold. sfx: a sound on the action. silence: the music drops out.
+// scene: womb (inside, colour) | shadow (the mother's world on the womb wall) | wall (close-up of the placenta's thin wall).
+const VARIANT = location.hash === '#b' ? 'b' : 'a';
+const HOOK = {
+  a: { text: 'माँ, मेरे पास मुँह है… पर खाना मुँह से नहीं आता!', key: 'मुँह' },
+  b: { text: 'माँ, आज तुमने जो रोटी खाई — उसका एक हिस्सा मुझ तक आया।', key: 'रोटी' },
+}[VARIANT];
+const BEATS = [
+  { scene: 'womb', beat: 'hook', ...HOOK, sfx: 'pop' },
+  { scene: 'womb', beat: 'look', text: 'तो खाना आता कहाँ से है?', key: 'कहाँ' },
+  { scene: 'womb', beat: 'cord', text: 'मेरे पेट से एक डोर निकलती है —', key: 'डोर', sfx: 'shimmer' },
+  { scene: 'womb', beat: 'name', text: 'इसे कहते हैं नाल।', key: 'नाल', sfx: 'pop' },
+  { scene: 'womb', beat: 'up', text: 'नाल जुड़ी है आँवल से,', key: 'आँवल', sfx: 'whoosh' },
+  { scene: 'womb', beat: 'placenta', text: 'जिसे डॉक्टर प्लेसेंटा कहते हैं।', key: 'प्लेसेंटा', sfx: 'pop' },
+  { scene: 'shadow', beat: 'eat', text: 'तुम खाती हो, तो खाना तुम्हारे खून में जाता है।', key: 'खून' },
+  { scene: 'womb', beat: 'sort', text: 'आँवल उसमें से छाँटकर', key: 'छाँटकर', sfx: 'shimmer' },
+  { scene: 'womb', beat: 'down', text: 'खाना और ऑक्सीजन मुझे भेजता है।', key: 'ऑक्सीजन', sfx: 'flow' },
+  { scene: 'wall', beat: 'wall', text: 'तुम्हारा खून और मेरा खून मिलते नहीं —', key: 'मिलते' },
+  { scene: 'wall', beat: 'thin', text: 'बीच में एक बहुत पतली दीवार है।', key: 'दीवार' },
+  { scene: 'wall', beat: 'smoke', text: 'पर बीड़ी-गुटखे का ज़हर भी इसी रास्ते आता है।', key: 'ज़हर', sfx: 'low' },
+  { scene: 'shadow', beat: 'papa', text: 'पापा की बीड़ी का धुआँ भी।', key: 'धुआँ' },
+  { scene: 'womb', beat: 'build', text: 'तुम जो खाती हो, उसी से', key: 'उसी' },
+  { scene: 'womb', beat: 'bones', text: 'मेरी हड्डियाँ, मेरा दिमाग बनता है।', key: 'हड्डियाँ', sfx: 'shimmer' },
+  { scene: 'womb', beat: 'payoff', text: 'तुम्हारी थाली से ही मेरा घर बनता है।', key: 'थाली', silence: true },
+];
+const CAP_Y = { womb: 360, shadow: 1250, wall: 360 };
+const EP = { endLen: 3.2 };
+</script>
+<script src="../maa-suno-na-kit/kit.js"></script>
+<script>
+// ---------------- this episode's pieces ----------------
+// The shadow of the mother's thali on the upper wall: the roof of the baby's house (the payoff).
+W.thali = el('g', { filter: SHADOWBLUR, opacity: 0 }, W.back);
+el('ellipse', { cx: 540, cy: 600, rx: 300, ry: 62, fill: SHADE, opacity: 0.6 }, W.thali);
+el('ellipse', { cx: 540, cy: 590, rx: 262, ry: 44, fill: '#7A3A2E', opacity: 0.35 }, W.thali);
+[[-170, 4], [-60, -18], [60, -18], [170, 4]].forEach(([dx, dy]) => { el('path', { d: `M${540 + dx - 50},${578 + dy} q50,44 100,0Z`, fill: SHADE, opacity: 0.7 }, W.thali); });
+[0, 1, 2].forEach((k) => el('ellipse', { cx: 540, cy: 532 - k * 12, rx: 70, ry: 16, fill: SHADE, opacity: 0.55 }, W.thali));
+W.thaliLight = el('ellipse', { cx: 540, cy: 600, rx: 360, ry: 220, fill: '#FFE7BE', opacity: 0, filter: SOFT }, W.back);
+W.nal = tag(W.cam, 'नाल', 830, 1430);
+W.anval = tag(W.cam, 'आँवल', 700, 600);
+
+// The shadow play: the mother eating, papa with his beedi.
+S.ma = maSeated(S.figs, 330, 1130);
+S.maArm = S.ma.arm; S.roti = S.ma.roti;
+// Gold food dots: from the belly, down out of the frame, toward the baby (in colour: they're inside her).
+S.food = [];
+for (let i = 0; i < 12; i++) S.food.push(el('circle', { r: 10, fill: GOLD, stroke: INK, 'stroke-width': 2, opacity: 0, filter: GLOW }, S.cam));
+S.paFig = paSeated(S.figs, 860, 1150);
+S.pa = S.paFig.g; S.paArm = S.paFig.arm;
+// The beedi's ember and smoke stay in colour: the one thing that reaches inside.
+S.ember = el('circle', { r: 9, fill: '#FF7A2E', filter: GLOW }, S.cam);
+S.smoke = [];
+for (let i = 0; i < 9; i++) S.smoke.push(el('circle', { r: 26, fill: '#8C8C8C', opacity: 0, filter: SMOKE }, S.cam));
+
+// ---------------- the wall: the thin wall between the mother's blood and the baby's ----------------
+const M = { root: el('g', { opacity: 0 }) };
+M.cam = el('g', {}, M.root);
+el('rect', { x: -300, y: -300, width: 840, height: 2600, fill: '#A8473F' }, M.cam);
+el('rect', { x: 540, y: -300, width: 900, height: 2600, fill: '#F8CDB0' }, M.cam);
+el('rect', { x: 540, y: -300, width: 900, height: 2600, fill: radial('babyside', [[0, '#FFE9D0', 0.9], [1, '#F2B49A', 0]], '30%', '50%', '70%') }, M.cam);
+M.wall = el('path', { fill: '#FCE4CC', stroke: INK, 'stroke-width': 4, opacity: 0.92 }, M.cam);
+M.wallDots = el('g', {}, M.cam);
+M.cells = [];
+for (let i = 0; i < 18; i++) {
+  const g = el('g', {}, M.cam);
+  el('circle', { r: 34, fill: '#C9353A', stroke: '#6E1418', 'stroke-width': 3 }, g);
+  el('circle', { r: 13, fill: '#9E2328' }, g);
+  M.cells.push({ g, x: 80 + rnd() * 380, y: rnd() * 1920, p: rnd() * 6, s: 50 + rnd() * 60 });
+}
+M.goods = [];
+for (let i = 0; i < 16; i++) M.goods.push({ c: el('circle', { r: i % 3 ? 13 : 11, fill: i % 3 ? GOLD : '#DDF1FF', stroke: INK, 'stroke-width': 2.5, filter: GLOW }, M.cam), y: 520 + rnd() * 900, p: rnd() });
+M.smoke = [];
+for (let i = 0; i < 10; i++) M.smoke.push({ c: el('circle', { r: 40, fill: '#6E6E6E', opacity: 0, filter: SMOKE }, M.cam), y: 560 + rnd() * 820, p: rnd() });
+M.labels = el('g', {}, M.cam);
+[['तुम्हारी तरफ़', 270, '#FFF1DC'], ['मेरी तरफ़', 810, '#6B1E18']].forEach(([s, x, c]) => {
+  const tx = el('text', { x, y: 1470, 'text-anchor': 'middle', 'font-family': 'Mukta', 'font-weight': 700, 'font-size': 44, fill: c }, M.labels);
+  tx.textContent = s;
+});
+
+const SCENES = {
+  womb: { root: W.root, draw(t) {
+    // Camera: close on the face for the hook; down the cord as it's named; up to the placenta; follow the food
+    // down to the baby; back to the whole baby as it builds; pull back to show the thali shadow above (the payoff).
+    const [z, cx, cy] = keyed(t, [
+      [0, [1.32, 470, 1000]],
+      [at('look'), [1.15, 520, 1050], 1.0],
+      [at('cord'), [1.25, 640, 1330], 1.2],
+      [at('up'), [1.3, 800, 880], 1.4],
+      [at('placenta'), [1.55, 880, 730], 1.0],
+      [at('sort'), [1.6, 880, 730], 0.6],
+      [at('down'), [1.15, 640, 1120], Math.max(1.2, endOf('down') - at('down'))],
+      [at('build'), [1.2, 500, 1060], 1.0],
+      [at('payoff'), [0.92, 540, 900], 2.2],
+    ]);
+    const toScreen = shoot(W.cam, z, cx, cy);
+    wombBase(t);
+    W.babyGlow.setAttribute('opacity', (0.5 + 0.1 * Math.sin(t * 1.4) + 0.3 * ease(beatK('down', t, 2)) * (1 - ease(beatK('build', t, 1.5)))).toFixed(2));
+    // Mouth: opens for the hook (variant a: "nothing comes through it"), then a smile at the payoff.
+    const hookA = VARIANT === 'a';
+    const open = hookA ? Math.sin(clamp((t - 0.4) / 2.6) * Math.PI) * (0.75 + 0.25 * Math.sin(t * 9)) : 0.3 * Math.sin(clamp((t - 0.5) / 1.0) * Math.PI);
+    B.mouth.setAttribute('ry', (4 + 16 * open).toFixed(1));
+    const happy = ease(beatK('down', t, 1.5)) * (1 - ease(beatK('wall', t, 0.3))) + ease(beatK('build', t, 1)) ;
+    B.mouth.setAttribute('opacity', happy > 0.5 ? 0 : 1);
+    B.smile.setAttribute('opacity', happy > 0.5 ? 1 : 0);
+    B.brows.setAttribute('d', `M-160,${-236 - 10 * open} q22,-12 44,0 M-62,${-240 - 10 * open} q22,-12 44,0`);
+    // The hand: variant a shrugs at the mouth; variant b pats the tummy. Later it waves the food in.
+    const pat = !hookA && t < endOf('hook') ? Math.abs(Math.sin(t * 6)) : 0;
+    const hx = hookA ? -178 + 20 * open : lerp(-178, -120, clamp(t / 0.6)), hy = hookA ? -40 - 30 * open : lerp(-40, 40, clamp(t / 0.6)) - pat * 18;
+    const toBelly = t >= endOf('hook') ? ease(beatK('look', t, 0.6)) : 0;
+    setArm(lerp(hx, -178, toBelly), lerp(hy, -40, toBelly));
+    // "?" while the baby wonders where food comes from.
+    const q = t >= at('look') && t < at('cord') + 0.3 ? backOut(beatK('look', t, 0.5)) * (1 - beatK('cord', t, 0.3)) : 0;
+    B.ask.setAttribute('opacity', clamp(q).toFixed(2));
+    B.ask.setAttribute('transform', `translate(0,${Math.sin(t * 3) * 8})`);
+    B.head.setAttribute('transform', `rotate(${Math.sin(clamp(during('look', t)) * Math.PI) * 6} -70 -40)`);
+    // The cord: sways; glows as it's named; carries gold food and pale-blue oxygen from the placenta down.
+    const cg = Math.sin(clamp((t - at('cord')) / (endOf('name') - at('cord'))) * Math.PI);
+    W.cordGlow.setAttribute('opacity', (0.85 * cg).toFixed(2));
+    const flowOn = t >= at('down') ? clamp((t - at('down')) / 0.5) * (1 - ease(beatK('payoff', t, 1.5)) * 0.6) : 0;
+    cordFlow(t, flowOn, at('down'));
+    // The placenta pulses; gold and blue dots gather from its roots while it "sorts".
+    W.plGlow.setAttribute('opacity', (0.3 + 0.45 * Math.sin(clamp((t - at('up')) / (endOf('down') - at('up'))) * Math.PI)).toFixed(2));
+    const sort = t >= at('sort') ? clamp((t - at('sort')) / Math.max(0.5, endOf('sort') - at('sort'))) : 0;
+    W.plDots.forEach((d, i) => {
+      const a = (i / W.plDots.length) * Math.PI * 2 + t * 0.3;
+      const r = lerp(190, 40, ease(sort * 1.2 - (i % 4) * 0.08));
+      d.setAttribute('cx', Math.cos(a) * r); d.setAttribute('cy', Math.sin(a) * r);
+      d.setAttribute('opacity', (sort > 0 ? Math.min(1, sort * 4) * (1 - ease(beatK('down', t, 1.2))) : 0).toFixed(2));
+    });
+    // Tags name the cord and the placenta as the baby says them.
+    placeTag(W.nal, t, t >= at('name') ? beatK('name', t, 0.5) * (1 - beatK('up', t, 0.4)) : 0);
+    placeTag(W.anval, t, t >= at('up') ? beatK('up', t, 0.5) * (1 - beatK('sort', t, 0.4)) : 0);
+    // What the food builds: bones dot in one by one, then the brain draws itself.
+    const bb = t >= at('bones') ? clamp((t - at('bones')) / Math.max(0.8, endOf('bones') - at('bones'))) : 0;
+    B.build.setAttribute('opacity', (Math.min(1, bb * 3) * (1 - 0.6 * ease(beatK('payoff', t, 1.4)))).toFixed(2));
+    B.boneDots.forEach((d, i) => d.setAttribute('opacity', clamp(bb * 1.6 * B.boneDots.length - i) > 0 ? 1 : 0));
+    B.brain.setAttribute('stroke-dashoffset', (B.brainL * (1 - clamp((bb - 0.35) / 0.6))).toFixed(1));
+    // The payoff: the mother's thali appears as a shadow on the wall above, like a roof, in a warm light.
+    const roof = ease(beatK('payoff', t, 1.6));
+    W.thali.setAttribute('opacity', (roof * 0.95).toFixed(2));
+    W.thaliLight.setAttribute('opacity', (roof * 0.55).toFixed(2));
+    // Light: the face, the cord, the placenta, the cord coming down, the baby, then the whole house.
+    const [fx, fy, fr] = keyed(t, [
+      [0, [430, 990, 420]], [at('cord'), [560, 1420, 520], 0.8], [at('up'), [880, 760, 420], 1.2],
+      [at('down'), [600, 1150, 620], 1.4], [at('build'), [500, 1060, 460], 0.8], [at('payoff'), [540, 820, 820], 2.0],
+    ]);
+    const [sx, sy] = toScreen(fx, fy);
+    return [sx, sy, fr * z];
+  } },
+  shadow: { root: S.root, draw(t) {
+    // Camera: still, breathing slightly; a little closer on papa as he puts the beedi out.
+    const [z, cx, cy] = keyed(t, [[0, [1.0, 540, 960]], [at('papa'), [1.12, 640, 940], 1.2]]);
+    shoot(S.cam, z + Math.sin(t * 0.5) * 0.005, cx, cy);
+    // The mother eats: her hand goes from the thali to her mouth, twice.
+    const e = during('eat', t);
+    const lift = Math.max(0, Math.sin(e * Math.PI * 2 - Math.PI / 2) * 0.5 + 0.5);
+    const hx = lerp(170, 66, lift), hy = lerp(-62, -318, lift);
+    S.maArm.setAttribute('d', `M18,-250 Q${lerp(120, 70, lift)},${lerp(-170, -230, lift)} ${hx},${hy}`);
+    S.roti.setAttribute('cx', hx); S.roti.setAttribute('cy', hy - 6); S.roti.setAttribute('opacity', t < endOf('eat') && lift < 0.9 ? 0.78 : 0);
+    // Gold food dots drop from her belly downward, toward the baby.
+    S.food.forEach((d, i) => {
+      const p = ((t - at('eat')) * 0.45 + i / S.food.length) % 1;
+      const on = t >= at('eat') + 0.6 && t < endOf('eat') + 0.3 ? 1 : 0;
+      d.setAttribute('cx', 330 + 1.45 * 95 + Math.sin(i * 2.3 + t) * 30); d.setAttribute('cy', 1130 - 1.45 * 120 + p * 900);
+      d.setAttribute('opacity', (on * Math.sin(p * Math.PI)).toFixed(2));
+    });
+    // Papa: smoking, then looks at the belly, puts the beedi out and rests his hand on it.
+    const pa = t >= at('papa') - 0.4 ? 1 : 0;
+    S.pa.setAttribute('opacity', pa ? clamp((t - at('papa') + 0.4) / 0.5) : 0);
+    const p = during('papa', t);
+    const out = ease((p - 0.45) / 0.15), reach = ease((p - 0.62) / 0.3);
+    // His hand: at his mouth with the beedi, down to stub it out, then across to her belly.
+    const mouth = [-66, -332], low = [-110, -120], belly = [-(860 - 330 - 1.45 * 130) / 1.45, (-1.45 * 120 - 20) / 1.45];
+    const hand = out < 1 ? [lerp(mouth[0], low[0], out), lerp(mouth[1], low[1], out)] : [lerp(low[0], belly[0], reach), lerp(low[1], belly[1], reach)];
+    S.paArm.setAttribute('d', `M-30,-276 Q${(hand[0] - 20) / 2 - 30},${(hand[1] - 280) / 2 + 40} ${hand[0]},${hand[1]}`);
+    const ex = 860 + 1.45 * hand[0] - 14, ey = 1150 + 1.45 * hand[1];
+    S.ember.setAttribute('cx', ex); S.ember.setAttribute('cy', ey);
+    S.ember.setAttribute('opacity', pa ? (out < 1 ? 0.8 + 0.2 * Math.sin(t * 9) : 1 - ease((p - 0.6) / 0.08)) : 0);
+    S.smoke.forEach((s, i) => {
+      const k = ((t * 0.5 + i / S.smoke.length) % 1);
+      const fade = pa ? Math.sin(k * Math.PI) * 0.55 * (1 - ease((p - 0.55) / 0.2)) : 0;
+      s.setAttribute('cx', ex - k * 260 + Math.sin(k * 6 + i) * 30); s.setAttribute('cy', ey - k * 300);
+      s.setAttribute('r', 18 + k * 40); s.setAttribute('opacity', fade.toFixed(2));
+    });
+    // Light: the mother and her thali; then between the two of them.
+    const [lx, ly, lr] = keyed(t, [[0, [520, 900, 560]], [at('papa'), [640, 880, 600], 1.0]]);
+    S.lamp.setAttribute('cx', lx); S.lamp.setAttribute('cy', ly);
+    return [lx, ly, lr];
+  } },
+  wall: { root: M.root, draw(t) {
+    // Camera: in close on the wall; a slow push as the smoke comes through.
+    const [z, cx, cy] = keyed(t, [[0, [1.0, 540, 960]], [at('smoke'), [1.12, 600, 960], 2.0]]);
+    shoot(M.cam, z, cx, cy);
+    let d = 'M520,-300';
+    for (let y = -300; y <= 2300; y += 40) d += ` L${520 + Math.sin(y / 90 + t * 1.2) * 12},${y}`;
+    for (let y = 2300; y >= -300; y -= 40) d += ` L${560 + Math.sin(y / 90 + t * 1.2 + 0.6) * 12},${y}`;
+    M.wall.setAttribute('d', d + 'Z');
+    M.wallDots.innerHTML = '';
+    for (let y = 0; y < 1920; y += 34) el('circle', { cx: 540 + Math.sin(y / 90 + t * 1.2 + 0.3) * 12, cy: y + ((t * 10) % 34), r: 3.4, fill: '#E2A93E' }, M.wallDots);
+    // Red cells (her blood) drift down on her side; the ones that reach the wall bounce back.
+    M.cells.forEach((c) => {
+      const y = (c.y + t * c.s) % 2100 - 90;
+      const x = c.x + Math.abs(Math.sin(t * 0.9 + c.p)) * (470 - c.x);
+      c.g.setAttribute('transform', `translate(${Math.min(x, 470)},${y})`);
+    });
+    // Gold food and pale-blue oxygen slip through to the baby's side.
+    const flowing = (1 - ease(beatK('smoke', t, 0.8)) * 0.7);
+    M.goods.forEach((g) => {
+      const k = (t * 0.28 + g.p) % 1;
+      g.c.setAttribute('cx', 120 + k * 860); g.c.setAttribute('cy', g.y + Math.sin(k * 8 + g.p * 6) * 20);
+      g.c.setAttribute('opacity', (Math.sin(k * Math.PI) * flowing).toFixed(2));
+    });
+    // The smoke: grey wisps come through the same way.
+    const sm = t >= at('smoke') ? clamp((t - at('smoke') - 0.3) / 0.6) : 0;
+    M.smoke.forEach((s) => {
+      const k = ((t - at('smoke')) * 0.3 + s.p) % 1;
+      s.c.setAttribute('cx', 80 + k * 900); s.c.setAttribute('cy', s.y + Math.sin(k * 5) * 40);
+      s.c.setAttribute('r', 30 + k * 30);
+      s.c.setAttribute('opacity', (sm * Math.sin(k * Math.PI) * 0.75).toFixed(2));
+    });
+    return [540, 960, 900];
+  } },
+};
+runReel(SCENES);
+</script>
+</body>
+</html>

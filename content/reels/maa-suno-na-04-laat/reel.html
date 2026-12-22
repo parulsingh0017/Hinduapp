@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>माँ, सुनो ना… हफ़्ता 22: वो लात, गलती से नहीं थी!</title>
+<!--
+  Episode 4 of the baby-narrated pregnancy series (docs/reels/maa-suno-na/EPISODES.md). Week 22: why the baby
+  kicks, when the mother first feels it, when she feels it most, and the one thing to do if the movements fall:
+  go to the doctor or hospital that same day. Kept calm: no alarm, no hospital on screen.
+  Render: SOCIAL_NARRATOR=baby SOCIAL_TTS_PYTHON=python3 npm run social:reel -- content/reels/maa-suno-na-04-laat --narrate <kokoro dir> [--variant b]
+-->
+<link rel="stylesheet" href="../maa-suno-na-kit/kit.css">
+</head>
+<body>
+<svg id="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="layer" id="spot"></div>
+<div class="layer" id="grain"></div>
+<div class="layer" id="vignette"></div>
+<div class="layer" id="endcard" style="opacity:0">
+  <div class="t0">हर हफ़्ते, बच्चे की ज़ुबानी</div>
+  <div class="t1">माँ, सुनो ना…</div>
+  <div class="t2">हफ़्ता 22 · वो लात, गलती से नहीं थी</div>
+  <div class="q">👇 कमेंट में बताइए:<br>पहली लात कौन-से हफ़्ते में महसूस हुई?</div>
+  <div class="src">जानकारी: RCOG, NHS और Tommy's (बच्चे की हलचल)</div>
+</div>
+<div class="layer"><div id="badge"><svg width="52" height="40" viewBox="-26 -20 52 40" style="position:static;width:52px;height:40px">
+  <path d="M-24,2 C-22,-14 10,-16 22,-6 C28,0 24,12 12,13 C-4,15 -26,16 -24,2Z" fill="#B0625A" stroke="#5A2A22" stroke-width="2.5"/>
+  <path d="M-14,-4 q10,-6 22,-2" stroke="#E8A79C" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+  <span>हफ़्ता 22 · मेरा साइज़: <b>शकरकंद</b></span></div></div>
+<div class="layer"><div id="cap"></div></div>
+
+<script>
+// Every line is the baby speaking. scene: womb | tiny (a flashback to week 8) | shadow (the mother's world on the wall).
+const VARIANT = location.hash === '#b' ? 'b' : 'a';
+const HOOK = {
+  a: { text: 'माँ, वो लात… गलती से नहीं थी!', key: 'लात', sfx: 'thump' },
+  b: { text: 'माँ, जिस दिन मेरी हलचल कम लगे — उस दिन ये बात याद रखना।', key: 'हलचल', sfx: 'pop' },
+}[VARIANT];
+const BEATS = [
+  { scene: 'womb', beat: 'hook', ...HOOK },
+  { scene: 'tiny', beat: 'early', text: 'मेरी हलचल तो आठवें हफ़्ते से शुरू हो गई थी,', key: 'आठवें', sfx: 'shimmer' },
+  { scene: 'tiny', beat: 'tiny', text: 'पर तब मेरा साइज़ था, राजमा के दाने जितना!', key: 'राजमा', sfx: 'pop' },
+  { scene: 'shadow', beat: 'shrug', text: 'तो तुम्हें पता ही नहीं चला।', key: 'पता' },
+  { scene: 'shadow', beat: 'first', text: '16 से 24 हफ़्ते के बीच, तुम्हें पहली बार महसूस होती है।', key: 'पहली', sfx: 'shimmer' },
+  { scene: 'womb', beat: 'strong', text: 'अब मेरे हाथ-पैर मज़बूत हैं।', key: 'मज़बूत' },
+  { scene: 'womb', beat: 'stretch', text: 'मैंने अंगड़ाई ली — धप!', key: 'अंगड़ाई', sfx: 'thump' },
+  { scene: 'shadow', beat: 'turn', text: 'करवट बदली — धप!', key: 'करवट', sfx: 'thump' },
+  { scene: 'shadow', beat: 'rest', text: 'तुम आराम से लेटती हो, सब शांत होता है —', key: 'शांत' },
+  { scene: 'shadow', beat: 'most', text: 'तभी तुम्हें मेरी हलचल सबसे ज़्यादा लगती है।', key: 'ज़्यादा', sfx: 'shimmer' },
+  { scene: 'womb', beat: 'pattern', text: 'मेरी हलचल का अपना एक तरीका है।', key: 'तरीका' },
+  { scene: 'womb', beat: 'know', text: 'उसे पहचानो।', key: 'पहचानो', sfx: 'pop' },
+  { scene: 'shadow', beat: 'less', text: 'अगर किसी दिन मेरी हलचल कम लगे,', key: 'कम', sfx: 'tick' },
+  { scene: 'shadow', beat: 'wait', text: 'तो कल का इंतज़ार मत करना।', key: 'इंतज़ार' },
+  { scene: 'shadow', beat: 'go', text: 'उसी दिन डॉक्टर या अस्पताल जाना।', key: 'उसी' },
+  { scene: 'womb', beat: 'payoff', text: 'ये मेरा तरीका है, तुमसे बात करने का।', key: 'बात', silence: true },
+];
+const CAP_Y = { womb: 360, tiny: 360, shadow: 1360 };
+const EP = { endLen: 3.2 };
+</script>
+<script src="../maa-suno-na-kit/kit.js"></script>
+<script>
+// ---------------- this episode's pieces ----------------
+// In the womb: rings where the foot lands, a rhythm of gold dots (the baby's own pattern), and the mother's hand
+// answering on the wall at the end.
+W.kickRings = ripples(W.front, '#FFE7A8', 3);
+W.tapRings = ripples(W.front, '#FFF3D0', 3);
+W.dhap = el('text', { 'font-family': 'Tiro', 'font-size': 96, fill: '#FFF4E2', stroke: INK, 'stroke-width': 4, opacity: 0, 'text-anchor': 'middle' }, W.front);
+W.dhap.textContent = 'धप!';
+W.rhythm = [];
+const RHYTHM = [1, 1, 0, 1, 0, 0, 1, 1, 1, 0, 1];
+RHYTHM.forEach((on, i) => {
+  const a = Math.PI * (0.95 + (i / (RHYTHM.length - 1)) * 1.1);
+  W.rhythm.push({ c: el('circle', { cx: BABY.x + 30 + Math.cos(a) * 360, cy: BABY.y - 60 + Math.sin(a) * 360, r: on ? 22 : 9, fill: on ? GOLD : '#FFF1DC', stroke: INK, 'stroke-width': 3, opacity: 0, filter: on ? GLOW : '' }, W.front), on, i });
+});
+W.palm = el('g', { opacity: 0, filter: SHADOWBLUR }, W.back);
+el('path', { d: 'M0,0 C-30,-20 -40,-90 -20,-140 l8,-70 q12,-10 20,0 l0,60 l10,-80 q12,-10 22,0 l-2,82 l14,-70 q12,-8 20,2 l-8,80 l16,-50 q12,-6 18,4 l-14,80 C70,-40 50,0 0,0Z', fill: SHADE, opacity: 0.55 }, W.palm);
+const PALM = { x: 820, y: 1450 };
+// The foot's tip in the world, as the shin turns at the knee.
+function footWorld(k, t) {
+  const a = (36 + 100 * k) * Math.PI / 180, L = 180;
+  return [BABY.x - 60 + Math.cos(a) * L, BABY.y + Math.sin(t * 1.1) * 10 + 150 + Math.sin(a) * L];
+}
+
+// Week 8, as a flashback: a tiny curled baby beside a rajma bean, under a lens, in old-photo colours.
+const T = { root: el('g', { opacity: 0 }) };
+T.cam = el('g', {}, T.root);
+el('rect', { x: -400, y: -400, width: 1900, height: 2700, fill: radial('sepia', [[0, '#F7E6C4'], [0.7, '#D9B88A'], [1, '#9E7A52']], '50%', '50%', '60%') }, T.cam);
+dotsAlong(T.cam, ellipsePath(540, 1000, 380, 380), '#7A5A3A', 26, 4, 0.6);
+el('circle', { cx: 540, cy: 1000, r: 350, fill: '#FBEFD6', stroke: '#7A5A3A', 'stroke-width': 6 }, T.cam);
+T.embryo = el('g', {}, T.cam);
+el('path', { d: 'M40,-90 C130,-80 150,40 80,100 C30,140 -40,120 -50,60 C-56,20 -20,0 0,-10 C-50,-30 -50,-100 40,-90Z', fill: '#E9B48C', stroke: '#6B4A32', 'stroke-width': 5 }, T.embryo);
+el('circle', { cx: 10, cy: -60, r: 62, fill: '#EDBB94', stroke: '#6B4A32', 'stroke-width': 5 }, T.embryo);
+el('path', { d: 'M-22,-58 q12,9 22,0', stroke: '#6B4A32', 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round' }, T.embryo);
+T.bud1 = el('ellipse', { cx: -30, cy: 40, rx: 16, ry: 28, fill: '#E9B48C', stroke: '#6B4A32', 'stroke-width': 4 }, T.embryo);
+T.bud2 = el('ellipse', { cx: 40, cy: 100, rx: 18, ry: 26, fill: '#E9B48C', stroke: '#6B4A32', 'stroke-width': 4 }, T.embryo);
+T.bean = el('g', {}, T.cam);
+el('path', { d: 'M-70,-10 C-80,-60 -10,-80 40,-56 C90,-34 100,20 60,40 C30,54 10,20 -20,34 C-60,50 -66,20 -70,-10Z', fill: '#8E2E26', stroke: '#4A1410', 'stroke-width': 5 }, T.bean);
+el('path', { d: 'M-40,-30 q30,-24 70,-6', stroke: '#C9645A', 'stroke-width': 7, fill: 'none', 'stroke-linecap': 'round' }, T.bean);
+T.week = tag(T.cam, '8 हफ़्ते', 330, 740);
+T.rajma = tag(T.cam, 'राजमा', 760, 800);
+T.wiggle = ripples(T.cam, '#C98A1E', 2);
+
+// The shadow play: the mother seated (day), lying on her side (night), standing with her phone (going).
+S.sit = maSeated(S.figs, 330, 1150, 1.45, { thali: false });
+S.bump = el('circle', { r: 16, fill: SHADE, opacity: 0 }, S.figs);
+S.bed = bedShadow(S.figs, 540, 1180, 1.6);
+S.lie = maLying(S.figs, 540, 1180, 1.6);
+S.stand = maStanding(S.figs, 400, 1300);
+S.door = doorShadow(S.figs, 860, 1300);
+S.clock = clockShadow(S.figs, 820, 640, 76);
+S.flutter = ripples(S.cam, '#FFD25E', 3);
+
+// ---------------- scenes ----------------
+const SCENES = {
+  womb: { root: W.root, draw(t) {
+    // Camera: in on the baby for the hook; a nudge with each kick; back to the whole baby for the pattern;
+    // pull back at the end so the mother's hand on the wall is in frame.
+    const shake = (b) => { const k = beatK(b, t, 0.5); return k > 0 && k < 1 ? Math.sin(k * 30) * (1 - k) * 10 : 0; };
+    const [z, cx, cy] = keyed(t, [
+      [0, [1.25, 470, 1150]],
+      [at('strong'), [1.15, 500, 1150], 0.8],
+      [at('pattern'), [0.98, 530, 1080], 1.2],
+      [at('payoff'), [0.95, 600, 1150], 1.6],
+    ]);
+    const toScreen = shoot(W.cam, z, cx + shake('hook') + shake('stretch'), cy);
+    wombBase(t);
+    cordFlow(t, 0.55, 0);
+    setEyes(0, t);
+    // Kicks: the hook (variant a), stretching, and three soft taps at the end.
+    const pulse = (s, d = 0.7) => (t >= s && t < s + d ? Math.sin(((t - s) / d) * Math.PI) : 0);
+    const hookKick = VARIANT === 'a' ? pulse(0.6, 0.8) : 0;
+    const strong = pulse(at('strong') + 0.3, 1.2) * 0.4;
+    const stretch = pulse(at('stretch') + 0.5, 0.9);
+    const taps = [0.4, 1.1, 1.8].map((d) => pulse(at('payoff') + d, 0.45) * 0.55);
+    const k = Math.max(hookKick, strong, stretch, ...taps);
+    kick(k);
+    const [fx, fy] = footWorld(k, t);
+    const ring = (s, d = 1.0) => clamp((t - s) / d);
+    const kickStart = hookKick > 0 ? 0.9 : stretch > 0 || t >= at('stretch') + 0.9 && t < at('stretch') + 2 ? at('stretch') + 0.95 : -9;
+    W.kickRings.at(...footWorld(1, t), kickStart > 0 ? ring(kickStart) : 0, 220);
+    const tapIdx = [0.4, 1.1, 1.8].findIndex((d) => t >= at('payoff') + d + 0.2 && t < at('payoff') + d + 1.2);
+    W.tapRings.at(fx, fy, tapIdx >= 0 ? ring(at('payoff') + [0.4, 1.1, 1.8][tapIdx] + 0.2, 1.0) : 0, 200);
+    // "धप!" printed in the water where the foot lands.
+    const dh = kickStart > 0 ? Math.sin(clamp((t - kickStart) / 0.9) * Math.PI) : 0;
+    const [dx, dy] = footWorld(1, t);
+    W.dhap.setAttribute('x', dx - 30); W.dhap.setAttribute('y', dy + 120);
+    W.dhap.setAttribute('opacity', dh.toFixed(2));
+    // Variant b: a raised hand, like a promise. Then the arm flexes on "strong".
+    const promise = VARIANT === 'b' ? Math.sin(clamp(t / Math.max(1, endOf('hook'))) * Math.PI) : 0;
+    const flex = pulse(at('strong'), 1.6);
+    setArm(-178 - 40 * flex + 10 * promise, -40 - 110 * promise - 60 * flex);
+    // The face: a yawn on the stretch, a smile when the mother feels it, a smile at the end.
+    const yawn = pulse(at('stretch'), 1.0);
+    B.mouth.setAttribute('ry', (4 + 16 * yawn).toFixed(1));
+    const smiling = t >= at('pattern') || (t >= at('strong') && t < at('stretch'));
+    B.mouth.setAttribute('opacity', smiling && yawn < 0.2 ? 0 : 1);
+    B.smile.setAttribute('opacity', smiling && yawn < 0.2 ? 1 : 0);
+    B.brows.setAttribute('d', `M-160,${-236 - 8 * yawn} q22,-12 44,0 M-62,${-240 - 8 * yawn} q22,-12 44,0`);
+    W.babyGlow.setAttribute('opacity', (0.5 + 0.1 * Math.sin(t * 1.4)).toFixed(2));
+    // The pattern: gold dots light up one after another, in the baby's own rhythm, then all glow together.
+    const pt = t >= at('pattern') ? (t - at('pattern')) / Math.max(0.8, endOf('pattern') - at('pattern')) : -1;
+    const all = ease(beatK('know', t, 0.4)) * (1 - ease(beatK('payoff', t, 0.8)));
+    W.rhythm.forEach((d) => {
+      const lit = pt >= 0 && pt * RHYTHM.length > d.i ? 1 : 0;
+      d.c.setAttribute('opacity', Math.max(lit * (1 - ease(beatK('payoff', t, 0.8))), all * (d.on ? 1 : 0.6)).toFixed(2));
+      d.c.setAttribute('r', (d.on ? 22 : 9) * (1 + 0.25 * all * Math.sin(t * 6 + d.i)));
+    });
+    // The answer: after the three taps, the mother's hand appears on the wall, pressing back.
+    const palm = ease(clamp((t - at('payoff') - 2.0) / 0.8));
+    W.palm.setAttribute('opacity', palm.toFixed(2));
+    W.palm.setAttribute('transform', `translate(${PALM.x},${PALM.y}) rotate(-35) scale(${1.1 + 0.05 * Math.sin(t * 2)})`);
+    // Light: on the baby, wider for the pattern, toward the wall at the end.
+    const [lx, ly, lr] = keyed(t, [[0, [470, 1150, 460]], [at('pattern'), [540, 1080, 620], 1.0], [at('payoff') + 1.8, [660, 1300, 560], 1.2]]);
+    const [sx, sy] = toScreen(lx, ly);
+    return [sx, sy, lr * z];
+  } },
+  tiny: { root: T.root, draw(t) {
+    // Camera: a slow push into the lens as the size is compared.
+    const [z, cx, cy] = keyed(t, [[0, [1.0, 540, 1000]], [at('tiny'), [1.2, 600, 1000], 1.6]]);
+    shoot(T.cam, z, cx, cy);
+    const w = Math.sin(t * 7) * 6;
+    T.embryo.setAttribute('transform', `translate(420,1010) rotate(${w}) scale(${lerp(1.3, 1.0, ease(beatK('tiny', t, 1)))})`);
+    T.bud1.setAttribute('transform', `rotate(${Math.sin(t * 9) * 14} -30 20)`);
+    T.bud2.setAttribute('transform', `rotate(${Math.sin(t * 8 + 1) * 12} 40 80)`);
+    const beanIn = backOut(beatK('tiny', t, 0.6));
+    T.bean.setAttribute('transform', `translate(700,1040) scale(${beanIn * 1.25}) rotate(-12)`);
+    T.bean.setAttribute('opacity', clamp(beanIn * 2).toFixed(2));
+    placeTag(T.week, t, beatK('early', t, 0.5));
+    placeTag(T.rajma, t, beatK('tiny', t, 0.5));
+    T.wiggle.at(420, 1010, ((t - at('early')) % 1.2) / 1.2, 140);
+    return [560, 1000, 520];
+  } },
+  shadow: { root: S.root, draw(t) {
+    const [z, cx, cy] = keyed(t, [[0, [1.0, 540, 960]], [at('rest'), [1.05, 560, 980], 1.0], [at('less'), [1.0, 540, 960], 0.8], [at('go'), [1.08, 640, 980], 1.4]]);
+    shoot(S.cam, z + Math.sin(t * 0.5) * 0.005, cx, cy);
+    // Which figure is on the wall: seated (day), lying on her side (night), seated again, then standing to go.
+    const sitting = Math.max(clamp((at('rest') - t) / 0.4) * clamp((t - at('shrug') + 1) / 0.4), clamp((t - at('less') + 0.3) / 0.4) * clamp((at('go') - t) / 0.4));
+    const lying = clamp((t - at('rest') + 0.2) / 0.4) * clamp((at('less') - t) / 0.3);
+    const standing = clamp((t - at('go') + 0.2) / 0.4);
+    S.sit.g.setAttribute('opacity', sitting.toFixed(2));
+    [S.bed, S.lie.g].forEach((g) => g.setAttribute('opacity', lying.toFixed(2)));
+    S.stand.g.setAttribute('opacity', standing.toFixed(2));
+    S.door.setAttribute('opacity', standing.toFixed(2));
+    S.clock.g.setAttribute('opacity', (clamp((t - at('less') + 0.3) / 0.4) * clamp((at('go') + 0.6 - t) / 0.4)).toFixed(2));
+    setNight(lying);
+    S.lie.pose(1); S.lie.pillow(0);
+    // Seated: hands in her lap; on "first" a hand to the belly and a gold flutter; on "turn" the belly bumps and
+    // her hand flies to it (a 0.2 s freeze on her surprise). On "less" her hand rests on her belly, waiting.
+    const toBelly = Math.max(ease(beatK('first', t, 0.8)) * clamp((at('strong') - t) * 3), ease(beatK('turn', t, 0.25)), ease(beatK('less', t, 0.8)));
+    const hx = lerp(70, 120, toBelly), hy = lerp(-70, -130, toBelly);
+    S.sit.arm.setAttribute('d', `M18,-250 Q${lerp(110, 130, toBelly)},${lerp(-170, -210, toBelly)} ${hx},${hy}`);
+    S.sit.roti.setAttribute('opacity', 0);
+    const jolt = t >= at('turn') && t < at('turn') + 0.45 ? 1 : 0;
+    S.sit.g.setAttribute('transform', `translate(330,${1150 - jolt * 8}) scale(1.45,${1.45 + jolt * 0.03})`);
+    const bump = Math.sin(clamp((t - at('turn') - 0.1) / 0.7) * Math.PI);
+    S.bump.setAttribute('cx', 330 + 1.45 * 150); S.bump.setAttribute('cy', 1150 - 1.45 * 112);
+    S.bump.setAttribute('r', (6 + 24 * bump).toFixed(1)); S.bump.setAttribute('opacity', (0.78 * bump * sitting).toFixed(2));
+    // Gold flutters (in colour: the baby, inside her): on "first", on "turn", and softly through the night.
+    const fl = t >= at('first') + 0.6 && t < endOf('first') ? ((t - at('first') - 0.6) % 1.4) / 1.4
+      : t >= at('turn') && t < at('turn') + 1.2 ? (t - at('turn')) / 1.2
+      : t >= at('most') && t < endOf('most') ? ((t - at('most')) % 1.1) / 1.1 : 0;
+    const [bx, by] = lying > 0.5 ? [540 + 1.6 * -10, 1180 - 1.6 * 40] : [330 + 1.45 * 150, 1150 - 1.45 * 112];
+    S.flutter.at(bx, by, fl, 110);
+    // The clock ticks while she waits.
+    S.clock.set(3 + (t - at('less')) * 0.6);
+    // Going: phone to her ear and a bag, walking calmly toward the door.
+    const g = clamp((t - at('go')) / Math.max(1, endOf('go') - at('go')));
+    S.stand.go(ease(clamp((t - at('wait')) / 1.0)) * standing, t);
+    S.stand.g.setAttribute('transform', `translate(${lerp(400, 600, ease(g))},${1300 - Math.abs(Math.sin(t * 5)) * 6 * (g > 0 && g < 1 ? 1 : 0)}) scale(1.3)`);
+    const [lx, ly, lr] = keyed(t, [[0, [480, 900, 560]], [at('rest'), [560, 1000, 560], 0.8], [at('less'), [520, 900, 560], 0.8], [at('go'), [700, 950, 600], 1.0]]);
+    S.lamp.setAttribute('cx', lx); S.lamp.setAttribute('cy', ly);
+    return [lx, ly, lr];
+  } },
+};
+runReel(SCENES);
+</script>
+</body>
+</html>

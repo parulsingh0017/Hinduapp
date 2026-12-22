@@ -35,7 +35,7 @@ const BEATS = [
   { scene: 'cord', beat: 'down', text: 'खाना और ऑक्सीजन मुझे भेजता है।', key: 'ऑक्सीजन', sfx: 'flow' },
   { scene: 'cord', beat: 'wall', text: 'तुम्हारा खून और मेरा खून मिलते नहीं —', key: 'मिलते' },
   { scene: 'cord', beat: 'wall', text: 'बीच में एक बहुत पतली दीवार है।', key: 'दीवार' },
-  { scene: 'shadow', beat: 'smoke', text: 'पर बीड़ी-गुटखे का ज़हर, वो भी इसी रास्ते आता है।', key: 'ज़हर', sfx: 'low' },
+  { scene: 'cord', beat: 'smoke', text: 'पर बीड़ी-गुटखे का ज़हर भी इसी रास्ते आता है।', key: 'ज़हर', sfx: 'low' },
   { scene: 'shadow', beat: 'papa', text: 'पापा की बीड़ी का धुआँ भी।', key: 'धुआँ' },
   { scene: 'womb', beat: 'build', text: 'तुम जो खाती हो, उसी से', key: 'उसी' },
   { scene: 'womb', beat: 'build', text: 'मेरी हड्डियाँ, मेरा दिमाग बनता है।', key: 'हड्डियाँ' },
@@ -48,7 +48,7 @@ const BEATS = [
 - **The cord:** the camera travels up the golden cord like a lift, to the placenta glowing on the wall, its red roots spreading into the wall.
 - **The `eat` beat:** shadow play of the mother eating roti and dal. Gold dots run from the shadow down into the roots and along the cord.
 - **The `wall` beats:** a close-up of a thin membrane. Red dots (her blood) on one side, gold dots (food and oxygen) slipping through it; the red dots stay behind.
-- **The `smoke` beat:** a grey wisp slips through too. The baby frowns.
+- **The `smoke` beat:** still on the close-up of the wall, grey wisps slip through it alongside the food.
 - **The `papa` beat:** a shadow of papa with a beedi; he looks at the belly, puts it out, and the shadow of his hand rests on the belly.
 - **The `build` beats:** the gold dots stack into a tiny glowing skeleton and a brain outline inside the baby, like rangoli filling in.
 - **The payoff:** the mother's shadow thali on the wall, and the baby curled beneath it as if it were the roof of a house.

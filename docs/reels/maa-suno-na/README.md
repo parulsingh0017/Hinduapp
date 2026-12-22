@@ -115,3 +115,37 @@ pregnancy tips in Hindi | garbh me baccha | pregnancy week by week Hindi | garbh
 
 #pregnancy #pregnancyinhindi #garbhsanskar #pregnancytips #babygrowth #होनेवालीमाँ
 ```
+
+## Building the reels
+
+Each episode is drawn in code and rendered to a 1080×1920 MP4 with the baby's voice, like the story channel's reels.
+
+| Folder | What's in it |
+|---|---|
+| `content/reels/maa-suno-na-kit/` | What every episode shares: `kit.js` (the womb, the baby, the cord and placenta, the shadow-play figures, the camera, light, captions and timeline), `kit.css`, and `music.py` (the soundtrack) |
+| `content/reels/maa-suno-na-NN-name/` | One episode: `reel.html` (its lines, hooks A and B, and its own scenes) and a `music.py` that uses the kit's |
+
+**Built so far:** episodes 1 (खाना), 4 (लात) and 7 (करवट), the first test week's three episodes, each with both hooks.
+
+**Render one** (needs ffmpeg, Playwright's Chromium, `pip install "sherpa-onnx==1.13.8" numpy`, and the Kokoro model `kokoro-multi-lang-v1_0` from the sherpa-onnx "tts-models" GitHub release):
+
+```sh
+SOCIAL_NARRATOR=baby SOCIAL_TTS_PYTHON=python3 npm run social:reel -- content/reels/maa-suno-na-01-khana --narrate <kokoro dir>
+SOCIAL_NARRATOR=baby SOCIAL_TTS_PYTHON=python3 npm run social:reel -- content/reels/maa-suno-na-01-khana --narrate <kokoro dir> --variant b
+```
+
+- **Output** goes to `social-out/reels/<episode>[-b]/`: the MP4, plus `voiceover.md`, the lines with timecodes for recording a real voice.
+- **`--reuse-narration`** re-renders the pictures without regenerating the voice.
+- **`--voice <file>`** swaps in a recorded voice.
+
+**The voice:** `SOCIAL_NARRATOR=baby` makes `scripts/social/narrate.py` speak every line as a small child: Kokoro's `hf_alpha` voice raised 4 semitones, at a median pitch of about 275 Hz. That's a stand-in until a real voice is recorded; get five people to say whether it sounds like a boy or a girl before posting.
+
+**Changes from the scripts in `EPISODES.md`, made while building:**
+- **Episode 1:** the smoke line plays over the close-up of the thin wall (the grey wisps pass through it with the food), not over the shadow play. Papa's beat is unchanged.
+- **Episode 4:** "करवट बदली — धप!" is in the shadow play (the belly bumps and her hand flies to it), not in the womb.
+- **Episode 7:** the lying-down shadows are drawn so the two poses read at a glance. On her back, the belly is a dome on top. On her side, the shoulder and hip are high and the knees are bent.
+
+**Not done yet:**
+- **No doctor has reviewed the scripts.** The end cards say where the facts come from but don't claim "डॉक्टर से जाँची गई" ("checked by a doctor"); add that line only once one has.
+- **The voice is synthetic.**
+- **Episodes 2, 3, 5, 6, 8, 9 and 10** are written but not built.
