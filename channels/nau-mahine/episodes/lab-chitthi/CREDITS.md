@@ -1,4 +1,4 @@
-# Credits: lab-chitthi ("माँ, आप सच कहती थीं"), revision 4
+# Credits: lab-chitthi ("माँ, आप सच कहती थीं"), revision 5
 
 - Kalam font, Indian Type Foundry, SIL Open Font License 1.1, via @fontsource/kalam (files in channels/fonts/kalam-*.woff2).
 - Mukta (small typed source line and brand), SIL Open Font License 1.1, already in channels/fonts/.

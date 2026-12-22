@@ -1,13 +1,19 @@
-"""Music and foley for the chitthi reel (revision 4: sparser piano, a ceiling fan as the home cue, a loud strike).
+"""Music and foley for the chitthi reel (revision 5: faster middle, the strike as the hero, a 1 s silence after it).
 
 Felt-piano lullaby in D major whose first note lands at 0.05 s. The melody leads (it sits in octave 5 so it still
 carries on a phone speaker), the pen is a quiet texture underneath it: one short burst per word, timed exactly like
 the on-screen reveal in index.html (body of the word, a short lift, then the head-line swipe; gaps between words).
-The music hangs on an unresolved A (V) chord and stops dead before "लव यू"; the struck-out words are written in
-silence; the tonic D finally resolves on "आप सच कहती थीं". A plagal G/D -> D for the hold,
-a Dadd9 swell under the end card.
+The music hangs on an unresolved A (V) chord, quietly, under the hesitant "लव यू माँ", and is cut dead by the
+strike; the strike is the loudest, sharpest sound in the reel; then a full second of nothing but the room; the tonic D
+finally resolves on "आप सच कहती थीं". A plagal G/D for the hold on the finished letter, D under the P.S., a Dadd9
+under the end card.
 
-    /home/user/tts-venv/bin/python mix.py        -> out/final_mix.wav (44.1 kHz, stereo)
+    /home/user/tts-venv/bin/python mix.py        -> out/final_mix.wav (44.1 kHz, stereo, peak -3 dBFS)
+                                                   out/final_master.wav (the same, -14 LUFS, true peak < -1.5 dBTP)
+
+The reel: build.mjs renders the frames (its own mix.wav is only a placeholder), then
+    ffmpeg -i out/nau-mahine-lab-chitthi.mp4 -i out/final_master.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k \
+           -movflags +faststart out/nau-mahine-lab-chitthi-final.mp4
 """
 import json
 import os
@@ -103,14 +109,15 @@ def pad_chord(bus, names, t0, t1, gain=1.0, att=1.5, rel=1.5):
 
 
 # ---------------- score (sparse: a few single notes, the left hand only on the downbeats) ----------------
-BEAT = 0.909
+BEAT = 0.7125                    # four bars land the A chord on the heart
 BAR = 4 * BEAT
 T0 = 0.05
 MU = S["music"]
-STOP = MU["stop"]                # dead stop after the heart, before "लव यू"
+STOP = MU["stop"]                # dead stop: the first strike
 RES = MU["res"]                  # "आप सच कहती थीं"
 PSS = MU["ps"]                   # the P.S.
-HOLD = MU["pullback"][0]
+HOLD = MU["hold"]                # the finished letter, before the P.S.
+LOVE = next(e for e in S["letter"] if e.get("id") == "love1")["t0"]
 SRC = S["sources_t"]
 
 
@@ -134,7 +141,10 @@ for bar, beat, nm, vel in MEL:
 pad_chord(pad, ["G3", "B3", "D4"], at(2, 1), at(3, 1), att=1.2, rel=0.4)
 pad_chord(pad, ["A3", "D4", "E4"], at(3, 1), STOP, att=0.4, rel=0.05)
 for nm in ("A3", "D4"):
-    note(piano, nm, at(3, 1) + 0.05, 0.13, 2.0)
+    note(piano, nm, at(3, 1) + 0.05, 0.13, 3.0)
+# under "लव यू माँ" the chord just hangs, lower, so the pen is heard
+tt0 = np.arange(N) / SR
+pad *= np.interp(tt0, [0, LOVE - 0.2, LOVE + 0.6, N / SR], [1, 1, db(-5), db(-5)])
 
 i = int(STOP * SR)
 fade = int(0.06 * SR)
@@ -147,15 +157,15 @@ for nm, v in (("D3", 0.24), ("A3", 0.26), ("D4", 0.20), ("F#4", 0.28)):
     note(piano_free, nm, RES, v, 6.5)
 for dt, nm, v in ((1.0, "F#5", 0.24), (1.9, "E5", 0.20), (2.35, "D5", 0.27)):
     note(piano_free, nm, RES + dt, v, 3.6)
-pad_chord(pad_free, ["D3", "F#3", "A3"], RES + 0.6, PSS, att=1.6, rel=0.8)
-# the P.S.: quiet, two notes
-pad_chord(pad_free, ["D3", "A3", "D4"], PSS - 0.2, HOLD, att=1.0, rel=0.6)
-note(piano_free, "A4", PSS + 0.1, 0.17, 3.2)
-note(piano_free, "F#4", PSS + 1.75, 0.15, 3.0)
-# the pull-back to the whole letter: G/D -> D, then a Dadd9 to the end
-pad_chord(pad_free, ["D3", "G3", "B3"], HOLD, SRC, att=0.7, rel=0.6)
+pad_chord(pad_free, ["D3", "F#3", "A3"], RES + 0.6, HOLD, att=1.6, rel=0.8)
+# the hold on the finished letter (the camera pulls back to all of it): G/D
+pad_chord(pad_free, ["D3", "G3", "B3"], HOLD, PSS, att=0.7, rel=0.6)
 note(piano_free, "G3", HOLD + 0.05, 0.16, 3.2)
 note(piano_free, "B4", HOLD + 0.1, 0.19, 3.0)
+# the P.S.: quiet, back to D, two notes
+pad_chord(pad_free, ["D3", "A3", "D4"], PSS - 0.2, SRC, att=1.0, rel=0.6)
+note(piano_free, "A4", PSS + 0.1, 0.17, 3.2)
+note(piano_free, "F#4", PSS + 1.75, 0.15, 3.0)
 pad_chord(pad_free, ["D3", "A3", "E4", "F#4"], SRC, DUR - 0.5, att=0.9, rel=0.5)
 note(piano_free, "D3", SRC + 0.05, 0.2, 3.5)
 note(piano_free, "D5", SRC + 0.1, 0.24, 3.0)
@@ -220,10 +230,10 @@ def burst(t0, t1, level_db, kind="body", swell=None):
 
 
 def level_for(t):
-    if t < STOP:
+    if t < LOVE - 0.1:
         return -33      # under the music: texture, not hiss
     if t < RES - 0.05:
-        return -29      # the silence: the pen is all there is
+        return -29      # under the hanging chord: the pen is what we hear
     if t < PSS:
         return -31
     return -33
@@ -267,12 +277,31 @@ for e in S["letter"]:
 for key, lv in (("underline", -36), ("underline2", -36), ("overwrite", -37), ("heart", -35)):
     u = S[key]
     burst(max(0.0, u["t0"]), u["t1"], lv, "swipe" if key != "overwrite" else "body")
-# the strike: loud, hard, fast back-and-forth (the zigzag and the loops each get their own swells)
+# the strike: the loudest, sharpest thing in the reel. Hard ballpoint on paper is bright (2-7 kHz) with a rough
+# body; every change of direction in the zigzag and the loops is a little crack; each stroke starts with a hard tap
+hi_src = bp(rng.standard_normal(N + SR), 2200, 7000)[SR // 2: SR // 2 + N]
+strike_fx = np.zeros(N)
 for k, st in enumerate(S["strike"]):
-    zz = (1, 8, 5.5)[k]
-    sw = (lambda z: (lambda t: 0.55 + 0.45 * np.abs(np.sin(np.pi * z * t / max(1e-3, t[-1] if len(t) else 1)))))(zz)
-    burst(st["t0"], st["t1"], -19 + (k == 0), "body" if k else "swipe", swell=sw)
-    tap(st["t0"], -24)
+    turns = (1, 9, 5.0)[k]
+    i0, i1 = int(st["t0"] * SR), int(st["t1"] * SR)
+    n = i1 - i0
+    t = np.arange(n) / SR
+    ph = np.pi * turns * t / t[-1]
+    env = (0.5 + 0.5 * np.abs(np.sin(ph))) ** 0.7 * (0.75 + 0.25 * rng.random(n))
+    env = lp(env, 140)
+    a = int(0.004 * SR)
+    env[:a] *= np.linspace(0, 1, a)
+    env[-int(0.012 * SR):] *= np.linspace(1, 0, int(0.012 * SR))
+    y = (1.0 * hi_src[i0:i1] + 0.8 * rasp_src[i0:i1] + 0.35 * body_src[i0:i1]) * env
+    y = y / (np.sqrt(np.mean(y ** 2)) + 1e-9) * db(-19 + 1.0 * (k == 0))
+    for j in range(1, int(turns) + 1):              # the cracks at the turns
+        c = int(i0 + n * min(0.98, (j - 0.5) / turns if turns > 1 else 0.02))
+        m_ = int(0.009 * SR)
+        if c + m_ < N:
+            y[c - i0:c - i0 + m_] += hp(rng.standard_normal(m_), 1800) * np.exp(-np.arange(m_) / SR / 0.0022) * db(-15)
+    strike_fx[i0:i1] += y
+    tap(st["t0"], -21)
+fx += strike_fx
 
 # home: a ceiling fan, clear under the first seconds, then just the room
 tt = np.arange(N) / SR
@@ -304,16 +333,53 @@ def rms_db(x):
 
 mus, fxx = music[0] * gain, fx * gain
 rep = {"windows": []}
-for a, b in ((0, 3), (3, 7), (7, STOP), (STOP + 0.3, RES - 0.05), (RES, PSS), (PSS, HOLD), (HOLD, DUR - 1.2)):
+STR1 = S["strike"][-1]["t1"]
+for a, b in ((0, 3), (3, 7), (7, LOVE), (LOVE, STOP), (STOP, STR1), (STR1, RES - 0.05), (RES, HOLD), (HOLD, PSS), (PSS, DUR - 1.2)):
     sl = slice(int(a * SR), int(b * SR))
     mu_hp, fx_hp = hp(mus, 300, 4)[sl], hp(fxx, 300, 4)[sl]
     rep["windows"].append({"t": [a, b], "music_dB": round(rms_db(mus[sl]), 1), "pen_dB": round(rms_db(fxx[sl]), 1),
                            "phone_music_dB": round(rms_db(mu_hp), 1), "phone_pen_dB": round(rms_db(fx_hp), 1)})
-sl = slice(int((STOP + 0.6) * SR), int((RES - 0.05) * SR))
+sl = slice(int((STR1 + 0.05) * SR), int((RES - 0.05) * SR))
 rep["silence_music_dB"] = round(rms_db(mus[sl]), 1)
+rep["silence_total_dB"] = round(rms_db(out[0][sl]), 1)
+rep["silence_s"] = round(RES - STR1, 2)
 sp = np.abs(np.fft.rfft(mus)) ** 2
 fr = np.fft.rfftfreq(len(mus), 1 / SR)
 rep["music_energy_below_160Hz_pct"] = round(float(100 * sp[fr < 160].sum() / sp.sum()), 2)
 rep["first_note_peak_t"] = round(float(np.argmax(np.abs(mus[: int(0.6 * SR)])) / SR), 3)
 json.dump(rep, open(os.path.join(HERE, "out", "mix_report.json"), "w"), indent=1)
 print(json.dumps(rep, indent=1))
+
+# ---------------- master: -14 LUFS integrated, true peak under -1.5 dBTP (lookahead limiter, no pumping) ----------------
+import pyloudnorm as pyln
+from scipy.signal import resample_poly
+
+meter = pyln.Meter(SR)
+TP = db(-2.4)                        # leaves room for the AAC encoder's overshoot
+LA = int(0.004 * SR)                 # 4 ms lookahead
+REL = np.exp(-1 / (0.08 * SR))       # 80 ms release
+
+
+def limit(y):
+    """gain envelope that keeps the 4x-oversampled peak of y under TP"""
+    up = np.abs(resample_poly(y, 4, 1, axis=0)).max(axis=1)[: 4 * len(y)].reshape(-1, 4).max(axis=1)
+    need = np.minimum(1.0, TP / np.maximum(up, 1e-9))
+    need = np.lib.stride_tricks.sliding_window_view(np.pad(need, (0, LA), constant_values=1), LA + 1).min(axis=1)
+    env, cur = np.empty_like(need), 1.0
+    for k_, v in enumerate(need):
+        cur = v if v < cur else v + (cur - v) * REL
+        env[k_] = cur
+    w = np.hanning(2 * LA + 1)
+    return np.minimum(np.convolve(env, w / w.sum(), mode="same"), need)
+
+
+x = out.T.copy()
+for _ in range(4):
+    g = db(-14.0 - meter.integrated_loudness(x))
+    x = x * g
+    x *= limit(x)[:, None]
+    if abs(meter.integrated_loudness(x) + 14.0) < 0.05:
+        break
+master = np.clip(x, -TP, TP)
+wavfile.write(os.path.join(HERE, "out", "final_master.wav"), SR, (master * 32767).astype(np.int16))
+print("master LUFS", round(meter.integrated_loudness(master), 2), "peak dBFS", round(20 * np.log10(np.abs(master).max()), 2))

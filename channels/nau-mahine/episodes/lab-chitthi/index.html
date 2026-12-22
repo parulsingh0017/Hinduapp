@@ -26,7 +26,7 @@ const DUR = script.duration;
 const W = 1080, PH = 2900, PX0 = -320, PW = 1720;   // the paper extends beyond the frame on both sides
 const RULE0 = 720, GAP = 92, MARGIN = 118, LEFT = 150, RIGHT = 1000;
 const ruleY = (r) => RULE0 + GAP * r;
-const INK = "#1B2766", STRIKE = "#0F1850";
+const INK = "#1B2766", STRIKE = "#070B33";
 const STY = {
   ink: { w: 400, size: 62 },
   inkBig: { w: 400, size: 84 },
@@ -186,6 +186,8 @@ const page = document.createElement("canvas"); page.width = PW; page.height = PH
 // ---------- drawing words ----------
 const tmp = document.createElement("canvas"); tmp.width = 1400; tmp.height = 400;
 const tg = tmp.getContext("2d");
+const lead = document.createElement("canvas"); lead.width = 1400; lead.height = 400;
+const lg2 = lead.getContext("2d");
 const FE = 16;   // feather of the reveal edge
 function wordPhase(e, i, t) {   // progress of the body (pb) and of the head line (pt) of word i
   const [a, b] = e.wt[i], d = b - a;
@@ -208,15 +210,37 @@ function wordImage(e, i, t) {
   mg.fillStyle = mk(eb); mg.fillRect(0, split, R.cw, R.ch - split);
   if (split > 0) { mg.fillStyle = mk(et); mg.fillRect(0, 0, R.cw, split); }
   tg.drawImage(mask, 0, 0);
-  // wet ink: darker and fuller right behind the moving edge, drying in 0.7 s
-  const wa = 0.55 * (1 - prog(t, b, b + 0.7));
+  // wet ink: a faint sheen behind the moving edge, drying in 0.7 s
+  const wa = 0.30 * (1 - prog(t, b, b + 0.7));
+  const headNow = pt > 0 && pt < 1, edge = headNow ? et : eb;
   if (wa > 0) {
     tg.globalCompositeOperation = "source-atop";
-    const edge = pt > 0 && pt < 1 ? et : eb;
-    const wg = tg.createLinearGradient(edge - 70, 0, edge, 0);
+    const wg = tg.createLinearGradient(edge - 90, 0, edge, 0);
     wg.addColorStop(0, "rgba(40,62,170,0)"); wg.addColorStop(1, `rgba(40,62,170,${wa.toFixed(3)})`);
     tg.fillStyle = wg; tg.fillRect(0, 0, R.cw, R.ch);
     if (pb >= 1 && pt >= 1) { tg.fillStyle = `rgba(40,62,170,${(wa * 0.35).toFixed(3)})`; tg.fillRect(0, 0, R.cw, R.ch); }
+  }
+  // the bead at the tip: where the ball is rolling right now the line is fuller and darker (wider: the glyph
+  // dilated by ~1 px; darker: near-black navy), fading out over ~45 px behind the edge and drying in 0.3 s
+  const la = (pb < 1 || pt < 1) ? 1 : 1 - prog(t, b, b + 0.3);
+  if (la > 0) {
+    lg2.clearRect(0, 0, R.cw + 4, R.ch + 4);
+    lg2.globalCompositeOperation = "source-over";
+    for (const [dx, dy] of [[0, 0], [1.2, 0], [-0.7, 0.5], [0, 1.2], [0.6, -0.7]]) lg2.drawImage(R.c, dx, dy);
+    lg2.globalCompositeOperation = "destination-in";
+    const gl = lg2.createLinearGradient(edge - 48, 0, edge, 0);
+    gl.addColorStop(0, "rgba(0,0,0,0)"); gl.addColorStop(0.62, "rgba(0,0,0,1)"); gl.addColorStop(0.8, "rgba(0,0,0,0.85)"); gl.addColorStop(1, "rgba(0,0,0,0)");
+    lg2.fillStyle = gl;
+    if (split > 0 && headNow) lg2.fillRect(0, 0, R.cw, split);
+    else if (split > 0) lg2.fillRect(0, split, R.cw, R.ch - split);
+    else lg2.fillRect(0, 0, R.cw, R.ch);
+    lg2.globalCompositeOperation = "destination-out";            // nothing clears the regions not yet touched
+    lg2.fillStyle = "#000";
+    if (split > 0 && headNow) lg2.fillRect(0, split, R.cw, R.ch - split); else if (split > 0) lg2.fillRect(0, 0, R.cw, split);
+    lg2.globalCompositeOperation = "source-in";
+    lg2.fillStyle = "rgb(6,9,38)"; lg2.fillRect(0, 0, R.cw, R.ch);
+    tg.globalCompositeOperation = "source-over";
+    tg.globalAlpha = 0.72 * la; tg.drawImage(lead, 0, 0); tg.globalAlpha = 1;
   }
   tg.globalCompositeOperation = "source-over";
   return tmp;
@@ -255,12 +279,21 @@ function drawStroke(ctx, o, t) {
     if (o.len[j - 1] >= d) break;
     const q = Math.min(1, (d - o.len[j - 1]) / Math.max(1e-6, o.len[j] - o.len[j - 1]));
     const a = o.pts[j - 1], b = o.pts[j], u = o.len[j - 1] / tot;
-    ctx.lineWidth = o.lw * (0.6 + 0.4 * Math.sin(Math.PI * Math.min(1, 0.08 + u * 0.95))) * (1 + 0.12 * Math.sin(u * 17 + o.lw));
+    ctx.lineWidth = o.hard ? o.lw * (0.86 + 0.14 * Math.sin(Math.PI * Math.min(1, 0.25 + u * 0.75))) * (1 + 0.10 * Math.sin(u * 23 + o.lw))
+      : o.lw * (0.6 + 0.4 * Math.sin(Math.PI * Math.min(1, 0.08 + u * 0.95))) * (1 + 0.12 * Math.sin(u * 17 + o.lw));
     ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(lerp(a[0], b[0], q), lerp(a[1], b[1], q)); ctx.stroke();
   }
-  // ink pools where the pen turned or stopped hard
+  // ink pools where the pen turned or stopped hard (they grow for a moment after the pen gets there)
   if (o.pools) for (const j of o.pools) {
     if (o.len[j] > d) continue;
+    if (o.hard) {          // a small, crisp-edged bead of ink, a little wider than the line, growing for a moment
+      const grow = 0.75 + 0.25 * cl((d - o.len[j]) / 40 + (t > o.t1 ? 1 : 0), 0, 1);
+      const [x, y] = o.pts[j], r = grow * 0.5 * o.lw * (o.poolR || 1) * (1.0 + 0.25 * hash(j * 3.3 + o.lw));
+      const rg = ctx.createRadialGradient(x - r * 0.2, y - r * 0.2, 0, x, y, r);
+      rg.addColorStop(0, "rgba(4,6,26,1)"); rg.addColorStop(0.86, "rgba(6,9,36,0.97)"); rg.addColorStop(1, "rgba(6,9,36,0)");
+      ctx.fillStyle = rg; ctx.beginPath(); ctx.ellipse(x, y, r, r * 0.88, j, 0, 7); ctx.fill();
+      continue;
+    }
     const [x, y] = o.pts[j], r = o.lw * (0.55 + 0.35 * hash(j * 3.3 + o.lw));
     const rg = ctx.createRadialGradient(x, y, 0, x, y, r * 1.15);
     rg.addColorStop(0, "rgba(10,14,50,0.95)"); rg.addColorStop(0.75, "rgba(10,14,50,0.85)"); rg.addColorStop(1, "rgba(10,14,50,0)");
@@ -294,34 +327,52 @@ const HEART = (() => {
   }
   return addStroke({ t0: H.t0, t1: H.t1, pts, lw: 4.6, ease: easeSine });
 })();
-// the strike: three hard, overlapping cancels, darker and thicker than the writing, ink pooling at the turns
+// the strike: three hard, overlapping cancels, much darker and thicker than the writing, ink pooling at every
+// turn and at both ends of each stroke; together they cover the whole height of the words
 const STRIKES = (() => {
-  const a = byId.love1, c = byId.love3, sz = a.st.size;
-  const x0 = a.x - 12, x1 = c.x + c.w * c.k + 12;
+  const a = byId.love1, c = byId.love3, sz = Math.max(a.st.size, c.st.size);
+  const x0 = a.x - 16, x1 = c.x + c.w * c.k + 16;
   const [S1, S2, S3] = script.strike;
   const P = (lx, ly) => toPage(a, lx - a.x, ly);
   // 1: one hard line straight through, left to right, pressing down
   const p1 = [];
-  for (let i = 0; i <= 26; i++) { const q = i / 26; p1.push(P(lerp(x0, x1, q), -0.34 * sz + 2.5 * Math.sin(q * 6 + 1) + (hash(i * 1.3) - 0.5) * 3 - 5 * q)); }
-  // 2: a tight zigzag back, right to left
-  const p2 = [], pools2 = [], Z = 8;
+  for (let i = 0; i <= 30; i++) { const q = i / 30; p1.push(P(lerp(x0, x1, q), -0.36 * sz + 3 * Math.sin(q * 6 + 1) + (hash(i * 1.3) - 0.5) * 3 - 7 * q)); }
+  // 2: a tight, ragged zigzag back, right to left, from above the head line to the baseline
+  const p2 = [], pools2 = [], Z = 9;
   for (let i = 0; i <= Z; i++) {
-    const q = i / Z, x = lerp(x1 + 4, x0 + 2, q) + (hash(i * 7.1) - 0.5) * 10;
-    const y = (i % 2 ? -0.62 : -0.06) * sz + (hash(i * 3.7) - 0.5) * 8;
+    const q = i / Z, x = lerp(x1 + 6, x0 + 2, q) + (hash(i * 7.1) - 0.5) * 22;
+    const y = (i % 2 ? -0.74 : -0.02) * sz + (hash(i * 3.7) - 0.5) * 16;
     p2.push(P(x, y)); pools2.push(p2.length - 1);
   }
   // 3: loops, left to right, fast and angry
-  const p3 = [], N3 = 120;
+  const p3 = [], N3 = 150;
   for (let i = 0; i <= N3; i++) {
-    const q = i / N3, ph = q * Math.PI * 2 * 5.5;
-    p3.push(P(lerp(x0 + 6, x1 - 2, q) + 18 * Math.cos(ph), -0.40 * sz + 0.20 * sz * Math.sin(ph) + (hash(i * 0.7) - 0.5) * 3));
+    const q = i / N3, ph = q * Math.PI * 2 * 5.0;
+    p3.push(P(lerp(x0 + 8, x1 - 4, q) + 20 * Math.cos(ph), -0.40 * sz + 0.27 * sz * Math.sin(ph) + (hash(i * 0.7) - 0.5) * 3));
   }
   return [
-    addStroke({ t0: S1.t0, t1: S1.t1, pts: p1, lw: 10, color: STRIKE, pools: [0, p1.length - 1] }),
-    addStroke({ t0: S2.t0, t1: S2.t1, pts: p2, lw: 8.5, color: STRIKE, pools: pools2 }),
-    addStroke({ t0: S3.t0, t1: S3.t1, pts: p3, lw: 6.5, color: STRIKE, pools: [p3.length - 1] }),
+    addStroke({ t0: S1.t0, t1: S1.t1, pts: p1, lw: 16, color: STRIKE, hard: true, poolR: 1.25, pools: [0, p1.length - 1] }),
+    addStroke({ t0: S2.t0, t1: S2.t1, pts: p2, lw: 13, color: STRIKE, hard: true, poolR: 1.1, pools: pools2 }),
+    addStroke({ t0: S3.t0, t1: S3.t1, pts: p3, lw: 10.5, color: STRIKE, hard: true, poolR: 1.3, pools: [0, p3.length - 1] }),
   ];
 })();
+const STRIKE_T = [script.strike[0].t0, script.strike[script.strike.length - 1].t1];
+
+// ---------- the hesitation: after "लव" the pen stops on the paper and a dot of ink pools under the ball ----------
+const RESTS = L.filter((e) => e.rest).map((e) => {
+  const i = e.words.length - 1, R = e.W[i], b = e.wt[i][1];
+  const lx = R.w + 6 + 0.4 * FE, ly = e.head ? (e.head.y + e.head.bottom) / 2 : -e.st.size * 0.2;
+  return { e, a: b, b: b + e.rest, pt: wordPt(e, i, lx - 3, ly) };
+});
+function drawRests(ctx, t) {
+  for (const r of RESTS) {
+    if (t < r.a) continue;
+    const g = ease.easeOutCubic(prog(t, r.a, r.b)), rad = 3 + 6.5 * g, [x, y] = r.pt;
+    const rg = ctx.createRadialGradient(x, y, 0, x, y, rad);
+    rg.addColorStop(0, "rgba(6,9,38,0.95)"); rg.addColorStop(0.7, "rgba(10,14,50,0.85)"); rg.addColorStop(1, "rgba(10,14,50,0)");
+    ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(x, y, rad, 0, 7); ctx.fill();
+  }
+}
 
 // ---------- the overwrite: she goes over "हिस्सा" a second time ----------
 const OW = script.overwrite, owE = byId[OW.of];
@@ -338,6 +389,9 @@ function drawOverwrite(ctx, t) {
 
 // ---------- the pen's path: every moment it touches the paper ----------
 const SEG = [];
+// a held pen is never perfectly still: ~1.5 px of physiological tremor (8-12 Hz) plus a slower wobble
+const jitter = (t, ph, k = 1) => [k * (1.0 * Math.sin(2 * Math.PI * 9.3 * t + ph) + 0.6 * Math.sin(2 * Math.PI * 15.7 * t + 2 * ph) + 0.5 * Math.sin(2 * Math.PI * 3.1 * t + ph)),
+  k * (0.9 * Math.cos(2 * Math.PI * 11.1 * t + ph) + 0.5 * Math.sin(2 * Math.PI * 19.3 * t + 3 * ph) + 0.4 * Math.cos(2 * Math.PI * 2.7 * t))];
 for (const e of L) {
   if (e.t1 <= e.t0) continue;
   e.words.forEach((w, i) => {
@@ -345,21 +399,25 @@ for (const e of L) {
     const xs = R.bx - 4, xe = R.bx + R.w + 6;
     const tipX = (p) => lerp(xs, xe + FE, p) - 0.6 * FE - R.bx;
     const bodyEnd = e.head ? a + 0.74 * d : b;
+    const tr = 1 + (e.tremor || 0) * 1.6;
     SEG.push({ a, b: bodyEnd, at: (t) => {
       const [pb] = wordPhase(e, i, t);
       const osc = 0.5 + 0.5 * Math.sin(2 * Math.PI * 7.5 * (t - a) + ph);
-      return wordPt(e, i, Math.max(-2, tipX(pb)), -sz * (0.1 + 0.26 * osc));
+      const [x, y] = wordPt(e, i, Math.max(-2, tipX(pb)), -sz * (0.1 + 0.26 * osc));
+      const [jx, jy] = jitter(t, ph, tr);
+      return [x + jx, y + jy];
     } });
     if (e.head) {
       const hy = (e.head.y + e.head.bottom) / 2;
-      SEG.push({ a: a + 0.76 * d, b, at: (t) => { const [, pt] = wordPhase(e, i, t); return wordPt(e, i, Math.max(-2, tipX(pt)), hy); } });
+      SEG.push({ a: a + 0.76 * d, b, at: (t) => { const [, pt] = wordPhase(e, i, t); const [x, y] = wordPt(e, i, Math.max(-2, tipX(pt)), hy); const [jx, jy] = jitter(t, ph + 1, tr); return [x + jx, y + 0.6 * jy]; } });
     }
   });
 }
-for (const o of strokes) SEG.push({ a: o.t0, b: o.t1, at: (t) => strokePt(o, strokeF(o, t)) });
+for (const o of strokes) SEG.push({ a: o.t0, b: o.t1, at: (t) => { const [x, y] = strokePt(o, strokeF(o, t)); const [jx, jy] = jitter(t, o.lw, o.hard ? 2.2 : 1); return [x + jx, y + jy]; } });
+for (const r of RESTS) SEG.push({ a: r.a, b: r.b, at: (t) => { const [jx, jy] = jitter(t, 4.2, 0.7); return [r.pt[0] + 3 + jx, r.pt[1] + jy]; } });
 SEG.push({ a: OW.t0, b: OW.t1, at: (t) => { const p = easeSine(prog(t, OW.t0, OW.t1)); const q = owM.transformPoint({ x: owR.w * p, y: -owE.st.size * 0.3 }); return [q.x, q.y]; } });
 SEG.sort((p, q) => p.a - q.a);
-const EXIT = script.pen_exit;
+const EXIT = script.pen_exit, PHOLD = script.pen_hold;
 function pen(t) {          // → [x, y, lift, writing]
   let k = -1;
   for (let j = 0; j < SEG.length; j++) if (SEG[j].a <= t) k = j;
@@ -371,19 +429,25 @@ function pen(t) {          // → [x, y, lift, writing]
   if (!n) {                                   // done: lift and leave towards the hand, out of frame
     const u = ease.easeInOutCubic(prog(t, EXIT[0], EXIT[1]));
     const hov = Math.min(1, (t - s.b) / 0.15) * 0.4;
-    return [P[0] + 650 * u, P[1] + 900 * u, hov + 0.8 * u, false];
+    return [P[0] + 1000 * u, P[1] + 1450 * u, hov + 0.8 * u, false];
   }
   const Q = n.at(n.a), g = n.a - s.b, dist = Math.hypot(Q[0] - P[0], Q[1] - P[1]);
+  if (PHOLD && s.b <= byId.sign.t1 + 1e-6 && n.a >= byId.ps1.t0 - 1e-6) {
+    // the letter is finished: she takes the pen right off the page, then comes back for the P.S.
+    const uo = ease.easeInOutCubic(prog(t, PHOLD[0], PHOLD[1])), ui = ease.easeInOutCubic(prog(t, n.a - 0.5, n.a));
+    const f = uo * (1 - ui), hov = Math.min(1, (t - s.b) / 0.15) * 0.4 * (1 - ui);
+    return [lerp(P[0], Q[0], ui) + 1000 * f, lerp(P[1], Q[1], ui) + 1450 * f, hov + 0.8 * f + 0.3 * Math.sin(Math.PI * ui), false];
+  }
   const T = Math.min(g, 0.1 + dist / 2400);
   const ts = n.a - T;                          // hover first (the hesitation), travel at the end of the gap
   const hov = Math.min(1, (t - s.b) / 0.1) * (g > 0.3 ? 0.45 : 0.25);
   if (t < ts) {
     const j = g > 0.3 ? 1 : 0;                 // a long pause: the hand trembles a little
     const back = g > 0.8 ? ease.easeInOutCubic(prog(t, s.b + 0.05, s.b + 0.5)) * (1 - ease.easeInOutCubic(prog(t, ts - 0.35, ts))) : 0;   // and pulls back off the words
-    return [P[0] + 70 * back + j * (1.3 * Math.sin(t * 13.1) + 0.8 * Math.sin(t * 29)), P[1] + 110 * back + j * (1.1 * Math.cos(t * 11.3)), hov + 0.5 * back, false];
+    return [P[0] + 110 * back + j * (1.3 * Math.sin(t * 13.1) + 0.8 * Math.sin(t * 29)), P[1] + 170 * back + j * (1.1 * Math.cos(t * 11.3)), hov + 0.6 * back, false];
   }
   const u = (t - ts) / Math.max(1e-6, T), e2 = ease.easeInOutCubic(u);
-  const lift = Math.max(hov * (1 - u), Math.sin(Math.PI * u) * Math.min(1, 0.3 + dist / 500));
+  const lift = Math.max(hov * (1 - u), Math.sin(Math.PI * u) * Math.min(1, 0.55 + dist / 450));
   return [lerp(P[0], Q[0], e2), lerp(P[1], Q[1], e2), lift, false];
 }
 
@@ -398,9 +462,9 @@ function penShape(ctx, s0, s1, wOf) {
 const PS = 2.4;   // pen scale: about 11 px per mm on this page
 const penW = (s) => s < 26 ? lerp(1.4, 5.6, s / 26) : s < 92 ? lerp(6.2, 13.5, (s - 26) / 66) : 13.5;   // pen units
 const penWp = (s) => PS * penW(s / PS);                                                                      // page units
-function drawPen(ctx, x, y, lift, t) {
+function drawPen(ctx, x, y, lift, t, writing) {
   if (lift > 1.6) return;
-  const ang = PEN_A + 0.035 * Math.sin(t * 1.3) + 0.02 * Math.sin(t * 3.7);
+  const ang = PEN_A + 0.035 * Math.sin(t * 1.3) + 0.02 * Math.sin(t * 3.7) + (writing ? 0.004 * Math.sin(2 * Math.PI * 7.3 * t) + 0.003 * Math.sin(2 * Math.PI * 12.9 * t + 1) : 0);
   const ca = Math.cos(ang), sa = Math.sin(ang);
   const L0 = 1300;
   const tipUp = 5 + 18 * lift;                 // height of the tip above the paper (shadow separation)
@@ -421,7 +485,7 @@ function drawPen(ctx, x, y, lift, t) {
   ctx.restore();
   // the pen itself
   ctx.save();
-  ctx.translate(x - 2 * lift, y - 5 * lift); ctx.rotate(ang); ctx.scale(PS * (1 + 0.025 * lift), PS * (1 + 0.025 * lift));
+  ctx.translate(x - 3 * lift, y - 8 * lift); ctx.rotate(ang); ctx.scale(PS * (1 + 0.04 * lift), PS * (1 + 0.04 * lift));
   const LP = L0 / PS;
   for (const [s0, s1, blur] of [[0, 150, 0], [150, LP, 1.6]]) {
     ctx.save();
@@ -459,24 +523,26 @@ const SH = 1920;
 const maxRight = (pred) => Math.max(...L.filter(pred).map(rightOf));
 const LEFTPAGE = 104;
 const zFit = (right, cap) => Math.min(cap, 1030 / (right - LEFTPAGE));
-const Z0 = zFit(maxRight((e) => e.r <= 2) + 20, 1.32);
+const Z0 = zFit(maxRight((e) => e.r <= 3) + 20, 1.32);
 const ZM = zFit(Math.max(maxRight((e) => e.r >= 3 && e.r <= 11), HEART_C[0] + 36) + 10, 1.25);
-const ZL = Math.min(ZM * 1.05, zFit(rightOf(byId.love3) + 120, 1.5));
+// no push-in past ZM: every line above "लव यू माँ" (and the heart) stays whole inside the frame
+const ZL = ZM, ZX = ZM;
 const ZS = Math.min(ZM * 1.02, zFit(rightOf(byId.sach) + 24, 1.3));
 const ZP = zFit(Math.max(rightOf(byId.ps1), rightOf(byId.ps2)) + 24, 1.3);
-const yTop = ruleY(0) - 120;
+const yTop = ruleY(0) - 104;
 const yBot = ruleY(byId.ps2.r) + 26;
-const ZF = Math.min(0.86, (1430 - 290) / (yBot - yTop));
+const FTOP = 236, FBOT = 1468;          // the end frame: the whole letter, as large as fits between the safe zones
+const ZF = Math.min(0.9, (FBOT - FTOP) / (yBot - yTop));
 const MU = script.music;
-const ZK = [[0, Z0], [1.3, ZM], [MU.stop - 0.2, ZM], [script.letter.find((e) => e.id === "love1").t0 + 0.1, ZL], [script.strike[2].t1 + 0.6, ZL * 1.03],
-  [byId.sach.t0 + 0.3, ZS], [byId.sign.t1, ZS], [byId.ps1.t0 + 0.2, ZP], [MU.pullback[0], ZP]];
+const ZK = [[0, Z0], [1.0, ZM], [script.heart.t1, ZM], [byId.love1.t0 + 0.1, ZL], [byId.love3.t1 + 0.15, ZL * 1.03], [STRIKE_T[1] + 0.25, ZX],
+  [byId.sach.t0, ZX * 0.995], [byId.sach.t0 + 0.7, ZS], [byId.sign.t1, ZS], [DUR, ZS]];
 function zoomAt(t) {
   let i = 0; while (i < ZK.length - 2 && t > ZK[i + 1][0]) i++;
   const [ta, za] = ZK[i], [tb, zb] = ZK[i + 1];
   return lerp(za, zb, ease.easeInOutCubic(cl((t - ta) / (tb - ta), 0, 1)));
 }
 // which ruled line the pen is on (fractional while it moves to the next one)
-const RK = [[0, 2]];
+const RK = [[0, 3]];
 for (const e of [...L].filter((e) => e.t1 > e.t0).sort((p, q) => p.t0 - q.t0)) { RK.push([e.t0 - 0.35, e.r]); RK.push([e.t1, e.r]); }
 RK.sort((p, q) => p[0] - q[0]);
 function rowAt(t) {
@@ -484,11 +550,13 @@ function rowAt(t) {
   for (let i = 0; i < RK.length - 1; i++) if (t <= RK[i + 1][0]) { const [ta, ra] = RK[i], [tb, rb] = RK[i + 1]; return lerp(ra, rb, cl((t - ta) / Math.max(1e-6, tb - ta), 0, 1)); }
   return RK[RK.length - 1][1];
 }
-const PENY = 1240;
-const TOPY = (t) => lerp(600, 330, ease.easeInOutCubic(prog(t, 0.4, 4.0)));   // frame 0: the three lines sit in the middle
+// the pen's line sits at y=1240 on screen; from "आज भी" on it sinks to 1480, so at the strike the whole letter,
+// "माँ," included, is on screen above the struck words
+const PENY = (r) => lerp(1240, 1480, cl((r - 8) / 4, 0, 1));
+const TOPY = (t) => lerp(560, 330, ease.easeInOutCubic(prog(t, 0.3, 3.0)));   // frame 0: the first four lines sit in the middle
 function camRaw(t) {
   const z = zoomAt(t), r = rowAt(t);
-  const fy = Math.max(ruleY(r) - 12 - (PENY - SH / 2) / z, yTop + (SH / 2 - TOPY(t)) / z);
+  const fy = Math.max(ruleY(r) - 12 - (PENY(r) - SH / 2) / z, yTop + (SH / 2 - TOPY(t)) / z);
   return [fy, z];
 }
 function camera(t) {
@@ -501,28 +569,32 @@ function camera(t) {
   const w = ease.easeInOutCubic(prog(t, MU.pullback[0], MU.pullback[1]));
   if (w > 0) {
     const zf = ZF * (1 + 0.012 * prog(t, MU.pullback[1], DUR));
-    const fyf = yTop + (SH / 2 - 290) / ZF, fxf = (LEFTPAGE + RIGHT + 10) / 2;
+    const fyf = yTop + (SH / 2 - FTOP) / ZF, fxf = (LEFTPAGE + RIGHT + 10) / 2;
     // interpolate in screen space so the page does not swing
     fy = lerp(fy, fyf, w); fx = lerp(fx, fxf, w); z = 1 / lerp(1 / z, 1 / zf, w);
   }
   return [fy, z, fx];
 }
-window.LAYOUT = { Z0, ZM, ZL, ZS, ZP, ZF, heart: HEART_C, lines: L.map((e) => [e.text, Math.round(e.x), Math.round(e.w * e.k), Math.round(rightOf(e)), +e.k.toFixed(3)]) };
+window.LAYOUT = { Z0, ZM, ZL, ZX, ZS, ZP, ZF, heart: HEART_C, lines: L.map((e) => [e.text, Math.round(e.x), Math.round(e.w * e.k), Math.round(rightOf(e)), +e.k.toFixed(3)]) };
 
 function letter(ctx, s) {
   const { t, W: SW, H: SHh } = s;
   const [fy, z, fx0] = camera(t);
-  const fx = fx0 + 2 * Math.sin(t * 0.19);
+  // she presses so hard on the strike that the page shivers a little under the pen
+  const sk = prog(t, STRIKE_T[0], STRIKE_T[0] + 0.05) * (1 - prog(t, STRIKE_T[1] - 0.05, STRIKE_T[1] + 0.08));
+  const fx = fx0 + 2 * Math.sin(t * 0.19) + sk * 2.6 * Math.sin(2 * Math.PI * 13.3 * t);
+  const fyS = fy + sk * 2.0 * Math.cos(2 * Math.PI * 17.1 * t);
   ctx.fillStyle = "#F3EAD8"; ctx.fillRect(0, 0, SW, SHh);
   ctx.save();
   ctx.translate(SW / 2, SHh / 2); ctx.rotate(-0.004 + 0.002 * Math.sin(t * 0.13)); ctx.scale(z, z);
-  ctx.translate(-fx, -fy - 1.0 * Math.sin(t * 0.23));
+  ctx.translate(-fx, -fyS - 1.0 * Math.sin(t * 0.23));
   ctx.drawImage(page, PX0, 0);
   for (const e of L) drawEntry(ctx, e, t);
   drawOverwrite(ctx, t);
+  drawRests(ctx, t);
   for (const o of strokes) drawStroke(ctx, o, t);
-  const [px, py, lift] = pen(t);
-  drawPen(ctx, px, py, lift, t);
+  const [px, py, lift, writing] = pen(t);
+  drawPen(ctx, px, py, lift, t, writing);
   ctx.restore();
   // window light from the upper right, and an edge vignette
   const lg = ctx.createRadialGradient(SW - 120, 140, 0, SW - 120, 140, 1250);
@@ -543,9 +615,9 @@ function overlay(ctx, { t }) {
   if (a > 0) {
     ctx.save(); ctx.globalAlpha = a; ctx.textAlign = "center";
     ctx.font = "600 25px Mukta"; ctx.fillStyle = "rgba(90,55,60,0.72)";
-    ctx.fillText("स्रोत: Bianchi et al., PNAS 1996 · Kinder et al., Cell 2017", 540, 1478);
+    ctx.fillText("स्रोत: Bianchi et al., PNAS 1996 · Kinder et al., Cell 2017", 540, 1518);
     ctx.font = "600 32px Mukta"; ctx.fillStyle = "rgba(122,46,74,0.72)";
-    ctx.fillText("नौ महीने", 540, 1526);
+    ctx.fillText("नौ महीने", 540, 1564);
     ctx.restore();
   }
 }
