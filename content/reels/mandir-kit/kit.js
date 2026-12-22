@@ -354,25 +354,61 @@ window.chachaBubble = (l, t) => {
 // glasses, a thick black moustache and a wide smile. Hindu markers: a red roli tilak with rice grains, a rudraksha
 // mala, a red-yellow kalava. A white band-collar kurta, a red-and-white checked gamchha on one shoulder, chappals,
 // his phone held high. No green anywhere. mood: 'proud' | 'shock' | 'sheepish'. safa: 1 puts on a red festive safa.
-function chacha(parent, x, y, sc = 1) {
+// outfit: 'kurta' (white band-collar kurta, red checked gamchha) | 'sadri' (cream kurta, charcoal checked Nehru jacket
+// with a pen in the pocket, white pyjama) | 'dhoti' (cream kurta, brown Nehru jacket, white dhoti, white angocha).
+let CHACHA_N = 0;
+function chacha(parent, x, y, sc = 1, outfit = 'kurta') {
   const g = el('g', { 'data-cut': 1 }, parent);
-  const skin = '#8F5B3A', skinD = '#6E4126', kurta = '#F8F5EE', kurtaD = '#DCD4C4';
+  const n = CHACHA_N++;
+  const skin = '#8F5B3A', skinD = '#6E4126';
+  const kurta = outfit === 'kurta' ? '#F8F5EE' : '#F1E6C8', kurtaD = outfit === 'kurta' ? '#DCD4C4' : '#D6C8A2';
   const ink = { stroke: INK, 'stroke-width': 4, 'stroke-linejoin': 'round' };
-  // pyjama legs and chappals
-  el('path', { d: 'M-54,-80 L-60,-8 L-18,-8 L-10,-80Z M10,-80 L18,-8 L60,-8 L54,-80Z', fill: '#FBF8F2', ...ink }, g);
-  el('path', { d: 'M-76,-8 L-12,-8 L-12,6 L-80,6Z M12,-8 L76,-8 L80,6 L12,6Z', fill: '#6B3A1E', ...ink }, g);
-  // a white kurta with a band collar, a slight middle-age belly, buttons
+  if (outfit === 'dhoti') {
+    // a white dhoti: full, draped legs with folds, brown juttis
+    el('path', { d: 'M-66,-110 C-90,-60 -78,-20 -60,-8 L-14,-8 L-4,-74 L4,-74 L14,-8 L60,-8 C78,-20 90,-60 66,-110Z', fill: '#FBF8F2', ...ink }, g);
+    el('path', { d: 'M-30,-100 C-40,-60 -34,-30 -40,-12 M30,-100 C40,-60 34,-30 40,-12 M0,-100 C-6,-80 6,-70 0,-60', stroke: '#DCD4C4', 'stroke-width': 4, fill: 'none' }, g);
+    el('path', { d: 'M-74,-8 L-12,-8 L-14,6 L-80,6 C-82,0 -80,-6 -74,-8Z M12,-8 L74,-8 C80,-6 82,0 80,6 L14,6Z', fill: '#7A3E1C', ...ink }, g);
+  } else {
+    // pyjama legs and chappals
+    el('path', { d: 'M-54,-80 L-60,-8 L-18,-8 L-10,-80Z M10,-80 L18,-8 L60,-8 L54,-80Z', fill: '#FBF8F2', ...ink }, g);
+    el('path', { d: 'M-76,-8 L-12,-8 L-12,6 L-80,6Z M12,-8 L76,-8 L80,6 L12,6Z', fill: '#6B3A1E', ...ink }, g);
+  }
+  // the kurta, a band collar, a slight middle-age belly, buttons
   el('path', { d: 'M-90,-312 C-118,-250 -122,-150 -102,-62 L-8,-62 L-6,-84 L6,-84 L8,-62 L102,-62 C122,-150 118,-250 90,-312 C56,-336 -56,-336 -90,-312Z', fill: kurta, ...ink }, g);
   el('path', { d: 'M-98,-200 C-64,-162 64,-162 98,-200', stroke: kurtaD, 'stroke-width': 7, fill: 'none', opacity: 0.8 }, g);
   el('path', { d: 'M0,-318 L0,-226', stroke: kurtaD, 'stroke-width': 5 }, g);
   el('path', { d: 'M-30,-336 L-28,-314 L28,-314 L30,-336', fill: kurta, ...ink }, g);
   [-298, -274, -250].forEach((yy) => el('circle', { cx: 0, cy: yy, r: 5, fill: '#C9A24A', stroke: INK, 'stroke-width': 2 }, g));
-  // gamchha: red-and-white check over the left shoulder, hanging down the front
-  const gm = el('g', {}, g);
-  el('path', { d: 'M-90,-320 C-60,-340 -34,-336 -30,-318 L-40,-150 L-84,-156 Z', fill: '#C0392B', ...ink }, gm);
-  [0, 1, 2, 3, 4, 5].forEach((k) => el('path', { d: `M${-84 + k * 2},${-300 + k * 26} L${-34 - k * 1},${-300 + k * 26}`, stroke: '#FBF0E4', 'stroke-width': 5, opacity: 0.85 }, gm));
-  [0, 1].forEach((k) => el('path', { d: `M${-72 + k * 20},-326 L${-68 + k * 16},-156`, stroke: '#FBF0E4', 'stroke-width': 5, opacity: 0.85 }, gm));
-  [-78, -64, -50].forEach((fx) => el('path', { d: `M${fx},-154 l-2,18`, stroke: '#C0392B', 'stroke-width': 4 }, gm));
+  if (outfit !== 'kurta') {
+    // a sleeveless Nehru jacket over the kurta: band collar, five buttons, a pen in the chest pocket, hip pockets
+    const body = 'M-92,-314 C-112,-260 -116,-200 -108,-140 C-60,-128 60,-128 108,-140 C116,-200 112,-260 92,-314 C60,-334 -60,-334 -92,-314Z';
+    const jc = outfit === 'sadri' ? '#4E5058' : '#6A4630', jl = outfit === 'sadri' ? '#7A7C86' : '#8A6248';
+    const clip = el('clipPath', { id: `chj${n}` }, g); el('path', { d: body }, clip);
+    el('path', { d: body, fill: jc }, g);
+    const chk = el('g', { 'clip-path': `url(#chj${n})`, opacity: outfit === 'sadri' ? 0.55 : 0.3 }, g);
+    for (let k = -120; k <= 120; k += 16) el('path', { d: `M${k},-340 L${k},-120`, stroke: jl, 'stroke-width': 1.6 }, chk);
+    for (let k = -330; k <= -120; k += 16) el('path', { d: `M-120,${k} L120,${k}`, stroke: jl, 'stroke-width': 1.6 }, chk);
+    el('path', { d: body, fill: 'none', ...ink }, g);
+    el('path', { d: 'M0,-322 L0,-132', stroke: INK, 'stroke-width': 3 }, g);
+    el('path', { d: 'M-32,-338 L-30,-318 L30,-318 L32,-338', fill: jc, ...ink }, g);
+    [-300, -272, -244, -216, -188].forEach((yy) => el('circle', { cx: 0, cy: yy, r: 5.5, fill: '#D8C48A', stroke: INK, 'stroke-width': 2 }, g));
+    el('path', { d: 'M-74,-176 l34,-2 M40,-178 l34,2', stroke: INK, 'stroke-width': 3.5, 'stroke-linecap': 'round' }, g);
+    el('rect', { x: -66, y: -274, width: 9, height: 34, rx: 3, fill: '#2B5FA8', stroke: INK, 'stroke-width': 2 }, g);
+    el('rect', { x: -62, y: -276, width: 3, height: 16, fill: '#D8C48A' }, g);
+    el('rect', { x: -78, y: -250, width: 42, height: 24, rx: 3, fill: jc, stroke: INK, 'stroke-width': 3 }, g);
+  }
+  if (outfit === 'kurta') {
+    // gamchha: red-and-white check over the left shoulder, hanging down the front
+    const gm = el('g', {}, g);
+    el('path', { d: 'M-90,-320 C-60,-340 -34,-336 -30,-318 L-40,-150 L-84,-156 Z', fill: '#C0392B', ...ink }, gm);
+    [0, 1, 2, 3, 4, 5].forEach((k) => el('path', { d: `M${-84 + k * 2},${-300 + k * 26} L${-34 - k * 1},${-300 + k * 26}`, stroke: '#FBF0E4', 'stroke-width': 5, opacity: 0.85 }, gm));
+    [0, 1].forEach((k) => el('path', { d: `M${-72 + k * 20},-326 L${-68 + k * 16},-156`, stroke: '#FBF0E4', 'stroke-width': 5, opacity: 0.85 }, gm));
+    [-78, -64, -50].forEach((fx) => el('path', { d: `M${fx},-154 l-2,18`, stroke: '#C0392B', 'stroke-width': 4 }, gm));
+  } else if (outfit === 'dhoti') {
+    // a white angocha with a thin grey stripe over the left shoulder
+    el('path', { d: 'M-94,-322 C-64,-342 -36,-338 -32,-320 L-44,-170 L-88,-176 Z', fill: '#FBF8F2', ...ink }, g);
+    el('path', { d: 'M-86,-196 L-46,-192 M-86,-186 L-46,-182', stroke: '#8A8A8A', 'stroke-width': 3 }, g);
+  }
   // rudraksha mala
   for (let k = 0; k < 15; k++) { const a = Math.PI * (0.15 + 0.7 * (k / 14)); el('circle', { cx: Math.cos(a) * 46, cy: -312 + Math.sin(a) * 40, r: 6, fill: '#6B3A1E', stroke: INK, 'stroke-width': 1.5 }, g); }
   // head: round and full, a broad jaw
