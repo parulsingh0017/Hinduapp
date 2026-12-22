@@ -13,7 +13,7 @@ import { BHAJANS, SERVICES, serviceUrl } from '@/data/media';
 import { TRACKS, trackById, trackLines } from '@/data/tracks';
 import { deityPaintings } from '@/data/visuals';
 import { openExternal } from '@/lib/open';
-import { fmtSecs, JAAP, usePlayer } from '@/lib/player';
+import { fmtSecs, usePlayer } from '@/lib/player';
 import { useApp } from '@/lib/store';
 import { C, F, R } from '@/theme';
 
@@ -120,7 +120,7 @@ export default function Player() {
           </Txt>
           {p.jaapRound > 0 ? (
             <Txt size={15} weight="bold" color="#F3C776" style={{ marginTop: 2 }}>
-              {L('जाप', 'Jaap')} {p.jaapRound}/{JAAP}
+              {L('जाप', 'Jaap')} {p.jaapRound}/{p.jaapOf}
             </Txt>
           ) : null}
           <Txt size={14} color="rgba(255,255,255,0.75)">

@@ -41,8 +41,10 @@ type PlayerCtx = {
   stop: () => void;
   repeat: boolean;
   setRepeat: (v: boolean) => void;
-  /** Short mantras play as a jaap: JAAP rounds back to back. Which round is playing (1-based), or 0 for a long track. */
+  /** Short mantras play as a jaap. Which round is playing (1-based), or 0 for a long track. */
   jaapRound: number;
+  /** How many rounds this jaap has: JAAP alone, fewer inside a daily prayer so it stays about PRAYER_SECS long. */
+  jaapOf: number;
   /** Playback speed; pitch is preserved so a slowed mantra keeps its tone. */
   rate: number;
   setRate: (r: number) => void;
@@ -53,6 +55,8 @@ const Ctx = createContext<PlayerCtx | null>(null);
 /** A recording shorter than this plays as a jaap, JAAP times in a row. */
 export const JAAP = 11;
 const SHORT_SECS = 30;
+/** A daily prayer (a titled queue) is kept to about this long, its jaaps shortened to fit. */
+const PRAYER_SECS = 150;
 
 export function PlayerProvider({ children }: { children: ReactNode }) {
   const player = useAudioPlayer(null, { updateInterval: 500 });
@@ -65,6 +69,8 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   const listened = useRef(0);
   const [jaapRound, setJaapRound] = useState(1);
   const round = useRef(1);
+  // Seconds each track may take inside a daily prayer, or null for a single track (full jaap).
+  const [budget, setBudget] = useState<number | null>(null);
 
   useEffect(() => {
     // doNotMix is required for the lock-screen / notification controls to appear.
@@ -102,6 +108,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
         return;
       }
       trackEvent('track_played', { id: trackIds[startIndex] ?? '' });
+      setBudget(title ? PRAYER_SECS / Math.max(1, trackIds.length) : null);
       setQueue({ title, trackIds });
       setIndex(startIndex);
       listened.current = 0;
@@ -123,9 +130,9 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
 
   // Track-end and listening-time handling run from the player's own status
   // events (not render), reading the latest queue state through a ref.
-  const latest = useRef({ goTo, index, repeat, checkIn });
+  const latest = useRef({ goTo, index, repeat, checkIn, budget });
   useEffect(() => {
-    latest.current = { goTo, index, repeat, checkIn };
+    latest.current = { goTo, index, repeat, checkIn, budget };
   });
   useEffect(() => {
     const sub = player.addListener('playbackStatusUpdate', (st) => {
@@ -139,7 +146,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
         if (l.repeat) {
           player.seekTo(0);
           player.play();
-        } else if (st.duration > 0 && st.duration < SHORT_SECS && round.current < JAAP) {
+        } else if (st.duration > 0 && st.duration < SHORT_SECS && round.current < roundsFor(st.duration, l.budget)) {
           round.current += 1;
           setJaapRound(round.current);
           player.seekTo(0);
@@ -174,16 +181,24 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
       repeat,
       setRepeat,
       jaapRound: status.duration > 0 && status.duration < SHORT_SECS ? jaapRound : 0,
+      jaapOf: roundsFor(status.duration, budget),
       rate,
       setRate: (r) => {
         setRateState(r);
         setRate(player, r);
       },
     }),
-    [track, queue, index, status.playing, status.currentTime, status.duration, play, player, goTo, repeat, jaapRound, rate],
+    [track, queue, index, status.playing, status.currentTime, status.duration, play, player, goTo, repeat, jaapRound, budget, rate],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+}
+
+/** Rounds of a short recording: the full jaap alone, or as many as fit its share of a daily prayer. */
+function roundsFor(duration: number, budgetSecs: number | null) {
+  if (!(duration > 0)) return JAAP;
+  if (budgetSecs == null) return JAAP;
+  return Math.max(1, Math.min(JAAP, Math.round(budgetSecs / duration)));
 }
 
 export function usePlayer() {
