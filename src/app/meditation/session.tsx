@@ -16,6 +16,7 @@ import { setLoop, setVolume } from '@/lib/audio';
 import { fmtSecs, usePlayer } from '@/lib/player';
 import { useApp } from '@/lib/store';
 import { track } from '@/lib/backend';
+import { cropX } from '@/data/photos';
 
 const RING = 240;
 const STROKE = 6;
@@ -194,7 +195,7 @@ function SessionView({ m, minutes, bg, gl, voice }: { m: Meditation; minutes: nu
   // breathes with you (grows on the in-breath, settles on the out-breath), ringed by the session's progress.
   return (
     <View style={{ flex: 1, backgroundColor: '#140806' }}>
-      <Image source={m.art} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition={{ top: `${Math.round((m.artFocus ?? 0.3) * 100)}%`, left: '50%' }} blurRadius={6} />
+      <Image source={m.art} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition={{ top: `${Math.round((m.artFocus ?? 0.3) * 100)}%`, left: cropX(m.art) }} blurRadius={6} />
       <LinearGradient colors={['rgba(20,8,6,0.55)', 'rgba(20,8,6,0.35)', 'rgba(20,8,6,0.9)']} style={StyleSheet.absoluteFill} />
       <Aura />
       <View style={{ paddingTop: insets.top + 8, paddingHorizontal: 8, flexDirection: 'row', alignItems: 'center' }}>
@@ -272,7 +273,7 @@ function SlowZoom({ source, focus, total, running }: { source: number; focus: nu
   const scale = v.interpolate({ inputRange: [0, 1], outputRange: [1.02, 1.18] });
   return (
     <Animated.View style={[StyleSheet.absoluteFill, { transform: [{ scale }] }]}>
-      <Image source={source} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition={{ top: `${Math.round(focus * 100)}%`, left: '50%' }} />
+      <Image source={source} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition={{ top: `${Math.round(focus * 100)}%`, left: cropX(source) }} />
     </Animated.View>
   );
 }

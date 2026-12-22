@@ -12,6 +12,7 @@ import { deityImages, deityPaintings } from '@/data/visuals';
 import { useApp } from '@/lib/store';
 import { C, R } from '@/theme';
 import { todayWeekday } from '@/lib/astro/time';
+import { cropX } from '@/data/photos';
 
 /** Choose whom to worship: a large darshan of the deity, a strip to switch, and the e-puja button. */
 export default function EPujaChooser() {
@@ -35,7 +36,7 @@ export default function EPujaChooser() {
           source={pic.src}
           style={StyleSheet.absoluteFill}
           contentFit="cover"
-          contentPosition={{ top: `${Math.round(pic.focus * 100)}%`, left: '50%' }}
+          contentPosition={{ top: `${Math.round(pic.focus * 100)}%`, left: cropX(pic.src) }}
           blurRadius={wide[sel] ? 24 : 0}
           transition={200}
           onLoad={(e) => {

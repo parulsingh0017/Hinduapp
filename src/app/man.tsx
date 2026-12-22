@@ -17,6 +17,7 @@ import { deityImages, mandirDeity } from '@/data/visuals';
 import type { Bi } from '@/lib/astro/names';
 import { feel, playSfx, stopSfx } from '@/lib/sfx';
 import { useApp } from '@/lib/store';
+import { cropX } from '@/data/photos';
 
 const L = (lang: string, hi: string, en: string) => (lang === 'hi' ? hi : en);
 
@@ -100,7 +101,7 @@ export default function Man() {
                 feel.bowl();
               }}
               style={styles.feelRow}>
-              <Image source={deityImages(x.deity)[0]?.src ?? mandirDeity(x.deity)!.image} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition={{ top: `${Math.round((deityImages(x.deity)[0]?.focus ?? 0.12) * 100)}%`, left: '50%' }} />
+              <Image source={deityImages(x.deity)[0]?.src ?? mandirDeity(x.deity)!.image} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition={{ top: `${Math.round((deityImages(x.deity)[0]?.focus ?? 0.12) * 100)}%`, left: cropX(deityImages(x.deity)[0]?.src) }} />
               <LinearGradient colors={['rgba(20,8,4,0.92)', 'rgba(20,8,4,0.25)']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={StyleSheet.absoluteFill} />
               <Txt size={22} weight="bold" color="#FFF3DC" style={{ paddingHorizontal: 18 }}>
                 {x.word[lang]}
@@ -116,7 +117,7 @@ export default function Man() {
   return (
     <View style={styles.root}>
       <StatusBar style="light" />
-      <Image source={deityImages(d.id)[0]?.src ?? d.image} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition={{ top: `${Math.round((deityImages(d.id)[0]?.focus ?? 0.15) * 100)}%`, left: '50%' }} />
+      <Image source={deityImages(d.id)[0]?.src ?? d.image} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition={{ top: `${Math.round((deityImages(d.id)[0]?.focus ?? 0.15) * 100)}%`, left: cropX(deityImages(d.id)[0]?.src) }} />
       <LinearGradient colors={['rgba(12,4,2,0.55)', 'rgba(12,4,2,0.2)', 'rgba(12,4,2,0.95)']} style={StyleSheet.absoluteFill} />
       <View style={[styles.topBar, { top: insets.top + 8 }]}>
         <CloseBtn lang={lang} onPress={close} />

@@ -13,6 +13,7 @@ import { BACKGROUNDS, meditationById, type BackgroundId } from '@/data/meditatio
 import type { Lang } from '@/lib/i18n';
 import { useApp } from '@/lib/store';
 import { C, R } from '@/theme';
+import { cropX } from '@/data/photos';
 
 type Opt = 'duration' | 'background' | 'language' | 'voice';
 
@@ -69,7 +70,7 @@ export default function MeditationDetail() {
       <ScrollView contentContainerStyle={{ paddingBottom: 130 + insets.bottom }} showsVerticalScrollIndicator={false}>
         {/* the practice's own picture as the header, fading into the page */}
         <View style={{ height: headH }}>
-          <Image source={m.art} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition={{ top: `${Math.round((m.artFocus ?? 0.3) * 100)}%`, left: '50%' }} transition={200} />
+          <Image source={m.art} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition={{ top: `${Math.round((m.artFocus ?? 0.3) * 100)}%`, left: cropX(m.art) }} transition={200} />
           <LinearGradient colors={['rgba(20,8,6,0.55)', 'rgba(20,8,6,0)', 'rgba(20,8,6,0.4)', K.bg]} locations={[0, 0.25, 0.7, 1]} style={StyleSheet.absoluteFill} />
           <Row style={[styles.topBar, { top: insets.top + 8 }]}>
             <IconBtn name="chevron-back" color={K.ink} bg="rgba(20,8,6,0.55)" onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} label={lang === 'hi' ? 'वापस' : 'Back'} />

@@ -8,6 +8,7 @@ import { IconBtn, Row, Txt } from '@/components/ui';
 import { MEDITATIONS, type Meditation } from '@/data/meditations';
 import { useApp } from '@/lib/store';
 import { R } from '@/theme';
+import { cropX } from '@/data/photos';
 
 /** Journeys start at once: no settings screen between a sad person and the voice. */
 const start = (m: Meditation, lang: 'hi' | 'en') =>
@@ -50,7 +51,7 @@ export default function Meditations() {
           <View style={{ gap: 14 }}>
             {journeys.map((m) => (
               <Pressable key={m.id} onPress={() => start(m, lang)} style={styles.journey} accessibilityRole="button" accessibilityLabel={m.need?.[lang]}>
-                <Image source={m.art} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition={{ top: `${Math.round((m.artFocus ?? 0) * 100)}%`, left: '50%' }} />
+                <Image source={m.art} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition={{ top: `${Math.round((m.artFocus ?? 0) * 100)}%`, left: cropX(m.art) }} />
                 <LinearGradient colors={['rgba(20,8,6,0.05)', 'rgba(20,8,6,0.55)', 'rgba(20,8,6,0.92)']} locations={[0, 0.45, 1]} style={StyleSheet.absoluteFill} />
                 <View style={styles.journeyText}>
                   <Txt size={22} weight="bold" color="#fff">
