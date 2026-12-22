@@ -52,15 +52,16 @@ async function main() {
     };
     const small = await open(0.25);
     const reel: Reel = await small.evaluate(() => (window as unknown as { REEL: Reel }).REEL);
-    const times: number[] = [], spots: (number[] | null)[] = [];
+    const times: number[] = [], spots: (number[] | null)[] = [], layers: number[] = [];
     for (let t = 0, i = 0; t < reel.duration; t += step, i++) {
-      const spot = await small.evaluate((t: number) => {
+      const [spot, visible] = await small.evaluate((t: number) => {
         const w = window as unknown as { render: (t: number) => void; SPOT: number[] | null };
+        // how many scenes are visible at once, for catching double exposures
         w.render(t);
-        return w.SPOT;
+        return [w.SPOT, (window as unknown as { VISIBLE?: number }).VISIBLE ?? 1];
       }, t);
       await small.screenshot({ path: join(check, 'frames', `${String(i).padStart(4, '0')}.jpg`), type: 'jpeg', quality: 85 });
-      times.push(+t.toFixed(3)); spots.push(spot);
+      times.push(+t.toFixed(3)); spots.push(spot as number[] | null); layers.push(visible as number);
     }
     // Full-size stills of the moments that matter most.
     const big = await open(1);
@@ -71,7 +72,7 @@ async function main() {
       await big.evaluate((t: number) => (window as unknown as { render: (t: number) => void }).render(t), t);
       await big.screenshot({ path: join(check, 'stills', `${name}.png`) });
     }
-    writeFileSync(join(check, 'meta.json'), JSON.stringify({ step, times, spots, timed: !!timed, reel }));
+    writeFileSync(join(check, 'meta.json'), JSON.stringify({ step, times, spots, layers, timed: !!timed, reel }));
   } finally {
     await browser.close();
   }

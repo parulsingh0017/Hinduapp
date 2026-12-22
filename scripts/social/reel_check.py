@@ -32,7 +32,9 @@ else:
     ok.append(f"first frame is lit (mean {f0.mean():.0f}/255)")
 
 # Too dark or burnt out, anywhere before the end card.
-dark = [t for t, f in zip(times, frames) if t < end_start and f.mean() < 38]
+cuts = [r["start"] for r in reel["runs"][1:]]
+at_cut = lambda t: any(abs(t - c) < 0.35 for c in cuts)  # scene changes dip through dark on purpose
+dark = [t for t, f in zip(times, frames) if t < end_start and f.mean() < 38 and not at_cut(t)]
 burnt = [t for t, f in zip(times, frames) if t < end_start and (f > 250).mean() > 0.04]
 (fix if dark else ok).append(f"TOO DARK at {', '.join(f'{t:.1f}' for t in dark[:8])} s" if dark else "no frame too dark")
 (maybe if burnt else ok).append(f"BURNT OUT at {', '.join(f'{t:.1f}' for t in burnt[:8])} s" if burnt else "nothing burnt out")
@@ -60,6 +62,10 @@ low = sorted({(round(l["start"], 1), l["text"]) for l in reel["lines"] if l.get(
 (fix if low else ok).append("CAPTION UNDER INSTAGRAM'S BUTTONS  " + "; ".join(f"{t} s «{x}»" for t, x in low[:6]) if low else "every caption is clear of Instagram's buttons")
 under = [t for t, sp in zip(times, spots) if sp and t < end_start and sp[1] > SAFE]
 (maybe if under else ok).append(f"FOCUS UNDER THE BUTTONS  the bright spot sits in the bottom 380 px at {', '.join(f'{t:.1f}' for t in under[:6])} s" if under else "the bright spot stays above Instagram's buttons")
+
+# Double exposures: two scenes showing at once at a cut.
+dbl = [t for t, n in zip(times, meta.get("layers", [])) if n > 1]
+(fix if dbl else ok).append("DOUBLE EXPOSURE  two scenes show at once at " + ", ".join(f"{t:.1f}" for t in dbl[:8]) + " s: fade out to dark, then in" if dbl else "scene changes never show two pictures at once")
 
 # Dead stretches: nothing on screen changes for too long (narration alone doesn't hold small children).
 diffs = [float(np.abs(frames[i + 1] - frames[i]).mean()) for i in range(len(frames) - 1)]

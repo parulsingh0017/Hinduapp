@@ -36,6 +36,8 @@ SENTENCE_END = ("।", "!", "?")
 SR = 24000
 # Takes per sentence; the one whose words and sounds both match best is kept.
 TAKES = 4
+# Set CLONE_SEED to draw a fresh set of takes for lines that are still wrong (the cache keeps each set).
+SEED = int(os.environ.get("CLONE_SEED", "0"))
 # Children's lines recorded by an adult are raised this much (0 to play them as recorded).
 CHILD_SEMITONES = 4
 
@@ -102,7 +104,7 @@ def synth(voice_dir, lines_path, out_dir):
 
     def take(who, text, speed):
         """Generate, check with Whisper, retry on missing words; keep the best take."""
-        key = hashlib.sha1(json.dumps(["v3", open(ref[who][0], "rb").read().hex()[:4096], ref[who][1], text, speed]).encode()).hexdigest()[:16]
+        key = hashlib.sha1(json.dumps(["v3", SEED, open(ref[who][0], "rb").read().hex()[:4096], ref[who][1], text, speed]).encode()).hexdigest()[:16]
         hit = os.path.join(cache_dir, f"{key}.npz")
         if os.path.exists(hit):
             c = np.load(hit)
@@ -111,7 +113,7 @@ def synth(voice_dir, lines_path, out_dir):
         best, best_score, best_total = None, -1, -1
         for attempt in range(TAKES):
             wav, sr, _ = tts.infer(ref_file=ref[who][0], ref_text=ref[who][1], gen_text=" " + spoken(text),
-                                   nfe_step=32, speed=speed, remove_silence=False, seed=1000 + attempt)
+                                   nfe_step=32, speed=speed, remove_silence=False, seed=1000 + SEED + attempt)
             heard = asr({"raw": np.asarray(wav, dtype=np.float32), "sampling_rate": sr},
                         generate_kwargs={"language": "hindi", "task": "transcribe"})["text"]
             score = difflib.SequenceMatcher(None, norm(text), norm(heard)).ratio()
