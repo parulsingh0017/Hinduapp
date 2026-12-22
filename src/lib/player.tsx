@@ -41,12 +41,18 @@ type PlayerCtx = {
   stop: () => void;
   repeat: boolean;
   setRepeat: (v: boolean) => void;
+  /** Short mantras play as a jaap: JAAP rounds back to back. Which round is playing (1-based), or 0 for a long track. */
+  jaapRound: number;
   /** Playback speed; pitch is preserved so a slowed mantra keeps its tone. */
   rate: number;
   setRate: (r: number) => void;
 };
 
 const Ctx = createContext<PlayerCtx | null>(null);
+
+/** A recording shorter than this plays as a jaap, JAAP times in a row. */
+export const JAAP = 11;
+const SHORT_SECS = 30;
 
 export function PlayerProvider({ children }: { children: ReactNode }) {
   const player = useAudioPlayer(null, { updateInterval: 500 });
@@ -57,6 +63,8 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   const [repeat, setRepeat] = useState(false);
   const [rate, setRateState] = useState(1);
   const listened = useRef(0);
+  const [jaapRound, setJaapRound] = useState(1);
+  const round = useRef(1);
 
   useEffect(() => {
     // doNotMix is required for the lock-screen / notification controls to appear.
@@ -68,6 +76,8 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   const load = useCallback(
     (t: Track | null) => {
       if (!t?.audio) return;
+      round.current = 1;
+      setJaapRound(1);
       player.replace(t.audio);
       setRate(player, rate);
       player.play();
@@ -129,6 +139,11 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
         if (l.repeat) {
           player.seekTo(0);
           player.play();
+        } else if (st.duration > 0 && st.duration < SHORT_SECS && round.current < JAAP) {
+          round.current += 1;
+          setJaapRound(round.current);
+          player.seekTo(0);
+          player.play();
         } else if (!l.goTo(l.index + 1)) {
           player.pause();
           player.seekTo(0);
@@ -158,13 +173,14 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
       },
       repeat,
       setRepeat,
+      jaapRound: status.duration > 0 && status.duration < SHORT_SECS ? jaapRound : 0,
       rate,
       setRate: (r) => {
         setRateState(r);
         setRate(player, r);
       },
     }),
-    [track, queue, index, status.playing, status.currentTime, status.duration, play, player, goTo, repeat, rate],
+    [track, queue, index, status.playing, status.currentTime, status.duration, play, player, goTo, repeat, jaapRound, rate],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
