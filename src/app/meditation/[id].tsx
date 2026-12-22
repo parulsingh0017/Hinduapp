@@ -8,6 +8,7 @@ import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 're
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icon, IconBtn, Row, Txt } from '@/components/ui';
+import { GUIDANCE } from '@/data/guidance.generated';
 import { BACKGROUNDS, meditationById, type BackgroundId } from '@/data/meditations';
 import type { Lang } from '@/lib/i18n';
 import { useApp } from '@/lib/store';
@@ -53,11 +54,13 @@ export default function MeditationDetail() {
   const voiceName = voice ? (voices.find((v) => v.identifier === voice)?.name ?? t('defaultVoice')) : t('defaultVoice');
   const headH = Math.min(360, width * 0.9);
 
+  // Hindi guidance is recorded in the rishi's voice; the phone's own voice is only for English or an unrecorded line.
+  const recorded = gl === 'hi' && m.cues.every((c) => GUIDANCE[c.text.hi]);
   const options: { key: Opt; label: string; value: string; show: boolean }[] = [
     { key: 'duration', label: t('duration'), value: `${mins} ${t('minutes')}`, show: true },
     { key: 'background', label: t('background'), value: bgName, show: true },
     { key: 'language', label: t('guideLanguage'), value: gl === 'hi' ? 'हिन्दी' : 'English', show: guided },
-    { key: 'voice', label: t('voice'), value: voiceName, show: guided },
+    { key: 'voice', label: t('voice'), value: voiceName, show: guided && !recorded },
   ];
 
   return (
@@ -143,7 +146,7 @@ export default function MeditationDetail() {
 
           {guided ? (
             <Txt size={13} color={K.faint} style={{ marginTop: 18 }}>
-              {t('ttsNote')}
+              {recorded ? (lang === 'hi' ? 'निर्देश ऋषि दादा की आवाज़ में हैं, जो AI से बनाई गई है।' : "Guidance is in the rishi's voice, made with AI.") : t('ttsNote')}
             </Txt>
           ) : null}
         </View>

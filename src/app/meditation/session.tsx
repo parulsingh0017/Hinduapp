@@ -9,6 +9,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Defs, Ellipse, Path, RadialGradient, Stop } from 'react-native-svg';
 
 import { Button, Icon, IconBtn, Txt } from '@/components/ui';
+import { GUIDANCE } from '@/data/guidance.generated';
 import { BACKGROUNDS, BELL, meditationById, schedule, type BreathPhase, type Meditation } from '@/data/meditations';
 import type { Lang } from '@/lib/i18n';
 import { setLoop, setVolume } from '@/lib/audio';
@@ -35,6 +36,8 @@ function SessionView({ m, minutes, bg, gl, voice }: { m: Meditation; minutes: nu
   const total = minutes * 60;
   const bgPlayer = useAudioPlayer(BACKGROUNDS.find((b) => b.id === bg)?.source ?? null);
   const bell = useAudioPlayer(BELL);
+  // The recorded guiding voice (Hindi); English, or a line not yet recorded, uses the phone's voice.
+  const guide = useAudioPlayer(null);
   const cues = useMemo(() => schedule(m, total), [m, total]);
   const sleep = m.tags.some((tg) => tg.en === 'Sleep');
 
@@ -42,7 +45,7 @@ function SessionView({ m, minutes, bg, gl, voice }: { m: Meditation; minutes: nu
   const [running, setRunning] = useState(true);
   const [done, setDone] = useState(false);
   const [caption, setCaption] = useState<string | null>(null);
-  const clock = useRef({ base: 0, startedAt: 0, nextCue: 0, nextBell: m.intervalBell ? m.intervalBell * 60 : Infinity });
+  const clock = useRef({ base: 0, startedAt: 0, nextCue: 0, nextBell: m.intervalBell ? m.intervalBell * 60 : Infinity, queue: [] as string[], voiceUntil: 0, ducked: false, phaseKey: -1 });
 
   // Opening bell, and stop the prayer player so sounds don't overlap.
   useEffect(() => {
@@ -67,7 +70,21 @@ function SessionView({ m, minutes, bg, gl, voice }: { m: Meditation; minutes: nu
       bell.seekTo(0);
       bell.play();
     };
+    const recorded = (text: string) => (gl === 'hi' ? GUIDANCE[text] : undefined);
+    // Recorded lines wait their turn, so two never overlap; the music dips while one plays.
+    const playClip = (text: string, e: number) => {
+      const clip = recorded(text)!;
+      guide.replace(clip.audio);
+      guide.play();
+      setVolume(bgPlayer, BG_DUCKED);
+      c.ducked = true;
+      c.voiceUntil = e + clip.dur + 0.4;
+    };
     const speak = (text: string) => {
+      if (recorded(text)) {
+        c.queue.push(text);
+        return;
+      }
       setCaption(text);
       setVolume(bgPlayer, BG_DUCKED);
       const restore = () => setVolume(bgPlayer, BG_VOLUME);
@@ -83,6 +100,7 @@ function SessionView({ m, minutes, bg, gl, voice }: { m: Meditation; minutes: nu
         setRunning(false);
         setDone(true);
         Speech.stop();
+        guide.pause();
         bgPlayer.pause();
         if (!sleep) ring();
         update((s) => ({ meditation: { sessions: s.meditation.sessions + 1, minutes: s.meditation.minutes + minutes } }));
@@ -92,19 +110,39 @@ function SessionView({ m, minutes, bg, gl, voice }: { m: Meditation; minutes: nu
       }
       setElapsed(e);
       while (c.nextCue < cues.length && cues[c.nextCue].at <= e) speak(cues[c.nextCue++].text[gl]);
+      if (e >= c.voiceUntil) {
+        const next = c.queue.shift();
+        if (next) {
+          setCaption(next);
+          playClip(next, e);
+        } else if (c.ducked) {
+          setVolume(bgPlayer, BG_VOLUME);
+          c.ducked = false;
+        }
+      }
+      // Breathing practices: the voice calls the in- and out-breaths for the first rounds, when it is free.
+      if (m.breath) {
+        const { key, phase } = phaseAt(m.breath, e);
+        if (key !== c.phaseKey) {
+          c.phaseKey = key;
+          const round = Math.floor(key / m.breath.length);
+          if (round >= 1 && round <= 3 && e >= c.voiceUntil && !c.queue.length && recorded(phase.label.hi)) playClip(phase.label.hi, e);
+        }
+      }
       if (e >= c.nextBell) {
         ring();
         c.nextBell += (m.intervalBell ?? Infinity) * 60;
       }
-    }, 250);
+    }, 100);
 
     return () => {
       clearInterval(id);
       if (c.base < total) c.base += (Date.now() - c.startedAt) / 1000;
+      guide.pause();
       bgPlayer.pause();
       Speech.stop();
     };
-  }, [running, bgPlayer, bell, cues, gl, voice, total, minutes, m.intervalBell, m.kind, sleep, update, checkIn]);
+  }, [running, bgPlayer, bell, guide, cues, gl, voice, total, minutes, m.intervalBell, m.kind, m.breath, sleep, update, checkIn]);
 
   const progress = Math.min(1, elapsed / total);
   const circ = Math.PI * (RING - STROKE);
@@ -152,14 +190,18 @@ function SessionView({ m, minutes, bg, gl, voice }: { m: Meditation; minutes: nu
     );
   }
 
-  // practices: the practice's own picture, blurred and darkened, so the guide and captions stay readable
+  // practices: the practice's picture stays visible behind a soft veil; in the middle a lit diya
+  // breathes with you (grows on the in-breath, settles on the out-breath), ringed by the session's progress.
   return (
     <View style={{ flex: 1, backgroundColor: '#140806' }}>
-      <Image source={m.art} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition={{ top: `${Math.round((m.artFocus ?? 0.3) * 100)}%`, left: '50%' }} blurRadius={24} />
-      <LinearGradient colors={['rgba(20,8,6,0.72)', 'rgba(20,8,6,0.6)', 'rgba(20,8,6,0.88)']} style={StyleSheet.absoluteFill} />
+      <Image source={m.art} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition={{ top: `${Math.round((m.artFocus ?? 0.3) * 100)}%`, left: '50%' }} blurRadius={6} />
+      <LinearGradient colors={['rgba(20,8,6,0.55)', 'rgba(20,8,6,0.35)', 'rgba(20,8,6,0.9)']} style={StyleSheet.absoluteFill} />
       <Aura />
-      <View style={{ paddingTop: insets.top + 8, paddingHorizontal: 8 }}>
+      <View style={{ paddingTop: insets.top + 8, paddingHorizontal: 8, flexDirection: 'row', alignItems: 'center' }}>
         <IconBtn name="close" color="#fff" onPress={() => router.back()} label="close" />
+        <Txt size={15} color="rgba(255,255,255,0.85)" style={{ marginLeft: 4 }}>
+          {m.title[lang]}
+        </Txt>
       </View>
 
       <View style={styles.center}>
@@ -181,17 +223,16 @@ function SessionView({ m, minutes, bg, gl, voice }: { m: Meditation; minutes: nu
               strokeLinecap="round"
             />
           </Svg>
-          {done ? (
-            <Icon name="checkmark" size={72} color="#fff" />
-          ) : (
-            <Pressable onPress={() => setRunning(!running)} accessibilityRole="button" accessibilityLabel="play pause" hitSlop={30}>
-              <Icon name={running ? 'pause' : 'play'} size={78} color="#fff" />
-            </Pressable>
-          )}
+          {done ? <Icon name="checkmark" size={72} color="#fff" /> : m.visual === 'aura' ? <BreathingDiya elapsed={elapsed} lang={gl} /> : <DiyaGlow />}
         </View>
-        <Txt size={28} color="#fff" style={{ marginTop: 18, letterSpacing: 1 }}>
+        <Txt size={24} color="#fff" style={{ marginTop: 16, letterSpacing: 1 }}>
           {fmtSecs(total - elapsed)}
         </Txt>
+        {done ? null : (
+          <Pressable onPress={() => setRunning(!running)} style={styles.pauseBtn} accessibilityRole="button" accessibilityLabel={running ? 'pause' : 'play'} hitSlop={16}>
+            <Icon name={running ? 'pause' : 'play'} size={26} color="#140806" />
+          </Pressable>
+        )}
       </View>
 
       <View style={[styles.captionBox, { paddingBottom: insets.bottom + 28 }]}>
@@ -233,6 +274,38 @@ function SlowZoom({ source, focus, total, running }: { source: number; focus: nu
     <Animated.View style={[StyleSheet.absoluteFill, { transform: [{ scale }] }]}>
       <Image source={source} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition={{ top: `${Math.round(focus * 100)}%`, left: '50%' }} />
     </Animated.View>
+  );
+}
+
+const DIYA = require('../../../assets/icons3d/diya-lit.png');
+const IN_S = 4;
+const OUT_S = 6;
+
+/** A lit diya that swells on a 4-second in-breath and settles on a 6-second out-breath, with the words to follow. */
+function BreathingDiya({ elapsed, lang }: { elapsed: number; lang: Lang }) {
+  const t = elapsed % (IN_S + OUT_S);
+  const inhale = t < IN_S;
+  const k = inhale ? t / IN_S : 1 - (t - IN_S) / OUT_S;
+  const ease = 0.5 - Math.cos(Math.PI * k) / 2;
+  const scale = 0.78 + 0.32 * ease;
+  return (
+    <View style={{ alignItems: 'center' }}>
+      <View style={[styles.diyaHalo, { transform: [{ scale }], opacity: 0.55 + 0.45 * ease }]} />
+      <Image source={DIYA} style={{ width: 120, height: 120, transform: [{ scale }] }} contentFit="contain" />
+      <Txt size={17} weight="bold" color="#FFE7B0" style={{ marginTop: 6 }}>
+        {inhale ? (lang === 'hi' ? 'साँस लें…' : 'Breathe in…') : lang === 'hi' ? 'धीरे से छोड़ें…' : 'Slowly out…'}
+      </Txt>
+    </View>
+  );
+}
+
+/** A steady lit diya for practices that have their own guide above. */
+function DiyaGlow() {
+  return (
+    <View style={{ alignItems: 'center', justifyContent: 'center' }}>
+      <View style={styles.diyaHalo} />
+      <Image source={DIYA} style={{ width: 110, height: 110 }} contentFit="contain" />
+    </View>
   );
 }
 
@@ -352,6 +425,8 @@ function Flame() {
 const styles = StyleSheet.create({
   jBtn: { width: 64, height: 64, borderRadius: 32, backgroundColor: '#F3C776', alignItems: 'center', justifyContent: 'center' },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  pauseBtn: { marginTop: 14, width: 56, height: 56, borderRadius: 28, backgroundColor: '#F3C776', alignItems: 'center', justifyContent: 'center' },
+  diyaHalo: { position: 'absolute', top: -10, width: 150, height: 150, borderRadius: 75, backgroundColor: 'rgba(255,200,115,0.28)' },
   aura: { position: 'absolute', alignSelf: 'center', top: '18%' },
   breath: { position: 'absolute', width: 150, height: 150, borderRadius: 75, backgroundColor: 'rgba(243,199,118,0.2)', borderWidth: 2, borderColor: 'rgba(243,199,118,0.75)' },
   captionBox: { minHeight: 140, alignItems: 'center', justifyContent: 'flex-end', paddingHorizontal: 16 },
