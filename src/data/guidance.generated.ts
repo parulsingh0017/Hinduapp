@@ -2,5 +2,24 @@
 
 /** Recorded Hindi guidance, keyed by the line's text. */
 export const GUIDANCE: Record<string, { dur: number; audio: number }> = {
-
+  "आराम से बैठ जाइए, या लेट जाइए। आँखें बंद कर लीजिए। आज कुछ करना नहीं है, बस सुनना है।": { dur: 8.44, audio: require('../../content/meditation/b1d46bf1d2.mp3') },
+  "एक लंबी साँस लीजिए… और धीरे से छोड़ दीजिए। जो डर अभी मन में है, उसे हटाने की कोशिश मत कीजिए। उसे रहने दीजिए।": { dur: 10, audio: require('../../content/meditation/26e8ff176a.mp3') },
+  "कल्पना कीजिए, आप एक पुराने मंदिर के आँगन में बैठे हैं। शाम है। दीये जल रहे हैं। हवा में सिंदूर और चमेली के तेल की खुशबू है।": { dur: 14.3, audio: require('../../content/meditation/e61a5fc863.mp3') },
+  "आपके ठीक पीछे कोई आकर खड़ा हुआ है। विशाल। शांत। मुड़कर देखने की ज़रूरत नहीं। आप जानते हैं, ये हनुमान जी हैं।": { dur: 14.01, audio: require('../../content/meditation/6a7b585ced.mp3') },
+  "उनका हाथ आपके कंधे पर है। भारी नहीं, गर्म। जैसे कोई बड़ा भाई कह रहा हो: मैं हूँ।": { dur: 7.85, audio: require('../../content/meditation/35ed6c0a4e.mp3') },
+  "जिस बात का डर है, उसे मन में एक बार साफ़-साफ़ देखिए। कोई बीमारी, कोई ख़बर, कोई इंसान, या आने वाला कल।": { dur: 10.23, audio: require('../../content/meditation/e7b7bdaf84.mp3') },
+  "अब देखिए। डर आपके सामने है, और हनुमान जी आपके पीछे। डर छोटा है। वे बहुत बड़े हैं।": { dur: 14.4, audio: require('../../content/meditation/ad3ac0c223.mp3') },
+  "मन ही मन कहिए: संकट कटै मिटै सब पीरा, जो सुमिरै हनुमत बलबीरा।": { dur: 6.17, audio: require('../../content/meditation/747d4bc9c5.mp3') },
+  "उन्होंने समुद्र लाँघा था, पर्वत उठाया था, जब किसी को उम्मीद नहीं थी। आपका यह बोझ भी वे उठा सकते हैं।": { dur: 9.14, audio: require('../../content/meditation/5aec31ff8e.mp3') },
+  "हर साँस के साथ महसूस कीजिए, उनकी ताक़त आपकी रीढ़ में उतर रही है। कंधे सीधे। छाती खुली।": { dur: 12.75, audio: require('../../content/meditation/e4889e97e0.mp3') },
+  "कुछ देर बस उनके साथ बैठे रहिए। कुछ बोलना नहीं है।": { dur: 6.6, audio: require('../../content/meditation/e04011e061.mp3') },
+  "भूत पिशाच निकट नहिं आवै, महाबीर जब नाम सुनावै।": { dur: 5.77, audio: require('../../content/meditation/62fbd5d97d.mp3') },
+  "धीरे-धीरे आँगन से वापस आइए। पर याद रखिए, वे पीछे खड़े हैं, और रहेंगे।": { dur: 9.77, audio: require('../../content/meditation/5095d84017.mp3') },
+  "जय बजरंगबली।": { dur: 1.32, audio: require('../../content/meditation/bfcd4218c0.mp3') },
+  "जहाँ हैं, वहीं ठीक है। बैठिए या लेट जाइए। आँखें बंद।": { dur: 10.45, audio: require('../../content/meditation/6e613a33a1.mp3') },
+  "आज मन भारी है, तो भारी रहने दीजिए। यहाँ आपको मज़बूत दिखने की ज़रूरत नहीं।": { dur: 6.46, audio: require('../../content/meditation/648fdaba02.mp3') },
+  "कल्पना कीजिए, आप बहुत छोटे हैं। छोटे बच्चे जितने। और आप बहुत थक गए हैं।": { dur: 9.24, audio: require('../../content/meditation/ba155856c5.mp3') },
+  "सामने माँ बैठी हैं, कमल के आसन पर। लाल साड़ी, सुनहरा किनारा। उनकी आँखों में कोई सवाल नहीं, बस प्यार।": { dur: 11.25, audio: require('../../content/meditation/dec34f3d15.mp3') },
+  "वे हाथ बढ़ाती हैं। आप जाकर उनकी गोद में सिर रख देते हैं।": { dur: 5.14, audio: require('../../content/meditation/291644d479.mp3') },
+  "उनका हाथ आपके बालों में है। धीरे… धीरे… जैसे बचपन में माँ सुलाती थीं।": { dur: 10.57, audio: require('../../content/meditation/c888eab950.mp3') },
 };
