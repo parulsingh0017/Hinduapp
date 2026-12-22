@@ -1,26 +1,99 @@
 {
  "id": "nau-mahine-22-poonch",
  "title": "पेट में आपकी भी पूँछ थी!",
- "hook": ["पेट में आपकी भी…", "पूँछ थी!"],
+ "hook": [
+  "पेट में आपकी भी…",
+  "पूँछ थी!"
+ ],
  "week": "5–8 हफ़्ते",
  "reviewed_by": null,
- "voice": { "exaggeration": 0.65, "cfg_weight": 0.4, "temperature": 0.7, "tempo": 1.08, "child": { "pitch": 320, "formant": 1.17, "range": 1.3 } },
+ "voice": {
+  "tempo": 1.0
+ },
  "sources": [
   "Human embryos have a tail with several vertebrae at around 4–6 weeks after conception (about weeks 6–8 of pregnancy); it regresses by about week 8 after conception, and the coccyx (tailbone) remains: Moore, The Developing Human, 11th ed.; Gray's Anatomy, 42nd ed.",
   "A jumping-gene (Alu) insertion in the TBXT gene, shared by humans and apes, helps explain tail loss in our ancestors about 25 million years ago: Xia et al., Nature 2024 (626:1042–1048).",
   "Images are AI-generated illustrations; the embryo is drawn."
  ],
  "beats": [
-  { "scene": "tail", "text": "मम्मी, पता है? पेट में, मेरी भी एक पूँछ थी!", "sfx": "sub_drop", "sfxGain": 0.5 },
-  { "scene": "tail", "text": "सच में! शुरू के हफ़्तों में, हर इंसान के बच्चे की, एक छोटी सी पूँछ होती है।", "week": "हर बच्चे की" },
-  { "scene": "tail", "text": "उसमें छोटी छोटी हड्डियाँ भी थीं, बिल्कुल रीढ़ की तरह।" },
-  { "scene": "fade", "text": "फिर आठवें हफ़्ते के आसपास, वो धीरे धीरे, अंदर ही अंदर ग़ायब हो गई।", "week": "ग़ायब!" },
-  { "scene": "spine", "text": "पर पूरी नहीं गई! उसका आख़िरी हिस्सा, आज भी आपकी रीढ़ के नीचे है। टेलबोन।", "week": "टेलबोन" },
-  { "scene": "fall", "text": "फिसलकर गिरने पर, जो हड्डी सबसे ज़्यादा दुखती है, वही!" },
-  { "scene": "monkey", "text": "तो बंदर की पूँछ रहती है, हमारी क्यों नहीं? हाल ही में, वैज्ञानिकों ने, एक जीन में, एक छोटा सा बदलाव पकड़ा।", "week": "एक जीन" },
-  { "scene": "dna", "text": "लाखों साल पहले, हमारे पुरखों में, ये बदलाव आया। और पूँछ, बस पेट तक ही रह गई।" },
-  { "scene": "kid", "text": "तो अगली बार, कोई आपको बंदर बोले, तो कहिए: हाँ, पेट में मेरी भी पूँछ थी!", "pause": 0.8 },
-  { "scene": "tail", "text": "अगले वीडियो में: प्रेगनेंसी टेस्ट की दो लाइनें, असल में, मेरा पहला मैसेज हैं!" }
+  {
+   "scene": "tail",
+   "who": "baby",
+   "text": "मम्मी, पता है? पेट में, मेरी भी एक पूँछ थी!",
+   "sfx": "sub_drop",
+   "sfxGain": 0.5
+  },
+  {
+   "scene": "tail",
+   "who": "maa",
+   "text": "सच में! शुरू के हफ़्तों में, हर इंसान के बच्चे की, एक छोटी सी पूँछ होती है।",
+   "week": "हर बच्चे की"
+  },
+  {
+   "scene": "tail",
+   "who": "maa",
+   "text": "उसमें छोटी छोटी हड्डियाँ भी होती हैं, बिल्कुल रीढ़ की तरह।"
+  },
+  {
+   "scene": "fade",
+   "who": "maa",
+   "text": "फिर आठवें हफ़्ते के आसपास, वो धीरे धीरे, अंदर ही अंदर ग़ायब हो जाती है।",
+   "week": "ग़ायब!"
+  },
+  {
+   "scene": "spine",
+   "who": "baby",
+   "text": "पर मेरी पूँछ, पूरी नहीं गई!"
+  },
+  {
+   "scene": "spine",
+   "who": "maa",
+   "text": "उसका आख़िरी हिस्सा, आज भी आपकी रीढ़ के नीचे है। टेलबोन।",
+   "week": "टेलबोन"
+  },
+  {
+   "scene": "fall",
+   "who": "maa",
+   "text": "फिसलकर गिरने पर, जो हड्डी सबसे ज़्यादा दुखती है, वही!"
+  },
+  {
+   "scene": "monkey",
+   "who": "maa",
+   "text": "तो बंदर की पूँछ रहती है, हमारी क्यों नहीं? हाल ही में, वैज्ञानिकों ने, एक जीन में, एक छोटा सा बदलाव पकड़ा।",
+   "week": "एक जीन"
+  },
+  {
+   "scene": "dna",
+   "who": "maa",
+   "text": "लाखों साल पहले, हमारे पुरखों में, ये बदलाव आया। और पूँछ, बस पेट तक ही रह गई।"
+  },
+  {
+   "scene": "kid",
+   "who": "maa",
+   "text": "तो अगली बार, कोई आपको बंदर बोले, तो कहिए,",
+   "pause": 0.25
+  },
+  {
+   "scene": "kid",
+   "who": "baby",
+   "text": "हाँ, पेट में मेरी भी पूँछ थी!",
+   "pause": 0.8
+  },
+  {
+   "scene": "tail",
+   "who": "maa",
+   "text": "अगले वीडियो में: प्रेगनेंसी टेस्ट की दो लाइनें, असल में, बच्चे का पहला मैसेज हैं!"
+  }
  ],
- "tail": 3.0
+ "tail": 3.0,
+ "voices": {
+  "baby": {
+   "ref": "bachcha_tight",
+   "speed": 1.1
+  },
+  "maa": {
+   "ref": "maa",
+   "speed": 0.85
+  }
+ }
 }
