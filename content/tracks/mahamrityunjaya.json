@@ -1,0 +1,16 @@
+{
+  "id": "mahamrityunjaya",
+  "title": {
+    "hi": "महामृत्युंजय मंत्र",
+    "en": "Mahamrityunjaya Mantra"
+  },
+  "deity": "shiva",
+  "kind": "mantra",
+  "lang": "sa",
+  "verses": [
+    "ॐ त्र्यम्बकं यजामहे\nसुगन्धिं पुष्टिवर्धनम्।\nउर्वारुकमिव बन्धनान्\nमृत्योर्मुक्षीय माऽमृतात्॥"
+  ],
+  "audio": "mahamrityunjaya.mp3",
+  "credit": "मूल रिकॉर्डिंग, अनुमति से",
+  "license": "permission obtained by the founder; used for user testing. Confirm the written permission before public release."
+}

@@ -168,6 +168,19 @@ export const DEITIES: Deity[] = [
     colors: ['#C0392B', '#4A0E0E'],
     glyph: 'स्कं',
   },
+  {
+    id: 'sai',
+    name: { hi: 'साईं बाबा', en: 'Sai Baba' },
+    altNames: { hi: 'शिरडी के साईं, सद्गुरु साईं, साईंनाथ', en: 'Sai of Shirdi, Sadguru Sai, Sainath' },
+    day: 4,
+    mantra: 'ॐ साईं राम',
+    about: {
+      hi: 'शिरडी के संत, जिन्होंने "सबका मालिक एक" और श्रद्धा-सबुरी का संदेश दिया। गुरुवार को विशेष रूप से पूजित।',
+      en: 'The saint of Shirdi, whose message was "one Master of all" and faith with patience (shraddha, saburi). Especially worshipped on Thursdays.',
+    },
+    colors: ['#E67E22', '#5A2A0A'],
+    glyph: 'साईं',
+  },
 ];
 
 export const deityById = (id: string) => DEITIES.find((d) => d.id === id);
