@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>मंदिर का रहस्य, केस 1: रामप्पा की तैरती ईंटें</title>
+<!--
+  Episode 1 of "मंदिर का रहस्य: सच या मान्यता?" (docs/reels/mandir-rahasya). Forward Chacha forwards that the bricks
+  of an 800-year-old temple float. The narrator investigates. Verdict: सच. UNESCO describes the Ramappa temple's
+  tower as built of "lightweight porous bricks, so-called floating bricks", on a "sand box" foundation; researchers
+  quoted in ThePrint put their density at 0.85–0.9 g/cc, lighter than water. The twist: light bricks on top and a
+  sand cushion below are 800-year-old engineering, not a miracle.
+  Render: SOCIAL_TTS_PYTHON=python3 npm run social:reel -- content/reels/mandir-01-ramappa --narrate <kokoro dir> [--variant b]
+-->
+<link rel="stylesheet" href="../mandir-kit/kit.css">
+</head>
+<body>
+<svg id="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="layer" id="spot"></div>
+<div class="layer" id="grain"></div>
+<div class="layer" id="vignette"></div>
+<div class="layer" id="endcard" style="opacity:0">
+  <div class="t0">मंदिर का रहस्य · केस नं. 1</div>
+  <div class="t1">रामप्पा मंदिर</div>
+  <div class="t2">फ़ैसला: <b style="color:#5FC48A">सच</b> · तैरती ईंटें, 800 साल पुरानी इंजीनियरिंग</div>
+  <div class="q">अगले केस पर आपका फ़ैसला?<br>तंजावुर मंदिर की परछाईं नहीं पड़ती: सच या मान्यता? 👇</div>
+  <div class="src">स्रोत: UNESCO विश्व धरोहर (2021), whc.unesco.org/en/list/1570<br>ThePrint (2021), प्रो. एम. पांडु रंगा राव, NIT वारंगल</div>
+</div>
+<div class="layer"><div id="badge">केस नं. 1 · <b>रामप्पा मंदिर, तेलंगाना</b></div></div>
+<div class="layer"><div id="cap"></div></div>
+
+<script>
+// scene: temple (night, Chacha, the meter, the stamp) | lab (the clues: UNESCO, the scale, the water tank) |
+// quake (the twist: light bricks on top, a sand cushion below).
+const VARIANT = location.hash === '#b' ? 'b' : 'a';
+const HOOK = {
+  a: { bubble: 'भाइयों! 800 साल पुराने मंदिर की ईंटें पानी में तैरती हैं! आगे भेजो!', key: 'तैरती' },
+  b: { bubble: 'ईंट पानी में डालो, डूबेगी ना? इस मंदिर की ईंट नहीं डूबती! आगे भेजो!', key: 'नहीं डूबती' },
+}[VARIANT];
+const BEATS = [
+  { scene: 'temple', beat: 'hook', text: '', voice: 'chacha', ...HOOK, sfx: 'pop' },
+  { scene: 'temple', beat: 'intro', text: 'तेलंगाना का रामप्पा मंदिर।', key: 'रामप्पा', sfx: 'bell' },
+  { scene: 'temple', beat: 'age', text: 'करीब 800 साल पहले, काकतीय राजाओं के समय बना।', key: '800' },
+  { scene: 'temple', beat: 'ask', text: 'तो… सच या मान्यता?', key: 'सच', sfx: 'whoosh' },
+  { scene: 'temple', beat: 'guess', text: 'कमेंट में अपना फ़ैसला लिखो!', key: 'फ़ैसला' },
+  { scene: 'temple', beat: 'count', text: '', hold: 3.2, sfx: 'tick' },
+  { scene: 'lab', beat: 'clue1', text: 'पहला सुराग: यूनेस्को।', key: 'यूनेस्को', sfx: 'pop' },
+  { scene: 'lab', beat: 'unesco', text: 'यूनेस्को ने लिखा है: इसके शिखर में हल्की, छेदों वाली ईंटें हैं,', key: 'हल्की' },
+  { scene: 'lab', beat: 'floating', text: 'जिन्हें कहते हैं, तैरती ईंटें।', key: 'तैरती' },
+  { scene: 'lab', beat: 'clue2', text: 'दूसरा सुराग: वज़न।', key: 'वज़न', sfx: 'pop' },
+  { scene: 'lab', beat: 'heavy', text: 'आम ईंट, उतने ही पानी से करीब दोगुनी भारी।', key: 'भारी', sfx: 'whoosh' },
+  { scene: 'lab', beat: 'sink', text: 'पानी में डालो, डूब गई।', key: 'डूब', sfx: ['splash', 'bubbles'] },
+  { scene: 'lab', beat: 'float', text: 'और शोधकर्ताओं के अनुसार, रामप्पा की ईंट पानी से हल्की!', key: 'हल्की', sfx: 'splash' },
+  { scene: 'temple', beat: 'verdict', text: 'तो फ़ैसला…', key: 'फ़ैसला', hold: 1.6, silence: true },
+  { scene: 'temple', beat: 'stamp', text: 'सच!', key: 'सच', sfx: ['stamp', 'tada'] },
+  { scene: 'temple', beat: 'gloat', text: '', voice: 'chacha', bubble: 'देखा! चाचा का फ़ॉरवर्ड कभी गलत नहीं होता!', key: 'कभी' },
+  { scene: 'temple', beat: 'tease', text: 'इस बार तो सही निकले, चाचा।', key: 'इस बार' },
+  { scene: 'quake', beat: 'twist', text: 'पर असली कमाल सुनो।', key: 'कमाल', sfx: 'whoosh' },
+  { scene: 'quake', beat: 'light', text: 'हल्की ईंटें ऊपर, ताकि मंदिर पर भार कम रहे,', key: 'ऊपर' },
+  { scene: 'quake', beat: 'sand', text: 'और नींव में रेत का गद्दा,', key: 'रेत' },
+  { scene: 'quake', beat: 'shake', text: 'ताकि भूकंप के झटके कम लगें।', key: 'भूकंप', sfx: 'rumble' },
+  { scene: 'quake', beat: 'engg', text: 'चमत्कार नहीं, 800 साल पुरानी इंजीनियरिंग!', key: 'इंजीनियरिंग', sfx: 'bell' },
+  { scene: 'temple', beat: 'next', text: 'अगला केस: तंजावुर का मंदिर, जिसकी परछाईं नहीं पड़ती?', key: 'परछाईं', sfx: 'gong' },
+];
+const CAP_Y = { temple: 372, lab: 372, quake: 372 };
+const EP = { endLen: 4.0 };
+</script>
+<script src="../mandir-kit/kit.js"></script>
+<script>
+// ---------------- the temple at night ----------------
+const T = { root: el('g') };
+T.cam = el('g', {}, T.root);
+T.sky = nightSky(T.cam);
+T.temple = dravidaTemple(T.cam, 1, 6);
+T.diyas = diyaRow(T.cam, 140, 940, 1560, 8);
+T.meter = mysteryMeter(T.cam);
+T.count = countdown(T.cam);
+T.stamp = verdictStamp(T.cam, 'sach');
+T.ch = chacha(T.cam, 250, 1780, 1.05);
+T.unesco = el('g', { opacity: 0, filter: GLOW }, T.cam);
+el('circle', { r: 60, fill: 'none', stroke: '#7FB3E8', 'stroke-width': 6 }, T.unesco);
+el('text', { y: 12, 'text-anchor': 'middle', 'font-family': 'Mukta', 'font-weight': 700, 'font-size': 26, fill: '#BFDCF8' }, T.unesco).textContent = 'UNESCO';
+
+// ---------------- the lab: the clues, on a case-file desk ----------------
+const Lb = { root: el('g', { opacity: 0 }) };
+Lb.cam = el('g', {}, Lb.root);
+el('rect', { x: -400, y: -400, width: 1900, height: 2700, fill: radial('desk', [[0, '#F3E2C0'], [0.65, '#D9B98A'], [1, '#8A6A45']], '50%', '50%', '70%') }, Lb.cam);
+dotsAlong(Lb.cam, 'M60,560 L1020,560 L1020,1600 L60,1600 Z', '#7A5A3A', 26, 4, 0.5);
+el('text', { x: 540, y: 1660, 'text-anchor': 'middle', 'font-family': 'Mukta', 'font-weight': 700, 'font-size': 40, fill: '#6B4A2A', opacity: 0.7, 'letter-spacing': 4 }, Lb.cam).textContent = 'केस फ़ाइल · रामप्पा';
+// The UNESCO page, with its line highlighted.
+Lb.doc = el('g', { opacity: 0, filter: CUT }, Lb.cam);
+el('rect', { x: -330, y: -380, width: 660, height: 760, rx: 10, fill: '#FFFDF6', stroke: INK, 'stroke-width': 4 }, Lb.doc);
+el('circle', { cx: -230, cy: -280, r: 54, fill: 'none', stroke: '#3A6EA8', 'stroke-width': 6 }, Lb.doc);
+el('text', { x: -230, y: -270, 'text-anchor': 'middle', 'font-family': 'Mukta', 'font-weight': 700, 'font-size': 24, fill: '#3A6EA8' }, Lb.doc).textContent = 'UNESCO';
+el('text', { x: 80, y: -290, 'text-anchor': 'middle', 'font-family': 'Mukta', 'font-weight': 700, 'font-size': 34, fill: INK }, Lb.doc).textContent = 'विश्व धरोहर · 2021';
+el('text', { x: 80, y: -248, 'text-anchor': 'middle', 'font-family': 'Mukta', 'font-weight': 500, 'font-size': 28, fill: '#6B5A4A' }, Lb.doc).textContent = 'Rudreswara (Ramappa) Temple';
+for (let i = 0; i < 9; i++) if (i !== 4) el('rect', { x: -270, y: -170 + i * 52, width: i % 3 === 2 ? 380 : 540, height: 14, rx: 7, fill: '#D8D0C4' }, Lb.doc);
+Lb.hi = el('rect', { x: -284, y: -6, width: 0, height: 56, rx: 8, fill: '#FFE14A', opacity: 0.75 }, Lb.doc);
+el('text', { x: -270, y: 34, 'font-family': 'Mukta', 'font-weight': 700, 'font-size': 32, fill: INK }, Lb.doc).textContent = '…lightweight porous bricks, so-called';
+Lb.hi2 = el('rect', { x: -284, y: 48, width: 0, height: 56, rx: 8, fill: '#FFE14A', opacity: 0.75 }, Lb.doc);
+el('text', { x: -270, y: 88, 'font-family': 'Mukta', 'font-weight': 700, 'font-size': 36, fill: '#B4473A' }, Lb.doc).textContent = '"floating bricks"…';
+// A brick: an ordinary red one, or a Ramappa one (pale, full of little pores).
+function brick(parent, kind) {
+  const g = el('g', {}, parent);
+  el('path', { d: 'M-80,-30 L80,-30 L80,30 L-80,30Z', fill: kind === 'ramappa' ? '#E8CFA0' : '#B4473A', stroke: INK, 'stroke-width': 4 }, g);
+  el('path', { d: 'M-80,-30 L-60,-44 L100,-44 L80,-30Z M80,-30 L100,-44 L100,16 L80,30Z', fill: kind === 'ramappa' ? '#D4B884' : '#8E3428', stroke: INK, 'stroke-width': 3 }, g);
+  if (kind === 'ramappa') for (let i = 0; i < 22; i++) el('circle', { cx: -70 + ((i * 37) % 140), cy: -22 + ((i * 23) % 46), r: 3 + (i % 3), fill: '#A8895A' }, g);
+  else el('path', { d: 'M-80,0 L80,0 M0,-30 L0,0 M-40,0 L-40,30 M40,0 L40,30', stroke: '#7A2A20', 'stroke-width': 3 }, g);
+  return g;
+}
+// The balance: a brick against the same volume of water.
+Lb.scale = el('g', { opacity: 0 }, Lb.cam);
+el('path', { d: 'M0,0 L0,-300 M-90,0 L90,0', stroke: '#6B4A2A', 'stroke-width': 18, 'stroke-linecap': 'round' }, Lb.scale);
+el('path', { d: 'M-24,-300 L0,-336 L24,-300Z', fill: GOLD, stroke: INK, 'stroke-width': 4 }, Lb.scale);
+Lb.beam = el('g', {}, Lb.scale);
+el('path', { d: 'M-300,0 L300,0', stroke: '#8A6A2A', 'stroke-width': 14, 'stroke-linecap': 'round' }, Lb.beam);
+Lb.pans = [-1, 1].map((sd) => {
+  const g = el('g', {}, Lb.beam);
+  el('path', { d: `M${sd * 300},0 L${sd * 300 - 80},150 M${sd * 300},0 L${sd * 300 + 80},150`, stroke: '#6B4A2A', 'stroke-width': 4 }, g);
+  el('path', { d: `M${sd * 300 - 110},150 Q${sd * 300},200 ${sd * 300 + 110},150Z`, fill: GOLD, stroke: INK, 'stroke-width': 4 }, g);
+  return g;
+});
+Lb.sBrick = brick(Lb.cam, 'normal');
+Lb.sWater = el('g', {}, Lb.cam);
+el('path', { d: 'M-70,-40 L70,-40 L70,40 L-70,40Z', fill: '#7CC4E4', stroke: INK, 'stroke-width': 4, opacity: 0.9 }, Lb.sWater);
+el('path', { d: 'M-70,-24 q35,-14 70,0 q35,14 70,0', stroke: '#FFFFFF', 'stroke-width': 4, fill: 'none', opacity: 0.7 }, Lb.sWater);
+Lb.labels = [['आम ईंट', -300], ['उतना ही पानी', 300]].map(([s, x]) => { const tx = el('text', { x, y: 270, 'text-anchor': 'middle', 'font-family': 'Mukta', 'font-weight': 700, 'font-size': 38, fill: '#6B1E18' }, Lb.scale); tx.textContent = s; return tx; });
+// The water tank: the ordinary brick sinks, the Ramappa brick floats.
+Lb.tank = el('g', { opacity: 0 }, Lb.cam);
+el('rect', { x: -420, y: -260, width: 840, height: 560, rx: 16, fill: '#EAF6FB', stroke: INK, 'stroke-width': 6, opacity: 0.6 }, Lb.tank);
+Lb.water = el('path', { fill: '#7CC4E4', opacity: 0.75 }, Lb.tank);
+el('path', { d: 'M0,-260 L0,300', stroke: INK, 'stroke-width': 3, 'stroke-dasharray': '10 12', opacity: 0.4 }, Lb.tank);
+Lb.tBricks = [brick(Lb.tank, 'normal'), brick(Lb.tank, 'ramappa')];
+Lb.tLabels = [['आम ईंट', -210], ['रामप्पा की ईंट', 210]].map(([s, x]) => { const tx = el('text', { x, y: 370, 'text-anchor': 'middle', 'font-family': 'Mukta', 'font-weight': 700, 'font-size': 40, fill: '#6B1E18' }, Lb.tank); tx.textContent = s; return tx; });
+Lb.bubbles = [];
+for (let i = 0; i < 10; i++) Lb.bubbles.push(el('circle', { r: 6 + (i % 3) * 4, fill: 'none', stroke: '#FFFFFF', 'stroke-width': 3, opacity: 0 }, Lb.tank));
+Lb.splash = [0, 1].map(() => ripples(Lb.tank, '#FFFFFF', 2));
+
+// ---------------- the twist: the temple in cross-section, on its sand cushion ----------------
+const Q = { root: el('g', { opacity: 0 }) };
+Q.cam = el('g', {}, Q.root);
+el('rect', { x: -400, y: -400, width: 1900, height: 1800, fill: radial('dusk', [[0, '#5A5A8A'], [1, '#1E2A44']], '50%', '80%', '80%') }, Q.cam);
+Q.ground = el('g', {}, Q.cam);
+[['#6B4A2E', 1340], ['#5A3E26', 1520], ['#4A321E', 1700]].forEach(([c, y]) => {
+  el('rect', { x: -600, y, width: 2300, height: 800, fill: c }, Q.ground);
+  dotsAlong(Q.ground, `M-600,${y + 6} L1700,${y + 6}`, '#8A6A45', 26, 3, 0.6);
+});
+Q.sandG = el('g', {}, Q.cam);
+el('rect', { x: 260, y: 1340, width: 560, height: 200, fill: '#E8C870', stroke: INK, 'stroke-width': 4 }, Q.sandG);
+Q.grains = [];
+for (let i = 0; i < 80; i++) Q.grains.push({ c: el('circle', { r: 4 + (i % 3), fill: '#B8963E' }, Q.sandG), x: 280 + ((i * 53) % 520), y: 1360 + ((i * 29) % 160) });
+Q.tWrap = el('g', {}, Q.cam);
+Q.temple = dravidaTemple(Q.tWrap, 1, 6);
+Q.temple.g.setAttribute('transform', 'translate(540,1340) scale(0.9)');
+Q.topGlow = el('ellipse', { cx: 540, cy: 860, rx: 200, ry: 230, fill: '#FFF1B0', opacity: 0, filter: SOFT }, Q.tWrap);
+Q.feather = el('g', { opacity: 0 }, Q.tWrap);
+el('path', { d: 'M0,60 C-40,0 -30,-60 0,-90 C30,-60 40,0 0,60Z', fill: '#FFF4E2', stroke: INK, 'stroke-width': 4 }, Q.feather);
+el('path', { d: 'M0,60 L0,-80', stroke: INK, 'stroke-width': 3 }, Q.feather);
+Q.tagLight = tag(Q.cam, 'हल्की ईंटें', 860, 820);
+Q.tagSand = tag(Q.cam, 'रेत का गद्दा', 540, 1640);
+Q.arrows = el('g', { opacity: 0 }, Q.cam);
+[300, 780].forEach((x) => el('path', { d: `M${x},1580 l0,-60 m-24,24 l24,-24 l24,24`, stroke: '#FFD25E', 'stroke-width': 10, fill: 'none', 'stroke-linecap': 'round' }, Q.arrows));
+Q.wave = ripples(Q.cam, '#FFD25E', 3);
+
+// ---------------- scenes ----------------
+const SCENES = {
+  temple: { root: T.root, draw(t) {
+    // Camera: Chacha up close for the hook; back for the temple; settle on the meter; push in for the stamp; back
+    // out with Chacha for the gloat and the next case.
+    const [z, cx, cy] = keyed(t, [
+      [0, [1.15, 420, 1280]],
+      [at('intro'), [0.95, 540, 1080], 1.4],
+      [at('ask'), [1.0, 540, 1040], 0.8],
+      [at('verdict'), [1.12, 540, 960], 1.2],
+      [at('gloat'), [1.0, 480, 1150], 0.8],
+      [at('next'), [0.95, 540, 1080], 1.0],
+    ]);
+    shoot(T.cam, z, cx, cy);
+    T.sky.twinkle(t);
+    T.diyas.flicker(t);
+    T.temple.g.setAttribute('transform', 'translate(560,1520) scale(0.92)');
+    // The meter swings while we guess; settles on सच at the stamp.
+    const mOn = clamp((t - at('ask')) / 0.4) * (1 - clamp((t - at('gloat')) / 0.4));
+    T.meter.g.setAttribute('opacity', mOn.toFixed(2));
+    T.meter.g.setAttribute('transform', `translate(540,860) scale(0.8)`);
+    T.meter.set(t, 1, t >= at('stamp') ? clamp((t - at('stamp')) / 0.6) : 0);
+    T.count.at(870, 1080, t >= at('count') ? clamp((t - at('count')) / Math.max(0.5, endOf('count') - at('count'))) : 0);
+    T.stamp.at(540, 1180, t >= at('stamp') ? clamp((t - at('stamp')) / 0.7) * (1 - clamp((t - at('next')) / 0.4)) : 0);
+    T.unesco.setAttribute('opacity', 0);
+    // Chacha: in for the hook, out while the narrator investigates, back for the stamp, sheepish-proud at the tease,
+    // phone up for the next case.
+    const chIn = Math.max(1 - clamp((t - at('intro')) / 0.6), clamp((t - at('stamp') - 0.3) / 0.6));
+    const mood = t >= at('tease') && t < at('next') ? 'sheepish' : t >= at('stamp') && t < at('gloat') ? 'shock' : 'proud';
+    T.ch.pose(t, { mood, phoneUp: t < at('intro') || t >= at('next') ? 1 : 0.3, bob: t < at('intro') || (t >= at('gloat') && t < at('tease')) ? 1 : 0.2 });
+    T.ch.g.setAttribute('transform', `translate(${lerp(-300, 250, ease(chIn))},${1780 - (mood === 'proud' ? Math.abs(Math.sin(t * 5)) * 8 : 0)}) scale(1.05)`);
+    return t >= at('verdict') && t < at('gloat') ? [540, 1000, 560] : [540, 1100, 640];
+  } },
+  lab: { root: Lb.root, draw(t) {
+    const [z, cx, cy] = keyed(t, [[0, [1.0, 540, 1000]], [at('unesco'), [1.15, 540, 1020], 1.0], [at('clue2'), [1.0, 540, 1000], 0.6], [at('sink'), [1.08, 540, 1060], 0.8]]);
+    shoot(Lb.cam, z, cx, cy);
+    // Clue 1: the UNESCO page drops onto the desk, its line highlighted.
+    const docOn = clamp((t - at('clue1') + 0.1) / 0.5) * clamp((at('clue2') - t) / 0.4);
+    Lb.doc.setAttribute('opacity', docOn.toFixed(2));
+    Lb.doc.setAttribute('transform', `translate(540,${lerp(900, 1060, ease(clamp((t - at('clue1')) / 0.6)))}) rotate(-3)`);
+    Lb.hi.setAttribute('width', (600 * ease(clamp((t - at('unesco') - 0.5) / 1.2))).toFixed(1));
+    Lb.hi2.setAttribute('width', (340 * ease(clamp((t - at('floating')) / 0.8))).toFixed(1));
+    // Clue 2: the balance tips toward the ordinary brick.
+    const scOn = clamp((t - at('clue2') + 0.1) / 0.4) * clamp((at('sink') - t) / 0.4);
+    Lb.scale.setAttribute('opacity', scOn.toFixed(2));
+    Lb.scale.setAttribute('transform', 'translate(540,1300)');
+    const tip = -14 * ease(clamp((t - at('heavy') - 0.3) / 0.9)) + Math.sin(t * 6) * 1.5 * scOn;
+    Lb.beam.setAttribute('transform', `translate(0,-300) rotate(${tip})`);
+    const pan = (sd) => { const a = (tip * Math.PI) / 180; return [540 + Math.cos(a) * sd * 300, 1300 - 300 + Math.sin(a) * sd * 300 + 120]; };
+    const [bx, by] = pan(-1), [wx, wy] = pan(1);
+    Lb.sBrick.setAttribute('transform', `translate(${bx},${by})`); Lb.sBrick.setAttribute('opacity', scOn.toFixed(2));
+    Lb.sWater.setAttribute('transform', `translate(${wx},${wy})`); Lb.sWater.setAttribute('opacity', scOn.toFixed(2));
+    // The tank: drop the ordinary brick (sinks, bubbles), then the Ramappa brick (bobs at the surface).
+    const tkOn = clamp((t - at('sink') + 0.2) / 0.4);
+    Lb.tank.setAttribute('opacity', tkOn.toFixed(2));
+    Lb.tank.setAttribute('transform', 'translate(540,1080)');
+    const surf = -120;
+    let d = `M-416,${surf}`;
+    for (let x = -416; x <= 416; x += 26) d += ` L${x},${surf + Math.sin(x / 40 + t * 3) * 6}`;
+    Lb.water.setAttribute('d', d + ' L416,296 L-416,296Z');
+    const s1 = clamp((t - at('sink') - 0.2) / 1.4);
+    const y1 = s1 < 0.25 ? lerp(-420, surf, ease(s1 / 0.25)) : lerp(surf, 250, ease((s1 - 0.25) / 0.75));
+    Lb.tBricks[0].setAttribute('transform', `translate(-210,${y1}) rotate(${s1 * 12})`);
+    const s2 = clamp((t - at('float') - 0.4) / 1.2);
+    const y2 = s2 < 0.3 ? lerp(-420, surf + 30, ease(s2 / 0.3)) : surf + 6 + Math.sin(t * 3) * 8 + 24 * Math.exp(-(s2 - 0.3) * 6) * Math.cos((s2 - 0.3) * 30);
+    Lb.tBricks[1].setAttribute('transform', `translate(210,${y2}) rotate(${Math.sin(t * 2) * 3})`);
+    Lb.tBricks[1].setAttribute('opacity', s2 > 0 ? 1 : 0);
+    Lb.splash[0].at(-210, surf, s1 > 0.25 ? clamp((s1 - 0.25) * 3) : 0, 120);
+    Lb.splash[1].at(210, surf, s2 > 0.3 ? clamp((s2 - 0.3) * 3) : 0, 120);
+    Lb.bubbles.forEach((b, i) => {
+      const k = ((t * 0.6 + i / Lb.bubbles.length) % 1);
+      b.setAttribute('cx', -210 + Math.sin(i * 2 + t * 3) * 30); b.setAttribute('cy', lerp(240, surf, k));
+      b.setAttribute('opacity', (s1 > 0.4 && t < at('float') + 1 ? Math.sin(k * Math.PI) * 0.8 : 0).toFixed(2));
+    });
+    return t >= at('sink') ? [540, 1060, 560] : [540, 1040, 600];
+  } },
+  quake: { root: Q.root, draw(t) {
+    const [z, cx, cy] = keyed(t, [[0, [0.95, 540, 1100]], [at('light'), [1.15, 560, 960], 1.0], [at('sand'), [1.1, 540, 1340], 1.0], [at('shake'), [0.95, 540, 1150], 0.8]]);
+    // The quake: the ground shakes hard; the sand cushion softens it, so the temple barely moves.
+    const shake = t >= at('shake') && t < at('engg') + 0.3 ? Math.sin(clamp((t - at('shake')) / 2.2) * Math.PI) : 0;
+    const g = Math.sin(t * 34) * 26 * shake;
+    shoot(Q.cam, z, cx + g * 0.3, cy);
+    Q.ground.setAttribute('transform', `translate(${g},0)`);
+    Q.sandG.setAttribute('transform', `translate(${g * 0.5},0)`);
+    Q.grains.forEach((gr, i) => { gr.c.setAttribute('cx', gr.x + Math.sin(t * 40 + i) * 5 * shake); gr.c.setAttribute('cy', gr.y + Math.cos(t * 37 + i) * 4 * shake); });
+    Q.tWrap.setAttribute('transform', `translate(${g * 0.12},0)`);
+    Q.wave.at(540, 1560, shake > 0 ? ((t - at('shake')) * 1.4) % 1 : 0, 300);
+    Q.arrows.setAttribute('opacity', (shake * 0.9).toFixed(2));
+    // Light bricks on top: a glow and a feather; then the sand cushion.
+    const lt = Math.sin(clamp((t - at('light')) / Math.max(1.4, endOf('light') - at('light'))) * Math.PI);
+    Q.topGlow.setAttribute('opacity', (0.7 * lt).toFixed(2));
+    Q.feather.setAttribute('opacity', lt.toFixed(2));
+    Q.feather.setAttribute('transform', `translate(${760 + Math.sin(t * 2) * 20},${760 + Math.sin(t * 3) * 14}) rotate(${Math.sin(t * 2) * 20})`);
+    placeTag(Q.tagLight, t, t >= at('light') ? beatK('light', t, 0.5) * (1 - beatK('sand', t, 0.4)) : 0);
+    placeTag(Q.tagSand, t, t >= at('sand') ? beatK('sand', t, 0.5) : 0);
+    return t >= at('sand') && t < at('shake') ? [540, 1440, 460] : [540, 1080, 640];
+  } },
+};
+runReel(SCENES);
+</script>
+</body>
+</html>

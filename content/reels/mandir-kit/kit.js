@@ -8,8 +8,10 @@ let cursor = LEAD;
 const TL = BEATS.map((b, i) => {
   const words = (b.text || b.bubble || '').split(/\s+/).filter(Boolean).length;
   const d = SPOKEN ? SPOKEN[i] + (/[।!?…—]\s*$/.test(b.text) ? 0.45 : 0.05) + (b.silence ? 0.6 : 0) : Math.max(1.6, words * 0.42 + 0.4);
-  const item = { ...b, start: +cursor.toFixed(2), end: +(cursor + d).toFixed(2) };
-  cursor += d;
+  // hold: a beat that lasts at least this long whatever is said (the countdown, the pause before the verdict).
+  const dd = b.hold ? Math.max(d, b.hold) : d;
+  const item = { ...b, start: +cursor.toFixed(2), end: +(cursor + dd).toFixed(2) };
+  cursor += dd;
   return item;
 });
 const END_START = cursor + 0.5;
@@ -276,11 +278,12 @@ function mysteryMeter(parent) {
 }
 // The verdict: a rubber stamp that slams down. kind: 'sach' | 'aadha' | 'manyata'.
 function verdictStamp(parent, kind) {
-  const [text, col] = { sach: ['सच', '#3E8A5A'], aadha: ['आधा सच', '#D9772B'], manyata: ['मान्यता', '#6A5AB0'] }[kind];
+  // galat: a physical claim that's false (the forward was wrong). Never used for a matter of faith: that's मान्यता.
+  const [text, col] = { sach: ['सच', '#3E8A5A'], aadha: ['आधा सच', '#D9772B'], manyata: ['मान्यता', '#6A5AB0'], galat: ['ग़लत फ़ॉरवर्ड', '#B4362B'] }[kind];
   const g = el('g', { opacity: 0 }, parent);
-  el('rect', { x: -300, y: -110, width: 600, height: 220, rx: 26, fill: 'none', stroke: col, 'stroke-width': 18 }, g);
+  el('rect', { x: -300, y: -110, width: 600, height: 220, rx: 26, fill: '#FFF6E4', 'fill-opacity': 0.88, stroke: col, 'stroke-width': 18 }, g);
   el('rect', { x: -270, y: -82, width: 540, height: 164, rx: 16, fill: 'none', stroke: col, 'stroke-width': 5, 'stroke-dasharray': '14 10' }, g);
-  const tx = el('text', { y: 44, 'text-anchor': 'middle', 'font-family': 'Tiro', 'font-size': 130, fill: col }, g);
+  const tx = el('text', { y: 44, 'text-anchor': 'middle', 'font-family': 'Tiro', 'font-size': text.length > 8 ? 84 : 130, fill: col }, g);
   tx.textContent = text;
   return {
     g,

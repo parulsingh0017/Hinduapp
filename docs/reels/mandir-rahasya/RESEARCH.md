@@ -1,0 +1,28 @@
+# Fact-check: 15 viral temple claims
+
+Researched for this series on 22 December 2026. The sources are search results: UNESCO, The Hindu, ThePrint, Indian Express and BBC pages could not be opened directly from the research session. **Before publishing an episode, open its 2–3 key links and check them.** Anything marked *(unverified)* was only found on blogs or travel sites and must not be stated as fact.
+
+## The verdicts
+
+| # | Temple | Claim | Verdict | Use |
+|---|---|---|---|---|
+| 1 | Brihadeeswarar, Thanjavur | "No shadow at noon" | **False.** But Thanjavur has 2 Zero Shadow Days a year (17 Apr, 25 Aug) when nothing casts a shadow at noon ([Astronomical Society of India](https://astron-soc.in/outreach/activities/zero-shadow-day/)) | Post around 17 April |
+| 1b | Brihadeeswarar | "An 80-ton capstone" | **आधा सच.** It is one stone, about 70 t by [ICOMOS](https://whc.unesco.org/archive/advisory_body_evaluation/250bis.pdf) and over 80 t by [IndianCulture](https://www.indianculture.gov.in/stories/title=Dakshina_Meru:_The_Brihadeswara_Temple_/nid=2677390); say "70–80 टन". The vimana is 60.96 m tall ([ASI](https://asi.nic.in/chola-temple-brhadisvara-the-temple/)). The 6.5 km ramp is *(unverified)* | |
+| 2 | Ramappa, Telangana | "Its bricks float" | **सच.** The tower is built of "lightweight porous bricks, so-called floating bricks" and stands on a "sand box" foundation ([UNESCO](https://whc.unesco.org/en/list/1570)); World Heritage since 2021. Density 0.85–0.9 g/cc vs water's 1.0, per Prof. M. Pandu Ranga Rao (NIT Warangal) in [ThePrint](https://theprint.in/india/floating-bricks-sandbox-tech-engineering-skill-behind-13th-c-telangana-temples-unesco-tag/706524/); not peer-reviewed, so say "शोधकर्ताओं के अनुसार". The brick mix (clay, acacia, chaff, myrobalan) is *(unverified)* | **Pilot** |
+| 3 | Konark | "The wheels are sundials" | **आधा सच.** 24 wheels about 3 m across, 7 horses, built under Narasimha Deva I ([UNESCO](https://whc.unesco.org/en/list/246/)); designed as sundials, accuracy never measured. The wheel is on the ₹10 note ([RBI](https://www.rbi.org.in/commonman/English/Scripts/PressReleases.aspx?Id=2491)) | ₹10 hook |
+| 4 | Kailasa, Ellora | "Carved top-down from one rock" | **सच.** One monolith; top-down is the scholarly consensus. Courtyard 82 × 46 m, rock face 32 m ([UNESCO](https://whc.unesco.org/en/list/243/)). 1.5–2 million cubic feet of rock removed ([IndianCulture](https://indianculture.gov.in/stories/kailasa-majestic-temple-ellora)). Copper-plate line "how did I build this?" ([Sahapedia](https://www.sahapedia.org/the-architecture-of-ellora-caves)) | |
+| 5 | Hampi Vittala | "Musical stone pillars" | **सच.** Solid granite, flexural vibration (J. Acoust. Soc. Am. 124(2):911–917, 2008; [IAS](https://repository.ias.ac.in/97974)). Tapping is now banned ([Deccan Herald](https://www.deccanherald.com/india/karnataka/hampi-musical-pillars-heritage-activists-strike-a-note-of-caution-939498.html)) | |
+| 6 | Puri Jagannath | Flag, birds, daily climb | The climb is **सच**; the flag against the wind is **मान्यता**; "no birds" is false (eagles filmed in 2025, [OrissaPOST](https://www.orissapost.com/puri-viral-video-eagle-flies-away-with-patitapabana-flag-stirs-fear-among-devotees)); "no planes" is because of the DGCA no-fly zone ([OdishaTV](https://odishatv.in/odisha/dgca-declares-puri-jagannath-temple-as-red-zone-for-3-years-anti-drone-systems-deployed-10550975)) | High sensitivity: later |
+| 7 | Puri kitchen | "The top pot cooks first" | **आधा सच.** Stacked cooking and single-use pots are documented ([Orissa Review](https://magazines.odisha.gov.in/orissareview/june2006/engpdf/80-81.pdf)); "top first" is tradition, untested | |
+| 8 | Kedarnath | The Bhim Shila | **सच** as an event (a ~9 m boulder, Wadia Institute, [DTE](https://www.downtoearth.org.in/news/uttarakhand-disaster-experts-recommend-ban-on-new-construction-around-kedarnath-temple-42586)); divine placement is **मान्यता** | Thousands died: grief, not spectacle |
+| 9 | Somnath Baan Stambh | "No land till the South Pole" | **आधा सच.** Along 70.4°E, Kerguelen's Courbet Peninsula (~70.2–70.6°E) is in the way. **Check on Google Earth first** | High sensitivity |
+| 10 | Stambheshwar, Gujarat | "Vanishes into the sea" | **सच.** The linga is submerged at high tide ([Bharuch district](https://bharuch.nic.in/places-of-interest/)). The tidal-range line needs a source | |
+| 11 | Modhera | "Equinox sun on the deity" | **आधा सच.** Built to face the equinox sunrise ([UNESCO Tentative](https://whc.unesco.org/en/tentativelists/6627/)); the idol is gone. Twist: India's first 24×7 solar village, 2022 ([PIB](https://pib.gov.in/PressReleseDetailm.aspx?PRID=1866334)) | |
+| 12 | Lepakshi | "The hanging pillar" | **आधा सच.** One corner touches the floor ([Deccan Herald](https://www.deccanherald.com/archives/built-stones-big-stories-2023506)); the British engineer story is *(unverified)* | |
+| 13 | Karni Mata | The rats | **सच** (*Rattus rattus*, ~20–25k); the reincarnation belief is **मान्यता**. Never call them pests | High sensitivity |
+| 14 | Kal Bhairav, Ujjain | "The deity drinks the liquor" | **मान्यता.** Never claim a hidden channel | High sensitivity |
+| 15 | Kamakhya | Ambubachi | **मान्यता.** Do it as a celebration, not a verdict | Very high sensitivity |
+
+**Excluded:** Mehandipur Balaji. Its claims involve people in real mental distress, and a verdict format could mock them or seem to endorse skipping medical care.
+
+**The first five, in order:** Thanjavur (time it for 17 April), Ramappa, Konark, Kailasa, Hampi. That's one सच, two आधा सच and one myth corrected, to build the channel's credibility before the emotionally loaded ones (Puri, Somnath, Kedarnath).

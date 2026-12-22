@@ -1,6 +1,10 @@
 # "मंदिर का रहस्य: सच या मान्यता?" (temple secrets) on the explain-how channel
 
-Every episode takes one temple "mystery" that circulates on WhatsApp and gives it a verdict: **सच** (true), **आधा सच** (half true) or **मान्यता** (a matter of faith). Most of the genre repeats false claims ("no shadow at noon", "no bird flies over"). Those get views, then debunks in the comments. This series checks every claim first, and its angle is that **the true story is usually more amazing than the forward.**
+Every episode takes one temple "mystery" that circulates on WhatsApp and gives it a verdict:
+- **सच**: true.
+- **आधा सच**: half true.
+- **मान्यता**: a matter of faith, which we don't judge.
+- **ग़लत फ़ॉरवर्ड**: a physical claim that's false. The forward was wrong, not the faith; never use it for a faith claim. Most of the genre repeats false claims ("no shadow at noon", "no bird flies over"). Those get views, then debunks in the comments. This series checks every claim first, and its angle is that **the true story is usually more amazing than the forward.**
 
 ## Why it's fun, not a lecture
 
