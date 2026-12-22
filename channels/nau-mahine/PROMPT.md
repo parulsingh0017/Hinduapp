@@ -22,6 +22,19 @@ viewer leaves thinking "I never knew my body did that."
 Talk down to no one.
 </audience>
 
+<hook: the rule every episode is judged by>
+Founder's review of episode 18 ("40 weeks in a minute"): "there's no hook… it's like a log on the screen. Would a
+tier-2 or tier-3 viewer stop?" So:
+- **The first 2 seconds carry one surprising, true claim**, spoken by the baby *and* on screen as two big lines
+  (`"hook": ["…", "…"]` in script.json), from frame 0, so it also works as the thumbnail and for muted scrolling.
+  Examples that work: "प्रेगनेंसी में उल्टी… बच्चा करवाता है?!" (the baby causes pregnancy vomiting?!), "पेट में आपकी भी… पूँछ थी!" (you had a tail
+  in the womb too!), "टेस्ट की दो लाइनें… बच्चे का पहला मैसेज!" (the test's two lines… the baby's first message!), "आप आज भी… अपनी माँ के अंदर हैं!" (you're still inside your mother!).
+- **The hook must be about something everyone knows** (vomiting, a pregnancy test, a tailbone, mum), not a week number.
+- **Pay it off with everyday comparisons:** खसखस का दाना (a poppy seed), दिल्ली से लखनऊ (Delhi to Lucknow), a WhatsApp message. Never lecture.
+- **End with a reason to share:** "आज उन्हें एक थैंक यू बोल दीजिए" (say thank you to her today), "ये वीडियो अपनी माँ को भेजिए" (send this video to your mother).
+- **Prefer the first weeks:** they surprise people most, and most people know least about them.
+</hook>
+
 <format>
 From episode 18 (22 Dec, after the founder's review: the old voice and the flat cartoon baby were "very bad";
 the reference was an English reel where the baby itself says "Mommy, I'm five weeks now…").

@@ -1,0 +1,28 @@
+{
+ "id": "nau-mahine-25-maa-ke-andar",
+ "title": "आप आज भी अपनी माँ के अंदर हैं!",
+ "hook": ["आप आज भी…", "अपनी माँ के अंदर हैं!"],
+ "week": "उम्र भर",
+ "reviewed_by": null,
+ "voice": { "exaggeration": 0.65, "cfg_weight": 0.4, "temperature": 0.7, "tempo": 1.08, "child": { "pitch": 320, "formant": 1.17, "range": 1.3 } },
+ "sources": [
+  "Fetal cells cross into the mother in pregnancy and can persist for decades; male fetal cells were found in mothers' blood up to 27 years after giving birth: Bianchi et al., PNAS 1996.",
+  "Fetal (male) DNA was found in the brains of 63% of women studied: Chan et al., PLoS One 2012. Fetal cells have been found in maternal heart, lung, liver and other tissues: Boddy et al., BioEssays 2015.",
+  "Cells also pass from mother to baby (maternal microchimerism): Kinder et al., Cell 2017.",
+  "In mice, fetal cells moved to injured maternal hearts and became heart cells: Kara et al., Circulation Research 2012. Their role in humans is still being studied.",
+  "Images are AI-generated illustrations."
+ ],
+ "beats": [
+  { "scene": "hug", "text": "मम्मी, मेरे पैदा होने के बाद भी, मेरा एक हिस्सा, आपके अंदर ही रह गया!", "sfx": "sub_drop", "sfxGain": 0.5 },
+  { "scene": "cells", "text": "पेट में रहते हुए, मेरी कुछ कोशिकाएँ, आपके ख़ून में चली गईं।", "week": "मेरी कोशिकाएँ" },
+  { "scene": "body", "text": "और वहीं बस गईं। आपके दिल में, फेफड़ों में, और दिमाग़ में भी!", "week": "दिल · फेफड़े · दिमाग़" },
+  { "scene": "body", "text": "एक रिसर्च में, बच्चे के जन्म के, सत्ताईस साल बाद भी, माँ के ख़ून में, बच्चे की कोशिकाएँ मिलीं!", "week": "27 साल बाद भी" },
+  { "scene": "cells", "text": "इसे कहते हैं, माइक्रो काइमेरिज़्म। मुश्किल नाम, प्यारा मतलब।", "week": "माइक्रोकाइमेरिज़्म" },
+  { "scene": "twoway", "text": "और ये दोनों तरफ़ होता है। मम्मी की कुछ कोशिकाएँ भी, मेरे अंदर आ गईं।", "week": "दोनों तरफ़" },
+  { "scene": "heart", "text": "वैज्ञानिक अभी पता लगा रहे हैं, ये वहाँ क्या करती हैं। चूहों में, ये माँ के ज़ख़्मी दिल की, मरम्मत करती दिखीं।", "week": "दिल की मरम्मत?" },
+  { "scene": "call", "text": "तो अगर आप, अपनी माँ से दूर रहते हैं, तो याद रखिए: आपका एक हिस्सा, आज भी उनके पास है।" },
+  { "scene": "call", "text": "और उनका एक हिस्सा, आपके पास।", "pause": 0.8 },
+  { "scene": "hug", "text": "ये वीडियो, अपनी माँ को भेजिए। और अगले वीडियो में: जन्म के वक़्त, आपकी हड्डियाँ, आज से सौ ज़्यादा थीं!", "week": "माँ को भेजिए" }
+ ],
+ "tail": 3.0
+}
