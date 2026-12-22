@@ -1,10 +1,15 @@
 {
  "id": "nau-mahine-28-teen-sau-haddiyan",
  "title": "जन्म के वक़्त आपकी 300 हड्डियाँ थीं!",
- "hook": ["जन्म के वक़्त आपकी…", "300 हड्डियाँ थीं!"],
+ "hook": [
+  "जन्म के वक़्त आपकी…",
+  "300 हड्डियाँ थीं!"
+ ],
  "week": "जन्म",
  "reviewed_by": null,
- "voice": { "exaggeration": 0.65, "cfg_weight": 0.4, "temperature": 0.7, "tempo": 1.08, "child": { "pitch": 320, "formant": 1.17, "range": 1.3 } },
+ "voice": {
+  "tempo": 1.0
+ },
  "sources": [
   "A newborn's skeleton has around 270–300 bony parts, many still partly cartilage, which fuse into the adult's 206 bones: Moore, The Developing Human, 11th ed., ch. 14; Gray's Anatomy, 42nd ed.",
   "The skull plates are not joined at birth, so the head can mould during birth and the brain can grow; the front soft spot closes by about 12–18 months: American Academy of Pediatrics, HealthyChildren.org.",
@@ -12,15 +17,74 @@
   "Images are AI-generated illustrations."
  ],
  "beats": [
-  { "scene": "babyxray", "text": "मम्मी, पैदा होते वक़्त, मेरे शरीर में, क़रीब तीन सौ हड्डियाँ थीं!", "sfx": "sub_drop", "sfxGain": 0.5 },
-  { "scene": "adultxray", "text": "और बड़े होकर? बस दो सौ छह रह जाती हैं!", "week": "300 → 206" },
-  { "scene": "lego", "text": "तो बाक़ी हड्डियाँ गईं कहाँ? कहीं नहीं। वो आपस में जुड़ गईं! जैसे छोटे छोटे लेगो, जुड़कर एक बड़ा टुकड़ा बन जाते हैं।", "week": "जुड़ गईं!" },
-  { "scene": "head", "text": "मेरे सिर की हड्डियाँ भी, अलग अलग टुकड़ों में थीं। बीच में, एक नरम जगह।", "week": "नरम जगह" },
-  { "scene": "head", "text": "इससे जन्म के वक़्त, मेरा सिर, थोड़ा दबकर बाहर आ सका। और दिमाग़ को, बढ़ने की जगह मिली।" },
-  { "scene": "head", "text": "ये नरम जगह, क़रीब डेढ़ साल में, बंद हो जाती है।", "week": "क़रीब 1.5 साल" },
-  { "scene": "knee", "text": "और मज़ेदार बात: मेरे घुटने की कटोरी, जन्म के वक़्त, हड्डी थी ही नहीं! वो नरम थी।", "week": "नरम घुटना!" },
-  { "scene": "grow", "text": "तो आप, टुकड़ों में आए थे। और ख़ुद को जोड़कर, आज के आप बने!", "pause": 0.8 },
-  { "scene": "babyxray", "text": "अगले वीडियो में: आपका दिल धड़कने लगा, जब माँ को, पता भी नहीं था!" }
+  {
+   "scene": "babyxray",
+   "who": "baby",
+   "text": "मम्मी, मेरे शरीर में, तीन सौ हड्डियाँ हैं!",
+   "sfx": "sub_drop",
+   "sfxGain": 0.5
+  },
+  {
+   "scene": "adultxray",
+   "who": "maa",
+   "text": "सच में! पैदा होते वक़्त, बच्चे की क़रीब तीन सौ हड्डियाँ होती हैं। बड़े होकर, बस दो सौ छह रह जाती हैं।",
+   "week": "300 → 206"
+  },
+  {
+   "scene": "lego",
+   "who": "maa",
+   "text": "बाक़ी हड्डियाँ गईं कहाँ? कहीं नहीं। वो आपस में जुड़ गईं! जैसे छोटे छोटे लेगो, जुड़कर एक बड़ा टुकड़ा बन जाते हैं।",
+   "week": "जुड़ गईं!"
+  },
+  {
+   "scene": "head",
+   "who": "maa",
+   "text": "सिर की हड्डियाँ भी, अलग अलग टुकड़ों में होती हैं। बीच में, एक नरम जगह।",
+   "week": "नरम जगह"
+  },
+  {
+   "scene": "head",
+   "who": "maa",
+   "text": "इससे जन्म के वक़्त, सिर थोड़ा दबकर बाहर आ पाता है। और दिमाग़ को, बढ़ने की जगह मिलती है।"
+  },
+  {
+   "scene": "head",
+   "who": "maa",
+   "text": "ये नरम जगह, क़रीब डेढ़ साल में, बंद हो जाती है।",
+   "week": "क़रीब 1.5 साल"
+  },
+  {
+   "scene": "knee",
+   "who": "baby",
+   "text": "मेरे घुटने की कटोरी, अभी नरम है!",
+   "week": "नरम घुटना!"
+  },
+  {
+   "scene": "knee",
+   "who": "maa",
+   "text": "सच में! जन्म के वक़्त, घुटने की कटोरी, हड्डी नहीं होती। वो कुछ साल बाद, हड्डी बनती है।"
+  },
+  {
+   "scene": "grow",
+   "who": "maa",
+   "text": "तो आप, टुकड़ों में आए थे। और ख़ुद को जोड़कर, आज के आप बने!",
+   "pause": 0.8
+  },
+  {
+   "scene": "babyxray",
+   "who": "maa",
+   "text": "अगले वीडियो में: आपका दिल धड़कने लगा, जब माँ को, पता भी नहीं था!"
+  }
  ],
- "tail": 3.0
+ "tail": 3.0,
+ "voices": {
+  "baby": {
+   "ref": "bachcha_tight",
+   "speed": 1.1
+  },
+  "maa": {
+   "ref": "maa",
+   "speed": 0.85
+  }
+ }
 }
