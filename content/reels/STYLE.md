@@ -5,8 +5,6 @@ Every story is told the same way: **a rishi tells it to two children** under a b
 The cast never changes, so a viewer who has seen one reel recognises the next one in the first second.
 
 
-# Reels: house style
-
 ## Version 2 (from 23 Dec 2026): built for reach, not a niche
 
 The page now aims at everyone curious about the stories behind what Hindus do (adults first, families and children
