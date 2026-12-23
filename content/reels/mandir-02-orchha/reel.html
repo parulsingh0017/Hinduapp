@@ -42,9 +42,9 @@ const BEATS = [
   { scene: 'temple', beat: 'hook', ...HOOK, hideBubble: true, sfx: 'pop' },
   { scene: 'aangan', beat: 'doubt', ...P('हीही! चाचा जी, राम जी तो सबके राजा हैं… पर पुलिस की सलामी? ये पक्का फ़ॉरवर्ड है!', 'पुलिस') },
   { scene: 'aangan', beat: 'bet', ...C('चल पिंकी, शर्त लगा ले!', 'शर्त', { sfx: 'stamp', mood: 'excited' }) },
-  // The stakes are written on the bet card, so they aren't also spoken: Ramappa's retention showed a third of
-  // viewers leaving during the spoken stakes (8–17 s). The card now comes straight after 'शर्त लगा ले!'.
-  { scene: 'card', beat: 'card', text: '', hold: 2.4, sfx: 'gong' },
+  { scene: 'aangan', beat: 'pstake', ...P('पक्का! गलत निकला, तो आपका एक हफ़्ता फ़ॉरवर्ड बंद!', 'बंद') },
+  { scene: 'aangan', beat: 'cstake', ...C('सच निकला, तो तू पूरे मोहल्ले को लड्डू खिलाएगी!', 'लड्डू', { mood: 'proud' }) },
+  { scene: 'card', beat: 'card', text: '', hold: 2.8, sfx: 'gong' },
   { scene: 'temple', beat: 'place', ...P('चलो देखते हैं… मध्य प्रदेश, ओरछा। राम राजा मंदिर।', 'ओरछा', { sfx: 'bell' }) },
   { scene: 'temple', beat: 'gov', ...P('भारत सरकार की पर्यटन साइट लिखती है: आरती में पुलिस बंदूक से सलामी देती है!', 'सलामी', { sfx: 'stamp' }) },
   { scene: 'temple', beat: 'ha', ...C('हा! मैंने कहा था ना!', 'कहा था', { sfx: 'boing', mood: 'proud' }) },
@@ -164,7 +164,7 @@ const SCENES = {
     const cm = t < at('bet') ? 'shock' : t < at('card') ? 'proud' : t >= at('jai') && t < at('next') ? 'proud' : 'proud';
     A.ch.pose(t, { mood: cm, phoneUp: t < at('bet') || (t >= at('next') && t < at('rematch')) ? 1 : 0.3, bob: (t >= at('jai') && t < at('next')) ? 1 : 0.2, safa: t >= at('jai') ? 1 : 0 });
     A.ch.g.setAttribute('transform', `translate(300,${1760 - (cm === 'proud' ? Math.abs(Math.sin(t * 5)) * 6 : 0)}) scale(1)`);
-    const pm = t < at('bet') ? 'giggle' : t < Math.min(at('cstake'), at('card')) ? 'tease' : t < at('card') ? 'wow' : t < at('jai') ? (t < at('concede') + 0.65 * (endOf('concede') - at('concede')) ? 'namaste' : 'tease') : t < at('next') ? 'giggle' : t < at('rematch') ? 'pout' : 'tease';
+    const pm = t < at('bet') ? 'giggle' : t < at('cstake') ? 'tease' : t < at('card') ? 'wow' : t < at('jai') ? (t < at('concede') + 0.65 * (endOf('concede') - at('concede')) ? 'namaste' : 'tease') : t < at('next') ? 'giggle' : t < at('rematch') ? 'pout' : 'tease';
     A.pk.pose(t, { mood: pm, phoneUp: 0, bob: 0 });
     const ld = t >= at('concede') ? backOut(clamp((t - at('concede') - 0.6) / 0.6)) : 0;
     A.laddoo.setAttribute('opacity', clamp(ld).toFixed(2));

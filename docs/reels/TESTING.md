@@ -69,7 +69,7 @@ Add new ideas at the bottom, with the reel that suggested them.
 *Nothing yet. A rule goes here only after it has won twice.*
 
 **Early signals** (one reel each, not rules yet):
-- **Ramappa (22 Dec, 122 viewers):** half of viewers left in the first 8 s and another third by 17 s, during the setup (eye-roll, two spoken stakes, the bet card). Of those who reached the story at 17 s, nearly all stayed to the end. So the story holds people; the setup loses them. Orchha drops the spoken stakes (the card shows them) to get to the story faster. Also: the first frame was an empty courtyard, and the cover on the grid looked empty.
+- **Ramappa (22 Dec, 122 viewers):** half of viewers left in the first 8 s and another third by 17 s, during the setup (eye-roll, two spoken stakes, the bet card). Of those who reached the story at 17 s, nearly all stayed to the end. So the story holds people; the setup loses them. Orchha was posted before this was read, so it still has them; from Jwala Ji on the spoken stakes go (the card shows them) to reach the story faster. Also: the first frame was an empty courtyard, and the cover on the grid looked empty.
 
 ## 5. Running list of what's been tested
 
