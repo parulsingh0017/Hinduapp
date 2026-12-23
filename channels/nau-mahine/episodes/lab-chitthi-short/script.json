@@ -1,0 +1,221 @@
+{
+ "id": "nau-mahine-lab-chitthi-short",
+ "title": "माँ, आप सच कहती थीं",
+ "format": "chitthi, short cut of lab-chitthi: the same paper, pen and strike, a 30-word letter in very large handwriting, one line per row, written at a calm speaking pace so a whispered voiceover can be laid over it. TIMING: every time below is in seconds and is the only source of timing; index.html and mix.py derive everything else (music cues, camera, pen moves, source line) from these numbers. To retime to a recording, edit each written line's t0/t1 (= when that line is said), the 'say' windows of the three lines already on the page at frame 0, the underline, the strike, and duration.",
+ "bgm": "minimal_pad",
+ "advice": false,
+ "reviewed_by": null,
+ "sources": [
+  "Fetal cells persist in the mother for decades; found up to 27 years after birth: Bianchi et al., PNAS 1996 (PMID 8570620).",
+  "Maternal cells also persist in the child: Kinder et al., Cell 2017."
+ ],
+ "caption": "जो मैं माँ से कभी बोल नहीं पाई… 🤍\nआप भी अपनी माँ को भेज दीजिए, बाकी वो समझ जाएँगी।",
+ "pinned_comment": "ये सच है: माँ के शरीर में बच्चे की कुछ कोशिकाएँ 27 साल बाद तक मिली हैं (Bianchi, PNAS 1996), और माँ की कोशिकाएँ भी बच्चे के शरीर में रहती हैं (Kinder, Cell 2017)। कलेजे का टुकड़ा, सच में। 🤍",
+ "cover_time": 15.3,
+ "duration": 20.5,
+ "beats": [
+  {
+   "scene": "letter",
+   "text": ""
+  }
+ ],
+ "hand": {
+  "size": 106,
+  "ps_size": 88,
+  "gap": 158,
+  "rule0": 720,
+  "margin": 70,
+  "left": 98
+ },
+ "underline": {
+  "of": "quote",
+  "from": 2,
+  "to": 2,
+  "t0": 1.95,
+  "t1": 2.4
+ },
+ "strike": [
+  {
+   "t0": 14.25,
+   "t1": 14.48
+  },
+  {
+   "t0": 14.52,
+   "t1": 14.78
+  },
+  {
+   "t0": 14.82,
+   "t1": 15.1
+  }
+ ],
+ "sources_t": 19.7,
+ "letter": [
+  {
+   "r": 0,
+   "text": "माँ,",
+   "t0": 0,
+   "t1": 0,
+   "say": [0.1, 0.55],
+   "style": "ink",
+   "id": "maa"
+  },
+  {
+   "r": 1,
+   "text": "आप कहती थीं,",
+   "t0": 0,
+   "t1": 0,
+   "say": [0.65, 1.35],
+   "style": "ink"
+  },
+  {
+   "r": 2,
+   "text": "“तू मेरे कलेजे",
+   "t0": 0,
+   "t1": 0,
+   "say": [1.45, 2.4],
+   "style": "ink",
+   "id": "quote",
+   "press": [
+    2
+   ]
+  },
+  {
+   "r": 3,
+   "text": "का टुकड़ा है।”",
+   "t0": 0,
+   "t1": 0,
+   "say": [2.4, 2.85],
+   "style": "ink",
+   "id": "quote2",
+   "press": [0, 1]
+  },
+  {
+   "r": 4,
+   "text": "मैं हँस देती थी।",
+   "t0": 3.05,
+   "t1": 4.7,
+   "style": "ink"
+  },
+  {
+   "r": 5,
+   "text": "आज डॉक्टर ने बताया,",
+   "t0": 4.95,
+   "t1": 6.6,
+   "style": "ink"
+  },
+  {
+   "r": 6,
+   "text": "मेरा एक हिस्सा",
+   "t0": 6.85,
+   "t1": 8.15,
+   "style": "ink",
+   "id": "hissa",
+   "shake": 0.15
+  },
+  {
+   "r": 7,
+   "text": "सच में आपके अंदर है।",
+   "t0": 8.35,
+   "t1": 10.2,
+   "style": "ink",
+   "id": "hissa2",
+   "shake": 0.2,
+   "press": [0, 1]
+  },
+  {
+   "r": 8,
+   "text": "सालों-साल रहता है।",
+   "t0": 10.45,
+   "t1": 11.75,
+   "style": "ink",
+   "shake": 0.25
+  },
+  {
+   "r": 9,
+   "text": "लव",
+   "t0": 12.05,
+   "t1": 12.4,
+   "style": "ink",
+   "id": "love1",
+   "shake": 0.5,
+   "rest": 0.45
+  },
+  {
+   "r": 9,
+   "text": "यू",
+   "t0": 12.95,
+   "t1": 13.4,
+   "style": "ink",
+   "id": "love2",
+   "shake": 0.95,
+   "after": "love1",
+   "afterGap": 26,
+   "tremor": 1
+  },
+  {
+   "r": 9,
+   "text": "माँ",
+   "t0": 13.52,
+   "t1": 14.1,
+   "style": "ink",
+   "id": "love3",
+   "shake": 1.15,
+   "after": "love2",
+   "afterGap": 30,
+   "tremor": 1.3
+  },
+  {
+   "r": 10,
+   "text": "आप सच कहती थीं।",
+   "t0": 16.1,
+   "t1": 17.45,
+   "style": "ink",
+   "id": "sach",
+   "shake": 0.9
+  },
+  {
+   "r": 11,
+   "text": "— आपकी बिटिया",
+   "t0": 17.6,
+   "t1": 18.25,
+   "style": "ink",
+   "id": "sign",
+   "shake": 0.7,
+   "right": 1000
+  },
+  {
+   "r": 12,
+   "text": "पुनश्च: ये चिट्ठी अपनी",
+   "t0": 18.4,
+   "t1": 18.85,
+   "style": "ps",
+   "id": "ps1",
+   "shake": 0.1
+  },
+  {
+   "r": 13,
+   "text": "माँ को भेज दीजिए।",
+   "t0": 18.9,
+   "t1": 19.5,
+   "style": "ps",
+   "id": "ps2",
+   "shake": 0.1
+  },
+  {
+   "r": 14,
+   "text": "बाकी वो समझ जाएँगी।",
+   "t0": 19.55,
+   "t1": 20.0,
+   "style": "ps",
+   "id": "ps3",
+   "shake": 0.12
+  }
+ ],
+ "underline_b": {
+  "of": "quote2",
+  "from": 0,
+  "to": 1,
+  "t0": 2.42,
+  "t1": 2.75
+ }
+}
