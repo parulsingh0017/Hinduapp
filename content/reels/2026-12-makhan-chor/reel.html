@@ -11,20 +11,26 @@
   window.render(t) draws the frame at t seconds; window.REEL describes the timeline.
 -->
 <style>
+@font-face { font-family: Baloo; font-weight: 800; src: url(../fonts/Baloo2-ExtraBold.ttf); }
 @font-face { font-family: Tiro; src: url(../../../node_modules/@expo-google-fonts/tiro-devanagari-hindi/400Regular/TiroDevanagariHindi_400Regular.ttf); }
 @font-face { font-family: Mukta; font-weight: 500; src: url(../../../node_modules/@expo-google-fonts/mukta/500Medium/Mukta_500Medium.ttf); }
 @font-face { font-family: Mukta; font-weight: 700; src: url(../../../node_modules/@expo-google-fonts/mukta/700Bold/Mukta_700Bold.ttf); }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { width: 1080px; height: 1920px; overflow: hidden; background: #1a1712; }
-svg { position: absolute; inset: 0; width: 1080px; height: 1920px; filter: saturate(.82) sepia(.12) contrast(.97); }
+svg { position: absolute; inset: 0; width: 1080px; height: 1920px; filter: saturate(1.18) contrast(1.05); }
 .layer { position: absolute; inset: 0; pointer-events: none; }
-#grain { mix-blend-mode: multiply; opacity: .55; }
-#vignette { background: radial-gradient(ellipse 72% 60% at 50% 46%, rgba(0,0,0,0) 50%, rgba(30,16,6,.55) 100%); }
+#grain { mix-blend-mode: multiply; opacity: .3; }
+#vignette { background: radial-gradient(ellipse 80% 66% at 50% 46%, rgba(0,0,0,0) 60%, rgba(30,16,6,.3) 100%); }
 #spot { pointer-events: none; }
 #leak { background: radial-gradient(circle at 0% 8%, rgba(255,196,120,.38), rgba(255,196,120,0) 45%); mix-blend-mode: screen; }
-#cap { position: absolute; left: 70px; right: 70px; text-align: center; font-family: Tiro, serif; font-size: 74px; line-height: 1.22;
-  color: #FFF3DC; text-shadow: 0 4px 18px rgba(18,10,2,.85), 0 0 3px rgba(0,0,0,.9); }
+#cap { position: absolute; left: 60px; right: 60px; text-align: center; font-family: Baloo, sans-serif; font-weight: 800; font-size: 82px; line-height: 1.12;
+  color: #FFFFFF; -webkit-text-stroke: 11px #2A1406; paint-order: stroke fill; text-shadow: 0 6px 0 rgba(42,20,6,.45); }
 #cap .k { color: #F4C452; }
+#cap.poster { font-family: Baloo, sans-serif; font-weight: 800; font-size: 104px; line-height: 1.08; color: #FFFFFF; left: 50px; right: 50px;
+  -webkit-text-stroke: 14px #2A1406; paint-order: stroke fill; text-shadow: 0 10px 0 rgba(42,20,6,.55); }
+#cap.poster .k { color: #FFD43A; }
+#tag { position: absolute; left: 50%; transform: translateX(-50%); top: 150px; padding: 10px 30px; border-radius: 40px; background: #C8283A; color: #FFF3DC;
+  font-family: Baloo, sans-serif; font-weight: 800; font-size: 40px; letter-spacing: 1px; border: 4px solid #2A1406; white-space: nowrap; }
 #bubble { position: absolute; left: 50px; top: 800px; max-width: 760px; background: #FFF6E4; color: #3A2416; border: 5px solid #3A2416;
   border-radius: 44px; padding: 26px 38px 22px; font-family: Tiro, serif; font-size: 56px; line-height: 1.25; box-shadow: 0 12px 0 rgba(58,36,22,.25); transform-origin: 18% 100%; }
 #bubble::after { content: ''; position: absolute; left: 90px; bottom: -46px; border: 24px solid transparent; border-top: 26px solid #3A2416; border-left-width: 12px; }
@@ -56,7 +62,7 @@ svg { position: absolute; inset: 0; width: 1080px; height: 1920px; filter: satur
   <div class="q">अगली कहानी: हनुमान अपनी शक्ति कैसे भूले?</div>
   <div class="src">कथा: श्रीमद्भागवत, दशम स्कंध 8 · सूरदास का पद</div>
 </div>
-<div class="layer"><div id="cap"></div></div>
+<div class="layer"><div id="cap"></div><div id="tag" style="opacity:0">बरगद बैठक · कहानी 3</div></div>
 <div class="layer"><div id="bubble" style="opacity:0"></div></div>
 
 <script>
@@ -108,7 +114,7 @@ let cursor = LEAD;
 const TL = BEATS.map((b, i) => {
   const words = b.text.split(/\s+/).filter(Boolean).length;
   // A spoken bubble stays up while the child speaks, and a little longer so it can be read.
-  const d = b.bubble ? (SPOKEN && SPOKEN[i] ? Math.max(2.6, SPOKEN[i] + 0.5) : 3.2) : SPOKEN ? SPOKEN[i] + (/[।!?…]\s*$/.test(b.text) ? 0.5 : 0.02) : Math.max(1.5, words * 0.42 + 0.4);
+  const d = b.bubble ? (SPOKEN && SPOKEN[i] ? Math.max(2.6, SPOKEN[i] + 0.5) : 3.2) : SPOKEN ? SPOKEN[i] + (/[।!?…]\s*$/.test(b.text) ? 0.3 : 0.02) : Math.max(1.5, words * 0.42 + 0.4);
   const item = { ...b, start: +cursor.toFixed(2), end: +(cursor + d).toFixed(2) };
   cursor += d;
   return item;
@@ -735,7 +741,7 @@ const progress = (name, t) => { const b = TL.filter((l) => l.beat === name); if 
 const after = (name, t) => { const b = beatOf(name); return b ? t >= b.start : false; };
 
 function setCaption(line, t) {
-  if (!line || !line.text) { cap.style.opacity = 0; return; }
+  if (!line || !line.text) { cap.style.opacity = 0; document.getElementById('tag').style.opacity = 0; return; }
   if (cap.dataset.line !== String(line.start)) {
     cap.dataset.line = String(line.start);
     cap.replaceChildren();
@@ -744,9 +750,11 @@ function setCaption(line, t) {
     cap.append(at < 0 ? line.text : line.text.slice(0, at));
     if (at >= 0) { const k = document.createElement('span'); k.className = 'k'; k.textContent = line.key; cap.append(k, line.text.slice(at + line.key.length)); }
   }
+  cap.classList.toggle('poster', !!line.flash);
+  document.getElementById('tag').style.opacity = line.flash ? clamp((line.end - t) / 0.2).toFixed(3) : 0;
   const a = line.flash ? clamp((line.end - t) / 0.2) : Math.min(clamp((t - line.start) / 0.22), clamp((line.end - t) / 0.12));
   cap.style.opacity = a.toFixed(3);
-  cap.style.top = `${(line.capY ?? CAP_Y[line.scene] ?? 1300) - 46 + (1 - ease(a)) * 14}px`;
+  cap.style.top = `${(line.flash ? 250 : line.capY ?? CAP_Y[line.scene] ?? 1300) - 46 + (1 - ease(a)) * 14}px`;
 }
 
 window.render = function (t) {
@@ -765,7 +773,7 @@ window.render = function (t) {
   window.VISIBLE = Object.values(scenes).filter((g) => +g.getAttribute('opacity') > 0.2).length;
   window.SPOT = sw > 0 ? [sx / sw, sy / sw, sr / sw] : null;
   spotEl.style.opacity = Math.min(1, sw).toFixed(3);
-  if (sw > 0) spotEl.style.background = `radial-gradient(circle ${(sr / sw) * 1.9}px at ${sx / sw}px ${sy / sw}px, rgba(22,12,4,0) 0%, rgba(22,12,4,0) 46%, rgba(22,12,4,.5) 100%)`;
+  if (sw > 0) spotEl.style.background = `radial-gradient(circle ${(sr / sw) * 1.9}px at ${sx / sw}px ${sy / sw}px, rgba(22,12,4,0) 0%, rgba(22,12,4,0) 52%, rgba(22,12,4,.32) 100%)`;
   const line = beatAt(t);
   setCaption(line, t);
   if (line && line.bubble && !line.flash) {

@@ -4,6 +4,29 @@ For anyone making a reel for the story channel: the designer, a narrator, or Cla
 Every story is told the same way: **a rishi tells it to two children** under a banyan tree.
 The cast never changes, so a viewer who has seen one reel recognises the next one in the first second.
 
+
+# Reels: house style
+
+## Version 2 (from 23 Dec 2026): built for reach, not a niche
+
+The page now aims at everyone curious about the stories behind what Hindus do (adults first, families and children
+too), the market channels like toonpuranas and the_bharat_diaries reach. Where this section and the older rules
+below disagree, this section wins.
+
+- **Every reel answers a "…क्यों?" question** people actually have, about something they do or see: why sindoor on
+  Hanuman, why a coconut is broken, why Ganesha is worshipped first. The children ask it in the first two seconds; the
+  rishi answers with the story. Stories without a "why" get one (Kanha → why dahi handi).
+- **The first frame is a poster:** the hook in Baloo 2 ExtraBold, about 104 px, white with a 14 px dark outline and the
+  key word in yellow, over a big expressive face, with a red series tag ("बरगद बैठक · कहानी N"). It is the cover too.
+- **Bright, not antique:** no sepia, saturation up (`saturate(1.18) contrast(1.05)`), light vignette and grain, the
+  bright spot kept but gentler (outside it at most 32% darker). Close-ups over wide shots; big expressions.
+- **All captions** in the same bold outlined type, 82 px, so they read over bright backgrounds.
+- **40–60 seconds:** narration 15% faster than before (`atempo=1.15` on each line, or speed 1.05 when generating), and
+  0.3 s at sentence ends instead of 0.5.
+- **Volume:** 4–7 reels a week. Reuse sets and puppets; a new reel should be a new script on old pieces.
+- **Distribution:** Trial Reels for the A/B pair, a Collab post with a similar creator when possible, and a quiet
+  instrumental from Instagram's own library added in the app under the voice.
+
 ## How reels are made
 
 Everything is made here, end to end, with free tools only. There is no designer and no paid service:
