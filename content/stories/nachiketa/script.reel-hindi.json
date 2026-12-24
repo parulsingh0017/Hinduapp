@@ -1,0 +1,75 @@
+{
+ "id": "nachiketa-reel-hindi",
+ "title": "मौत का जवाब",
+ "source": "Katha Upanishad 1.1.1-9",
+ "parts": [
+  {
+   "id": 1,
+   "title": "मौत को दान",
+   "lines": [
+    {
+     "s": "curse",
+     "v": "1.1.4",
+     "t": "जा! मैंने तुझे|मौत को दिया!",
+     "en": "Go! I give you|to Death!",
+     "k": "मौत"
+    },
+    {
+     "s": "walk",
+     "v": "1.1.4",
+     "t": "गुस्से में पिता के|मुँह से निकल गया।|और बेटा सच में चल पड़ा,|मौत के घर।",
+     "en": "It slipped out|in anger.|And his son really set off|for the house of Death.",
+     "k": "मौत"
+    },
+    {
+     "s": "cows",
+     "v": "1.1.3",
+     "t": "बात बस इतनी सी थी।|पिता दान में वो बूढ़ी|गाएँ दे रहे थे,|जो दूध भी नहीं देती थीं।",
+     "en": "It was such a small thing.|The father was giving away|old cows|that had no milk left."
+    },
+    {
+     "s": "ask",
+     "v": "1.1.4",
+     "t": "बेटे ने टोक दिया।|पिताजी, मैं भी तो|आपका हूँ।|मुझे किसको देंगे?",
+     "en": "The son spoke up.|Father, I am yours too.|So who|will you give me to?",
+     "k": "मुझे"
+    },
+    {
+     "s": "ask2",
+     "v": "1.1.4",
+     "t": "एक बार पूछा, दो बार पूछा,|तीसरी बार पिता फट पड़े।",
+     "en": "He asked once, he asked twice,|the third time his father burst."
+    },
+    {
+     "s": "door",
+     "v": "1.1.9",
+     "t": "लड़का मौत के|दरवाज़े पर पहुँचा,|तो पता चला,|मौत घर पर ही नहीं है!",
+     "en": "The boy reached|Death's door,|only to find|Death was not home!",
+     "k": "नहीं"
+    },
+    {
+     "s": "wait1",
+     "v": "1.1.9",
+     "t": "तीन रात वो वहीं बैठा रहा,|भूखा और प्यासा।",
+     "en": "For three nights he sat there,|hungry and thirsty.",
+     "k": "तीन"
+    },
+    {
+     "s": "bow",
+     "v": "1.1.9",
+     "t": "फिर यमराज लौटे।|और उन्होंने|उस बच्चे के आगे|हाथ जोड़ लिए।",
+     "en": "Then Yamraj came home.|And he folded his hands|before|that child.",
+     "k": "यमराज"
+    },
+    {
+     "s": "hookb",
+     "v": null,
+     "t": "मौत किसी के आगे|नहीं झुकती।|तो इस बच्चे के आगे|क्यों झुकी?",
+     "en": "Death bows|to no one.|So why did it bow|to this child?",
+     "k": "क्यों"
+    }
+   ]
+  }
+ ],
+ "open": "एक पिता ने बेटे से कहा:"
+}

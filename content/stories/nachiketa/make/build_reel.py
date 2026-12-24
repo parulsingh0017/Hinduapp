@@ -1,0 +1,58 @@
+"""Mixes a reel the way good ones sound: a clear voice, real pauses, and quiet recorded sounds only where something happens.
+    python make/build_reel.py reel-hindi <folder of 1-NN.npy takes, 24 kHz>
+No drone, no echo, no time-stretching. Writes audio/<key>-1.mp3 and story.<key>.js. Needs numpy and ffmpeg."""
+import json, os, re, subprocess, sys
+import numpy as np
+key, takes = sys.argv[1:3]; H = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); SR = 44100
+S = json.load(open(f'{H}/script.{key}.json')); p = S['parts'][0]
+def ff(args, x=None): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', *args, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], input=None if x is None else x.astype(np.float32).tobytes(), capture_output=True, check=True).stdout, np.float32).copy()
+rms = lambda x: np.sqrt((x ** 2).mean() + 1e-12)
+def env(x, h=441): n = len(x) // h; return np.sqrt((x[:n * h].reshape(n, h) ** 2).mean(1) + 1e-12)
+def trim(x): e = env(x); on = np.where(e > e.max() * .03)[0]; return x[max(0, on[0] * 441 - 1300): on[-1] * 441 + 4400]
+def loud(x): e = env(x); return np.sqrt((e[e > e.max() * .1] ** 2).mean())
+VOICE = .1  # every line sits at this level; everything else is set in dB below it
+def voice(i):
+    raw = np.load(f'{takes}/1-{i:02d}.npy').astype(np.float32)
+    x = trim(ff(['-f', 'f32le', '-ar', '24000', '-ac', '1', '-i', '-', '-af', 'highpass=f=75,equalizer=f=280:t=q:w=1:g=-2,equalizer=f=3000:t=q:w=0.8:g=4,highshelf=f=6000:g=4,acompressor=threshold=0.09:ratio=2.2:attack=8:release=120'], raw))
+    x *= VOICE / loud(x); k = 220; x[:k] *= np.linspace(0, 1, k); x[-1800:] *= np.linspace(1, 0, 1800); return x
+def cuts(x, chunks):  # where each caption starts: the pause nearest to where its share of the letters says
+    w = np.cumsum([len(c) for c in chunks]) / sum(map(len, chunks)); e = env(x); q = e < e.max() * .08; runs = []; i = 0
+    while i < len(q):
+        j = i
+        while j < len(q) and q[j]: j += 1
+        if j - i >= 5: runs.append(((i + j) / 2 * .01, (j - i) * .01, j * .01))
+        i = max(j, i + 1)
+    out, T = [0.0], len(x) / SR
+    for f in w[:-1]:
+        g = f * T; c = [r for r in runs if abs(r[0] - g) < max(.6, T * .13) and r[2] > out[-1] + .35]; out.append(max(c, key=lambda r: min(r[1], .5) - abs(r[0] - g) * .5)[2] - .05 if c else g)
+    return out
+GAP = {'curse': .75, 'walk': .4, 'ask': .35, 'door': .5, 'wait1': .8, 'bow': .55}  # seconds of air after a line
+t, L, V = .06, [], []
+for i, l in enumerate(p['lines']):
+    x = voice(i); ch = l['t'].split('|'); en = l['en'].split('|'); L.append({'s': l['s'], 't': round(t, 2), 'e': round(t + len(x) / SR, 2), 'b': [{'t': round(t + c, 2), 'x': a, 'y': en[k]} for k, (c, a) in enumerate(zip(cuts(x, ch), ch))], **({'k': l['k']} if l.get('k') else {})}); V.append((t, x)); t += len(x) / SR + GAP.get(l['s'], .3)
+dur = L[-1]['e'] + 2.4; N = int(dur * SR); mix = np.zeros(N)
+def put(x, at, g=1.0):
+    a = int(max(0, at) * SR); n = min(len(x), N - a)
+    if n > 0: mix[a:a + n] += g * x[:n]
+for a, x in V: put(x, a)
+snd = lambda f: ff(['-i', f'{H}/sounds/{f}.mp3'])
+def bed(f, a, b, db, fi=.25, fo=.5, af=None):  # one recording under one stretch of the story, faded at both ends
+    x = snd(f) if not af else ff(['-i', f'{H}/sounds/{f}.mp3', '-af', af]); n = int((b - a) * SR)
+    while len(x) < n: k = SR // 2; w = np.linspace(0, 1, k); x = np.concatenate([x[:-k], x[-k:] * (1 - w) + x[:k] * w, x[k:]])
+    x = x[:n] * (VOICE * 10 ** (db / 20) / rms(x[:n])); k = int(fi * SR); x[:k] *= np.linspace(0, 1, k); k = int(fo * SR); x[-k:] *= np.linspace(1, 0, k); put(x, a)
+def hit(f, at, db, n=None, fade=.4, skip=0):  # one sound at one moment; db is its peak against the voice's level
+    x = snd(f)[int(skip * SR):]; x = x[:int(n * SR)] if n else x; k = min(len(x), int(fade * SR)); x[-k:] *= np.linspace(1, 0, k); put(x * (VOICE * 10 ** (db / 20) / np.abs(x).max()), at)
+A = {l['s']: l for l in L}; at = lambda s, k=0: A[s]['b'][k]['t']
+bed('fire', 0, at('walk') + .2, -20, .02); hit('ignite', 0, -4, 1.2); hit('impact', A['curse']['e'] - .12, 6, 2.6, 1.8)          # the shout: fire, then one blow
+bed('wind', at('walk') + .2, A['walk']['e'] + .3, -27); hit('steps', at('walk', 2) - .1, -4, 3.2, .8)                          # he walks away
+hit('cow', at('cows', 2) - .6, -6, 2.6); hit('cowbell', at('cows', 1), -16, 1.2); hit('cowbell', at('cows', 3) + .2, -20, 1.2)  # the old cows
+bed('fire', at('ask') - .1, A['ask2']['e'] + .1, -25); hit('impact', A['ask2']['e'] - .5, -2, 1.8, 1.4)
+bed('night-kerala', at('door'), at('bow') - .25, -21, .6, .9); hit('door', at('door', 3) - .5, -8, 2.2, .8, .6)                # night at Death's door
+hit('bowl', at('bow', 3) + .1, 0, 6, 4)                                                                                       # silence, and then the bow
+hit('impact', A['hookb']['e'] + .1, 2, 2.3, 1.8); bed('wind', at('hookb'), dur, -30, .5, .6)
+mix[-int(.3 * SR):] *= np.linspace(1, 0, int(.3 * SR)); f = f'{H}/audio/{key}-1.mp3'
+m = subprocess.run(['ffmpeg', '-hide_banner', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', 'ebur128', '-f', 'null', '-'], input=mix.astype(np.float32).tobytes(), capture_output=True).stderr.decode(); I = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', m)[-1])
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'volume={-14.5 - I}dB,alimiter=limit=0.84:attack=3:release=60:level=0', '-ar', str(SR), '-b:a', '192k', f], input=mix.astype(np.float32).tobytes(), check=True)  # one fixed gain: nothing lifts the pauses
+out = {'id': S['id'], 'lang': 'hi', 'title': S['title'], 'open': S.get('open'), 'parts': [{'id': 1, 'title': p['title'], 'audio': f'audio/{key}-1.mp3', 'dur': round(dur, 2), 'lines': L}]}
+open(f'{H}/story.{key}.js', 'w').write(f'// Written by make/build_reel.py. Do not edit.\n(window.STORIES ||= {{}})["{key}"] = {json.dumps(out, ensure_ascii=False)};\n'); print(key, round(dur, 1), 's', 'loudness before', I)
+for l in L: print(l['s'], l['t'], l['e'], [b['t'] for b in l['b']])

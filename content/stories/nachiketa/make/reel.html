@@ -9,8 +9,8 @@
 const g = document.getElementById('c').getContext('2d'), F = (n) => `400 ${n}px "${face}"`, INK = '#1b0608', CREAM = '#fff3d6', GOLD = '#ffc94a';
 let P, shots, face = 'Yatra One', film = null, segs = [];
 const fonts = () => Promise.all([document.fonts.load(F(90), 'मौत'), document.fonts.load(F(90), 'Aä1')]);
-const REEL = { hi: ['नचिकेता की कहानी: भाग 1', 'भाग 2 के लिए ', 'फ़ॉलो कीजिए', ''], en: ['The boy who asked Death: Part 1', '', 'Follow', ' for part 2'], de: ['Der Junge, der den Tod fragte: Teil 1', '', 'Folgen', ' für Teil 2'] }; let say = REEL.hi;
-window.start = async (story) => { say = REEL[story.lang]; if (story.lang !== 'hi') face = 'Gloock'; await fonts(); return cut(story.parts[0]); };
+const REEL = { hi: ['नचिकेता की कहानी: भाग 1', 'भाग 2 के लिए ', 'फ़ॉलो कीजिए', ''], en: ['The boy who asked Death: Part 1', '', 'Follow', ' for part 2'], de: ['Der Junge, der den Tod fragte: Teil 1', '', 'Folgen', ' für Teil 2'] }; let say = REEL.hi, lead = null;
+window.start = async (story) => { say = REEL[story.lang]; lead = story.open; if (story.lang !== 'hi') face = 'Gloock'; await fonts(); return cut(story.parts[0]); };
 function cut(p) {
   P = p; shots = [];
   P.lines.forEach((l, i) => { const s = shots[shots.length - 1]; if (s && s.key === l.s) s.lines.push(l); else shots.push({ key: l.s, t: i ? l.t - .2 : 0, lines: [l] }); });
@@ -36,8 +36,12 @@ function reelAt(T) {
   picture(T);
   const first = P.lines[0];
   if (first.poster && T < P.lines[1].t - .2) { title({ rows: first.poster, gold: first.gold }); let n = 58; g.font = F(n); n = Math.min(n, n * 940 / g.measureText(say[0]).width); row([[say[0], CREAM]], 540, 1462, n); return; }
+  if (lead) { // the newer reels: who is speaking, then the shout itself; and the follow card only once the last question has landed
+    if (T < P.lines[1].t - .15) { row([[lead, CREAM]], 540, 1420, 62); let n = 104; const s = first.b.map((b) => b.x).join(' '); g.font = F(n); n = Math.min(n, n * 960 / g.measureText(s).width); row([[s, GOLD]], 540, 1536, n); return; }
+    if (T > P.lines[P.lines.length - 1].e + .35) { row([[say[1], CREAM], [say[2], GOLD], [say[3], CREAM]], 540, 1474, 84); return; }
+  }
   let line, beat; for (const l of P.lines) for (const b of l.b) if (T >= b.t - .04) { line = l; beat = b; }
-  if (line === P.lines[P.lines.length - 1] && beat === line.b[line.b.length - 1]) { row([[say[1], CREAM], [say[2], GOLD], [say[3], CREAM]], 540, 1474, 84); return; }
+  if (!lead && line === P.lines[P.lines.length - 1] && beat === line.b[line.b.length - 1]) { row([[say[1], CREAM], [say[2], GOLD], [say[3], CREAM]], 540, 1474, 84); return; }
   if (beat && T < line.e + .5) caption(beat.x, line.k);
 }
 
