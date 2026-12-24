@@ -85,6 +85,21 @@
   $('ask').querySelectorAll('button').forEach((b, i) => { b.onclick = () => { choice = i; clearTimeout(timer); play(); }; });
   $('copy').onclick = () => navigator.clipboard.writeText(W().share + '\n' + P.url).then(() => { $('copy').textContent = W().copied; }).catch(() => { $('copy').textContent = P.url; });
   for (const l of P.langs) { const b = el('button', P.words[l].name); b.dataset.l = l; b.lang = l; b.onclick = () => { lang = l; mem.set('lang', l); ui(); }; $('langs').append(b); }
+  // Downloads go through the viewer's own save prompt; where that is missing, the button never appears.
+  if (P.reels?.length && window.claude?.use) window.claude.use('downloads').then((downloads) => {
+    if (!downloads) return; const w = W(), say = (t) => { $('getmsg').textContent = t; }, icon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>'; let busy = false;
+    $('dl').innerHTML = icon; $('dl').append(w.dl); $('dl').hidden = false; $('getname').textContent = w.dlName; $('getback').textContent = w.back;
+    $('dl').onclick = () => { say(''); $('get').hidden = false; $('files').firstChild.focus(); }; $('getback').onclick = () => { $('get').hidden = true; $('dl').focus(); };
+    for (const r of P.reels) {
+      const b = el('button'); b.append(el('strong', r.name), el('span', r.line)); $('files').append(b);
+      b.onclick = async () => {
+        if (busy) return; busy = true; say(w.wait);
+        try { const res = await fetch(r.file); if (!res.ok) throw new Error(res.status); await downloads.save({ filename: r.save, data: await res.blob() }); say(w.saved); }
+        catch (e) { say(e?.code === 'declined' ? '' : ['unavailable', 'host_unavailable', 'not_granted', 'capability_disabled', 'capability_removed', 'extension_not_enabled'].includes(e?.code) ? w.cant : w.no); }
+        busy = false;
+      };
+    }
+  }).catch(() => {});
   addEventListener('keydown', (e) => { if (e.target.closest('button,a,summary') && e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; if (e.key === ' ') { e.preventDefault(); toggle(); } if (['play', 'pause'].includes(mode)) { if (e.key === 'ArrowRight' && part < 4) open(part + 1); if (e.key === 'ArrowLeft') open(Math.max(0, clock < 3 ? part - 1 : part)); } });
   addEventListener('visibilitychange', () => { if (document.hidden && mode === 'play') toggle(); });
   window.NACHIKETA = { open, seek: (i, t) => open(i, t), state: () => ({ mode, part, clock, choice, lang }) };

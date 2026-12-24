@@ -33,3 +33,6 @@ title differ; every word after it is the same recording.
 
     python3 make/build_audio.py reel-a <takes folder>   # takes numbered 1-00 .. 1-09, line by line
     node make/render_reel.mjs reel-a                    # out/reel-a.mp4, 1080x1920, 30 fps (not committed)
+
+The Hindi page's Download button offers both, served as `reels/reel-a.mp4` and `reels/reel-b.mp4` beside the page. It
+needs the artifact's `downloads` capability and stays hidden where that is missing, such as for people outside your organization.
