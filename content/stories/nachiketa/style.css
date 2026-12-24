@@ -48,3 +48,7 @@ h1, h2 { font: 400 clamp(28px, calc(var(--vh) * 4.6), 50px)/1.14 var(--title); t
 details { font-size: 15px; color: var(--soft); max-width: 36em; text-align: start; } summary { min-height: 44px; display: grid; place-items: center; cursor: pointer; text-align: center; } details p + p { margin-top: 8px; } details a { color: var(--gold); }
 [hidden] { display: none !important; }
 @media (prefers-reduced-motion: reduce) { #cap div { animation: none; } }
+:root[data-story=west] #poster h1 { font-size: clamp(22px, calc(var(--vh) * 3), 40px); }
+:root[data-story=west] #poster .meta { font-size: 13px; line-height: 1.2; }
+:root[data-story=west] #poster { gap: calc(var(--vh) * .7); padding-inline: 12px; }
+@media (max-height: 760px) { #poster .meta { display: none; } #poster { gap: 5px; padding-bottom: 4px; } #poster h1 { font-size: 22px; } #poster .go { min-height: 44px; font-size: 18px !important; } #parts button { width: 42px; height: 42px; } #langs button { min-height: 40px; } #ask { gap: 5px; } #ask .grid { gap: 7px; } #ask .grid button { min-height: 48px; font-size: 17px; } #end { padding-top: calc(var(--vh) * 52); gap: 9px; } }
