@@ -110,7 +110,14 @@ def synth(voice_dir, lines_path, out_dir):
             # The model sometimes swallows the first word ("तभी"): the first and last words must be heard.
             want, got = norm(text).split(), norm(heard).split()
             near = lambda w, ws: any(difflib.SequenceMatcher(None, w, g).ratio() >= 0.6 for g in ws)  # Whisper misspells (सूरच, और for ओर)
-            missing = [w for w in want if len(w) >= 2 and not near(w, got)]
+            # Count repeats too: "बिना तेल, बिना बाती" heard as "तेल बिना बाती" is a missing word.
+            pool, missing = list(got), []
+            for w in want:
+                hit = next((g for g in pool if difflib.SequenceMatcher(None, w, g).ratio() >= 0.6), None)
+                if hit is not None:
+                    pool.remove(hit)
+                elif len(w) >= 2:
+                    missing.append(w)
             if missing:
                 print(f"   missing words: {missing}")
             if want and got and (missing or not near(want[0], got[:2]) or not near(want[-1], got[-2:])):
