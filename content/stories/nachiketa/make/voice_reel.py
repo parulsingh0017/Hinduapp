@@ -1,6 +1,6 @@
 """The reel's narration, cloned with F5-Hindi straight from a real voice note (never from another clone).
     python voice_reel.py <voice note, 16 kHz or better> <script.json> <out folder> [line numbers ...]
-The note is a real person's voice: keep it out of git. Three takes a line; of those that say every word, the one
+The note is a real person's voice: keep it out of git. Three takes a line; of the clearest, the one
 whose pitch moves most is kept. Needs f5-tts, librosa, "transformers<5", ffmpeg. SEED gives fresh takes."""
 import sys, os, re, json, difflib, subprocess, time, numpy as np, torch, librosa
 from f5_tts.api import F5TTS
@@ -31,5 +31,5 @@ for i, l in enumerate(json.load(open(script))['parts'][0]['lines']):
         A, B = norm(t).split(), norm(h).split(); s = difflib.SequenceMatcher(None, norm(t), norm(h)).ratio()
         if not B or not near(A[0], B[:2]) or not near(A[-1], B[-2:]): s = min(s, .55)
         p = spread(w, sr); takes.append((s, p, w, h)); np.save(f'{O}/1-{i:02d}.{a}.npy', w); print(i, a, round(s, 2), 'spread', round(p, 1), f'{len(w) / sr:.1f}s {time.time() - t0:.0f}', h, flush=True)
-    top = max(x[0] for x in takes); s, p, w, h = max((x for x in takes if x[0] >= max(.9, top - .03) or x[0] == top), key=lambda x: x[1]); np.save(f'{O}/1-{i:02d}.npy', w); print('KEPT', i, round(s, 2), round(p, 1), flush=True)
+    top = max(x[0] for x in takes); s, p, w, h = max((x for x in takes if x[0] >= top - .015), key=lambda x: x[1]); np.save(f'{O}/1-{i:02d}.npy', w); print('KEPT', i, round(s, 2), round(p, 1), flush=True)
 print('DONE')

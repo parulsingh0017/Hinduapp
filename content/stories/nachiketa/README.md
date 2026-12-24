@@ -40,3 +40,9 @@ between the parts, the choice held on screen for five seconds, and the flame's q
 `reel-en` and `reel-de` are Reel 1 in English and German; `reel-a` is the Hindi one. Both pages' Download button offers
 those three, served beside the page as `reels/reel-a.mp4`, `reel-en` and `reel-de`. It needs the artifact's `downloads`
 capability and stays hidden where that is missing, such as for people outside your organization.
+
+## The newer reel
+
+`script.reel-hindi.json` opens on the father's shout. `make/voice_reel.py` clones the narration from a real voice note
+(kept out of git), and `make/build_reel.py` mixes it: no drone, no echo, no time-stretching, real pauses, and the CC0
+recordings in `sounds/` only where something happens on screen. Prefer this mix to `build_audio.py` for new reels.

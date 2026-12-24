@@ -24,8 +24,8 @@
     {
      "s": "cows",
      "v": "1.1.3",
-     "t": "बात बस इतनी सी थी।|पिता दान में वो बूढ़ी|गाएँ दे रहे थे,|जो दूध भी नहीं देती थीं।",
-     "en": "It was such a small thing.|The father was giving away|old cows|that had no milk left."
+     "t": "बात बस इतनी सी थी।|पिता दान में वो कमज़ोर|गाएँ दे रहे थे,|जो दूध भी नहीं देती थीं।",
+     "en": "It was such a small thing.|The father was giving away|worn-out cows|that had no milk left."
     },
     {
      "s": "ask",
@@ -37,8 +37,9 @@
     {
      "s": "ask2",
      "v": "1.1.4",
-     "t": "एक बार पूछा, दो बार पूछा,|तीसरी बार पिता फट पड़े।",
-     "en": "He asked once, he asked twice,|the third time his father burst."
+     "t": "उसने एक बार पूछा,|फिर दो बार पूछा।|तीसरी बार पिता फट पड़े।",
+     "en": "He asked once,|then he asked twice.|The third time, his father burst.",
+     "k": "तीसरी"
     },
     {
      "s": "door",

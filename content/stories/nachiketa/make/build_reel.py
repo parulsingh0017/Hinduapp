@@ -13,7 +13,7 @@ def loud(x): e = env(x); return np.sqrt((e[e > e.max() * .1] ** 2).mean())
 VOICE = .1  # every line sits at this level; everything else is set in dB below it
 def voice(i):
     raw = np.load(f'{takes}/1-{i:02d}.npy').astype(np.float32)
-    x = trim(ff(['-f', 'f32le', '-ar', '24000', '-ac', '1', '-i', '-', '-af', 'highpass=f=75,equalizer=f=280:t=q:w=1:g=-2,equalizer=f=3000:t=q:w=0.8:g=4,highshelf=f=6000:g=4,acompressor=threshold=0.09:ratio=2.2:attack=8:release=120'], raw))
+    x = trim(ff(['-f', 'f32le', '-ar', '24000', '-ac', '1', '-i', '-', '-af', 'highpass=f=75,equalizer=f=280:t=q:w=1:g=-2,equalizer=f=2200:t=q:w=0.7:g=6,highshelf=f=4000:g=6,aexciter=amount=1.6:drive=6:freq=5500,acompressor=threshold=0.09:ratio=2.2:attack=8:release=120'], raw))
     x *= VOICE / loud(x); k = 220; x[:k] *= np.linspace(0, 1, k); x[-1800:] *= np.linspace(1, 0, 1800); return x
 def cuts(x, chunks):  # where each caption starts: the pause nearest to where its share of the letters says
     w = np.cumsum([len(c) for c in chunks]) / sum(map(len, chunks)); e = env(x); q = e < e.max() * .08; runs = []; i = 0
