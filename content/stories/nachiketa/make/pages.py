@@ -1,7 +1,7 @@
 """Writes the two pages, which share art.js, player.js and style.css:  python3 make/pages.py [hindi-url] [west-url]
-The URLs switch on the share buttons; without one they stay hidden, because a share with no link helps nobody."""
+The URLs are what the share buttons send. Pass new ones if the pages move; an empty one hides the buttons."""
 import json, os, sys
-H = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); URL = (sys.argv[1:] + ['', ''])[:2]
+H = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); URL = sys.argv[1:3] if len(sys.argv) > 2 else ['https://claude.ai/artifact/Ss5AJidzKXYsW8WPJNvF1W', 'https://claude.ai/artifact/HAbBiT8nxuQcGxE6L94Ged']
 HI = '''hi: { name: 'हिन्दी', hook: 'एक सवाल, जिसका जवाब मौत ने भी नहीं दिया', start: 'कहानी सुनिए', resume: (n) => `भाग ${n} से आगे सुनिए`, meta: (m) => `5 भाग, ${m} मिनट, आवाज़ के साथ`, part: (n) => `भाग ${n}`, play: 'चलाएँ', pause: 'रोकें',
       question: 'आप होते, तो क्या लेते?', offers: ['सोना', 'पूरा राज', 'लंबी उम्र', 'जवाब'],
       none: 'आपने कुछ नहीं चुना। नचिकेता ने जवाब चुना था।', verdict: ['आपने सोना चुना था। नचिकेता ने कहा: ये तो कल तक का है।', 'आपने राज चुना था। नचिकेता ने कहा: ये तो कल तक का है।', 'आपने लंबी उम्र चुनी थी। नचिकेता ने कहा: पूरी उम्र भी छोटी ही है।', 'आपने वही चुना, जो नचिकेता ने चुना था।'],

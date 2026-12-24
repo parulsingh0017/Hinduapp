@@ -13,7 +13,7 @@
         { "s": "cows", "v": "1.1.3", "t": "पर दान में दीं बूढ़ी गायें|जो अब दूध भी नहीं देती थीं।", "en": "But what he gave were old cows|that no longer even gave milk.", "k": "बूढ़ी" },
         { "s": "ask", "v": "1.1.4", "t": "नचिकेता ने देखा, और पूछा|पिताजी, मैं भी तो आपका हूँ।|मुझे किसको देंगे?", "en": "Nachiketa saw it, and asked:|Father, I am yours too.|Who will you give me to?", "k": "मुझे" },
         { "s": "ask2", "v": "1.1.4", "t": "पिता चुप रहे।|उसने दूसरी बार पूछा।|फिर तीसरी बार।", "en": "His father said nothing.|He asked a second time.|Then a third.", "k": "तीसरी" },
-        { "s": "curse", "v": "1.1.4", "t": "पिता गुस्से में चिल्लाए|जा, मैंने तुझे मौत को दिया!", "en": "His father shouted in anger:|Go! I give you to Death!", "k": "मौत", "gap": 1.3 },
+        { "s": "curse", "v": "1.1.4", "t": "तब उसके पिता गुस्से में चिल्लाए|जा, मैंने तुझे मौत को दिया!", "en": "Then his father shouted in anger:|Go! I give you to Death!", "k": "मौत", "gap": 1.3 },
         { "s": "walk", "v": "1.1.6", "t": "शब्द मुँह से निकल चुके थे।|और नचिकेता सच में चल पड़ा|मौत के घर।", "en": "The words were already out.|And Nachiketa really set off|for the house of Death.", "k": "मौत" },
         { "s": "door", "v": "1.1.9", "t": "वहाँ पहुँचा तो पता चला|मौत घर पर ही नहीं है!", "en": "He got there, and found|Death was not at home!", "k": "नहीं", "gap": 1.2 }
       ]
@@ -25,7 +25,7 @@
         { "s": "wait1", "v": "1.1.9", "t": "पहली रात बीती।|उसने कुछ नहीं खाया।", "en": "The first night passed.|He ate nothing.", "k": "पहली" },
         { "s": "wait2", "v": "1.1.9", "t": "दूसरी रात भी बीत गई।|वो हिला तक नहीं।", "en": "The second night passed too.|He did not even move.", "k": "दूसरी" },
         { "s": "return", "v": null, "t": "फिर तीसरी रात, दूर अँधेरे में|एक भैंसे की घंटी बजी।", "en": "Then on the third night, far off in the dark,|a buffalo's bell rang.", "k": "घंटी", "gap": 0.9 },
-        { "s": "yama", "v": null, "t": "यमराज लौट आए थे।", "en": "Yama, the lord of Death, was back.", "k": "यमराज", "gap": 1.0 },
+        { "s": "yama", "v": null, "t": "तीन रात बाद|यमराज अपने घर लौट आए थे।", "en": "After three nights,|Yama, lord of Death, had come home.", "k": "यमराज", "gap": 1.0 },
         { "s": "bow", "v": "1.1.9", "t": "और तब वो हुआ, जो किसी ने नहीं सोचा था।|मौत ने एक बच्चे के आगे हाथ जोड़ लिए।", "en": "Then something happened that no one expected.|Death folded his hands to a child.", "k": "हाथ जोड़", "gap": 0.8 },
         { "s": "bow", "w": "yama", "v": "1.1.9", "t": "तुम मेरे मेहमान थे|और तीन रात भूखे बैठे रहे।", "en": "You were my guest,|and you sat hungry for three nights.", "k": "मेहमान" },
         { "s": "boons", "w": "yama", "v": "1.1.9", "t": "हर रात के बदले एक वरदान।|माँगो, जो चाहो माँगो।", "en": "One boon for each night.|Ask. Ask for anything.", "k": "वरदान", "gap": 0.8 },
@@ -60,7 +60,7 @@
         { "s": "choice", "v": null, "t": "रुकिए, सच बताइए।|आप होते, तो क्या लेते?", "en": "Stop. Tell the truth.|If it were you, what would you take?", "k": "आप", "gap": 0.6, "choice": true },
         { "s": "reject", "v": "1.1.26", "t": "नचिकेता ने सब देखा, और कहा|ये सब तो बस कल तक का है।", "en": "Nachiketa looked at it all, and said:|all this lasts only until tomorrow.", "k": "कल तक" },
         { "s": "reject", "v": "1.1.26–29", "t": "अपने हाथी घोड़े अपने पास रखिए।|मुझे सिर्फ़ मेरा जवाब चाहिए।", "en": "Keep your elephants and horses.|I want only my answer.", "k": "जवाब", "gap": 1.1 },
-        { "s": "yield", "v": "1.2.1–2", "t": "यमराज उसे देखते रहे।|फिर वो धीरे से मुस्कुराए।", "en": "Yama kept looking at him.|Then, slowly, he smiled.", "k": "मुस्कुराए" },
+        { "s": "yield", "v": "1.2.1–2", "t": "बहुत देर तक यमराज उसे देखते रहे।|फिर वो धीरे से मुस्कुराए।", "en": "For a long time Yama looked at him.|Then, slowly, he smiled.", "k": "मुस्कुराए" },
         { "s": "yield", "w": "yama", "v": "1.2.1", "t": "ठीक है नचिकेता, तो अब सुनो।", "en": "Very well, Nachiketa. Now listen.", "k": "सुनो", "gap": 1.2 }
       ]
     },

@@ -278,7 +278,7 @@ const Art = (() => {
       const k = seg(t, d * .28, d * .36), sh = k * (still ? 0 : Math.sin(t * 42) * 7 * Math.max(0, 1 - (t - d * .36) * .9));
       flames(g, 540, GROUND, 1 + k * 3.4, t);
       person(g, 'father', { x: 700 + sh, s: 1.5 + k * .34, f: -1, lean: k * .1, nod: k * .06, aR: mix(-.4, -1.85, k), bR: mix(-.5, .1, k), aL: k * .6 });
-      person(g, 'boy', { x: 238 - k * 40, s: 1, lean: -k * .14, nod: -.1, aR: -.2, bR: -.3 });
+      person(g, 'boy', { x: 290 - k * 30, s: 1, lean: -k * .14, nod: -.1, aR: -.2, bR: -.3 });
     } },
     walk: { m: 'dusk', draw(g, { t, d }) {
       const p = t * 90; for (const i of [-1, 0, 1]) hills(g, 540 - (p * .35) % 1800 + i * 1800, GROUND, 0, 1);
