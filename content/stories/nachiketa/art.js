@@ -310,7 +310,7 @@ const Art = (() => {
     } },
     yama: { m: 'grave', draw(g, { t, d }) { // he fills the cloth
       const k = seg(t, 0, d * .9), b = .012 * sway(t, 3);
-      at(g, 640, GROUND + 60, b, mix(1.22, 1.42, k), -1, () => { person(g, 'yama', { x: -20, y: -262, s: 1.2, sit: 1, grim: 1, mace: 1, aR: -.8, bR: -.5 }); buffalo(g); });
+      at(g, 640, GROUND + 60, b, mix(1, 1.12, k), -1, () => { person(g, 'yama', { x: -20, y: -262, s: 1.2, sit: 1, grim: 1, mace: 1, aR: -.8, bR: -.5 }); buffalo(g); });
     } },
     bow: { m: 'court', draw(g, { t }) {
       const k = seg(t, 2.4, 4.4); gate(g, 1010, GROUND, 0, 1.05);
