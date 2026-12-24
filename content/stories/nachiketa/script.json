@@ -1,0 +1,82 @@
+{
+  "id": "nachiketa",
+  "title": { "hi": "मौत का जवाब", "en": "Death's answer" },
+  "source": "Katha Upanishad 1.1.1–29, 1.2.1–2, 1.2.18, 2.1.12–13. Verse numbers are on each line. Lines with v: null are the storyteller's own.",
+  "voices": "rishi = the narrator. yama = the same clone, pitched down in build_audio.py. Nachiketa never gets a generated child voice (house rule): the rishi says his lines.",
+  "parts": [
+    {
+      "id": 1, "title": { "hi": "मौत को दान", "en": "Given to Death" },
+      "lines": [
+        { "s": "hook", "v": "1.1.21", "t": "एक सवाल है|जिसका जवाब देने से मौत ने भी मना कर दिया।", "en": "There is one question|that even Death refused to answer.", "k": "मौत" },
+        { "s": "hook", "v": "1.1.2", "t": "और पूछने वाला|एक छोटा सा लड़का था, नचिकेता।", "en": "And the one who asked it|was a small boy, Nachiketa.", "k": "नचिकेता", "gap": 0.9 },
+        { "s": "yagna", "v": "1.1.1", "t": "उसके पिता यज्ञ कर रहे थे।|अपना सब कुछ दान करना था।", "en": "His father was holding a great sacrifice.|He had to give away everything he owned.", "k": "सब कुछ" },
+        { "s": "cows", "v": "1.1.3", "t": "पर दान में दीं बूढ़ी गायें|जो अब दूध भी नहीं देती थीं।", "en": "But what he gave were old cows|that no longer even gave milk.", "k": "बूढ़ी" },
+        { "s": "ask", "v": "1.1.4", "t": "नचिकेता ने देखा, और पूछा|पिताजी, मैं भी तो आपका हूँ।|मुझे किसको देंगे?", "en": "Nachiketa saw it, and asked:|Father, I am yours too.|Who will you give me to?", "k": "मुझे" },
+        { "s": "ask2", "v": "1.1.4", "t": "पिता चुप रहे।|उसने दूसरी बार पूछा।|फिर तीसरी बार।", "en": "His father said nothing.|He asked a second time.|Then a third.", "k": "तीसरी" },
+        { "s": "curse", "v": "1.1.4", "t": "पिता गुस्से में चिल्लाए|जा, मैंने तुझे मौत को दिया!", "en": "His father shouted in anger:|Go! I give you to Death!", "k": "मौत", "gap": 1.3 },
+        { "s": "walk", "v": "1.1.6", "t": "शब्द मुँह से निकल चुके थे।|और नचिकेता सच में चल पड़ा|मौत के घर।", "en": "The words were already out.|And Nachiketa really set off|for the house of Death.", "k": "मौत" },
+        { "s": "door", "v": "1.1.9", "t": "वहाँ पहुँचा तो पता चला|मौत घर पर ही नहीं है!", "en": "He got there, and found|Death was not at home!", "k": "नहीं", "gap": 1.2 }
+      ]
+    },
+    {
+      "id": 2, "title": { "hi": "मौत घर पर नहीं", "en": "Death is not at home" },
+      "lines": [
+        { "s": "wait1", "v": null, "t": "कोई और होता, तो भाग जाता।|नचिकेता वहीं बैठ गया।", "en": "Anyone else would have run.|Nachiketa sat down.", "k": "बैठ" },
+        { "s": "wait1", "v": "1.1.9", "t": "पहली रात बीती।|उसने कुछ नहीं खाया।", "en": "The first night passed.|He ate nothing.", "k": "पहली" },
+        { "s": "wait2", "v": "1.1.9", "t": "दूसरी रात भी बीत गई।|वो हिला तक नहीं।", "en": "The second night passed too.|He did not even move.", "k": "दूसरी" },
+        { "s": "return", "v": null, "t": "फिर तीसरी रात, दूर अँधेरे में|एक भैंसे की घंटी बजी।", "en": "Then on the third night, far off in the dark,|a buffalo's bell rang.", "k": "घंटी", "gap": 0.9 },
+        { "s": "yama", "v": null, "t": "यमराज लौट आए थे।", "en": "Yama, the lord of Death, was back.", "k": "यमराज", "gap": 1.0 },
+        { "s": "bow", "v": "1.1.9", "t": "और तब वो हुआ, जो किसी ने नहीं सोचा था।|मौत ने एक बच्चे के आगे हाथ जोड़ लिए।", "en": "Then something happened that no one expected.|Death folded his hands to a child.", "k": "हाथ जोड़", "gap": 0.8 },
+        { "s": "bow", "w": "yama", "v": "1.1.9", "t": "तुम मेरे मेहमान थे|और तीन रात भूखे बैठे रहे।", "en": "You were my guest,|and you sat hungry for three nights.", "k": "मेहमान" },
+        { "s": "boons", "w": "yama", "v": "1.1.9", "t": "हर रात के बदले एक वरदान।|माँगो, जो चाहो माँगो।", "en": "One boon for each night.|Ask. Ask for anything.", "k": "वरदान", "gap": 0.8 },
+        { "s": "boons", "v": null, "t": "सोचिए, मौत खुद आपसे कहे|कुछ भी माँग लो।", "en": "Imagine Death himself telling you:|ask for anything.", "k": "कुछ भी" },
+        { "s": "boons", "v": null, "t": "नचिकेता ने जो पहला वरदान माँगा|वो अपने लिए था ही नहीं।", "en": "The first thing Nachiketa asked for|was not even for himself.", "k": "पहला", "gap": 1.2 }
+      ]
+    },
+    {
+      "id": 3, "title": { "hi": "तीन वरदान", "en": "Three boons" },
+      "lines": [
+        { "s": "boon1", "v": "1.1.10", "t": "उसने कहा, जब मैं घर लौटूँ|तो पिताजी का गुस्सा उतर चुका हो।", "en": "He said: when I go home,|let my father's anger be gone.", "k": "पिताजी" },
+        { "s": "boon1", "v": null, "t": "जिस पिता ने उसे मौत को दे दिया था|उसने सबसे पहले उन्हीं का सुकून माँगा।", "en": "The father who gave him to Death:|it was his peace he asked for first.", "k": "सुकून", "gap": 0.9 },
+        { "s": "boon2", "v": "1.1.13", "t": "दूसरे वरदान में उसने माँगा|उस अग्नि का ज्ञान, जो स्वर्ग तक ले जाती है।", "en": "For the second, he asked to know|the fire that leads to heaven.", "k": "अग्नि" },
+        { "s": "boon2", "v": "1.1.16", "t": "यमराज इतने खुश हुए|कि उस अग्नि का नाम ही नचिकेता रख दिया।", "en": "Yama was so pleased|that he named that fire after Nachiketa.", "k": "नचिकेता", "gap": 0.9 },
+        { "s": "third", "v": null, "t": "अब बचा था आख़िरी वरदान।|और नचिकेता ने वो सवाल पूछा|जो हर इंसान पूछना चाहता है।", "en": "Now one boon was left.|And Nachiketa asked the question|every human being wants to ask.", "k": "आख़िरी", "gap": 0.9 },
+        { "s": "question", "v": "1.1.20", "t": "जब कोई मर जाता है|तो कुछ लोग कहते हैं, वो अब भी है।|कुछ कहते हैं, वो नहीं रहा।", "en": "When someone dies,|some people say: he still is.|Some say: he is no more.", "k": "अब भी है" },
+        { "s": "question", "v": "1.1.20", "t": "आप तो खुद मौत हैं।|आप बताइए, सच क्या है?", "en": "You are Death himself.|You tell me: what is the truth?", "k": "सच", "gap": 1.4 },
+        { "s": "fade", "v": null, "t": "और यमराज के चेहरे से|मुस्कान गायब हो गई।", "en": "And from Yama's face|the smile disappeared.", "k": "गायब", "gap": 1.2 }
+      ]
+    },
+    {
+      "id": 4, "title": { "hi": "मौत का लालच", "en": "Death's offer" },
+      "lines": [
+        { "s": "refuse", "w": "yama", "v": "1.1.21", "t": "ये मत पूछो, नचिकेता।|इस पर तो देवताओं को भी शक था।", "en": "Do not ask this, Nachiketa.|Even the gods had doubts about it.", "k": "देवताओं" },
+        { "s": "refuse", "w": "yama", "v": "1.1.21", "t": "कोई और वरदान माँग लो।|मुझे इस सवाल से छोड़ दो।", "en": "Ask for some other boon.|Release me from this question.", "k": "छोड़ दो", "gap": 0.8 },
+        { "s": "refuse", "v": "1.1.22", "t": "नचिकेता बोला, आपसे अच्छा बताने वाला|मुझे और कहाँ मिलेगा?", "en": "Nachiketa said: where will I find|a better teacher than you?", "k": "कहाँ" },
+        { "s": "gold", "v": null, "t": "तब मौत ने उसे लालच देना शुरू किया।", "en": "Then Death began to tempt him.", "k": "लालच" },
+        { "s": "gold", "w": "yama", "v": "1.1.23", "t": "सोना ले लो, हाथी ले लो, घोड़े ले लो।", "en": "Take gold. Take elephants. Take horses.", "k": "सोना" },
+        { "s": "land", "w": "yama", "v": "1.1.23–24", "t": "इस विशाल धरती के राजा बन जाओ।", "en": "Become king of this wide earth.", "k": "राजा" },
+        { "s": "life", "w": "yama", "v": "1.1.23", "t": "जितने साल जीना चाहो, उतने साल जियो।", "en": "Live as many years as you want to live.", "k": "जितने साल" },
+        { "s": "life", "w": "yama", "v": "1.1.25", "t": "बस मुझसे मौत के बारे में मत पूछो।", "en": "Only do not ask me about death.", "k": "मत पूछो", "gap": 0.8 },
+        { "s": "choice", "v": null, "t": "रुकिए, सच बताइए।|आप होते, तो क्या लेते?", "en": "Stop. Tell the truth.|If it were you, what would you take?", "k": "आप", "gap": 0.6, "choice": true },
+        { "s": "reject", "v": "1.1.26", "t": "नचिकेता ने सब देखा, और कहा|ये सब तो बस कल तक का है।", "en": "Nachiketa looked at it all, and said:|all this lasts only until tomorrow.", "k": "कल तक" },
+        { "s": "reject", "v": "1.1.26–29", "t": "अपने हाथी घोड़े अपने पास रखिए।|मुझे सिर्फ़ मेरा जवाब चाहिए।", "en": "Keep your elephants and horses.|I want only my answer.", "k": "जवाब", "gap": 1.1 },
+        { "s": "yield", "v": "1.2.1–2", "t": "यमराज उसे देखते रहे।|फिर वो धीरे से मुस्कुराए।", "en": "Yama kept looking at him.|Then, slowly, he smiled.", "k": "मुस्कुराए" },
+        { "s": "yield", "w": "yama", "v": "1.2.1", "t": "ठीक है नचिकेता, तो अब सुनो।", "en": "Very well, Nachiketa. Now listen.", "k": "सुनो", "gap": 1.2 }
+      ]
+    },
+    {
+      "id": 5, "title": { "hi": "जवाब", "en": "The answer" },
+      "lines": [
+        { "s": "teach", "w": "yama", "v": "1.2.18", "t": "जो तुम्हारे अंदर सब जानता है|वो कभी पैदा नहीं हुआ।|इसलिए वो कभी मरता भी नहीं।", "en": "That in you which knows|was never born.|And so it never dies.", "k": "कभी मरता भी नहीं", "gap": 0.8 },
+        { "s": "teach", "w": "yama", "v": "1.2.18", "t": "शरीर ख़त्म हो जाता है।|वो ख़त्म नहीं होता।", "en": "The body comes to an end.|That does not.", "k": "वो", "gap": 0.9 },
+        { "s": "teach", "v": "2.1.12–13", "t": "वो दिखता कैसा है? उपनिषद कहता है|अँगूठे जितना छोटा|बिना धुएँ की लौ जैसा।", "en": "What is it like? The Upanishad says:|as small as a thumb,|like a flame without smoke.", "k": "लौ", "gap": 1.0 },
+        { "s": "parade", "v": null, "t": "अब ज़रा इस पर्दे को देखिए।|पूरी कहानी में आपने सिर्फ़ परछाइयाँ देखीं।", "en": "Now look at this screen.|All through this story, you saw only shadows.", "k": "परछाइयाँ" },
+        { "s": "parade", "v": null, "t": "गुस्से वाले पिता, छोटा नचिकेता|और खुद मौत भी।", "en": "The angry father, little Nachiketa,|and even Death himself.", "k": "मौत" },
+        { "s": "parade", "v": null, "t": "पर ये सब दिख रहे थे|किसकी वजह से?", "en": "But what was it|that let you see them?", "k": "किसकी", "gap": 1.6 },
+        { "s": "reveal", "v": null, "t": "इस छोटी सी लौ की वजह से।|ये पहले पल से यहीं जल रही थी।", "en": "This one small flame.|It was burning here from the first moment.", "k": "लौ", "gap": 1.0 },
+        { "s": "reveal", "v": null, "t": "कठपुतली उतर जाती है।|लौ नहीं बुझती।", "en": "The puppet comes down.|The flame does not go out.", "k": "नहीं बुझती", "gap": 1.4 },
+        { "s": "you", "v": null, "t": "और अभी, आपके अंदर बैठकर|जो ये कहानी देख रहा है|वो कौन है?", "en": "And right now, sitting inside you,|the one watching this story:|who is that?", "k": "कौन", "gap": 3.0 }
+      ]
+    }
+  ]
+}

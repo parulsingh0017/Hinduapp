@@ -1,0 +1,81 @@
+{
+  "id": "nachiketa-west",
+  "title": { "en": "The boy who asked Death", "de": "Der Junge, der den Tod fragte" },
+  "source": "Katha Upanishad, same verses as script.json. Rewritten for people who know nothing about Hindu stories: Yama is simply Death, the ritual terms are gone, and the text is named only once the story has earned it.",
+  "parts": [
+    {
+      "id": 1, "title": { "en": "Given to Death", "de": "Dem Tod geschenkt" },
+      "lines": [
+        { "s": "hook", "v": "1.1.21", "en": "There is one question|that Death himself refused to answer.", "de": "Es gibt eine Frage,|die selbst der Tod nicht beantworten wollte." },
+        { "s": "hook", "v": "1.1.2", "en": "The one who asked it was a boy.|His name was Nachiketa.", "de": "Gestellt hat sie ein Junge.|Sein Name war Nachiketa.", "gap": 0.9 },
+        { "s": "yagna", "v": "1.1.1", "en": "His father wanted a place in heaven.|The price was everything he owned.", "de": "Sein Vater wollte einen Platz im Himmel.|Der Preis war alles, was er besaß." },
+        { "s": "cows", "v": "1.1.3", "en": "So he gave away his cows.|But only the old ones, that had no milk left.", "de": "Also verschenkte er seine Kühe.|Aber nur die alten, die keine Milch mehr gaben." },
+        { "s": "ask", "v": "1.1.4", "en": "The boy noticed. And he asked,|Father, I belong to you too.|Who will you give me to?", "de": "Der Junge merkte es. Und er fragte:|Vater, ich gehöre doch auch dir.|Wem schenkst du mich?" },
+        { "s": "ask2", "v": "1.1.4", "en": "His father said nothing.|So he asked again.|And then a third time.", "de": "Der Vater schwieg.|Also fragte er noch einmal.|Und dann ein drittes Mal." },
+        { "s": "curse", "v": "1.1.4", "en": "And his father lost his temper.|I give you to Death!", "de": "Da verlor der Vater die Geduld.|Dem Tod schenke ich dich!", "gap": 1.3 },
+        { "s": "walk", "v": "1.1.6", "en": "He did not mean it.|But the boy kept his father's word,|and walked to the house of Death.", "de": "Er meinte es nicht so.|Aber der Junge hielt das Wort seines Vaters|und ging zum Haus des Todes." },
+        { "s": "door", "v": "1.1.9", "en": "And when he got there,|Death was not at home.", "de": "Und als er dort ankam,|war der Tod nicht zu Hause.", "gap": 1.2 }
+      ]
+    },
+    {
+      "id": 2, "title": { "en": "Death is out", "de": "Der Tod ist nicht da" },
+      "lines": [
+        { "s": "wait1", "v": null, "en": "You would have run. So would I.|The boy sat down to wait.", "de": "Sie wären weggelaufen. Ich auch.|Der Junge setzte sich und wartete." },
+        { "s": "wait1", "v": "1.1.9", "en": "One night went by.|He had nothing to eat.", "de": "Eine Nacht verging.|Er hatte nichts zu essen." },
+        { "s": "wait2", "v": "1.1.9", "en": "A second night went by.|He did not move.", "de": "Eine zweite Nacht verging.|Er rührte sich nicht." },
+        { "s": "return", "v": null, "en": "And on the third night, far off in the dark,|he heard a bell.", "de": "Und in der dritten Nacht, weit weg im Dunkeln,|hörte er eine Glocke.", "gap": 0.9 },
+        { "s": "yama", "v": null, "en": "Death was coming home.", "de": "Der Tod kam nach Hause.", "gap": 1.0 },
+        { "s": "bow", "v": "1.1.9", "en": "And then Death did something strange.|He bowed to the child.", "de": "Und dann tat der Tod etwas Seltsames.|Er verneigte sich vor dem Kind.", "gap": 0.8 },
+        { "s": "bow", "w": "yama", "v": "1.1.9", "en": "You were a guest in my house,|and for three nights nobody fed you.", "de": "Du warst Gast in meinem Haus,|und drei Nächte lang gab dir niemand zu essen." },
+        { "s": "boons", "w": "yama", "v": "1.1.9", "en": "So I owe you three wishes.|One for every night.", "de": "Also schulde ich dir drei Wünsche.|Einen für jede Nacht.", "gap": 0.8 },
+        { "s": "boons", "v": null, "en": "Think about that for a moment.|Death owes you a favour.", "de": "Stellen Sie sich das kurz vor.|Der Tod schuldet Ihnen einen Gefallen." },
+        { "s": "boons", "v": null, "en": "And the boy's first wish|was not even for himself.", "de": "Und der erste Wunsch des Jungen|war nicht einmal für ihn selbst.", "gap": 1.2 }
+      ]
+    },
+    {
+      "id": 3, "title": { "en": "Three wishes", "de": "Drei Wünsche" },
+      "lines": [
+        { "s": "boon1", "v": "1.1.10", "en": "When I go home, he said,|let my father not be angry any more.", "de": "Wenn ich nach Hause komme, sagte er,|soll mein Vater nicht mehr zornig sein." },
+        { "s": "boon1", "v": null, "en": "The man who had given him to Death.|That was who he thought of first.", "de": "Der Mann, der ihn dem Tod geschenkt hatte.|An ihn dachte er zuerst.", "gap": 0.9 },
+        { "s": "boon2", "v": "1.1.13", "en": "For his second wish, he asked to learn|the secret of the fire that leads to heaven.", "de": "Als Zweites wollte er|das Geheimnis des Feuers lernen, das in den Himmel führt." },
+        { "s": "boon2", "v": "1.1.16", "en": "Death was so delighted|that he named the fire after him.", "de": "Der Tod war so begeistert,|dass er das Feuer nach ihm benannte.", "gap": 0.9 },
+        { "s": "third", "v": null, "en": "That left one wish.|And he used it to ask the thing|all of us want to know.", "de": "Blieb noch ein Wunsch.|Und mit ihm fragte er das,|was wir alle wissen wollen.", "gap": 0.9 },
+        { "s": "question", "v": "1.1.20", "en": "When a person dies,|some say they still exist.|Others say they are gone.", "de": "Wenn ein Mensch stirbt,|sagen die einen, es gibt ihn noch.|Die anderen sagen, er ist fort." },
+        { "s": "question", "v": "1.1.20", "en": "You are Death.|You must know. Which is it?", "de": "Du bist der Tod.|Du musst es wissen. Was ist wahr?", "gap": 1.4 },
+        { "s": "fade", "v": null, "en": "And for the first time that night,|Death stopped smiling.", "de": "Und zum ersten Mal in dieser Nacht|lächelte der Tod nicht mehr.", "gap": 1.2 }
+      ]
+    },
+    {
+      "id": 4, "title": { "en": "Death's offer", "de": "Das Angebot" },
+      "lines": [
+        { "s": "refuse", "w": "yama", "v": "1.1.21", "en": "Do not ask me that.|Even the gods were never sure.", "de": "Frag mich das nicht.|Selbst die Götter waren sich nie sicher." },
+        { "s": "refuse", "w": "yama", "v": "1.1.21", "en": "Choose another wish.|Let me off this one.", "de": "Wünsch dir etwas anderes.|Erlass mir diese Frage.", "gap": 0.8 },
+        { "s": "refuse", "v": "1.1.22", "en": "But who could explain it better, said the boy,|than you?", "de": "Aber wer könnte es besser erklären,|sagte der Junge, als du?" },
+        { "s": "gold", "v": null, "en": "So Death tried to buy him off.", "de": "Also versuchte der Tod, ihn zu bestechen." },
+        { "s": "gold", "w": "yama", "v": "1.1.23", "en": "Take gold. Take horses. Take elephants.", "de": "Nimm Gold. Nimm Pferde. Nimm Elefanten." },
+        { "s": "land", "w": "yama", "v": "1.1.23–24", "en": "Be king of the whole wide earth.", "de": "Sei König über die ganze weite Erde." },
+        { "s": "life", "w": "yama", "v": "1.1.23", "en": "Live for as many years as you like.", "de": "Lebe so viele Jahre, wie du willst." },
+        { "s": "life", "w": "yama", "v": "1.1.25", "en": "Only do not ask me about death.", "de": "Nur frag mich nicht nach dem Tod.", "gap": 0.8 },
+        { "s": "choice", "v": null, "en": "Stop there. Be honest.|What would you have taken?", "de": "Halt. Seien Sie ehrlich.|Was hätten Sie genommen?", "gap": 0.6, "choice": true },
+        { "s": "reject", "v": "1.1.26", "en": "The boy looked at all of it, and said,|this only lasts until tomorrow.", "de": "Der Junge sah sich alles an und sagte:|Das alles hält nur bis morgen." },
+        { "s": "reject", "v": "1.1.26–29", "en": "Keep your horses. Keep your gold.|I only want my answer.", "de": "Behalte deine Pferde. Behalte dein Gold.|Ich will nur meine Antwort.", "gap": 1.1 },
+        { "s": "yield", "v": "1.2.1–2", "en": "Death looked at him for a long time.|And then, slowly, he smiled.", "de": "Der Tod sah ihn lange an.|Und dann, ganz langsam, lächelte er." },
+        { "s": "yield", "w": "yama", "v": "1.2.1", "en": "Very well, Nachiketa. Then listen.", "de": "Nun gut, Nachiketa. Dann hör zu.", "gap": 1.2 }
+      ]
+    },
+    {
+      "id": 5, "title": { "en": "The answer", "de": "Die Antwort" },
+      "lines": [
+        { "s": "teach", "w": "yama", "v": "1.2.18", "en": "There is something in you that knows.|It was never born.|And so it cannot die.", "de": "Es gibt etwas in dir, das weiß.|Es wurde nie geboren.|Und darum kann es nicht sterben.", "gap": 0.8 },
+        { "s": "teach", "w": "yama", "v": "1.2.18", "en": "The body comes to an end.|This does not.", "de": "Der Körper geht zu Ende.|Dieses Etwas nicht.", "gap": 0.9 },
+        { "s": "teach", "v": "2.1.12–13", "en": "What does it look like? The old book says,|no bigger than a thumb.|Like a flame without smoke.", "de": "Wie sieht es aus? Das alte Buch sagt:|Nicht größer als ein Daumen.|Wie eine Flamme ohne Rauch.", "gap": 1.0 },
+        { "s": "parade", "v": null, "en": "Now look at this screen.|All you have seen tonight is shadows.", "de": "Und jetzt sehen Sie auf diese Leinwand.|Alles, was Sie gesehen haben, waren Schatten." },
+        { "s": "parade", "v": null, "en": "The angry father. The boy.|Even Death.", "de": "Der zornige Vater. Der Junge.|Sogar der Tod." },
+        { "s": "parade", "v": null, "en": "But what was it|that let you see them?", "de": "Aber was war es,|das sie sichtbar gemacht hat?", "gap": 1.6 },
+        { "s": "reveal", "v": null, "en": "One small flame.|It has been burning here since the first second.", "de": "Eine kleine Flamme.|Sie brennt hier seit der ersten Sekunde.", "gap": 1.0 },
+        { "s": "reveal", "v": null, "en": "The puppet is put away.|The flame does not go out.", "de": "Die Puppe wird weggelegt.|Die Flamme erlischt nicht.", "gap": 1.4 },
+        { "s": "you", "v": null, "en": "And whoever is sitting inside you right now,|watching this story,|who is that?", "de": "Und wer sitzt gerade in Ihnen|und sieht sich diese Geschichte an?|Wer ist das?", "gap": 3.0 }
+      ]
+    }
+  ]
+}
