@@ -74,7 +74,10 @@ svg { position: absolute; inset: 0; width: 1080px; height: 1920px; filter: satur
 // Sounds of things touching (hops, landings, the crack, the splat) aren't on beats: they're REEL.cues, on the frame of contact.
 const BEATS = [
   // Cold open: the funniest picture in the story, the moment Kanha swears he didn't eat any.
-  { scene: 'gokul', flash: true, text: 'मुँह पर मक्खन… और बोले, मैंने नहीं खाया!', key: 'मक्खन' },
+  // A/B test (content/reels/CALENDAR.md, Experiments): A opens on the joke, B on a Christmas hook. Only this line differs.
+  window.VARIANT === 'b'
+    ? { scene: 'gokul', flash: true, text: 'सांता चुपके से तोहफ़े रख जाता है… और कान्हा चुपके से मक्खन ले जाते थे!', key: 'मक्खन' }
+    : { scene: 'gokul', flash: true, text: 'मुँह पर मक्खन… और बोले, मैंने नहीं खाया!', key: 'मक्खन' },
   { scene: 'morning', text: 'ये शरारत है नन्हे कान्हा की!', key: 'कान्हा' },
   { scene: 'morning', beat: 'dive', text: 'तो सुनो, क्या हुआ।', key: 'सुनो', sfx: 'bell' },
   { scene: 'gokul', text: 'गोकुल के हर घर में', key: 'गोकुल' },
@@ -751,10 +754,11 @@ function setCaption(line, t) {
     if (at >= 0) { const k = document.createElement('span'); k.className = 'k'; k.textContent = line.key; cap.append(k, line.text.slice(at + line.key.length)); }
   }
   cap.classList.toggle('poster', !!line.flash);
+  cap.style.fontSize = line.flash && line.text.length > 38 ? '88px' : '';  // a long poster line shrinks to fit in three lines
   document.getElementById('tag').style.opacity = line.flash ? clamp((line.end - t) / 0.2).toFixed(3) : 0;
   const a = line.flash ? clamp((line.end - t) / 0.2) : Math.min(clamp((t - line.start) / 0.22), clamp((line.end - t) / 0.12));
   cap.style.opacity = a.toFixed(3);
-  cap.style.top = `${(line.flash ? 250 : line.capY ?? CAP_Y[line.scene] ?? 1300) - 46 + (1 - ease(a)) * 14}px`;
+  cap.style.top = `${(line.flash ? 290 : line.capY ?? CAP_Y[line.scene] ?? 1300) - 46 + (1 - ease(a)) * 14}px`;
 }
 
 window.render = function (t) {

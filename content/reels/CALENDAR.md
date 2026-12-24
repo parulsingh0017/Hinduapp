@@ -22,5 +22,7 @@ Playbook: `docs/reels/TESTING.md` and `docs/reels/experiments.csv` on branch `cl
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-23 | bargad-baithak | 2026-12-kubera-potli | hook line | question: बच्चों ने पूछा, क्या कोई गणेश जी का पेट भर सकता है? | claim: गणेश जी ने सोने की थालियाँ भी खा लीं… फिर भी भूखे! | A claim about the payoff in the first second holds more viewers past 3 s than a question (mirror of forward-chacha 01, where A is the claim) | Trial Reels, 30 min apart, 7–9 PM IST | pending |
 
+| 2026-12-24 | bargad-baithak | 2026-12-makhan-chor | hook line | joke: मुँह पर मक्खन… और बोले, मैंने नहीं खाया! | timely (Christmas): सांता चुपके से तोहफ़े रख जाता है… और कान्हा चुपके से मक्खन ले जाते थे! | A hook tied to the day (Christmas Eve) holds more viewers past 3 s than an evergreen joke | A on the grid, B as a Trial Reel 30 min later (weaker: A also reaches followers); compare skip rate and non-follower reach | pending |
+
 Read at 24 h and 72 h, per version: reach, skip rate, average watch time (length 74 s), sends, saves, comments, follows.
 Call it only with 500+ reach each; the winner must be 30% better on skip rate and no worse on sends per reach.
