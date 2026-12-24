@@ -37,7 +37,8 @@ SR = 24000
 
 
 def spoken(text):
-    return re.sub(r"\s+", " ", text.replace("—", ",").replace("…", ",")).strip(" ,")
+    # "!" and "?" read as cues to perform: the voice gets plain stops (the screen keeps them).
+    return re.sub(r"\s+", " ", text.replace("—", ",").replace("…", ",").replace("!", "।").replace("?", "।")).strip(" ,")
 
 
 def norm(text):
@@ -85,7 +86,7 @@ def synth(voice_dir, lines_path, out_dir):
 
     def take(who, text, speed):
         """Generate, check with Whisper, retry on missing words; keep the best take."""
-        key = hashlib.sha1(json.dumps([open(ref[who][0], "rb").read().hex()[:4096], ref[who][1], text, speed]).encode()).hexdigest()[:16]
+        key = hashlib.sha1(json.dumps([open(ref[who][0], "rb").read().hex()[:4096], ref[who][1], text, speed, "v3-calm"]).encode()).hexdigest()[:16]
         hit = os.path.join(cache_dir, f"{key}.npz")
         # A cached take that scored below CLONE_RETAKE (default 0.6) is done again, with fresh seeds.
         retake = False
@@ -109,7 +110,10 @@ def synth(voice_dir, lines_path, out_dir):
             # The model sometimes swallows the first word ("तभी"): the first and last words must be heard.
             want, got = norm(text).split(), norm(heard).split()
             near = lambda w, ws: any(difflib.SequenceMatcher(None, w, g).ratio() >= 0.6 for g in ws)  # Whisper misspells (सूरच, और for ओर)
-            if want and got and (not near(want[0], got[:2]) or not near(want[-1], got[-2:])):
+            missing = [w for w in want if len(w) >= 2 and not near(w, got)]
+            if missing:
+                print(f"   missing words: {missing}")
+            if want and got and (missing or not near(want[0], got[:2]) or not near(want[-1], got[-2:])):
                 score = min(score, 0.55)
             print(f"   try {attempt + 1}: {score:.2f} heard «{heard.strip()}»")
             if score > best_score:
@@ -152,7 +156,7 @@ def synth(voice_dir, lines_path, out_dir):
                 # The model guesses each line's length from the sample's pace and comes up short on brief,
                 # exclamatory lines, swallowing the first words ("चल पिंकी" → "की"). Short lines get a slower pace.
                 nw = len(text0.split())
-                pace = 0.7 if nw <= 6 else 0.85 if nw <= 9 else 1.0
+                pace = 0.75 if nw <= 6 else 0.85 if nw <= 9 else 0.9
                 x, score = take(speaker if speaker in ref else "rishi", text0, pace)
                 # A mood sample that fails (words dropped) falls back to the character's main sample.
                 if speaker != who and score < 0.6 and who in ref:
@@ -160,8 +164,8 @@ def synth(voice_dir, lines_path, out_dir):
                     if score2 > score:
                         x, score = x2, score2
                 x = trim(x, SR); report.append((text0, score))
-                # Cloned slower so no words drop, then sped back up without changing pitch (after the cache).
-                if pace < 1.0:
+                # CLONE_SPEEDUP=1 speeds slowed lines back up. Off by default: it made words sound rushed.
+                if pace < 1.0 and os.environ.get("CLONE_SPEEDUP") == "1":
                     import subprocess, tempfile
                     from animate_voice import read, write
                     with tempfile.TemporaryDirectory() as tmp:

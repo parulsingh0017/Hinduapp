@@ -27,7 +27,12 @@ A claim with no one to argue with isn't a hook. Every case opens as a fight with
 
 - **Every line is spoken by a character, with no narrator.** A beat with `bubble` and `voice: 'chacha'` or `'bunty'` is shown in that character's bubble: Chacha's on the left with a saffron label, Bunty's on the right with a blue one.
 - **Both voices are cloned from real recordings** with F5-Hindi (`scripts/social/narrate_clone.py`). The samples stay out of git because they're real people's voices.
-  - **Chacha:** cloned from a voice note recorded on 22 Dec 2026 in which the man reads the recording script with acted moods. It's cut into samples, each with an exact transcript: `chacha.wav` (chatty), `chacha-excited.wav` and `chacha-sheepish.wav`. A proud sample was tried and dropped: at under 5 s it was too short and the clone came out as noise. Samples need to be 6–12 s. Short lines (six words or fewer) are cloned at pace 0.7, because at normal pace the model swallows their first words. A line tagged `mood: 'excited'` (or `'proud'`, `'sheepish'`) is cloned from that mood's sample; a line with no mood uses `chacha.wav`. The samples are real people's voices, so they stay out of git.
+  - **Chacha:** cloned from a voice note recorded on 22 Dec 2026 in which the man reads the recording script with acted moods. It's cut into samples, each with an exact transcript: `chacha.wav` (chatty), `chacha-excited.wav` and `chacha-sheepish.wav`. A proud sample was tried and dropped: at under 5 s it was too short and the clone came out as noise. Samples need to be 6–12 s. Voice rules, learned the hard way:
+  - **Clone from calm, chatty samples only.** Over-acted mood samples (excited, sheepish) made every line sound dramatic; they are retired. Delivery comes from the writing, not from the sample.
+  - **No "!" or "?" reach the voice.** They read as cues to perform; the cloner gets plain stops (the screen keeps the punctuation).
+  - **Natural pace, no speed-up.** Short lines are cloned slower (0.75 for six words or fewer, 0.85 up to nine, 0.9 longer) and left that way; speeding them back up rushed the words.
+  - **Every word must be heard.** A take with any missing word ("ना तेल ना बाती" came out "ना तिला बाती") is retried.
+  - **A lead-in pause** starts every line, because the model swallows the first half-second. A line tagged `mood: 'excited'` (or `'proud'`, `'sheepish'`) is cloned from that mood's sample; a line with no mood uses `chacha.wav`. The samples are real people's voices, so they stay out of git.
   - **Pinky:** 11.5 s of the female sample, saved as `pinky.wav` with `pinky.txt`.
 - **Render with:**
   ```sh

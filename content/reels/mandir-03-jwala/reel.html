@@ -179,7 +179,8 @@ const SCENES = {
     const fh = 60 + 10 * Math.sin(t * 11), sw = Math.sin(t * 7) * 6;
     A.picFlame.setAttribute('d', `M-26,30 C-34,0 ${sw - 4},${-fh * 0.8} ${sw},${-fh} C${sw + 4},${-fh * 0.8} 34,0 26,30Z`);
     A.picFlame2.setAttribute('d', `M-12,30 C-14,10 ${sw * 0.6},${-fh * 0.45} ${sw * 0.6},${-fh * 0.55} C${sw * 0.6 + 2},${-fh * 0.45} 14,10 12,30Z`);
-    const pm = t < at('moon') ? 'wow' : t < at('dare') ? 'giggle' : t < at('card') ? 'tease' : t < at('score') ? 'tease' : t < at('send') ? 'giggle' : 'tease';
+    // One wink, when she dares him; otherwise her other faces (the wink is her 'tease' pose: one eye shut).
+    const pm = t < at('moon') ? 'wow' : t < at('dare') ? 'giggle' : t < at('bet') ? 'tease' : t < at('card') ? 'wow' : t < at('half') ? 'wow' : t < at('score') ? 'pout' : t < at('send') ? 'giggle' : t < at('oye') ? 'wow' : 'giggle';
     A.pk.pose(t, { mood: pm, phoneUp: t >= at('send') && t < at('oye') ? 1 : 0, bob: 0 });
     A.score.set(2, t >= at('score') ? 1 : 0);
     A.score.g.setAttribute('opacity', 1);
@@ -190,7 +191,7 @@ const SCENES = {
     const k = clamp((t - at('card')) / 0.35);
     shoot(Cd.cam, 1.0 + 0.04 * (1 - k), 540, 960);
     Cd.card.c.pose(t, { mood: 'proud', phoneUp: 1, bob: 1 });
-    Cd.card.b.pose(t, { mood: 'tease', phoneUp: 0.6, bob: 0 });
+    Cd.card.b.pose(t, { mood: 'wow', phoneUp: 0.6, bob: 0 });
     Cd.head.setAttribute('transform', `translate(540,640) scale(${backOut(k)}) translate(-540,-640)`);
     Cd.ask.setAttribute('opacity', clamp((t - at('card') - 0.5) / 0.3).toFixed(2));
     return [540, 1000, 900];
