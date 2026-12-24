@@ -35,7 +35,7 @@ const C = (bubble, key, extra = {}) => ({ text: '', voice: 'chacha', bubble, key
 const P = (bubble, key, extra = {}) => ({ text: '', voice: 'pinky', bubble, key, ...extra });
 // The opening line, the A/B test: a shout (A) or a question to Pinky (B).
 const HOOK = {
-  a: C('पिंकी! पिंकी! इधर आ… पत्थर में से आग निकल रही है!', 'आग', { mood: 'excited' }),
+  a: C('पिंकी! इधर आ… पत्थर में से आग निकल रही है!', 'आग', { mood: 'excited' }),
   b: C('पिंकी, बता… बिना तेल, बिना बाती, आग जल सकती है क्या?', 'आग', { mood: 'excited' }),
 }[VARIANT];
 const BEATS = [
@@ -47,9 +47,9 @@ const BEATS = [
   { scene: 'card', beat: 'card', text: '', hold: 2.2, sfx: 'gong' },
   { scene: 'jwala', beat: 'place', ...P('चलो देखते हैं… हिमाचल, काँगड़ा… ज्वालामुखी मंदिर।', 'ज्वालामुखी', { sfx: 'bell' }) },
   { scene: 'jwala', beat: 'noidol', ...P('अरे वाह… यहाँ तो मूर्ति ही नहीं है! पत्थर की दरारों से ज्योतियाँ जलती हैं।', 'ज्योतियाँ', { sfx: 'whoosh' }) },
-  { scene: 'jwala', beat: 'ha', ...C('देखा! मैंने बोला था ना!', 'बोला था', { sfx: 'tada' }) },
+  { scene: 'jwala', beat: 'ha', ...C('मैंने बोला था ना… देखा!', 'बोला था', { sfx: 'tada' }) },
   { scene: 'jwala', beat: 'but', ...P('तेल-बाती नहीं है, ये सच है… पर आग को कुछ तो चाहिए ना?', 'कुछ तो') },
-  { scene: 'gas', beat: 'ask', ...P('आप बताओ… ये आग किससे जलती है? कमेंट करो!', 'कमेंट', { sfx: 'pop' }) },
+  { scene: 'gas', beat: 'ask', ...P('ये आग किससे जलती है? आप बताओ… कमेंट करो!', 'कमेंट', { sfx: 'pop' }) },
   { scene: 'gas', beat: 'count', text: '', hold: 2.6, sfx: 'tick' },
   { scene: 'gas', beat: 'gas', ...P('धरती के अंदर की गैस! पत्थरों से रिसती है… और जल उठती है।', 'गैस', { sfx: 'bubbles' }) },
   { scene: 'jwala', beat: 'verdict', text: '', hold: 1.2, silence: true },
