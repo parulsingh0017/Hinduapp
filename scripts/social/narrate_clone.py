@@ -113,9 +113,9 @@ def synth(voice_dir, lines_path, out_dir):
             # Count repeats too: "बिना तेल, बिना बाती" heard as "तेल बिना बाती" is a missing word.
             pool, missing = list(got), []
             for w in want:
-                hit = next((g for g in pool if difflib.SequenceMatcher(None, w, g).ratio() >= 0.6), None)
-                if hit is not None:
-                    pool.remove(hit)
+                match = next((g for g in pool if difflib.SequenceMatcher(None, w, g).ratio() >= 0.6), None)
+                if match is not None:
+                    pool.remove(match)
                 elif len(w) >= 2:
                     missing.append(w)
             if missing:

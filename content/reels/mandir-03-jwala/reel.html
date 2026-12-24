@@ -36,7 +36,7 @@ const P = (bubble, key, extra = {}) => ({ text: '', voice: 'pinky', bubble, key,
 // The opening line, the A/B test: a shout (A) or a question to Pinky (B).
 const HOOK = {
   a: C('पिंकी! इधर आ… पत्थर में से आग निकल रही है!', 'आग', { mood: 'excited' }),
-  b: C('पिंकी, बता… बिना तेल, बिना बाती, आग जल सकती है क्या?', 'आग', { mood: 'excited' }),
+  b: C('पिंकी, बता… क्या बिना तेल, बिना बाती, आग जल सकती है?', 'आग', { mood: 'excited' }),
 }[VARIANT];
 const BEATS = [
   { scene: 'aangan', beat: 'hook', ...HOOK, sfx: 'pop' },
