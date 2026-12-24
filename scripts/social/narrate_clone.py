@@ -168,6 +168,16 @@ def synth(voice_dir, lines_path, out_dir):
                         write(a, x, SR)
                         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a, "-af", f"atempo={1 + (1 - pace) * 0.6:.3f}", b], check=True)
                         x = trim(read(b)[0], SR)
+                # CLONE_ROOM=0.12 puts every cloned voice in the same small room (a short early-reflection tail), so
+                # two voices cloned from different phone recordings sound like people in one place.
+                wet = float(os.environ.get("CLONE_ROOM", "0"))
+                if wet > 0:
+                    rr = np.random.default_rng(5)
+                    ir = rr.standard_normal(int(0.22 * SR)) * np.exp(-np.arange(int(0.22 * SR)) / (0.05 * SR))
+                    ir[: int(0.008 * SR)] = 0
+                    tail = np.convolve(x, ir / np.abs(ir).sum() * 6)[: len(x) + int(0.12 * SR)]
+                    x = np.concatenate([x, np.zeros(len(tail) - len(x))]) + wet * tail
+                    x = trim(x, SR)
                 # CLONE_ANIMATE=chacha=1.8:1.5:1.07 livens a character cloned from a calm sample: wider pitch swings,
                 # a little higher and quicker (animate_voice.py). Applied after the cache, so no re-cloning is needed.
                 for spec in filter(None, os.environ.get("CLONE_ANIMATE", "").split(",")):

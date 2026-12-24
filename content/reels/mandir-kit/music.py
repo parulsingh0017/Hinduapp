@@ -83,6 +83,30 @@ L += pad
 R += pad[::-1] if len(pad) else pad
 
 
+# HOME_AMBIENCE (set by an episode's music.py): under the courtyard and the bet card the mystery bed gives way to a
+# home: soft room tone and birds now and then, so the two voices sound like people in a courtyard, not a voiceover.
+if globals().get("HOME_AMBIENCE"):
+    home = np.zeros(n)
+    for r in tl["runs"]:
+        if r["scene"] in ("aangan", "card"):
+            a0, b0 = r["start"], r["end"]
+            home = np.maximum(home, np.clip((t - a0) / 0.4, 0, 1) * np.clip((b0 - t) / 0.4, 0, 1))
+    L *= 1 - 0.85 * home
+    R *= 1 - 0.85 * home
+    room = lowpass(rng.standard_normal(n), 900) * 0.012
+    L += room * (0.4 + 0.6 * home)
+    R += room[::-1] * (0.4 + 0.6 * home)
+    for s0 in np.arange(1.3, dur, 3.7):
+        if home[min(n - 1, int(s0 * SR))] < 0.5:
+            continue
+        for k in range(int(rng.integers(2, 5))):
+            tt, e = env(0.09, 0.004, 0.03)
+            f0 = rng.uniform(3200, 4600)
+            chirp = np.sin(2 * np.pi * np.cumsum(f0 * (1 + 0.25 * np.sin(2 * np.pi * 30 * tt))) / SR) * e * 0.035
+            pan = rng.uniform(0.2, 0.8)
+            add(chirp, s0 + k * 0.13 + rng.uniform(0, 0.05), pan, 1 - pan)
+
+
 def sfx(kind):
     if kind == "pop":
         tt, e = env(0.18, 0.002, 0.04)

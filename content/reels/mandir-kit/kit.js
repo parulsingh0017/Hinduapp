@@ -30,6 +30,16 @@ const at = (name) => (TL.find((l) => l.beat === name) || { start: 1e9 }).start;
 const endOf = (name) => (TL.find((l) => l.beat === name) || { end: 1e9 }).end;
 const beatK = (name, t, d = 0.8) => clamp((t - at(name)) / d);
 const during = (name, t) => clamp((t - at(name)) / Math.max(0.1, endOf(name) - at(name)));
+// talking(who, t): how open the speaker's mouth is (0 … 1) while one of their lines plays, else 0. A syllable-rate
+// flap with a slower wobble and short closures, so it reads as speech rather than a metronome.
+function talking(who, t) {
+  const l = TL.find((x) => x.voice === who && t >= x.start + 0.1 && t < x.end - 0.15);
+  if (!l) return 0;
+  const u = t - l.start;
+  const f = 0.5 + 0.5 * Math.sin(2 * Math.PI * 6.2 * u + 1.6 * Math.sin(2 * Math.PI * 1.7 * u));
+  const gap = Math.sin(2 * Math.PI * 0.9 * u + 0.7) > 0.86 ? 0.15 : 1;
+  return clamp(f * gap);
+}
 
 // ---------------- helpers ----------------
 const NS = 'http://www.w3.org/2000/svg';
@@ -482,6 +492,8 @@ function chacha(parent, x, y, sc = 1, outfit = window.CHACHA_OUTFIT || 'sadri') 
       brows.setAttribute('d', mood === 'sheepish' ? 'M-46,-438 q18,8 32,4 M14,-434 q18,-4 32,-4' : mood === 'shock' ? 'M-46,-450 q18,-14 32,0 M14,-450 q18,-14 32,0' : 'M-46,-436 q18,-10 32,0 M14,-436 q18,-10 32,0');
       teeth.setAttribute('d', mood === 'proud' ? 'M-24,-354 Q0,-352 24,-354 Q0,-330 -24,-354Z' : '');
       mouth.setAttribute('d', mood === 'shock' ? 'M-12,-350 q12,22 24,0 q-12,-10 -24,0' : mood === 'sheepish' ? 'M-18,-348 q18,-6 36,4' : 'M-26,-354 Q0,-326 26,-354');
+      const tk = talking('chacha', t);
+      if (tk > 0.05) { const h = 4 + 14 * tk; teeth.setAttribute('d', ''); mouth.setAttribute('d', `M-16,-352 a16,${h} 0 1,0 32,0 a16,${h} 0 1,0 -32,0`); mouth.setAttribute('fill', '#5A2018'); } else mouth.setAttribute('fill', 'none');
       head.setAttribute('transform', `rotate(${mood === 'sheepish' ? -8 : Math.sin(t * 3) * 3} 0 -340)`);
     },
   };
@@ -696,6 +708,8 @@ function pinky(parent, x, y, sc = 1) {
       const open = mood === 'giggle' || mood === 'wow';
       laugh.setAttribute('d', mood === 'giggle' ? 'M-18,-382 Q0,-356 18,-382Z' : mood === 'wow' ? 'M-9,-378 a9,11 0 1,0 18,0 a9,11 0 1,0 -18,0' : '');
       mouth.setAttribute('d', open ? '' : mood === 'pout' ? 'M-10,-376 q10,-6 20,0' : mood === 'tease' ? 'M-16,-380 Q4,-366 20,-384' : 'M-16,-380 Q0,-366 16,-380');
+      const tk = talking('pinky', t);
+      if (tk > 0.05) { const h = 3 + 10 * tk; laugh.setAttribute('d', ''); mouth.setAttribute('d', `M-10,-378 a10,${h} 0 1,0 20,0 a10,${h} 0 1,0 -20,0`); mouth.setAttribute('fill', '#8A2A2A'); } else mouth.setAttribute('fill', 'none');
       head.setAttribute('transform', `rotate(${mood === 'phone' ? 7 : mood === 'tease' ? -7 : mood === 'giggle' ? Math.sin(t * 9) * 3 : Math.sin(t * 2) * 2} 0 -350)`);
       plait.setAttribute('transform', `rotate(${Math.sin(t * 3) * 2 + (mood === 'giggle' ? Math.sin(t * 9) * 3 : 0)} 46 -330)`);
     },

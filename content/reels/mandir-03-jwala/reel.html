@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>मंदिर का रहस्य, केस 3: ज्वाला जी, पत्थर से आग</title>
+<!--
+  Case 3 of "मंदिर का रहस्य" (docs/reels/mandir-rahasya). Chacha's forward: at Jwala Ji, fire comes out of the rock,
+  with no oil and no wick, and has burned for centuries. Verdict आधा सच: there is no oil or wick and no idol; the flames
+  rise from cracks in the rock at the Jwalamukhi temple (Kangra, Himachal) and are worshipped as the goddess, but they
+  burn on natural gas seeping up from the earth. Chacha loses for the first time: चाचा 2 – 1 पिंकी.
+  Written to be spoken, not read: short lines, interruptions, reactions. Opens on Chacha's face, not a title card.
+  No spoken stakes (the bet card shows them), and the viewer guesses before the answer (a 3-2-1 countdown).
+  Render: SOCIAL_CLONE_FOR=chacha,pinky CLONE_ROOM=0.12 ... npm run social:reel -- content/reels/mandir-03-jwala --narrate <kokoro dir> [--variant b]
+-->
+<link rel="stylesheet" href="../mandir-kit/kit.css">
+</head>
+<body>
+<svg id="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="layer" id="spot"></div>
+<div class="layer" id="grain"></div>
+<div class="layer" id="vignette"></div>
+<div class="layer" id="endcard" style="opacity:0">
+  <div class="t0">मंदिर का रहस्य · केस नं. 3</div>
+  <div class="t1">ज्वालामुखी मंदिर, काँगड़ा</div>
+  <div class="t2">फ़ैसला: <b style="color:#E8A23A">आधा सच</b> · स्कोर: चाचा 2 – 1 पिंकी</div>
+  <div class="q">ये उस चाचा को भेजो जो हर फ़ॉरवर्ड आगे भेजते हैं 📲<br>अगला केस: तनोट माता, जहाँ बम नहीं फटे?</div>
+  <div class="src">स्रोत: ज़िला काँगड़ा, हिमाचल प्रदेश सरकार (hpkangra.nic.in) · ज्वालामुखी मंदिर की ज्योतियाँ प्राकृतिक गैस से जलती हैं</div>
+</div>
+<div class="layer"><div id="badge">केस नं. 3 · <b>ज्वालामुखी मंदिर, काँगड़ा</b></div></div>
+<div class="layer"><div id="cap"></div></div>
+
+<script>
+const VARIANT = location.hash === '#b' ? 'b' : 'a';
+const C = (bubble, key, extra = {}) => ({ text: '', voice: 'chacha', bubble, key, ...extra });
+const P = (bubble, key, extra = {}) => ({ text: '', voice: 'pinky', bubble, key, ...extra });
+// The opening line, the A/B test: a shout (A) or a question to Pinky (B).
+const HOOK = {
+  a: C('पिंकी! पिंकी! इधर आ… पत्थर में से आग निकल रही है!', 'आग', { mood: 'excited' }),
+  b: C('पिंकी, बता… बिना तेल, बिना बाती, आग जल सकती है क्या?', 'आग', { mood: 'excited' }),
+}[VARIANT];
+const BEATS = [
+  { scene: 'aangan', beat: 'hook', ...HOOK, sfx: 'pop' },
+  { scene: 'aangan', beat: 'moon', ...P('हाँ हाँ चाचा जी… और मैं चाँद पर रहती हूँ!', 'चाँद') },
+  { scene: 'aangan', beat: 'claim', ...C('अरे सच्ची! ज्वाला जी में… ना तेल, ना बाती, सदियों से जल रही है!', 'ज्वाला जी', { mood: 'excited' }) },
+  { scene: 'aangan', beat: 'dare', ...P('अच्छा जी? तो फिर लगाओ शर्त!', 'शर्त') },
+  { scene: 'aangan', beat: 'bet', ...C('हाँ हाँ, लग गई शर्त!', 'शर्त', { sfx: 'stamp', mood: 'excited' }) },
+  { scene: 'card', beat: 'card', text: '', hold: 2.2, sfx: 'gong' },
+  { scene: 'jwala', beat: 'place', ...P('चलो देखते हैं… हिमाचल, काँगड़ा… ज्वालामुखी मंदिर।', 'ज्वालामुखी', { sfx: 'bell' }) },
+  { scene: 'jwala', beat: 'noidol', ...P('अरे वाह… यहाँ तो मूर्ति ही नहीं है! पत्थर की दरारों से ज्योतियाँ जलती हैं।', 'ज्योतियाँ', { sfx: 'whoosh' }) },
+  { scene: 'jwala', beat: 'ha', ...C('देखा! मैंने बोला था ना!', 'बोला था', { sfx: 'tada' }) },
+  { scene: 'jwala', beat: 'but', ...P('तेल-बाती नहीं है, ये सच है… पर आग को कुछ तो चाहिए ना?', 'कुछ तो') },
+  { scene: 'gas', beat: 'ask', ...P('आप बताओ… ये आग किससे जलती है? कमेंट करो!', 'कमेंट', { sfx: 'pop' }) },
+  { scene: 'gas', beat: 'count', text: '', hold: 2.6, sfx: 'tick' },
+  { scene: 'gas', beat: 'gas', ...P('धरती के अंदर की गैस! पत्थरों से रिसती है… और जल उठती है।', 'गैस', { sfx: 'bubbles' }) },
+  { scene: 'jwala', beat: 'verdict', text: '', hold: 1.2, silence: true },
+  { scene: 'jwala', beat: 'stamp', ...C('अरे… तो मैं आधा ही सही निकला?', 'आधा', { sfx: ['stamp', 'wahwah'], mood: 'sheepish' }) },
+  { scene: 'aangan', beat: 'both', ...P('हाँ चाचा जी! आग गैस से जलती है… और भक्त इन ज्योतियों को माँ का रूप मानते हैं।', 'माँ का रूप', { sfx: 'bell' }) },
+  { scene: 'aangan', beat: 'half', ...C('तो फिर सज़ा भी आधी… साढ़े तीन दिन फ़ॉरवर्ड बंद?', 'साढ़े तीन', { mood: 'sheepish' }) },
+  { scene: 'aangan', beat: 'score', ...P('हीही! चलो ठीक है… चाचा दो, पिंकी एक!', 'पिंकी एक', { sfx: 'tada' }) },
+  { scene: 'aangan', beat: 'send', ...P('और ये वीडियो उस चाचा को भेजो… जो हर फ़ॉरवर्ड आगे भेजते हैं!', 'भेजो') },
+  { scene: 'aangan', beat: 'oye', ...C('अरे पिंकी! ये क्या सिखा रही है बच्चों को!', 'अरे पिंकी', { mood: 'excited' }) },
+];
+const CAP_Y = { aangan: 372, card: 372, jwala: 372, gas: 372 };
+const EP = { endLen: 4.0 };
+</script>
+<script src="../mandir-kit/kit.js"></script>
+<script>
+// ---------------- the courtyard ----------------
+const A = { root: el('g', { opacity: 0 }) };
+A.cam = el('g', {}, A.root);
+A.set = aangan(A.cam);
+A.ch = chacha(A.cam, 300, 1760, 1.0);
+A.pk = pinky(A.cam, 790, 1760, 1.08);
+A.score = scoreBoard(A.root);
+// the fire on Chacha's phone, held out to Pinky: a little glowing photo
+A.pic = el('g', { opacity: 0 }, A.cam);
+el('circle', { r: 120, fill: '#FFB43A', opacity: 0.35, filter: SOFT }, A.pic);
+el('rect', { x: -95, y: -120, width: 190, height: 240, rx: 18, fill: '#2A2A32', stroke: INK, 'stroke-width': 5 }, A.pic);
+el('rect', { x: -80, y: -104, width: 160, height: 196, rx: 6, fill: '#3A2A22' }, A.pic);
+el('path', { d: 'M-80,92 L-80,40 C-50,20 -20,30 0,24 C30,16 60,30 80,20 L80,92Z', fill: '#6E5A4A' }, A.pic);
+A.picFlame = el('path', { fill: '#FF8A2A', filter: GLOW }, A.pic);
+A.picFlame2 = el('path', { fill: '#FFE07A' }, A.pic);
+el('text', { y: 112, 'text-anchor': 'middle', 'font-family': 'Mukta', 'font-weight': 700, 'font-size': 26, fill: '#FFF6E8' }, A.pic).textContent = '↪↪ फ़ॉरवर्ड';
+
+// ---------------- the bet card ----------------
+const Cd = { root: el('g', { opacity: 0 }) };
+Cd.cam = el('g', {}, Cd.root);
+Cd.card = betCard(Cd.cam, 'सच निकला तो\nपिंकी खिलाएगी समोसे', 'गलत निकला तो\nचाचा का फ़ॉरवर्ड बंद');
+Cd.card.g.setAttribute('opacity', 1);
+Cd.head = el('text', { x: 540, y: 640, 'text-anchor': 'middle', 'font-family': 'Tiro', 'font-size': 104, fill: '#F4C452', stroke: '#1E1410', 'stroke-width': 8, 'paint-order': 'stroke' }, Cd.cam);
+Cd.head.textContent = 'शर्त लग गई!';
+Cd.ask = el('g', {}, Cd.cam);
+el('rect', { x: 120, y: 700, width: 840, height: 130, rx: 30, fill: '#F4C452', stroke: '#1E1410', 'stroke-width': 6 }, Cd.ask);
+el('text', { x: 540, y: 785, 'text-anchor': 'middle', 'font-family': 'Mukta', 'font-weight': 700, 'font-size': 50, fill: '#1E1410' }, Cd.ask).textContent = 'आप किसकी तरफ़? कमेंट करो 👇';
+
+// ---------------- inside the Jwalamukhi temple: rock, no idol, flames from the cracks ----------------
+// A flame drawn fresh each frame: a blue root (gas burns blue at the base), orange body, yellow core.
+function flame(parent, x, y, s = 1, ph = 0) {
+  const g = el('g', {}, parent);
+  const glow = el('circle', { cx: x, cy: y - 40 * s, r: 70 * s, fill: '#FFB43A', opacity: 0.3, filter: SOFT }, g);
+  const body = el('path', { fill: '#FF7A1E', filter: GLOW }, g);
+  const core = el('path', { fill: '#FFE07A' }, g);
+  const root = el('path', { fill: '#5AA8FF', opacity: 0.85 }, g);
+  return {
+    g,
+    draw(t, k = 1) {
+      const h = (70 + 14 * Math.sin(t * 11 + ph) + 8 * Math.sin(t * 17 + ph * 2)) * s * k;
+      const w = 22 * s * (0.6 + 0.4 * k), sw = Math.sin(t * 7 + ph) * 8 * s;
+      body.setAttribute('d', `M${x - w},${y} C${x - w * 1.3},${y - h * 0.5} ${x + sw - 4},${y - h * 0.8} ${x + sw},${y - h} C${x + sw + 4},${y - h * 0.8} ${x + w * 1.3},${y - h * 0.5} ${x + w},${y}Z`);
+      core.setAttribute('d', `M${x - w * 0.5},${y} C${x - w * 0.6},${y - h * 0.35} ${x + sw * 0.6},${y - h * 0.55} ${x + sw * 0.6},${y - h * 0.62} C${x + sw * 0.6 + 2},${y - h * 0.55} ${x + w * 0.6},${y - h * 0.35} ${x + w * 0.5},${y}Z`);
+      root.setAttribute('d', `M${x - w * 0.8},${y} Q${x},${y - 18 * s * k} ${x + w * 0.8},${y}Z`);
+      glow.setAttribute('opacity', (0.22 + 0.1 * Math.sin(t * 9 + ph)) * k);
+    },
+  };
+}
+const J = { root: el('g', { opacity: 0 }) };
+J.cam = el('g', {}, J.root);
+el('rect', { x: -400, y: -400, width: 1900, height: 2700, fill: radial('cave', [[0, '#5A4434'], [0.55, '#3A2A20'], [1, '#160E0A']], '50%', '58%', '70%') }, J.cam);
+// rock wall: boulders and cracks
+[[180, 760, 230, 170], [540, 640, 300, 190], [900, 760, 230, 170], [120, 1120, 200, 200], [960, 1120, 200, 200], [330, 1000, 190, 150], [750, 1000, 190, 150]].forEach(([cx, cy, rx, ry], i) =>
+  el('ellipse', { cx, cy, rx, ry, fill: i % 2 ? '#5E4A3A' : '#6A5442', stroke: '#2A1C14', 'stroke-width': 6 }, J.cam));
+el('path', { d: 'M300,880 L340,960 L310,1040 M780,880 L740,960 L770,1040 M540,820 L560,900 L530,980', stroke: '#1A100A', 'stroke-width': 8, fill: 'none' }, J.cam);
+// the kund: a square silver-lined pit at the bottom, where the main flame burns
+el('path', { d: 'M300,1400 L780,1400 L840,1500 L240,1500Z', fill: '#B8B6B0', stroke: INK, 'stroke-width': 6 }, J.cam);
+el('path', { d: 'M360,1420 L720,1420 L760,1480 L320,1480Z', fill: '#3A2E26', stroke: INK, 'stroke-width': 4 }, J.cam);
+el('rect', { x: 200, y: 1500, width: 680, height: 260, fill: '#8A6A52', stroke: INK, 'stroke-width': 6 }, J.cam);
+[250, 400, 550, 700, 830].forEach((x) => el('circle', { cx: x, cy: 1560, r: 18, fill: '#F2A93A', stroke: INK, 'stroke-width': 3 }, J.cam));
+// marigold garlands across the top
+for (let k = 0; k < 2; k++) {
+  const y0 = 470 + k * 40;
+  for (let i = 0; i <= 26; i++) { const x = -20 + i * 43; el('circle', { cx: x, cy: y0 + 40 * Math.sin((i / 26) * Math.PI), r: 13, fill: k ? '#E8572A' : '#F2A93A', stroke: '#8A3A12', 'stroke-width': 2 }, J.cam); }
+}
+// the flames: the big one in the kund, and smaller ones from the cracks in the rock
+J.flames = [flame(J.cam, 540, 1440, 2.0, 0), flame(J.cam, 330, 1050, 0.9, 1.3), flame(J.cam, 760, 1050, 0.9, 2.1), flame(J.cam, 545, 990, 0.8, 3.7),
+  flame(J.cam, 160, 1240, 0.7, 4.4), flame(J.cam, 930, 1240, 0.7, 5.2), flame(J.cam, 250, 880, 0.6, 0.8), flame(J.cam, 840, 880, 0.6, 2.9), flame(J.cam, 450, 1330, 0.6, 1.9)];
+J.noIdol = el('g', { opacity: 0 }, J.cam);
+el('rect', { x: 330, y: 1180, width: 420, height: 90, rx: 45, fill: '#1E1410', opacity: 0.8 }, J.noIdol);
+el('text', { x: 540, y: 1240, 'text-anchor': 'middle', 'font-family': 'Mukta', 'font-weight': 700, 'font-size': 46, fill: '#FFE07A' }, J.noIdol).textContent = 'मूर्ति नहीं, सिर्फ़ ज्योति';
+J.place = tag(J.cam, 'काँगड़ा, हिमाचल प्रदेश', 540, 880);
+J.noOil = el('g', { opacity: 0 }, J.cam);
+['तेल ✗', 'बाती ✗'].forEach((w, i) => { const gg = el('g', { transform: `translate(${330 + i * 420},1330)` }, J.noOil); el('rect', { x: -110, y: -46, width: 220, height: 80, rx: 40, fill: '#FFF6E8', stroke: INK, 'stroke-width': 5 }, gg); el('text', { y: 12, 'text-anchor': 'middle', 'font-family': 'Mukta', 'font-weight': 700, 'font-size': 44, fill: '#C9362B' }, gg).textContent = w; });
+J.meter = mysteryMeter(J.cam);
+J.stamp = verdictStamp(J.cam, 'aadha');
+
+// ---------------- under the temple: the guess, the countdown, then the gas ----------------
+const G = { root: el('g', { opacity: 0 }) };
+G.cam = el('g', {}, G.root);
+el('rect', { x: -400, y: -400, width: 1900, height: 1200, fill: '#2A1C14' }, G.cam);
+// cross-section: the temple floor on top, rock layers below
+el('rect', { x: -400, y: 760, width: 1900, height: 120, fill: '#8A6A52', stroke: INK, 'stroke-width': 6 }, G.cam);
+[['#6E5442', 880, 260], ['#5A4434', 1140, 260], ['#46362A', 1400, 300], ['#34281E', 1700, 600]].forEach(([c, y, h]) => el('rect', { x: -400, y, width: 1900, height: h, fill: c }, G.cam));
+G.cracks = el('path', { d: 'M300,1900 L330,1600 L290,1300 L320,1000 L330,860 M780,1900 L750,1600 L790,1300 L760,1000 L760,860 M540,1900 L560,1500 L530,1100 L545,860', stroke: '#140C08', 'stroke-width': 14, fill: 'none' }, G.cam);
+G.pocket = el('ellipse', { cx: 540, cy: 1820, rx: 420, ry: 90, fill: '#3E5A7A', opacity: 0, stroke: '#7AA8D8', 'stroke-width': 4 }, G.cam);
+G.label = el('text', { x: 540, y: 1835, 'text-anchor': 'middle', 'font-family': 'Mukta', 'font-weight': 700, 'font-size': 48, fill: '#DDEBFF', opacity: 0 }, G.cam);
+G.label.textContent = 'धरती के अंदर: प्राकृतिक गैस';
+G.bubbles = [];
+for (let i = 0; i < 18; i++) G.bubbles.push({ c: el('circle', { r: 9 + (i % 3) * 4, fill: '#9AC8FF', opacity: 0, stroke: '#DDEBFF', 'stroke-width': 2 }, G.cam), lane: [330, 545, 760][i % 3], ph: (i * 0.37) % 1 });
+G.flames = [flame(G.cam, 330, 760, 1.0, 0.4), flame(G.cam, 545, 760, 1.2, 1.7), flame(G.cam, 760, 760, 1.0, 2.6)];
+G.q = el('g', { opacity: 0 }, G.root);
+el('rect', { x: 90, y: 470, width: 900, height: 160, rx: 36, fill: '#F4C452', stroke: '#1E1410', 'stroke-width': 6 }, G.q);
+el('text', { x: 540, y: 572, 'text-anchor': 'middle', 'font-family': 'Tiro', 'font-size': 66, fill: '#1E1410' }, G.q).textContent = 'ये आग किससे जलती है? 🤔';
+G.count = countdown(G.root);
+
+// ---------------- scenes ----------------
+const SHOT = { chacha: [1.75, 330, 1480], pinky: [1.75, 780, 1480], wide: [1.12, 540, 1430] };
+const CAM_KEYS = [[0, SHOT.chacha]].concat(TL.filter((l) => l.scene === 'aangan').map((l) => [l.start - 0.05, l.beat === 'score' || l.beat === 'oye' ? SHOT.wide : SHOT[l.voice] || SHOT.wide, 0.28]));
+const SCENES = {
+  aangan: { root: A.root, draw(t) {
+    const [z, cx, cy] = keyed(t, CAM_KEYS);
+    shoot(A.cam, z, cx, cy);
+    A.set.flicker(t);
+    const lost = t >= at('stamp');
+    const cm = t < at('card') ? 'shock' : lost && t < at('oye') ? 'sheepish' : t >= at('oye') ? 'shock' : 'proud';
+    A.ch.pose(t, { mood: cm, phoneUp: t < at('card') ? 1 : 0.3, bob: t < at('moon') ? 1 : 0.2 });
+    // the forward on his phone, held out big in the opening
+    const pk = t < at('dare') ? 1 : 0;
+    A.pic.setAttribute('opacity', pk);
+    A.pic.setAttribute("transform", `translate(555,${1500 + Math.sin(t * 3) * 8}) rotate(${6 + Math.sin(t * 2) * 3}) scale(0.85)`);
+    const fh = 60 + 10 * Math.sin(t * 11), sw = Math.sin(t * 7) * 6;
+    A.picFlame.setAttribute('d', `M-26,30 C-34,0 ${sw - 4},${-fh * 0.8} ${sw},${-fh} C${sw + 4},${-fh * 0.8} 34,0 26,30Z`);
+    A.picFlame2.setAttribute('d', `M-12,30 C-14,10 ${sw * 0.6},${-fh * 0.45} ${sw * 0.6},${-fh * 0.55} C${sw * 0.6 + 2},${-fh * 0.45} 14,10 12,30Z`);
+    const pm = t < at('moon') ? 'wow' : t < at('dare') ? 'giggle' : t < at('card') ? 'tease' : t < at('score') ? 'tease' : t < at('send') ? 'giggle' : 'tease';
+    A.pk.pose(t, { mood: pm, phoneUp: t >= at('send') && t < at('oye') ? 1 : 0, bob: 0 });
+    A.score.set(2, t >= at('score') ? 1 : 0);
+    A.score.g.setAttribute('opacity', 1);
+    A.score.g.setAttribute('transform', `translate(860,300) scale(${t >= at('score') && t < at('score') + 0.6 ? 1 + 0.15 * Math.sin(((t - at('score')) / 0.6) * Math.PI) : 1})`);
+    return [540, 1300, 680];
+  } },
+  card: { root: Cd.root, draw(t) {
+    const k = clamp((t - at('card')) / 0.35);
+    shoot(Cd.cam, 1.0 + 0.04 * (1 - k), 540, 960);
+    Cd.card.c.pose(t, { mood: 'proud', phoneUp: 1, bob: 1 });
+    Cd.card.b.pose(t, { mood: 'tease', phoneUp: 0.6, bob: 0 });
+    Cd.head.setAttribute('transform', `translate(540,640) scale(${backOut(k)}) translate(-540,-640)`);
+    Cd.ask.setAttribute('opacity', clamp((t - at('card') - 0.5) / 0.3).toFixed(2));
+    return [540, 1000, 900];
+  } },
+  jwala: { root: J.root, draw(t) {
+    // In from the whole wall to the kund for "no idol", the oil/wick tags on "but", back out for the verdict.
+    const [z, cx, cy] = keyed(t, [[at('place'), [1.0, 540, 1080]], [at('noidol'), [1.18, 540, 1200], 0.9], [at('but'), [1.1, 540, 1220], 0.8], [at('verdict'), [1.0, 540, 1080], 0.8]]);
+    shoot(J.cam, z, cx, cy);
+    const lit = t < at('noidol') ? clamp((t - at('place') - 0.3) / 1.2) : 1;
+    J.flames.forEach((f, i) => f.draw(t, i === 0 ? Math.max(0.6, lit) : clamp(lit * 1.4 - i * 0.1)));
+    J.noIdol.setAttribute('opacity', (t >= at('noidol') + 0.6 && t < at('ha') ? 1 : 0));
+    placeTag(J.place, t, t < at('noidol') ? beatK('place', t, 0.5) : 0);
+    J.noOil.setAttribute('opacity', (t >= at('but') && t < at('verdict') ? clamp((t - at('but')) / 0.3) : 0).toFixed(2));
+    const mOn = t >= at('verdict') - 0.2 ? 1 : 0;
+    J.meter.g.setAttribute('opacity', mOn);
+    J.meter.g.setAttribute('transform', 'translate(540,820) scale(0.8)');
+    J.meter.set(t, 0.5, t >= at('stamp') ? clamp((t - at('stamp')) / 0.6) : 0);
+    J.stamp.at(540, 1250, t >= at('stamp') ? clamp((t - at('stamp')) / 0.7) : 0);
+    return t >= at('verdict') ? [540, 1000, 560] : [540, 1300, 640];
+  } },
+  gas: { root: G.root, draw(t) {
+    shoot(G.cam, 1.0, 540, 1080);
+    // The question and the count first; the gas only appears with the answer.
+    const ans = t >= at('gas');
+    G.q.setAttribute('opacity', (!ans ? clamp((t - at('ask')) / 0.3) : 0).toFixed(2));
+    G.count.at(540, 1250, t >= at('count') && !ans ? clamp((t - at('count')) / Math.max(0.1, endOf('count') - at('count'))) : 0);
+    const k = ans ? clamp((t - at('gas')) / 1.2) : 0;
+    G.pocket.setAttribute('opacity', (0.9 * k).toFixed(2));
+    G.label.setAttribute('opacity', k.toFixed(2));
+    G.bubbles.forEach((b) => {
+      const u = (t * 0.45 + b.ph) % 1;
+      b.c.setAttribute('cx', b.lane + Math.sin(u * 12 + b.ph * 6) * 10);
+      b.c.setAttribute('cy', 1800 - u * 1000);
+      b.c.setAttribute('opacity', (k * (u < 0.9 ? 0.9 : (1 - u) * 9)).toFixed(2));
+    });
+    G.flames.forEach((f) => f.draw(t, ans ? 0.4 + 0.6 * k : 1));
+    return ans ? [540, 1300, 700] : [540, 1000, 620];
+  } },
+};
+runReel(SCENES);
+</script>
+</body>
+</html>
