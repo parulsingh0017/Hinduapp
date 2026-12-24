@@ -1,13 +1,13 @@
 """Mixes the spoken lines of one language into one MP3 per part and writes the timeline the page plays from.
-    python3 make/build_audio.py hi|en|de <folder of NN-NN.npy takes, 24 kHz>
+    python3 make/build_audio.py hi|en|de|reel-a|reel-b <folder of NN-NN.npy takes, 24 kHz>
 Writes audio/<lang>-<part>.mp3 and story.<lang>.js. Music and effects come from the app's own assets/ plus a
 synthesised drum. Needs numpy, pyworld and ffmpeg."""
 import json, os, re, subprocess, sys
 import numpy as np, pyworld as pw
-lang, takes = sys.argv[1:3]
+key, takes = sys.argv[1:3]; reel = key.startswith('reel'); lang = 'hi' if reel else key  # reels: quicker, louder, no lead-in
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); ASSETS = os.path.join(HERE, '../../../assets')
-SR = 24000; LEAD, GAP = 0.5, 0.42
-script = json.load(open(f"{HERE}/{'script' if lang == 'hi' else 'script.west'}.json"))
+SR = 24000; LEAD, GAP = (0.12, 0.26) if reel else (0.5, 0.42)
+script = json.load(open(f"{HERE}/{'script.' + key if reel else 'script' if lang == 'hi' else 'script.west'}.json"))
 
 def load(f):
     r = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True)
@@ -48,8 +48,8 @@ def drum(f=58, n=1.1):
 def drone(n, f=49):
     t = np.arange(int(SR * n)) / SR; return sum(np.sin(2 * np.pi * f * m * t + m) / m ** 1.4 * (1 + .3 * np.sin(2 * np.pi * (.11 * m) * t)) for m in (1, 1.5, 2, 3, 4.02)) * .4
 # how loud the tanpura is under each scene (dB); None = silence, kept for the moments that need it
-BED = dict(hook=-29, curse=-60, question=-60, fade=-60, refuse=-36, bow=-34, choice=-60, parade=-32, reveal=-25, you=-30, return_=-40, yama=-60)
-PULSE = {'hook', 'return', 'yama', 'refuse', 'fade'}  # a slow heartbeat
+BED = dict(hook=-29, hookb=-29, curse=-60, question=-60, fade=-60, refuse=-36, bow=-34, choice=-60, parade=-32, reveal=-25, you=-30, return_=-40, yama=-60)
+PULSE = {'hook', 'hookb', 'return', 'yama', 'refuse', 'fade'}  # a slow heartbeat
 out = {'id': script['id'], 'lang': lang, 'title': script['title'], 'parts': []}
 os.makedirs(f'{HERE}/audio', exist_ok=True)
 for p in script['parts']:
@@ -57,12 +57,12 @@ for p in script['parts']:
     for i, l in enumerate(p['lines']):
         f = f"{takes}/{p['id']}-{i:02d}.npy"; txt = l['t'] if lang == 'hi' else l[lang]; ch = txt.split('|')
         x = level(trim(np.load(f).astype(np.float32)))
-        if lang == 'hi': x = fx(x, 'atempo=1.05')
+        if lang == 'hi': x = fx(x, 'atempo=1.13' if reel else 'atempo=1.05')
         if l.get('w') == 'yama': x = level(deepen(x, -3.2 if lang != 'en' else -4)); x = fx(np.pad(x, (0, 7200)), 'aecho=0.85:0.55:58|117|190:0.30|0.2|0.12,bass=g=3:f=110')
         else: x = fx(np.pad(x, (0, 3600)), 'highpass=f=65,aecho=0.9:0.5:46|93:0.10|0.06')
         cs = cuts(x[:len(x) - (7200 if l.get('w') else 3600)], ch); en = l['en'].split('|') if lang == 'hi' else None
         lines.append({'s': l['s'], 't': round(t, 2), 'e': round(t + len(x) / SR, 2), **({'w': 1} if l.get('w') else {}), **({'choice': 1} if l.get('choice') else {}),
-                      'b': [{'t': round(t + c, 2), 'x': a, **({'y': en[k]} if en else {})} for k, (c, a) in enumerate(zip(cs, ch))], **({'k': l['k']} if l.get('k') else {})})
+                      'b': [{'t': round(t + c, 2), 'x': a, **({'y': en[k]} if en else {})} for k, (c, a) in enumerate(zip(cs, ch))], **({'k': l['k']} if l.get('k') else {}), **({'poster': l['poster'], 'gold': l['gold']} if l.get('poster') else {})})
         voice.append((t, x)); t += len(x) / SR + l.get('gap', GAP)
     dur = t + (1.0 if p['id'] < 5 else 1.5); N = int(dur * SR); v, m = np.zeros(N), np.zeros(N)
     add = lambda b, at, x, g: b.__setitem__(slice(int(at * SR), min(N, int(at * SR) + len(x))), b[int(at * SR):min(N, int(at * SR) + len(x))] + g * x[:max(0, N - int(at * SR))])
@@ -92,7 +92,7 @@ for p in script['parts']:
     if p['id'] == 1: add(m, 0, drum(46, 1.8), .4)
     if p['id'] < 5: add(m, lines[-1]['e'] + .1, drum(46, 1.8), .3)
     x = v + m; x[-int(.35 * SR):] *= np.linspace(1, 0, int(.35 * SR))
-    f = f'{HERE}/audio/{lang}-{p["id"]}.mp3'
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', '44100', '-b:a', '96k', f], input=x.astype(np.float32).tobytes(), check=True)
-    out['parts'].append({'id': p['id'], 'title': p['title'][lang], 'audio': f'audio/{lang}-{p["id"]}.mp3', 'dur': round(dur, 2), 'lines': lines}); print(lang, p['id'], round(dur, 1), 's')
-open(f'{HERE}/story.{lang}.js', 'w').write(f'// Written by make/build_audio.py. Do not edit.\n(window.STORIES ||= {{}}).{lang} = {json.dumps(out, ensure_ascii=False)};\n'); print('total', round(sum(p['dur'] for p in out['parts'])))
+    f = f'{HERE}/audio/{key}-{p["id"]}.mp3'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'loudnorm=I={-14 if reel else -16}:TP=-1.5:LRA=11', '-ar', '44100', '-b:a', '96k', f], input=x.astype(np.float32).tobytes(), check=True)
+    out['parts'].append({'id': p['id'], 'title': p['title'][lang], 'audio': f'audio/{key}-{p["id"]}.mp3', 'dur': round(dur, 2), 'lines': lines}); print(key, p['id'], round(dur, 1), 's')
+open(f'{HERE}/story.{key}.js', 'w').write(f'// Written by make/build_audio.py. Do not edit.\n(window.STORIES ||= {{}})["{key}"] = {json.dumps(out, ensure_ascii=False)};\n'); print('total', round(sum(p['dur'] for p in out['parts'])))

@@ -1,0 +1,99 @@
+{
+ "id": "nachiketa-reel-b",
+ "title": {
+  "hi": "मौत का जवाब",
+  "en": "Death's answer"
+ },
+ "source": "Katha Upanishad 1.1.1–29, 1.2.1–2, 1.2.18, 2.1.12–13. Verse numbers are on each line. Lines with v: null are the storyteller's own.",
+ "note": "A/B pair: only line 0 differs. Takes for body lines are reused from script.json.",
+ "parts": [
+  {
+   "id": 1,
+   "title": {
+    "hi": "मौत को दान",
+    "en": "Given to Death"
+   },
+   "lines": [
+    {
+     "s": "hookb",
+     "v": "1.1.9",
+     "t": "मौत ने एक बच्चे के आगे|हाथ जोड़ लिए।",
+     "en": "Death folded his hands|before a child.",
+     "poster": [
+      "मौत ने",
+      "एक बच्चे के",
+      "आगे हाथ",
+      "जोड़ लिए"
+     ],
+     "gold": 0
+    },
+    {
+     "s": "boy",
+     "v": null,
+     "t": "ये कहानी है नचिकेता की|एक छोटे से लड़के की।",
+     "en": "This is the story of Nachiketa,|a small boy.",
+     "k": "नचिकेता"
+    },
+    {
+     "s": "yagna",
+     "v": "1.1.1",
+     "t": "उसके पिता यज्ञ कर रहे थे।|अपना सब कुछ दान करना था।",
+     "en": "His father was holding a great sacrifice.|He had to give away everything he owned.",
+     "k": "सब कुछ"
+    },
+    {
+     "s": "cows",
+     "v": "1.1.3",
+     "t": "पर दान में दीं बूढ़ी गायें|जो अब दूध भी नहीं देती थीं।",
+     "en": "But what he gave were old cows|that no longer even gave milk.",
+     "k": "बूढ़ी"
+    },
+    {
+     "s": "ask",
+     "v": "1.1.4",
+     "t": "नचिकेता ने देखा, और पूछा|पिताजी, मैं भी तो आपका हूँ।|मुझे किसको देंगे?",
+     "en": "Nachiketa saw it, and asked:|Father, I am yours too.|Who will you give me to?",
+     "k": "मुझे"
+    },
+    {
+     "s": "ask2",
+     "v": "1.1.4",
+     "t": "पिता चुप रहे।|उसने दूसरी बार पूछा।|फिर तीसरी बार।",
+     "en": "His father said nothing.|He asked a second time.|Then a third.",
+     "k": "तीसरी"
+    },
+    {
+     "s": "curse",
+     "v": "1.1.4",
+     "t": "तब उसके पिता गुस्से में चिल्लाए|जा, मैंने तुझे मौत को दिया!",
+     "en": "Then his father shouted in anger:|Go! I give you to Death!",
+     "k": "मौत",
+     "gap": 0.8
+    },
+    {
+     "s": "walk",
+     "v": "1.1.6",
+     "t": "शब्द मुँह से निकल चुके थे।|और नचिकेता सच में चल पड़ा|मौत के घर।",
+     "en": "The words were already out.|And Nachiketa really set off|for the house of Death.",
+     "k": "मौत"
+    },
+    {
+     "s": "door",
+     "v": "1.1.9",
+     "t": "वहाँ पहुँचा तो पता चला|मौत घर पर ही नहीं है!",
+     "en": "He got there, and found|Death was not at home!",
+     "k": "नहीं",
+     "gap": 0.5
+    },
+    {
+     "s": "door",
+     "v": null,
+     "t": "फिर मौत ने क्या किया?|वो भाग दो में देखिए।",
+     "en": "What did Death do then?|See it in part two.",
+     "k": "भाग दो",
+     "gap": 1.0
+    }
+   ]
+  }
+ ]
+}

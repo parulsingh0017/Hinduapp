@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="hi"><meta charset="utf-8"><title>Reel frame</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yatra+One&display=swap">
+<body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../art.js"></script>
+<script>
+/* One 1080x1920 frame of a reel at any second: draws the page's own scenes, with captions placed clear of Instagram's
+   buttons (nothing that matters above y 240 or below y 1540). make/render_reel.mjs steps through it. */
+const g = document.getElementById('c').getContext('2d'), F = (n) => `400 ${n}px "Yatra One"`, INK = '#1b0608', CREAM = '#fff3d6', GOLD = '#ffc94a';
+let P, shots;
+window.start = async (story) => {
+  P = story.parts[0]; shots = []; await Promise.all([document.fonts.load(F(90), 'मौत'), document.fonts.load(F(90), '1')]);
+  P.lines.forEach((l, i) => { const s = shots[shots.length - 1]; if (s && s.key === l.s) s.lines.push(l); else shots.push({ key: l.s, t: i ? l.t - .2 : 0, lines: [l] }); });
+  shots.forEach((s, i) => { s.end = i + 1 < shots.length ? shots[i + 1].t : P.dur; }); return P.dur;
+};
+function row(parts, x, y, size) { // parts = [[text, colour]], centred on x, or starting at x when size is negative
+  const n = Math.abs(size); g.font = F(n); g.textAlign = 'left'; g.lineJoin = 'round'; const w = parts.reduce((a, p) => a + g.measureText(p[0]).width, 0); let q = size < 0 ? x : x - w / 2;
+  for (const pass of [0, 1]) { let k = q; for (const [t, col] of parts) { if (pass) { g.fillStyle = col; g.fillText(t, k, y); } else { g.strokeStyle = INK; g.lineWidth = n * .17; g.strokeText(t, k, y); } k += g.measureText(t).width; } }
+}
+function caption(text, key) { // one or two balanced lines, key word in gold
+  let size = 84; const width = (s) => { g.font = F(size); return g.measureText(s).width; }; const ws = text.split(' '); let lines = [text];
+  if (width(text) > 940) { let best = 1e9; for (let i = 1; i < ws.length; i++) { const a = ws.slice(0, i).join(' '), b = ws.slice(i).join(' '), m = Math.max(width(a), width(b)); if (m < best) { best = m; lines = [a, b]; } } while (Math.max(...lines.map(width)) > 960) size -= 2; }
+  const y0 = lines.length > 1 ? 1428 : 1474;
+  lines.forEach((s, i) => { const at = key ? s.indexOf(key) : -1; row(at < 0 ? [[s, CREAM]] : [[s.slice(0, at), CREAM], [key, GOLD], [s.slice(at + key.length), CREAM]], 540, y0 + i * size * 1.16, size); });
+}
+window.at = (T) => {
+  const i = Math.max(0, shots.findLastIndex((s) => T >= s.t)), s = shots[i], n = Math.max(0, s.lines.findLastIndex((l) => T >= l.t - .05));
+  // the first shot starts already sharp, so the cover frame is a finished picture
+  Art.frame(g, { key: s.key, prev: i ? shots[i - 1].key : null, t: T - s.t + (i ? 0 : 1), d: s.end - s.t, n, u: Math.max(0, T - s.lines[n].t), T }, 0, 1080);
+  const first = P.lines[0];
+  if (first.poster && T < P.lines[1].t - .2) { first.poster.forEach((t, k) => row([[t, k === first.gold ? GOLD : CREAM]], 60, 322 + k * 102, -100)); row([['नचिकेता की कहानी: भाग 1', CREAM]], 540, 1462, 58); return; }
+  let line, beat; for (const l of P.lines) for (const b of l.b) if (T >= b.t - .04) { line = l; beat = b; }
+  if (line === P.lines[P.lines.length - 1] && beat === line.b[line.b.length - 1]) { row([['भाग 2 के लिए ', CREAM], ['फ़ॉलो कीजिए', GOLD]], 540, 1474, 84); return; }
+  if (beat && T < line.e + .5) caption(beat.x, line.k);
+};
+</script>

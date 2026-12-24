@@ -253,6 +253,12 @@ const Art = (() => {
       rod(g, 300, 900, 300, 1400);
       person(g, 'boy', { x: 262, s: .92, nod: -.2 + breathe(t, 2), aR: -.9, bR: -1.1 });
     } },
+    hookb: { m: 'grave', draw(g, { t }) { // the other opening: same stage, but Death is folding his hands
+      hills(g, 540, GROUND, 0, 1);
+      person(g, 'yama', { x: 760, s: 1.34, f: -1, lean: .2, nod: .12 + breathe(t), aR: -0.51, bR: -2.31, aL: -1.16, bL: -1.02 });
+      person(g, 'boy', { x: 262, s: .92, nod: -.2 + breathe(t, 2), aR: -.2, bR: -.4 });
+    } },
+    boy: { m: 'day', draw(g, { t }) { tree(g, 900, GROUND, breathe(t) * .4, .86); person(g, 'boy', { x: 420, s: 1.5, nod: -.06 + breathe(t), aR: -.25, bR: -.5 }); } },
     yagna: { m: 'day', draw(g, { t }) {
       tree(g, 960, GROUND, breathe(t) * .4, .92);
       altar(g, 560, GROUND, 0, 1.05); flames(g, 560, GROUND - 92, 1.35, t);
@@ -308,7 +314,7 @@ const Art = (() => {
     } },
     bow: { m: 'court', draw(g, { t }) {
       const k = seg(t, 2.4, 4.4); gate(g, 1010, GROUND, 0, 1.05);
-      person(g, 'yama', { x: 742, s: 1.38, f: -1, lean: k * .34, nod: k * .2, aR: mix(-.1, -.95, k), bR: mix(-.2, -1.5, k), aL: mix(.1, -.8, k), bL: mix(-.2, -1.6, k) });
+      person(g, 'yama', { x: 742, s: 1.38, f: -1, lean: k * .34, nod: k * .2, aR: mix(-.1, -0.51, k), bR: mix(-.2, -2.31, k), aL: mix(.1, -1.16, k), bL: mix(-.2, -1.02, k) });
       person(g, 'boy', { x: 220, s: 1, nod: -.12, sit: 0, aR: -.2, bR: -.4 });
     } },
     boons: { m: 'court', draw(g, { t }) {

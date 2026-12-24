@@ -25,3 +25,11 @@ captions and shadow puppets drawn in code. There are two pages on one engine:
 
 `story.*.js`, `audio/` and the two html files are written by those scripts. Change the script, not them.
 To try it locally, use a server that supports byte ranges (Python's `http.server` does not, so seeking fails).
+
+## The A/B reels
+
+`script.reel-a.json` and `script.reel-b.json` are Part 1 as two reels. Only the opening line, its picture and its
+title differ; every word after it is the same recording.
+
+    python3 make/build_audio.py reel-a <takes folder>   # takes numbered 1-00 .. 1-09, line by line
+    node make/render_reel.mjs reel-a                    # out/reel-a.mp4, 1080x1920, 30 fps (not committed)
