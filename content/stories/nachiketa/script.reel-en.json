@@ -1,0 +1,91 @@
+{
+ "id": "nachiketa-reel-en",
+ "title": {
+  "en": "The boy who asked Death",
+  "de": "Der Junge, der den Tod fragte"
+ },
+ "source": "Katha Upanishad, same verses as script.json. Rewritten for people who know nothing about Hindu stories: Yama is simply Death, the ritual terms are gone, and the text is named only once the story has earned it.",
+ "note": "Reel 1 for this language. Takes 1-00 to 1-08 are the story's own; 1-09 is the lead-in to part 2.",
+ "parts": [
+  {
+   "id": 1,
+   "title": {
+    "en": "Given to Death",
+    "de": "Dem Tod geschenkt"
+   },
+   "lines": [
+    {
+     "s": "hook",
+     "v": "1.1.21",
+     "en": "There is one question|that Death himself refused to answer.",
+     "de": "Es gibt eine Frage,|die selbst der Tod nicht beantworten wollte.",
+     "poster": [
+      "The question",
+      "Death",
+      "refused",
+      "to answer"
+     ],
+     "gold": 1
+    },
+    {
+     "s": "hook",
+     "v": "1.1.2",
+     "en": "The one who asked it was a boy.|His name was Nachiketa.",
+     "de": "Gestellt hat sie ein Junge.|Sein Name war Nachiketa.",
+     "gap": 0.26
+    },
+    {
+     "s": "yagna",
+     "v": "1.1.1",
+     "en": "His father wanted a place in heaven.|The price was everything he owned.",
+     "de": "Sein Vater wollte einen Platz im Himmel.|Der Preis war alles, was er besaß."
+    },
+    {
+     "s": "cows",
+     "v": "1.1.3",
+     "en": "So he gave away his cows.|But only the old ones, that had no milk left.",
+     "de": "Also verschenkte er seine Kühe.|Aber nur die alten, die keine Milch mehr gaben."
+    },
+    {
+     "s": "ask",
+     "v": "1.1.4",
+     "en": "The boy noticed. And he asked,|Father, I belong to you too.|Who will you give me to?",
+     "de": "Der Junge merkte es. Und er fragte:|Vater, ich gehöre doch auch dir.|Wem schenkst du mich?"
+    },
+    {
+     "s": "ask2",
+     "v": "1.1.4",
+     "en": "His father said nothing.|So he asked again.|And then a third time.",
+     "de": "Der Vater schwieg.|Also fragte er noch einmal.|Und dann ein drittes Mal."
+    },
+    {
+     "s": "curse",
+     "v": "1.1.4",
+     "en": "And his father lost his temper.|I give you to Death!",
+     "de": "Da verlor der Vater die Geduld.|Dem Tod schenke ich dich!",
+     "gap": 0.8
+    },
+    {
+     "s": "walk",
+     "v": "1.1.6",
+     "en": "He did not mean it.|But the boy kept his father's word,|and walked to the house of Death.",
+     "de": "Er meinte es nicht so.|Aber der Junge hielt das Wort seines Vaters|und ging zum Haus des Todes."
+    },
+    {
+     "s": "door",
+     "v": "1.1.9",
+     "en": "And when he got there,|Death was not at home.",
+     "de": "Und als er dort ankam,|war der Tod nicht zu Hause.",
+     "gap": 0.5
+    },
+    {
+     "s": "door",
+     "v": null,
+     "en": "What did Death do then?|Find out in part two.",
+     "de": "Was tat der Tod dann?|Das sehen Sie in Teil zwei.",
+     "gap": 1.0
+    }
+   ]
+  }
+ ]
+}

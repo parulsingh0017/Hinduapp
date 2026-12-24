@@ -37,6 +37,6 @@ title differ; every word after it is the same recording.
 `node make/render_reel.mjs hi` (or `en`, `de`) makes the whole story as one film, `out/nachiketa-hi.mp4`: title cards
 between the parts, the choice held on screen for five seconds, and the flame's question at the end.
 
-The Hindi page's Download button offers all five, served beside the page as `reels/reel-a.mp4`, `reel-b`, `hi`, `en` and
-`de`. It needs the artifact's `downloads` capability and stays hidden where that is missing, such as for people outside
-your organization.
+`reel-en` and `reel-de` are Reel 1 in English and German; `reel-a` is the Hindi one. Both pages' Download button offers
+those three, served beside the page as `reels/reel-a.mp4`, `reel-en` and `reel-de`. It needs the artifact's `downloads`
+capability and stays hidden where that is missing, such as for people outside your organization.

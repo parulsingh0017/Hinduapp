@@ -1,10 +1,10 @@
 """Mixes the spoken lines of one language into one MP3 per part and writes the timeline the page plays from.
-    python3 make/build_audio.py hi|en|de|reel-a|reel-b <folder of NN-NN.npy takes, 24 kHz>
+    python3 make/build_audio.py hi|en|de|reel-a|reel-b|reel-en|reel-de <folder of NN-NN.npy takes, 24 kHz>
 Writes audio/<lang>-<part>.mp3 and story.<lang>.js. Music and effects come from the app's own assets/ plus a
 synthesised drum. Needs numpy, pyworld and ffmpeg."""
 import json, os, re, subprocess, sys
 import numpy as np, pyworld as pw
-key, takes = sys.argv[1:3]; reel = key.startswith('reel'); lang = 'hi' if reel else key  # reels: quicker, louder, no lead-in
+key, takes = sys.argv[1:3]; reel = key.startswith('reel'); lang = {'reel-en': 'en', 'reel-de': 'de'}.get(key, 'hi') if reel else key  # reels: quicker, louder, no lead-in
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); ASSETS = os.path.join(HERE, '../../../assets')
 SR = 24000; LEAD, GAP = (0.12, 0.26) if reel else (0.5, 0.42)
 script = json.load(open(f"{HERE}/{'script.' + key if reel else 'script' if lang == 'hi' else 'script.west'}.json"))
@@ -58,6 +58,7 @@ for p in script['parts']:
         f = f"{takes}/{p['id']}-{i:02d}.npy"; txt = l['t'] if lang == 'hi' else l[lang]; ch = txt.split('|')
         x = level(trim(np.load(f).astype(np.float32)))
         if lang == 'hi': x = fx(x, 'atempo=1.13' if reel else 'atempo=1.05')
+        elif reel: x = fx(x, 'atempo=1.1')
         if l.get('w') == 'yama': x = level(deepen(x, -3.2 if lang != 'en' else -4)); x = fx(np.pad(x, (0, 7200)), 'aecho=0.85:0.55:58|117|190:0.30|0.2|0.12,bass=g=3:f=110')
         else: x = fx(np.pad(x, (0, 3600)), 'highpass=f=65,aecho=0.9:0.5:46|93:0.10|0.06')
         cs = cuts(x[:len(x) - (7200 if l.get('w') else 3600)], ch); en = l['en'].split('|') if lang == 'hi' else None

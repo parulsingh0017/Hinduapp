@@ -53,6 +53,7 @@
     $('langs').hidden = P.langs.length < 2; [...$('langs').children].forEach((b) => b.setAttribute('aria-pressed', b.dataset.l === lang));
     [...$('bar').children].forEach((b, i) => b.setAttribute('aria-label', story().parts[i].title));
     $('verdict').textContent = choice == null ? w.none : w.verdict[choice]; $('clue').textContent = w.clue; $('again').textContent = w.again; $('src').textContent = w.src; $('about').innerHTML = w.about;
+    if ($('dl').lastChild) $('dl').lastChild.textContent = w.dl; $('getname').textContent = w.dlName || ''; $('getback').textContent = w.back || '';
     const msg = w.share + (P.url ? '\n' + P.url : ''); $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(msg); $('wa').textContent = w.send; $('copy').textContent = w.copy; $('wa').hidden = $('copy').hidden = !P.url;
   }
 
@@ -87,13 +88,13 @@
   for (const l of P.langs) { const b = el('button', P.words[l].name); b.dataset.l = l; b.lang = l; b.onclick = () => { lang = l; mem.set('lang', l); ui(); }; $('langs').append(b); }
   // Downloads go through the viewer's own save prompt; where that is missing, the button never appears.
   if (P.reels?.length && window.claude?.use) window.claude.use('downloads').then((downloads) => {
-    if (!downloads) return; const w = W(), say = (t) => { $('getmsg').textContent = t; }, icon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>'; let busy = false;
-    $('dl').innerHTML = icon; $('dl').append(w.dl); $('dl').hidden = false; $('getname').textContent = w.dlName; $('getback').textContent = w.back;
+    if (!downloads) return; const say = (t) => { $('getmsg').textContent = t; }, icon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>'; let busy = false;
+    $('dl').innerHTML = icon; $('dl').append(el('span')); $('dl').hidden = false; ui();
     $('dl').onclick = () => { say(''); $('get').hidden = false; $('files').firstChild.focus(); }; $('getback').onclick = () => { $('get').hidden = true; $('dl').focus(); };
     for (const r of P.reels) {
-      const b = el('button'); b.append(el('strong', r.name), el('span', r.line)); $('files').append(b);
+      const b = el('button'); b.append(el('strong', r.name)); $('files').append(b);
       b.onclick = async () => {
-        if (busy) return; busy = true; say(w.wait);
+        if (busy) return; busy = true; const w = W(); say(w.wait);
         try { const res = await fetch(r.file); if (!res.ok) throw new Error(res.status); await downloads.save({ filename: r.save, data: await res.blob() }); say(w.saved); }
         catch (e) { say(e?.code === 'declined' ? '' : ['unavailable', 'host_unavailable', 'not_granted', 'capability_disabled', 'capability_removed', 'extension_not_enabled'].includes(e?.code) ? w.cant : w.no); }
         busy = false;

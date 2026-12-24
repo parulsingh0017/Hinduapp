@@ -9,7 +9,8 @@
 const g = document.getElementById('c').getContext('2d'), F = (n) => `400 ${n}px "${face}"`, INK = '#1b0608', CREAM = '#fff3d6', GOLD = '#ffc94a';
 let P, shots, face = 'Yatra One', film = null, segs = [];
 const fonts = () => Promise.all([document.fonts.load(F(90), 'मौत'), document.fonts.load(F(90), 'Aä1')]);
-window.start = async (story) => { await fonts(); return cut(story.parts[0]); };
+const REEL = { hi: ['नचिकेता की कहानी: भाग 1', 'भाग 2 के लिए ', 'फ़ॉलो कीजिए', ''], en: ['The boy who asked Death: Part 1', '', 'Follow', ' for part 2'], de: ['Der Junge, der den Tod fragte: Teil 1', '', 'Folgen', ' für Teil 2'] }; let say = REEL.hi;
+window.start = async (story) => { say = REEL[story.lang]; if (story.lang !== 'hi') face = 'Gloock'; await fonts(); return cut(story.parts[0]); };
 function cut(p) {
   P = p; shots = [];
   P.lines.forEach((l, i) => { const s = shots[shots.length - 1]; if (s && s.key === l.s) s.lines.push(l); else shots.push({ key: l.s, t: i ? l.t - .2 : 0, lines: [l] }); });
@@ -34,16 +35,16 @@ function picture(T, extra = 0) {
 function reelAt(T) {
   picture(T);
   const first = P.lines[0];
-  if (first.poster && T < P.lines[1].t - .2) { first.poster.forEach((t, k) => row([[t, k === first.gold ? GOLD : CREAM]], 60, 322 + k * 102, -100)); row([['नचिकेता की कहानी: भाग 1', CREAM]], 540, 1462, 58); return; }
+  if (first.poster && T < P.lines[1].t - .2) { title({ rows: first.poster, gold: first.gold }); let n = 58; g.font = F(n); n = Math.min(n, n * 940 / g.measureText(say[0]).width); row([[say[0], CREAM]], 540, 1462, n); return; }
   let line, beat; for (const l of P.lines) for (const b of l.b) if (T >= b.t - .04) { line = l; beat = b; }
-  if (line === P.lines[P.lines.length - 1] && beat === line.b[line.b.length - 1]) { row([['भाग 2 के लिए ', CREAM], ['फ़ॉलो कीजिए', GOLD]], 540, 1474, 84); return; }
+  if (line === P.lines[P.lines.length - 1] && beat === line.b[line.b.length - 1]) { row([[say[1], CREAM], [say[2], GOLD], [say[3], CREAM]], 540, 1474, 84); return; }
   if (beat && T < line.e + .5) caption(beat.x, line.k);
 }
 
 /* The whole story as one film: the five parts with their title cards, the choice held on screen, and the flame at the end.
    make/render_reel.mjs builds the sound from the same list of pieces, so the two cannot drift apart. */
 window.startFilm = async (story, words, pieces, title) => { film = { story, words, title }; segs = pieces; face = title.face; await fonts(); };
-function title() { let n = 100; g.font = F(n); const w = Math.max(...film.title.rows.map((t) => g.measureText(t).width)); n = Math.min(n, n * 600 / w); film.title.rows.forEach((t, k) => row([[t, k === film.title.gold ? GOLD : CREAM]], 60, 322 + k * n * 1.04, -n)); }
+function title(t = film.title) { let n = 100; g.font = F(n); const w = Math.max(...t.rows.map((r) => g.measureText(r).width)); n = Math.min(n, n * 600 / w); t.rows.forEach((r, k) => row([[r, k === t.gold ? GOLD : CREAM]], 60, 322 + k * n * 1.04, -n)); }
 function filmAt(T) {
   const s = segs.findLast((x) => T >= x.at - 1e-6), u = T - s.at, w = film.words, p = film.story.parts[s.part];
   if (s.kind === 'card') { Art.lone(g, T, 0, 1080); row([[s.label, CREAM]], 540, 560, 46); let n = 118; g.font = F(n); n = Math.min(n, n * 940 / g.measureText(p.title).width); row([[p.title, CREAM]], 540, 700, n); return; }
