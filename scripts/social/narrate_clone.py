@@ -100,7 +100,8 @@ def synth(voice_dir, lines_path, out_dir):
         # CLONE_NFE (default 32) and CLONE_TRIES (default 3) trade quality for speed on a CPU; CLONE_GOOD is the
         # Whisper match that ends the retries early (default 0.88).
         for attempt in range(int(os.environ.get("CLONE_TRIES", "3"))):
-            wav, sr, _ = tts.infer(ref_file=ref[who][0], ref_text=ref[who][1], gen_text=" " + spoken(text),
+            wav, sr, _ = tts.infer(ref_file=ref[who][0], ref_text=ref[who][1], gen_text=" , , " + spoken(text),  # a lead-in pause: the model swallows the first half-second, so it swallows silence, not "पिंकी!"
+                                  
                                    nfe_step=int(os.environ.get("CLONE_NFE", "32")), speed=max(0.6, speed - 0.08 * attempt), remove_silence=False, seed=(2000 if retake else 1000) + attempt)
             heard = asr({"raw": np.asarray(wav, dtype=np.float32), "sampling_rate": sr},
                         generate_kwargs={"language": "hindi", "task": "transcribe"})["text"]
