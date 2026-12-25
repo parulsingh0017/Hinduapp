@@ -119,7 +119,7 @@ const Art = (() => {
     const hs = kind === 'boy' ? 1.16 : 1; // a child's head is bigger for his body
     at(g, x, y, 0, s, f, () => {
       const hip = sit ? -96 : -226;
-      if (sit) K[3](g, 0, hip + 10);
+      if (sit) (p.ride ? K.ride : K[3])(g, 0, hip + 10);
       else if (K.skirt) K[2](g, 0, hip, walk == null ? 0 : Math.sin(walk) * .06);
       else { const w = walk == null ? .07 : Math.sin(walk) * .36, w2 = walk == null ? -.05 : -w; K[2](g, -8, hip, w2); K[2](g, 8, hip, w); }
       at(g, 0, hip + 4, lean, 1, 1, () => {
@@ -418,9 +418,8 @@ const Art = (() => {
       g.globalCompositeOperation = 'multiply'; MG = g;
       layer(g, a, () => s.draw(LG, c), L, R); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
       if (s.over) s.over(g, c);
-      if (s.diya) { g.fillStyle = '#7a3516'; g.strokeStyle = INK; g.lineWidth = 4; const p = new Path2D('M494,1204 C500,1252 580,1252 586,1204 C560,1214 520,1214 494,1204Z'); g.fill(p); g.stroke(p); }
       g.restore(); g.save(); g.globalCompositeOperation = 'multiply'; ground(g); g.restore();
-      overlay(g, c.T, L, R); flame(g, FL.x, FL.y, 1, c.T); valance(g, L, R, 1322);
+      overlay(g, c.T, L, R); if (!s.noFlame) flame(g, FL.x, FL.y, 1, c.T); valance(g, L, R, 1322);
     }
     pelmet(g, L, R);
   }
@@ -437,7 +436,7 @@ const Art = (() => {
   /** Another story's puppets and scenes: Art.extend((kit) => ({ cast, scenes })). See ../diary/scenes.js. */
   function extend(make) {
     const kit = { piece, at, rod, person, torso, legPiece, lapPiece, armPiece, FACE, INK, GROUND, TAU, seg, mix, clamp, rnd, sway, breathe, tree, hills, horse, coins, moon, stars, flame };
-    const { cast, scenes } = make(kit); Object.assign(CAST, cast); for (const k in scenes) S[k] = { diya: true, ...scenes[k] };
+    const { cast, scenes } = make(kit); Object.assign(CAST, cast); for (const k in scenes) S[k] = { noFlame: true, ...scenes[k] };
   }
   return { extend, frame, lone, scenes: Object.keys(S), calm(v) { still = v; } };
 })();

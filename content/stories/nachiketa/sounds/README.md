@@ -25,3 +25,10 @@ Real recordings from Freesound (through the FSD50K dataset), all CC0 1.0: free f
 - `payal.mp3`: "Jingle-Bell.wav" by romulofs, freesound.org/s/127553
 - `car.mp3`: "CAR PASSAGE - 1" by SamuelGremaud, freesound.org/s/411841
 - `page.mp3`: "paper_rustle_1.wav" by StarTowerStudio, freesound.org/s/426816
+- `swarmandal.mp3`: "Harp Melody Lovely Resonance 2.wav" by luckylittleraven, freesound.org/s/415397
+- `swarmandal-run.mp3`: "Harp Double Run up.wav" by luckylittleraven, freesound.org/s/415436
+- `rain.mp3`: "rain01.wav" by BlindRainGames, freesound.org/s/395937
+- `bike.mp3`: "motorcycle.wav" by jsvegam, freesound.org/s/415160
+- `phone.mp3`: "Mobile vibration.wav" by jonkalgor, freesound.org/s/369720
+- `crickets.mp3`: "crickets ambient background.wav" by Agonda, freesound.org/s/210585
+- `pencil.mp3`: "Underlining Stroke on Paper" by zembacraftworks, freesound.org/s/428338

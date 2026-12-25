@@ -1,9 +1,11 @@
 {
  "id": "diary-hindi-1",
  "title": "डायरी",
- "voice": "note",
+ "voice": "woman",
+ "open": "",
+ "next": 2,
  "fiction": true,
- "note": "Made up. Not based on any real family; say so in the caption. The saris are for climbing down: never draw a rope near a neck or a ceiling.",
+ "note": "Made up. Not based on any real family; say so in the caption. The bride tells it herself. The saris are for climbing down: never draw a rope near a neck or a ceiling. Never say dahej in this part.",
  "follow": [
   "भाग 2 के लिए ",
   "फ़ॉलो कीजिए",
@@ -16,70 +18,81 @@
    "lines": [
     {
      "s": "window",
-     "t": "बारात दरवाज़े पर थी।|और दुल्हन साड़ियाँ बाँधकर|खिड़की से भाग रही थी।",
-     "en": "The groom's party was at the door.|And the bride, on a rope of saris,|was escaping by the window.",
+     "t": "मेरी बारात दरवाज़े पर थी।|और मैं|खिड़की से भाग रही थी।",
+     "en": "My groom's party was at the door.|And I|was escaping by the window.",
      "k": "खिड़की से"
     },
     {
-     "s": "happy",
-     "t": "पर छह महीने पहले,|सब कितना अच्छा था।",
-     "en": "But six months before,|it had all been so good.",
-     "k": "छह महीने पहले"
+     "s": "face",
+     "t": "जिससे शादी थी,|उससे मैं|बहुत प्यार करती थी।",
+     "en": "The man I was marrying,|I loved him|so much.",
+     "k": "बहुत प्यार"
+    },
+    {
+     "s": "rain",
+     "t": "छह महीने पहले,|पापा की दुकान के बाहर, बारिश में,|उसने अपना छाता मुझे दे दिया।",
+     "en": "Six months before,|outside Papa's shop, in the rain,|he gave me his umbrella.",
+     "k": "छाता"
+    },
+    {
+     "s": "call",
+     "t": "फिर हर रात फ़ोन पर बातें।|कब सुबह हो जाती,|पता ही नहीं चलता।",
+     "en": "Then calls every night.|Morning would come|and we never noticed."
+    },
+    {
+     "s": "bike",
+     "t": "उसकी बाइक पर|मैंने बाँहें फैला दीं।|वो बोला, शादी के बाद|गाड़ी में घुमाऊँगा।",
+     "en": "On his bike|I spread my arms wide.|He said, after the wedding|I'll drive you in a car."
     },
     {
      "s": "house",
-     "t": "पहली बार मिले,|तो वो उसे घर छोड़ने आया।|बोला, कितना बड़ा घर है।",
-     "en": "The first time they met,|he walked her home.|What a big house, he said."
+     "t": "घर छोड़ते हुए उसने कहा,|कितना सुंदर है।|मुझे लगा, मेरी बात कर रहा है।",
+     "en": "Dropping me home he said,|so beautiful.|I thought he meant me.",
+     "k": "मेरी बात"
     },
     {
-     "s": "shop",
-     "t": "उसे सब याद रहता था।|उसका जन्मदिन, उसकी पसंद,|उसके पिता की दुकान।",
-     "en": "He remembered everything.|Her birthday, what she liked,|her father's shop."
-    },
-    {
-     "s": "lake",
-     "t": "झील के किनारे उसने कहा,|शादी के बाद|हम गाड़ी में घूमेंगे।",
-     "en": "By the lake he said,|after the wedding|we'll go driving."
-    },
-    {
-     "s": "lake",
-     "t": "उसने हँसकर पूछा,|किसकी गाड़ी?|वो बस मुस्कुरा दिया।",
-     "en": "She laughed and asked,|whose car?|He only smiled.",
-     "k": "किसकी गाड़ी"
-    },
-    {
-     "s": "lake",
-     "t": "बोला, मुझे तो|बस तुम चाहिए।",
-     "en": "He said, all I want|is you.",
+     "s": "ring",
+     "t": "फिर झील के किनारे|उसने अँगूठी पहना दी।|बोला, मुझे बस तुम चाहिए।",
+     "en": "Then by the lake|he put a ring on my finger.|He said, all I want is you.",
      "k": "बस तुम"
     },
     {
-     "s": "diary",
-     "t": "फिर शादी के दिन,|उसे लड़के की डायरी मिली।",
-     "en": "Then, on the wedding day,|she found his diary.",
+     "s": "odd",
+     "t": "बस एक बात अजीब थी।|हर मुलाक़ात के बाद,|वो डायरी में कुछ लिखता था।",
+     "en": "Only one thing was strange.|After every date,|he wrote something in a diary.",
      "k": "डायरी"
     },
     {
-     "s": "tie",
-     "t": "उसने बस एक पन्ना पढ़ा,|और साड़ियाँ बाँधने लगी।",
-     "en": "She read just one page,|and began tying saris together.",
+     "s": "odd",
+     "t": "मैंने पूछा, क्या लिखते हो?|वो हँसकर बोला,|शादी के दिन बताऊँगा।",
+     "en": "I asked, what do you write?|He laughed and said,|I'll tell you on our wedding day.",
+     "k": "शादी के दिन"
+    },
+    {
+     "s": "diary",
+     "t": "और शादी के दिन,|वो डायरी|मेरे कमरे में पड़ी थी।",
+     "en": "And on our wedding day,|that diary|was lying in my room.",
+     "k": "मेरे कमरे में"
+    },
+    {
+     "s": "diary",
+     "t": "मैंने बस एक पन्ना पढ़ा।|और मेरे हाथ काँपने लगे।",
+     "en": "I read just one page.|And my hands began to shake.",
      "k": "एक पन्ना"
     },
     {
      "s": "father",
-     "t": "वो खिड़की से नीचे उतरी,|तो सामने पिता खड़े थे।",
-     "en": "She climbed down,|and there stood her father.",
-     "k": "पिता"
+     "t": "मैं खिड़की से नीचे उतरी,|तो सामने पापा खड़े थे।",
+     "en": "I climbed down,|and there stood Papa.",
+     "k": "पापा"
     },
     {
      "s": "payal",
-     "t": "पिता ने धीरे से कहा,|पायल उतार दे बेटा।|आवाज़ आएगी।",
-     "en": "He said softly,|take off your anklets, child.|They'll hear.",
+     "t": "पापा ने धीरे से कहा,|पायल उतार दे बेटा।|आवाज़ आएगी।",
+     "en": "Papa said softly,|take off your anklets, child.|They'll hear.",
      "k": "पायल"
     }
    ]
   }
- ],
- "next": 2,
- "open": ""
+ ]
 }

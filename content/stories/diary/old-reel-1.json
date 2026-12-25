@@ -1,0 +1,85 @@
+{
+ "id": "diary-hindi-1",
+ "title": "डायरी",
+ "voice": "note",
+ "fiction": true,
+ "note": "Made up. Not based on any real family; say so in the caption. The saris are for climbing down: never draw a rope near a neck or a ceiling.",
+ "follow": [
+  "भाग 2 के लिए ",
+  "फ़ॉलो कीजिए",
+  ""
+ ],
+ "parts": [
+  {
+   "id": 1,
+   "title": "डायरी",
+   "lines": [
+    {
+     "s": "window",
+     "t": "बारात दरवाज़े पर थी।|और दुल्हन साड़ियाँ बाँधकर|खिड़की से भाग रही थी।",
+     "en": "The groom's party was at the door.|And the bride, on a rope of saris,|was escaping by the window.",
+     "k": "खिड़की से"
+    },
+    {
+     "s": "happy",
+     "t": "पर छह महीने पहले,|सब कितना अच्छा था।",
+     "en": "But six months before,|it had all been so good.",
+     "k": "छह महीने पहले"
+    },
+    {
+     "s": "house",
+     "t": "पहली बार मिले,|तो वो उसे घर छोड़ने आया।|बोला, कितना बड़ा घर है।",
+     "en": "The first time they met,|he walked her home.|What a big house, he said."
+    },
+    {
+     "s": "shop",
+     "t": "उसे सब याद रहता था।|उसका जन्मदिन, उसकी पसंद,|उसके पिता की दुकान।",
+     "en": "He remembered everything.|Her birthday, what she liked,|her father's shop."
+    },
+    {
+     "s": "lake",
+     "t": "झील के किनारे उसने कहा,|शादी के बाद|हम गाड़ी में घूमेंगे।",
+     "en": "By the lake he said,|after the wedding|we'll go driving."
+    },
+    {
+     "s": "lake",
+     "t": "उसने हँसकर पूछा,|किसकी गाड़ी?|वो बस मुस्कुरा दिया।",
+     "en": "She laughed and asked,|whose car?|He only smiled.",
+     "k": "किसकी गाड़ी"
+    },
+    {
+     "s": "lake",
+     "t": "बोला, मुझे तो|बस तुम चाहिए।",
+     "en": "He said, all I want|is you.",
+     "k": "बस तुम"
+    },
+    {
+     "s": "diary",
+     "t": "फिर शादी के दिन,|उसे लड़के की डायरी मिली।",
+     "en": "Then, on the wedding day,|she found his diary.",
+     "k": "डायरी"
+    },
+    {
+     "s": "tie",
+     "t": "उसने बस एक पन्ना पढ़ा,|और साड़ियाँ बाँधने लगी।",
+     "en": "She read just one page,|and began tying saris together.",
+     "k": "एक पन्ना"
+    },
+    {
+     "s": "father",
+     "t": "वो खिड़की से नीचे उतरी,|तो सामने पिता खड़े थे।",
+     "en": "She climbed down,|and there stood her father.",
+     "k": "पिता"
+    },
+    {
+     "s": "payal",
+     "t": "पिता ने धीरे से कहा,|पायल उतार दे बेटा।|आवाज़ आएगी।",
+     "en": "He said softly,|take off your anklets, child.|They'll hear.",
+     "k": "पायल"
+    }
+   ]
+  }
+ ],
+ "next": 2,
+ "open": ""
+}

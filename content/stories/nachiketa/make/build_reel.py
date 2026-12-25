@@ -11,7 +11,8 @@ rms = lambda x: np.sqrt((x ** 2).mean() + 1e-12)
 def env(x, h=441): n = len(x) // h; return np.sqrt((x[:n * h].reshape(n, h) ** 2).mean(1) + 1e-12)
 def trim(x): e = env(x); on = np.where(e > e.max() * .03)[0]; return x[max(0, on[0] * 441 - 1300): on[-1] * 441 + 4400]
 def loud(x): e = env(x); return np.sqrt((e[e > e.max() * .1] ** 2).mean())
-EQ = {'note': 'highpass=f=75,equalizer=f=280:t=q:w=1:g=-2,equalizer=f=2200:t=q:w=0.7:g=6,highshelf=f=4000:g=6,aexciter=amount=1.6:drive=6:freq=5500,acompressor=threshold=0.09:ratio=2.2:attack=8:release=120',  # a dull phone voice note
+EQ = {'woman': 'highpass=f=95,equalizer=f=320:t=q:w=1:g=-1.5,equalizer=f=3000:t=q:w=0.9:g=2,highshelf=f=6000:g=3,acompressor=threshold=0.09:ratio=2:attack=8:release=130',
+      'note': 'highpass=f=75,equalizer=f=280:t=q:w=1:g=-2,equalizer=f=2200:t=q:w=0.7:g=6,highshelf=f=4000:g=6,aexciter=amount=1.6:drive=6:freq=5500,acompressor=threshold=0.09:ratio=2.2:attack=8:release=120',  # a dull phone voice note
       'studio': 'highpass=f=70,equalizer=f=180:t=q:w=1:g=2,equalizer=f=3200:t=q:w=1:g=-2,highshelf=f=5500:g=-4,acompressor=threshold=0.09:ratio=2:attack=8:release=140'}  # an already bright one
 VOICE = .1  # every line sits at this level; everything else is set in dB below it
 def voice(i):
@@ -29,7 +30,7 @@ def cuts(x, chunks):  # where each caption starts: the pause nearest to where it
     for f in w[:-1]:
         g = f * T; c = [r for r in runs if abs(r[0] - g) < max(.6, T * .13) and r[2] > out[-1] + .35]; out.append(max(c, key=lambda r: min(r[1], .5) - abs(r[0] - g) * .5)[2] - .05 if c else g)
     return out
-GAP = {'teach': .7, 'boons': .4, 'boon1': .4, 'third': .8, 'fade': .8, 'refuse': .5, 'reject': .7, 'curse': .75, 'walk': .4, 'ask': .35, 'door': .5, 'wait1': .8, 'bow': .55, 'window': .5, 'happy': .35, 'house': .45, 'shop': .45, 'lake': .5, 'diary': .55, 'tie': .5, 'father': .8, 'last': .8, 'rhouse': .4, 'rshop': .4, 'rlake': .6, 'truth': .7, 'read': .8, 'empty': .45}  # seconds of air after a line
+GAP = {'face': .7, 'rain': .45, 'call': .4, 'bike': .45, 'house': .6, 'ring': .9, 'odd': .55, 'teach': .7, 'boons': .4, 'boon1': .4, 'third': .8, 'fade': .8, 'refuse': .5, 'reject': .7, 'curse': .75, 'walk': .4, 'ask': .35, 'door': .5, 'wait1': .8, 'bow': .55, 'window': .5, 'happy': .35, 'house': .45, 'shop': .45, 'lake': .5, 'diary': .55, 'tie': .5, 'father': .8, 'last': .8, 'rhouse': .4, 'rshop': .4, 'rlake': .6, 'truth': .7, 'read': .8, 'empty': .45}  # seconds of air after a line
 t, L, V = .06, [], []
 for i, l in enumerate(p['lines']):
     x = voice(i); ch = l['t'].split('|'); en = l.get('en', l['t']).split('|'); L.append({'s': l['s'], 't': round(t, 2), 'e': round(t + len(x) / SR, 2), 'b': [{'t': round(t + c, 2), 'x': a, 'y': en[k]} for k, (c, a) in enumerate(zip(cuts(x, ch), ch))], **{k: l[k] for k in ('k', 'n') if k in l}}); V.append((t, x)); t += len(x) / SR + GAP.get(l['s'], .3)
@@ -76,12 +77,16 @@ def story():  # the whole tale in one reel
     hit('steps', at('reject') - .3, -10, 1.6, .8); bed('night-kerala', at('teach') - .2, at('you'), -27, .6, 1); hit('bowl', end('you') + .05, 0, 6, 3)  # his answer, and almost nothing under it
 THROUGH = 'lowpass=f=420,lowpass=f=420'  # the wedding heard through a wall
 def diary1():
-    c = at('window', 1); bed('dhol', 0, c + .1, -9, .01, .25); bed('parade', 0, c + .1, -15, .01, .25); hit('cheer', 0, -7, c + .1, .3); hit('fireworks', 0, -9, c + .4, .5, 5.2)  # the baraat, all at once
-    bed('dhol', c + .1, at('happy') - .1, -22, .2, .4, THROUGH); bed('night-kerala', c, at('happy') - .1, -25, .2, .4)     # then the quiet side of the house
-    bed('birds', at('happy') - .1, at('lake') + .2, -26, .5, .5); hit('chimes', at('happy') - .1, -14, 2.5, 1.2); hit('car', at('lake', 1, 1) - 3.2, -14, 6.5, 2)  # the good months, and a car
-    hit('page', at('diary', 1) - .1, -11, 1.6, .5); hit('impact', end('diary') + .05, 2, 2.4, 1.8)
-    bed('dhol', at('diary') - .1, at('father') - .1, -23, .4, .6, THROUGH); bed('dhol', at('father'), dur, -28, .6, 1, THROUGH); bed('night-kerala', at('tie'), dur, -26, .4, .8)  # they are still dancing at the front
-    hit('steps', at('father') - .2, -11, 1.4, .6); hit('payal', end('payal') + .12, -5, 1.6, .9)                          # his steps; her anklets
+    c = at('window', 1); r, o, y = at('rain'), at('odd'), at('diary')
+    bed('dhol', 0, c + .1, -9, .01, .25); bed('parade', 0, c + .1, -15, .01, .25); hit('cheer', 0, -7, c + .1, .3); hit('fireworks', 0, -9, c + .4, .5, 5.2)  # the baraat, all at once
+    bed('dhol', c + .1, end('face') + .2, -23, .2, .5, THROUGH); bed('crickets', c, r - .1, -29, .2, .4)     # then the quiet side of the house
+    bed('swarmandal', r - .5, o - .25, -17, .5, .12)                                                          # love has a tune, and it stops dead
+    bed('rain', r - .3, at('call') + .1, -23, .4, .5); hit('phone', at('call') - .1, -17, 1.0, .3); bed('crickets', at('call'), at('bike'), -31, .4, .4)
+    bed('bike', at('bike') - .2, at('house') - .1, -21, .3, .5); bed('birds', at('house') - .1, at('ring'), -30, .3, .4); hit('chimes', at('ring', 1) + .1, -11, 3, 1.5)
+    bed('crickets', o - .1, y - .1, -31, .3, .3); bed('wind', o - .1, y, -28, .3, .3); hit('pencil', at('odd', 2) - .1, -13, 1.6, .4); hit('bowl', end('odd', 0) + .02, -5, 4, 3)  # something is off
+    bed('dhol', y - .1, at('father') - .1, -22, .4, .6, THROUGH); hit('page', at('diary', 0, 1) - .15, -11, 1.6, .5); hit('impact', end('diary') + .02, 4, 2.6, 2)  # the wedding outside, the page inside
+    bed('dhol', at('father'), dur, -29, .6, 1, THROUGH); bed('crickets', at('father'), dur, -30, .4, .8)
+    hit('steps', at('father') - .2, -11, 1.4, .6); hit('payal', end('payal') + .12, -5, 1.6, .9)
 def diary2():
     bed('night-kerala', 0, at('rhouse') - .1, -25, .03, .4); hit('page', 0, -12, 1.4, .5); hit('impact', end('last') - .05, 4, 2.4, 1.8)
     bed('birds', at('rhouse') - .1, end('rlake'), -28, .4, .3)
