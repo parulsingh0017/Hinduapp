@@ -71,6 +71,7 @@ Add new ideas at the bottom, with the reel that suggested them.
 **Early signals** (one reel each, not rules yet):
 - **Ramappa (22 Dec, 122 viewers):** half of viewers left in the first 8 s and another third by 17 s, during the setup (eye-roll, two spoken stakes, the bet card). Of those who reached the story at 17 s, nearly all stayed to the end. So the story holds people; the setup loses them. Orchha was posted before this was read, so it still has them; from Jwala Ji on the spoken stakes go (the card shows them) to reach the story faster. Also: the first frame was an empty courtyard, and the cover on the grid looked empty.
 - **Orchha (23 Dec, 102 viewers):** worse on every number: skip rate 43.1% (vs 33.9%), average watch 9 s (vs 18 s), 0 follows. It opened on a title card (the claim in big text over the temple), not a face, and it read as generated: lines voiced one by one, written rather than spoken Hindi, mouths that didn't move. Jwala Ji answers all three: it opens on Chacha's face mid-shout, the script is written as talk, and mouths move while characters speak.
+- **Jwala Ji (24 Dec, ~180–207 views per version at 15 h):** the best so far. Skip rate back to ~34%, views still rising after the first few hours (the first two stalled at ~2 h), and the channel's first share, save and comment. Retention still drops to about a third by ~10 s: the setup before the temple is still the leak. The comment countdown at ~35 s reaches too few people to work; it needs to come in the first 10 s.
 
 ## 5. Running list of what's been tested
 
