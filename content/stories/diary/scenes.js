@@ -105,10 +105,9 @@ window.Art.extend((kit) => {
   const sleeve = (skin, cloth, trim, wrist) => { const [, low] = armPiece(skin); void low; return [
     piece([-34, -26, 68, 150], (k) => { k.fill('M-20,-8 C-26,40 -18,80 -16,104 C-10,120 12,120 16,104 C20,70 26,30 20,-8 C12,-22 -12,-22 -20,-8Z', skin); k.fill('M-22,-8 C-28,30 -22,60 -20,84 L20,84 C22,56 28,30 22,-8 C12,-24 -12,-24 -22,-8Z', cloth); k.line('M-20,76 L20,76', 10, trim); k.dots([[-12, 10], [12, 54]], 4, 3); }),
     piece([-44, -26, 100, 210], (k) => { k.fill('M-15,-8 C-20,30 -14,70 -10,92 C-16,112 -8,134 2,142 L10,120 L20,138 L22,114 L34,122 C32,104 22,92 14,86 C18,50 20,20 15,-8 C8,-18 -8,-18 -15,-8Z', skin); wrist(k); })]; };
-  const chooda = (k) => { // red and ivory bangles, kaleere, and mehndi to the fingertips
-    for (let i = 0; i < 8; i++) k.line(`M${-17 + i * .5},${22 + i * 8.4} L${18 - i * .4},${20 + i * 8.4}`, 7.4, i === 0 || i === 7 ? GOLD : i % 3 === 2 ? '#fff3d6' : '#c3142a');
+  const bangles = (k) => { // red and gold glass bangles, and mehndi to the fingertips
+    for (let i = 0; i < 6; i++) k.line(`M${-14 + i * .5},${48 + i * 7.4} L${17 - i * .4},${46 + i * 7.4}`, 6, i % 3 ? '#c3142a' : GOLD);
     k.line('M-6,96 Q4,106 14,98', 3, '#6d1c0c'); k.line('M-4,108 L2,132', 3, '#6d1c0c'); k.line('M8,106 L16,126', 3, '#6d1c0c'); bead(k, 4, 104, 4, '#6d1c0c', 0);
-    for (const x of [-20, -10]) { k.line(`M${x + 6},88 L${x},112`, 2.5, GOLD); k.fill(`M${x - 10},128 C${x - 9},112 ${x + 9},112 ${x + 10},128Z`, GOLD, 2.5); k.line(`M${x},128 L${x},146`, 2.5, GOLD); k.fill(`M${x - 8},160 C${x - 7},146 ${x + 7},146 ${x + 8},160Z`, GOLD, 2.5); }
   };
   const churi = (k) => { for (let i = 0; i < 4; i++) k.line(`M-12,${64 + i * 7} L15,${62 + i * 7}`, 5, i % 2 ? '#2f8a7c' : GOLD); };
   const riding = (cloth, shoe) => piece([-90, -30, 220, 260], (k) => { k.fill('M-50,-14 C-64,24 -30,56 14,60 L40,84 L34,176 L72,178 L88,64 C88,26 56,-8 44,-16Z', cloth); k.fill('M30,172 L26,200 C40,212 92,212 112,194 C92,196 80,184 74,172Z', shoe, 4); bead(k, 52, 194, 5); });
@@ -116,7 +115,7 @@ window.Art.extend((kit) => {
   const pyjama = (c, t, shoe) => legPiece(c, t, shoe);
   const cast = {
     girl: Object.assign([headGirl, torso('#2f8a7c', GOLD, 4), salwar, lap('#2f8a7c', SKIN), sleeve(SKIN, '#2f8a7c', GOLD, churi)], { skirt: true }),
-    bride: Object.assign([headBride, brideTorso, lehenga(RED, GOLD, SKIN), lap(RED, SKIN), sleeve(SKIN, '#a3121f', GOLD, chooda)], { skirt: true }),
+    bride: Object.assign([headBride, brideTorso, lehenga(RED, GOLD, SKIN), lap(RED, SKIN), sleeve(SKIN, '#a3121f', GOLD, bangles)], { skirt: true }),
     him: [headBoyM, shirt, legPiece('#4b3a34', '#4b3a34', '#2a1a18'), lap('#4b3a34', '#2a1a18'), armPiece('#5f86b8')],
     groom: [headGroom, sherwani, pyjama('#f0dcae', GOLD, '#8a1c2c'), riding('#f0dcae', '#8a1c2c'), armPiece('#f0dcae', GOLD)],
     dad: [headDad, kurta('#eadfc6', '#7a4a2c', '#b59a6a'), pyjama('#eadfc6', '#b59a6a', '#6d3420'), lap('#eadfc6', '#6d3420'), armPiece('#eadfc6')],
