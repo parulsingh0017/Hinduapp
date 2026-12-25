@@ -1,0 +1,77 @@
+{
+ "id": "satyarani-hindi-1",
+ "title": "बस एक स्कूटर",
+ "open": "ये लाइन आपने भी सुनी होगी:",
+ "next": 2,
+ "voice": "note",
+ "note": "A real case: Satyarani Chadha and her daughter Shashi Bala, Delhi 1979. Do not say the husband killed her: he was convicted of abetting suicide (s.306), upheld by the Delhi High Court on 7 March 2013. Do not name him. 'We don't want anything' is a common saying, not a quote from this family.",
+ "facts": {
+  "1": "Fridge given, part of the TV paid, scooter not: Tribune explainer; Wikipedia, Satya Rani Chadha",
+  "2": "Threat two days before, by the mother's account: Wikipedia",
+  "3": "17 March 1979, aged 20, about six months pregnant: Delhi HC judgment indiankanoon.org/doc/53595650; Article 14; Wikipedia",
+  "4": "Bar and Bench, 'A victory without a winner'"
+ },
+ "parts": [
+  {
+   "id": 1,
+   "title": "बस एक स्कूटर",
+   "lines": [
+    {
+     "s": "home",
+     "f": null,
+     "t": "हमें तो कुछ नहीं चाहिए।|ये लाइन आपने भी|सुनी होगी।",
+     "en": "We don't want anything.|You have heard|this line too.",
+     "k": "कुछ नहीं"
+    },
+    {
+     "s": "fridge",
+     "f": 1,
+     "t": "सन उन्नीस सौ उन्यासी, दिल्ली।|एक माँ से फ्रिज माँगा गया।|उसने दे दिया।",
+     "en": "Delhi, 1979.|A mother was asked for a fridge.|She gave it.",
+     "k": "दे दिया"
+    },
+    {
+     "s": "tv",
+     "f": 1,
+     "t": "टीवी भी माँगा गया।|उसने कुछ पैसे दे दिए।",
+     "en": "They asked for a TV too.|She paid part of it."
+    },
+    {
+     "s": "scooter",
+     "f": 1,
+     "t": "फिर माँगा गया एक स्कूटर।|वो नहीं दे पाई।",
+     "en": "Then they asked for a scooter.|She could not pay.",
+     "k": "स्कूटर"
+    },
+    {
+     "s": "threat",
+     "f": 2,
+     "t": "माँ के मुताबिक,|दामाद ने उसे धमकी दी।",
+     "en": "According to the mother,|her son-in-law threatened her.",
+     "k": "धमकी"
+    },
+    {
+     "s": "gone",
+     "f": 3,
+     "t": "दो दिन बाद, उसकी बेटी|ससुराल में जली हुई मिली।",
+     "en": "Two days later, her daughter|was found burned at her in-laws' home.",
+     "k": "दो दिन बाद"
+    },
+    {
+     "s": "gone",
+     "f": 3,
+     "t": "वो बीस साल की थी।|और माँ बनने वाली थी।",
+     "en": "She was twenty.|And about to be a mother.",
+     "k": "माँ बनने वाली"
+    },
+    {
+     "s": "mother",
+     "f": 4,
+     "t": "बेटी तो चली गई।|पर ये माँ चुप नहीं बैठी।",
+     "en": "The daughter was gone.|But this mother did not stay quiet.",
+     "k": "चुप नहीं"
+    }
+   ]
+  }
+ ]
+}

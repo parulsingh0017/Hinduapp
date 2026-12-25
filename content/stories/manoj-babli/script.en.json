@@ -1,0 +1,70 @@
+{
+ "id": "manoj-babli-en",
+ "lang": "en",
+ "title": "Can love be a crime?",
+ "status": "DRAFT: check against the 2010 and 2011 judgments before recording",
+ "note": "A real case: Manoj Banwala and Babli, Kaithal district, Haryana, 2007. Do not name or picture the two men acquitted by the High Court in 2011 (one had been sentenced to death, one to life). A further appeal was admitted by the Supreme Court in 2011; its outcome was not found. The constable was dismissed over leaking the location; do not say he was convicted.",
+ "sources": [
+  "en.wikipedia.org/wiki/Manoj-Babli_honour_killing_case",
+  "tribuneindia.com/2007/20070703/haryana.htm",
+  "tribuneindia.com/news/haryana/18-years-on-hc-upholds-sacking-of-cop-in-manoj-babli-murder-case",
+  "tribuneindia.com/2011/20110903/haryana.htm",
+  "Shakti Vahini v Union of India, Supreme Court, 27 March 2018"
+ ],
+ "parts": [
+  {
+   "id": 1,
+   "title": "The bus",
+   "lines": [
+    {
+     "t": "Can loving someone be a crime?"
+    },
+    {
+     "t": "Babli was nineteen. She ran away and married Manoj, the man she loved."
+    },
+    {
+     "t": "But they came from the same clan. In their village, that made them brother and sister."
+    },
+    {
+     "t": "They went to court. The judge ordered police to protect them."
+    },
+    {
+     "t": "Then they got on a bus."
+    },
+    {
+     "t": "Her own family stopped it, and took them both."
+    },
+    {
+     "t": "Only a few people knew where they were going. So who told her family?"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "title": "Who told them?",
+   "lines": [
+    {
+     "t": "The police were ordered to protect them. One of them was fired for giving them away."
+    },
+    {
+     "t": "Manoj and Babli were killed. The people convicted included her own brother and her uncles."
+    },
+    {
+     "t": "Everyone expected his family to stay silent. His mother and his sister went to court instead."
+    },
+    {
+     "t": "In 2010, a judge sentenced five people to death. For an honor killing in India, that was a first."
+    },
+    {
+     "t": "A higher court changed four of those sentences to life in prison. One man walked free."
+    },
+    {
+     "t": "So, can loving someone be a crime? In 2018, India's highest court gave its answer."
+    },
+    {
+     "t": "Choosing who you love is your right. And no village can take it away."
+    }
+   ]
+  }
+ ]
+}
