@@ -2,7 +2,7 @@
    The clue is in the pictures: in every happy scene she looks at him, and he looks at the house, the shop, the car.
    The rope is saris from a window sill, for climbing down. Never draw it near a neck or a ceiling. */
 window.Art.extend((kit) => {
-  const { piece, at, person, torso, legPiece, lapPiece, armPiece, FACE, INK, GROUND, TAU, seg, mix, rnd, sway, breathe, tree, hills, horse, moon, stars } = kit;
+  const { piece, at, person, torso, legPiece, lapPiece, armPiece, FACE, INK, GROUND, TAU, seg, mix, rnd, sway, breathe, tree, hills, moon, stars } = kit;
   const SKIN = '#c8752f', RED = '#b3202c', GOLD = '#e9b23c';
 
   // ---------- heads ----------
