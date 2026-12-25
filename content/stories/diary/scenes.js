@@ -15,13 +15,27 @@ window.Art.extend((kit) => {
     k.slit('M-50,-84 Q-44,-138 14,-146', 3); k.slit('M-38,-66 Q-26,-122 26,-132', 3); k.fill('M-16,-42 a10,13 0 1 0 1,0Z', GOLD, 4); k.flower(-62, -86, 13);
     k.dots([[-22, 4], [24, 4]], 7, 3.6);
   });
-  const headBride = piece([-170, -220, 300, 480], (k) => {
-    womanFace(k); k.fill('M58,-114 C36,-126 14,-116 -4,-106 C-20,-90 -40,-120 -50,-140 C-20,-172 50,-168 58,-114Z', '#2a0f12', 4);
-    k.fill('M44,-158 C0,-190 -70,-180 -92,-120 C-112,-50 -120,60 -132,196 C-100,224 -60,220 -30,206 C-46,120 -30,50 -26,2 C-34,-40 -30,-84 -8,-112 C8,-130 30,-140 50,-138Z', RED, 5); // the veil
-    k.dots([[44, -148], [-20, -20], [-40, -130]], 14, 4.6); k.dots([[-24, 20], [-38, 196]], 11, 4.6); k.dots([[-124, 180], [-44, 194]], 7, 5); for (let i = 0; i < 4; i++) k.flower(-74 - i * 5, -70 + i * 66, 13);
-    k.line('M44,-142 L52,-124', 5, GOLD); k.fill('M52,-128 a9,9 0 1 0 1,0Z', GOLD, 3);
-    k.c.strokeStyle = GOLD; k.c.lineWidth = 5; k.c.beginPath(); k.c.arc(78, -40, 14, 0, TAU); k.c.stroke(); k.line('M66,-46 Q20,-50 -14,-66', 3, GOLD);
-    k.dots([[-22, 4], [24, 4]], 7, 4);
+  // jewellery is solid gold on the leather, not punched, so it reads as jewellery
+  const bead = (k, x, y, r, col = GOLD, w = 2.5) => { const c = k.c; c.fillStyle = col; c.strokeStyle = INK; c.lineWidth = w; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); if (w) c.stroke(); };
+  const beads = (k, [a, b, m], n, r, col, w) => { for (let i = 0; i < n; i++) { const u = i / (n - 1), v = 1 - u; bead(k, m ? v * v * a[0] + 2 * u * v * m[0] + u * u * b[0] : mix(a[0], b[0], u), m ? v * v * a[1] + 2 * u * v * m[1] + u * u * b[1] : mix(a[1], b[1], u), r, col, w); } };
+  const lips = (k) => k.fill('M70,-48 L79,-44 L70,-39 L75,-32 L62,-29 C54,-34 54,-42 70,-48Z', '#b3142a', 2);
+  const kajal = (k) => { k.eye(30, -82, 1.12); k.line('M4,-78 Q30,-102 56,-82', 5); k.line('M4,-78 L-8,-84', 5); };
+  const jhumka = (k, x, y) => { bead(k, x, y, 8); k.fill(`M${x - 15},${y + 26} C${x - 14},${y + 6} ${x + 14},${y + 6} ${x + 15},${y + 26}Z`, GOLD, 3); for (const d of [-10, 0, 10]) bead(k, x + d, y + 32, 4, '#fff0c8', 2); };
+  /** A dulhan: hair parted and shown in front, the dupatta pinned back over a bun, matha patti, tikka, nath with its chain, jhumka, choker.
+      No sindoor and no mangalsutra: she is not married yet. */
+  const headBride = piece([-190, -230, 320, 520], (k) => {
+    k.fill('M10,-178 C-60,-206 -128,-166 -134,-96 C-150,0 -150,120 -164,236 C-120,262 -70,256 -38,238 C-60,150 -52,60 -40,-10Z', '#a3121f', 5); // dupatta, the far side
+    k.line('M-160,222 Q-100,250 -42,226', 9, GOLD); k.dots([[-150, 196], [-52, 202]], 8, 4.6); for (let i = 0; i < 5; i++) k.flower(-98 - i * 4, -60 + i * 56, 12);
+    k.fill(FACE, SKIN); kajal(k); lips(k);
+    k.fill('M59,-116 C44,-124 28,-126 12,-120 C-6,-108 -16,-84 -26,-58 C-34,-44 -50,-46 -58,-60 C-74,-112 -46,-168 12,-168 C44,-166 62,-142 59,-116Z', '#1d0c10', 4); // her hair
+    k.slit('M-40,-80 Q-28,-128 20,-150', 3); k.slit('M-22,-76 Q-10,-112 34,-134', 3);
+    for (let i = 0; i < 5; i++) bead(k, -34 - i * 7, -128 + i * 17, 9, '#fff3d6', 2); // gajra
+    k.fill('M22,-172 C-20,-206 -96,-184 -116,-110 C-128,-60 -112,-10 -86,20 C-84,-40 -72,-110 -26,-146 C-10,-158 6,-166 22,-172Z', RED, 5); // dupatta, over the bun
+    k.line('M20,-170 C-22,-160 -58,-124 -70,-66 C-76,-34 -80,-8 -84,18', 9, GOLD); beads(k, [[12, -164], [-80, -6], [-62, -130]], 12, 4, '#fff0c8', 2);
+    beads(k, [[24, -164], [56, -120], [48, -148]], 6, 5); beads(k, [[52, -122], [-24, -70], [2, -124]], 11, 4); bead(k, 58, -108, 10); bead(k, 58, -108, 4.5, '#1f7a4d', 0); bead(k, 60, -94, 4, '#fff0c8', 2); // matha patti and tikka
+    k.c.strokeStyle = GOLD; k.c.lineWidth = 5.5; k.c.beginPath(); k.c.arc(76, -36, 17, 0, TAU); k.c.stroke(); bead(k, 76, -19, 4.5, RED, 2); bead(k, 66, -22, 4, '#fff0c8', 2); // nath
+    k.line('M62,-42 Q26,-40 -14,-62', 3.4, GOLD); jhumka(k, -14, -52);
+    k.fill('M-32,-10 C-6,4 20,2 34,-8 L36,18 C14,30 -12,28 -34,16Z', GOLD, 4); beads(k, [[-28, 4], [30, 6], [4, 16]], 7, 5, '#b3142a', 2); beads(k, [[-32, 22], [34, 24], [2, 36]], 9, 4, '#fff0c8', 2);
   });
   const manFace = (k, skin) => { k.fill(FACE, skin); k.eye(32, -84, 1); k.line('M12,-112 L52,-104', 7); };
   const hair = 'M60,-116 C40,-132 12,-122 -10,-112 C-20,-96 -22,-70 -34,-52 C-62,-48 -80,-98 -62,-138 C-40,-182 40,-186 66,-146 C72,-134 68,-122 60,-116Z';
@@ -29,12 +43,17 @@ window.Art.extend((kit) => {
     manFace(k, '#b96a2c'); k.fill(hair, '#1d0c10', 4); k.slit('M-46,-100 Q-36,-150 24,-160', 3); k.slit('M-30,-88 Q-16,-134 40,-144', 3);
     k.fill('M74,-52 C58,-62 40,-58 30,-46 C44,-44 60,-46 74,-46Z', '#1d0c10', 3); smileLine(k); k.dots([[-22, 4], [24, 4]], 5, 3.4);
   });
-  const headGroom = piece([-160, -280, 300, 330], (k) => {
-    manFace(k, '#b96a2c'); k.fill('M74,-52 C58,-62 40,-58 30,-46 C44,-44 60,-46 74,-46Z', '#1d0c10', 3); smileLine(k);
-    k.fill('M66,-108 C30,-128 -20,-122 -62,-92 C-92,-120 -88,-186 -40,-208 C10,-230 74,-206 82,-158 C84,-134 78,-116 66,-108Z', '#c2371f', 5); // the wedding turban
-    k.slit('M-70,-120 Q-10,-170 76,-150', 5); k.slit('M-66,-150 Q-10,-200 62,-186', 5); k.dots([[-58, -100], [64, -118], [0, -134]], 10, 4.4);
-    k.fill('M50,-176 C40,-220 54,-250 74,-266 C80,-236 78,-206 66,-172Z', GOLD, 4); k.flower(58, -168, 11); k.fill('M-66,-100 C-104,-70 -112,-10 -104,36 C-84,34 -74,0 -52,-60Z', '#c2371f', 4);
-    for (let i = 0; i < 4; i++) k.line(`M${20 + i * 15},-112 L${22 + i * 15},-92`, 4, GOLD);
+  /** The dulha: pink safa with its tail, a kalgi, and a sehra of flowers falling over his face. */
+  const safa = (k, a, b) => {
+    k.fill('M70,-108 C34,-130 -22,-124 -62,-92 C-100,-118 -100,-194 -44,-218 C14,-242 84,-212 88,-160 C90,-134 82,-116 70,-108Z', a, 5);
+    for (const [d, w] of [['M-76,-116 Q-10,-178 84,-146', 9], ['M-82,-150 Q-14,-212 76,-184', 9], ['M-60,-196 Q0,-226 50,-212', 7]]) k.line(d, w, b); k.slit('M-70,-100 Q-4,-150 80,-128', 3); k.slit('M-82,-134 Q-14,-196 82,-166', 3);
+    k.fill('M-64,-104 C-112,-76 -128,20 -120,110 C-100,120 -84,112 -78,100 C-82,30 -70,-20 -46,-62Z', a, 4); k.line('M-118,94 L-80,88', 7, b);
+  };
+  const headGroom = piece([-170, -330, 330, 460], (k) => {
+    manFace(k, '#b96a2c'); k.fill('M74,-52 C58,-62 40,-58 30,-46 C44,-44 60,-46 74,-46Z', '#1d0c10', 3); smileLine(k); safa(k, '#c22a50', GOLD);
+    k.fill('M54,-186 C40,-236 56,-290 92,-316 C100,-270 96,-220 72,-178Z', '#fff3d6', 4); k.slit('M66,-196 Q68,-250 88,-292', 3); k.flower(60, -172, 14); bead(k, 60, -172, 9); bead(k, 60, -172, 4, '#1f7a4d', 0);
+    k.line('M-6,-112 Q40,-134 82,-116', 9, GOLD); for (let i = 0; i < 6; i++) { const x = 6 + i * 16; beads(k, [[x, -108 - i % 2 * 4], [x + 3, -4 + 14 * Math.sin(i * .6)]], 9, 5.6, ['#fff3d6', '#f08a24', '#fff3d6'][i % 3], 1.8); bead(k, x + 3, 10 + 14 * Math.sin(i * .6), 7, '#b3142a', 2); }
+    for (const [i, r] of [[0, 1], [1, 1]]) beads(k, [[-34 + i * 6, -4 + i * 8], [40, -2 + i * 10], [4, 20 + i * 12]], 9, 6 * r, i ? '#b3142a' : '#fff0c8', 2);
   });
   const headDad = piece([-140, -230, 270, 260], (k) => {
     manFace(k, '#b5622c'); k.fill('M52,-138 C30,-140 -2,-128 -14,-110 C-22,-88 -24,-66 -36,-50 C-66,-50 -80,-100 -62,-136 C-44,-170 36,-176 52,-138Z', '#b9a08c', 4); k.slit('M-50,-92 Q-40,-138 20,-150', 3);
@@ -42,20 +61,101 @@ window.Art.extend((kit) => {
     k.c.strokeStyle = INK; k.c.lineWidth = 5; k.c.beginPath(); k.c.arc(36, -84, 24, 0, TAU); k.c.moveTo(12, -84); k.c.lineTo(-20, -78); k.c.stroke(); k.dots([[-22, 4], [24, 4]], 5, 3.4);
   });
 
-  // ---------- bodies ----------
-  const skirt = (cloth, trim, skin) => piece([-150, -20, 300, 270], (k) => {
-    k.fill('M-6,196 L-2,224 C6,238 62,240 66,230 C58,216 38,214 34,196Z', skin, 4); k.fill('M-52,-10 C-74,50 -118,130 -128,206 C-70,226 70,226 124,204 C112,130 70,50 50,-10Z', cloth);
-    k.dots([[-120, 190], [116, 188], [0, 214]], 21, 5); k.dots([[-114, 160], [108, 158], [0, 184]], 17, 4); k.line('M-122,174 Q0,204 116,172', 6, trim);
-    for (const x of [-3, -1, 1, 3]) k.slit(`M${x * 9},20 Q${x * 18},90 ${x * 25},146`, 3.6); for (let i = -2; i <= 2; i++) k.flower(i * 36, 112, 11);
+  const headDadW = piece([-150, -260, 290, 400], (k) => {
+    manFace(k, '#b5622c'); k.fill('M78,-54 C58,-70 34,-64 20,-40 C36,-34 60,-38 78,-44Z', '#b9a08c', 4); k.line('M44,-24 L60,-24', 4); safa(k, '#d96a2b', '#ffe0a0');
+    k.c.strokeStyle = INK; k.c.lineWidth = 5; k.c.beginPath(); k.c.arc(36, -84, 24, 0, TAU); k.c.moveTo(12, -84); k.c.lineTo(-20, -78); k.c.stroke(); k.dots([[-22, 4], [24, 4]], 5, 3.4);
   });
-  const lap = (cloth, skin) => lapPiece(cloth, skin);
-  const cast = {
-    girl: Object.assign([headGirl, torso('#2f8a7c', GOLD, 4), skirt('#2f8a7c', GOLD, SKIN), lap('#2f8a7c', SKIN), armPiece(SKIN, GOLD)], { skirt: true }),
-    bride: Object.assign([headBride, torso(RED, GOLD, 5), skirt(RED, GOLD, SKIN), lap(RED, SKIN), armPiece(SKIN, GOLD)], { skirt: true }),
-    him: [headBoyM, torso('#4a5f96', '#33426e', 4), legPiece('#4b3a34', '#2a1a18', '#2a1a18'), lap('#4b3a34', '#2a1a18'), armPiece('#4a5f96')],
-    groom: [headGroom, torso('#ecd9a4', RED, 5), legPiece('#ecd9a4', RED, '#8a2a1c'), lap('#ecd9a4', '#8a2a1c'), armPiece('#ecd9a4', GOLD)],
-    dad: [headDad, torso('#eadfc6', '#cdb994', 4), legPiece('#eadfc6', '#b59a6a', '#6d3420'), lap('#eadfc6', '#6d3420'), armPiece('#eadfc6')],
+  const headUncle = (a, b) => piece([-150, -260, 290, 400], (k) => { manFace(k, '#a85a28'); k.fill('M76,-54 C56,-66 38,-60 28,-44 C44,-42 60,-44 76,-46Z', '#1d0c10', 3); k.fill('M44,-30 Q58,-10 68,-32Z', '#fff3d6', 3); safa(k, a, b); });
+  const headAunty = piece([-150, -210, 270, 260], (k) => {
+    k.fill('M-50,-120 C-104,-126 -118,-60 -84,-40 C-60,-36 -44,-60 -40,-90Z', '#2a0f12', 4); k.fill(FACE, '#bd6c2e'); kajal(k); lips(k);
+    k.fill('M59,-114 C40,-126 14,-118 -8,-104 C-20,-84 -26,-50 -44,-34 C-78,-46 -84,-112 -60,-142 C-34,-176 50,-172 59,-114Z', '#2a0f12', 4); for (let i = 0; i < 6; i++) bead(k, -96 + i * 9, -110 + Math.abs(i - 2) * 6, 8, '#fff3d6', 2); jhumka(k, -14, -52); bead(k, 52, -108, 6, RED, 0); beads(k, [[-26, 2], [30, 4], [4, 14]], 8, 5);
+  });
+  const headBand = piece([-130, -270, 260, 300], (k) => { // the brass band's cap and plume
+    manFace(k, '#a85a28'); k.fill('M-34,-60 C-62,-62 -70,-96 -60,-120 L-20,-116Z', '#1d0c10', 3); k.fill('M-68,-112 L-72,-176 C-40,-196 40,-196 66,-176 L64,-112Z', '#b3142a', 5); k.fill('M20,-116 L64,-116 C92,-110 104,-100 104,-92 C76,-100 48,-102 20,-104Z', '#1d0c10', 4);
+    k.line('M-68,-126 L64,-126', 8, GOLD); bead(k, 28, -152, 12); k.fill('M26,-172 C10,-210 20,-250 40,-262 C54,-236 50,-200 38,-172Z', '#fff3d6', 4); k.dots([[-22, 4], [24, 4]], 5, 3.4);
+  });
+
+  // ---------- bodies ----------
+  const TRUNK = 'M-30,-6 C-74,2 -92,20 -86,52 C-74,92 -62,130 -66,200 L62,200 C58,140 76,92 82,52 C86,20 62,0 28,-6Z';
+  const COAT = 'M-30,-6 C-74,2 -92,20 -86,52 C-74,92 -66,130 -70,200 L-84,318 L80,318 L66,200 C60,140 76,92 82,52 C86,20 62,0 28,-6Z';
+  const brideTorso = piece([-120, -20, 240, 250], (k) => { // choli, the dupatta pleated across it, a long haar and a gold belt
+    k.fill(TRUNK, '#a3121f'); beads(k, [[-70, 36], [72, 36], [0, 60]], 13, 4);
+    k.fill('M-82,14 C-50,0 -40,0 -26,2 C10,60 46,120 64,176 L62,200 L10,200 C-16,130 -50,80 -88,56Z', RED, 4); k.line('M-28,4 C8,62 44,120 62,176', 8, GOLD); k.line('M-86,54 C-48,82 -16,132 8,198', 8, GOLD); for (const d of [0, 1, 2]) k.slit(`M${-68 + d * 13},${40 - d * 11} Q${-10 + d * 12},${90 - d * 6} ${22 + d * 12},194`, 3);
+    beads(k, [[-30, 6], [34, 6], [4, 176]], 19, 5.5); k.fill('M-14,84 L22,84 L18,112 L4,124 L-10,112Z', GOLD, 3); bead(k, 4, 100, 7, '#1f7a4d', 2);
+    k.fill('M-68,184 L64,184 L64,206 L-68,206Z', GOLD, 4); beads(k, [[-56, 195], [54, 195]], 9, 5, '#b3142a', 2);
+  });
+  const sherwani = piece([-120, -20, 240, 350], (k) => {
+    k.fill(COAT, '#f0dcae'); k.line('M22,-2 C34,90 30,200 34,314', 6, GOLD); beads(k, [[24, 24], [31, 190]], 8, 5.5, '#b3142a', 2); for (let r = 0; r < 5; r++) for (let i = 0; i < 3; i++) k.flower(-50 + i * 26 + (r % 2) * 8, 40 + r * 56, 7);
+    k.line('M-82,300 L78,300', 9, GOLD); k.fill('M-84,20 C-60,2 -46,0 -30,4 C-42,110 -44,210 -50,300 L-90,300 C-84,200 -76,110 -84,20Z', '#b3142a', 4); k.line('M-88,286 L-50,286', 7, GOLD); beads(k, [[-30, 0], [44, 0], [10, 124]], 17, 7, '#f08a24', 2);
+  });
+  const kurta = (col, vest, trim) => piece([-120, -20, 240, 350], (k) => { k.fill(COAT, col); k.line('M-82,304 L78,304', 5, trim); if (vest) { k.fill(TRUNK, vest, 5); k.line('M24,-4 C34,60 30,130 32,198', 5); for (let i = 0; i < 5; i++) bead(k, 30, 34 + i * 34, 4.5); k.fill('M44,56 L68,54 L66,72 L44,74Z', '#fff3d6', 3); } else { k.line('M24,0 L30,110', 5, trim); beads(k, [[26, 20], [30, 100]], 4, 4.5, trim, 2); } k.fill('M-30,-10 L30,-10 L34,10 L-34,10Z', vest || col, 4); });
+  const shirt = piece([-120, -20, 240, 250], (k) => { k.fill(TRUNK, '#5f86b8'); k.fill('M-32,-8 L30,-8 L48,20 L22,14 L-6,26Z', '#7fa6d2', 4); k.line('M24,14 C34,70 28,140 30,198', 4); for (let i = 0; i < 5; i++) bead(k, 30, 44 + i * 34, 4, '#fff3d6', 2); k.line('M44,60 L68,58 L66,88 L44,90Z', 4); k.fill('M-66,186 L62,186 L62,204 L-66,204Z', '#3a1f16', 4); bead(k, 34, 195, 7); });
+  const bandCoat = piece([-120, -20, 240, 250], (k) => { k.fill(TRUNK, '#b3142a'); for (let i = 0; i < 5; i++) k.line(`M-20,${34 + i * 32} L58,${28 + i * 32}`, 7, GOLD); beads(k, [[24, 24], [30, 176]], 6, 5); k.fill('M-92,8 L-40,-6 L-34,16 L-86,36Z', GOLD, 4); k.line('M-70,196 L64,196', 10, '#fff3d6'); });
+  const lehenga = (cloth, trim, skin, w = 1) => piece([-230, -20, 460, 280], (k) => { // panels, buttis and a heavy zari border; alta and payal at the feet
+    for (const x of [-26, 26]) { k.fill(`M${x - 16},200 L${x - 14},226 C${x},238 ${x + 40},238 ${x + 44},228 C${x + 34},218 ${x + 22},214 ${x + 16},200Z`, skin, 4); k.line(`M${x + 14},232 L${x + 40},231`, 5, '#b3142a'); beads(k, [[x - 14, 218], [x + 20, 217], [x + 2, 226]], 5, 4, GOLD, 2); }
+    k.fill(`M-60,-12 C${-100 * w},60 ${-176 * w},130 ${-196 * w},206 C${-90 * w},232 ${90 * w},232 ${192 * w},204 C${172 * w},130 ${96 * w},60 58,-12Z`, cloth);
+    k.line(`M${-188 * w},188 Q0,222 ${184 * w},186`, 22, trim); k.line(`M${-178 * w},160 Q0,192 ${174 * w},158`, 6, trim); beads(k, [[-184 * w, 190], [180 * w, 188], [0, 222]], 25, 5, '#b3142a', 1.5);
+    for (const u of [-.72, -.36, 0, .36, .72]) { k.line(`M${u * 52},0 Q${u * 110 * w},80 ${u * 180 * w},170`, 4, trim); } for (let i = -3; i <= 3; i++) { bead(k, i * 40 * w, 126 - Math.abs(i) * 2, 9, trim); k.dots([[i * 40 * w - 12, 126 - Math.abs(i) * 2], [i * 40 * w + 12, 126 - Math.abs(i) * 2]], 2, 3); if (i < 3) bead(k, (i + .5) * 26 * w, 74, 6, trim); }
+  });
+  const salwar = piece([-150, -20, 300, 270], (k) => { // a plain kameez over a salwar, for the ordinary days
+    for (const x of [-30, 24]) { k.fill(`M${x - 14},200 L${x - 10},226 C${x},238 ${x + 44},238 ${x + 46},228 C${x + 34},216 ${x + 22},214 ${x + 16},200Z`, SKIN, 4); k.fill(`M${x - 34},100 C${x - 46},150 ${x - 32},186 ${x - 20},210 L${x + 26},210 C${x + 38},180 ${x + 46},150 ${x + 34},100Z`, '#e9b23c', 5); }
+    k.fill('M-52,-12 C-66,50 -84,100 -92,148 C-40,162 40,162 88,146 C78,100 62,50 50,-12Z', '#2f8a7c'); k.line('M-88,136 Q0,158 84,134', 8, GOLD); for (let i = -2; i <= 2; i++) k.flower(i * 30, 100, 9); k.slit('M-20,10 Q-28,60 -36,120', 3.4); k.slit('M16,10 Q22,60 30,120', 3.4);
+  });
+  /** Arms with a sleeve to the elbow; `wrist` paints what she wears below it. */
+  const sleeve = (skin, cloth, trim, wrist) => { const [, low] = armPiece(skin); void low; return [
+    piece([-34, -26, 68, 150], (k) => { k.fill('M-20,-8 C-26,40 -18,80 -16,104 C-10,120 12,120 16,104 C20,70 26,30 20,-8 C12,-22 -12,-22 -20,-8Z', skin); k.fill('M-22,-8 C-28,30 -22,60 -20,84 L20,84 C22,56 28,30 22,-8 C12,-24 -12,-24 -22,-8Z', cloth); k.line('M-20,76 L20,76', 10, trim); k.dots([[-12, 10], [12, 54]], 4, 3); }),
+    piece([-44, -26, 100, 210], (k) => { k.fill('M-15,-8 C-20,30 -14,70 -10,92 C-16,112 -8,134 2,142 L10,120 L20,138 L22,114 L34,122 C32,104 22,92 14,86 C18,50 20,20 15,-8 C8,-18 -8,-18 -15,-8Z', skin); wrist(k); })]; };
+  const chooda = (k) => { // red and ivory bangles, kaleere, and mehndi to the fingertips
+    for (let i = 0; i < 8; i++) k.line(`M${-17 + i * .5},${22 + i * 8.4} L${18 - i * .4},${20 + i * 8.4}`, 7.4, i === 0 || i === 7 ? GOLD : i % 3 === 2 ? '#fff3d6' : '#c3142a');
+    k.line('M-6,96 Q4,106 14,98', 3, '#6d1c0c'); k.line('M-4,108 L2,132', 3, '#6d1c0c'); k.line('M8,106 L16,126', 3, '#6d1c0c'); bead(k, 4, 104, 4, '#6d1c0c', 0);
+    for (const x of [-20, -10]) { k.line(`M${x + 6},88 L${x},112`, 2.5, GOLD); k.fill(`M${x - 10},128 C${x - 9},112 ${x + 9},112 ${x + 10},128Z`, GOLD, 2.5); k.line(`M${x},128 L${x},146`, 2.5, GOLD); k.fill(`M${x - 8},160 C${x - 7},146 ${x + 7},146 ${x + 8},160Z`, GOLD, 2.5); }
   };
+  const churi = (k) => { for (let i = 0; i < 4; i++) k.line(`M-12,${64 + i * 7} L15,${62 + i * 7}`, 5, i % 2 ? '#2f8a7c' : GOLD); };
+  const riding = (cloth, shoe) => piece([-90, -30, 220, 260], (k) => { k.fill('M-50,-14 C-64,24 -30,56 14,60 L40,84 L34,176 L72,178 L88,64 C88,26 56,-8 44,-16Z', cloth); k.fill('M30,172 L26,200 C40,212 92,212 112,194 C92,196 80,184 74,172Z', shoe, 4); bead(k, 52, 194, 5); });
+  const lap = (cloth, skin) => lapPiece(cloth, skin);
+  const pyjama = (c, t, shoe) => legPiece(c, t, shoe);
+  const cast = {
+    girl: Object.assign([headGirl, torso('#2f8a7c', GOLD, 4), salwar, lap('#2f8a7c', SKIN), sleeve(SKIN, '#2f8a7c', GOLD, churi)], { skirt: true }),
+    bride: Object.assign([headBride, brideTorso, lehenga(RED, GOLD, SKIN), lap(RED, SKIN), sleeve(SKIN, '#a3121f', GOLD, chooda)], { skirt: true }),
+    him: [headBoyM, shirt, legPiece('#4b3a34', '#4b3a34', '#2a1a18'), lap('#4b3a34', '#2a1a18'), armPiece('#5f86b8')],
+    groom: [headGroom, sherwani, pyjama('#f0dcae', GOLD, '#8a1c2c'), riding('#f0dcae', '#8a1c2c'), armPiece('#f0dcae', GOLD)],
+    dad: [headDad, kurta('#eadfc6', '#7a4a2c', '#b59a6a'), pyjama('#eadfc6', '#b59a6a', '#6d3420'), lap('#eadfc6', '#6d3420'), armPiece('#eadfc6')],
+    dadw: [headDadW, kurta('#eadfc6', '#7a4a2c', '#b59a6a'), pyjama('#eadfc6', '#b59a6a', '#6d3420'), lap('#eadfc6', '#6d3420'), armPiece('#eadfc6')],
+    band: [headBand, bandCoat, pyjama('#fff3d6', '#b3142a', '#1d0c10'), lap('#fff3d6', '#1d0c10'), armPiece('#b3142a', GOLD)],
+    dholi: [headUncle('#2f8a7c', GOLD), kurta('#e08a1c', '#7a1f4a', GOLD), pyjama('#fff3d6', GOLD, '#6d3420'), lap('#fff3d6', '#6d3420'), armPiece('#e08a1c')],
+    uncle: [headUncle('#c22a50', GOLD), kurta('#6a4a9a', null, GOLD), pyjama('#fff3d6', GOLD, '#6d3420'), lap('#fff3d6', '#6d3420'), armPiece('#6a4a9a')],
+    aunty: Object.assign([headAunty, torso('#d9772b', '#c22a50', 4), lehenga('#c22a50', GOLD, '#bd6c2e', .82), lap('#c22a50', '#bd6c2e'), sleeve('#bd6c2e', '#d9772b', GOLD, churi)], { skirt: true }),
+  };
+
+  // ---------- the baraat ----------
+  const ghodi = piece([-340, -620, 720, 640], (k) => { // the white mare, in velvet and gold
+    const W = '#fff6e6', leg = (x, r) => { k.fill(`M${x - 28},-215 C${x - 26},-160 ${x - 18 + r},-140 ${x - 14 + r},-112 L${x - 12},-26 L${x + 14},-26 L${x + 14 + r},-112 C${x + 26 + r},-150 ${x + 30},-180 ${x + 30},-212Z`, W, 5); k.fill(`M${x - 14},-28 L${x - 20},0 L${x + 24},0 L${x + 15},-28Z`, '#6d3420', 4); beads(k, [[x - 14 + r * .5, -70], [x + 15 + r * .5, -70]], 4, 5); };
+    k.fill('M-214,-318 C-290,-310 -300,-200 -276,-110 C-262,-96 -246,-110 -244,-130 C-250,-200 -236,-250 -204,-270Z', '#e4d2b4', 4); leg(-190, -10); leg(-140, 10); leg(150, 0);
+    k.fill('M150,-220 C190,-196 226,-176 246,-150 L240,-84 L216,-88 L212,-136 C180,-150 150,-160 128,-180Z', W, 5); k.fill('M240,-86 L246,-62 L208,-62 L214,-88Z', '#6d3420', 4);
+    k.fill('M-210,-330 C-256,-300 -256,-220 -205,-186 C-100,-160 60,-160 150,-180 C210,-205 220,-260 205,-300 C150,-345 60,-325 -20,-325 C-90,-325 -150,-350 -210,-330Z', W, 6);
+    k.fill('M112,-236 C136,-330 160,-420 216,-480 L222,-520 L242,-486 C280,-470 312,-430 338,-388 C342,-362 314,-350 294,-362 C272,-380 256,-386 240,-380 C236,-330 226,-280 206,-224Z', W, 6);
+    k.fill('M210,-486 C166,-460 132,-380 104,-300 L128,-296 C150,-370 180,-430 222,-462Z', '#e4d2b4', 4); for (let i = 0; i < 6; i++) bead(k, 190 - i * 14, -452 + i * 28, 9, i % 2 ? '#f08a24' : '#b3142a'); k.eye(268, -438, .7); k.dot(322, -376, 5);
+    k.line('M236,-484 L262,-374', 7, GOLD); k.line('M252,-414 L326,-402', 7, GOLD); k.line('M264,-376 C230,-330 180,-330 120,-330', 6, '#b3142a'); beads(k, [[250, -484], [286, -446]], 4, 6); k.fill('M226,-500 C206,-540 214,-590 240,-606 C258,-570 254,-530 240,-496Z', '#c22a50', 4); bead(k, 232, -498, 10);
+    beads(k, [[132, -270], [226, -290], [196, -160]], 13, 11, '#f08a24', 2.5); // marigolds round her neck
+    k.fill('M-226,-330 C-140,-352 40,-336 112,-338 C126,-270 120,-190 104,-128 L-206,-128 C-232,-190 -240,-270 -226,-330Z', '#b3142a', 6); k.line('M-216,-150 L108,-150', 18, GOLD); beads(k, [[-206, -118], [104, -118]], 17, 8); k.line('M-226,-186 L112,-186', 6, GOLD); for (let i = 0; i < 5; i++) { k.flower(-172 + i * 60, -240, 22); bead(k, -172 + i * 60, -240, 7); }
+  });
+  const chhatri = piece([-210, -190, 420, 560], (k) => { k.line('M0,-150 L0,360', 9, GOLD); k.fill('M-190,-10 C-176,-110 -80,-160 0,-164 C80,-160 176,-110 190,-10 C150,-30 120,-30 95,-8 C70,-30 30,-30 0,-8 C-30,-30 -70,-30 -95,-8 C-120,-30 -150,-30 -190,-10Z', '#b3142a', 6); for (const x of [-95, 0, 95]) k.line(`M0,-160 Q${x * .8},-110 ${x},-12`, 5, GOLD); for (let i = 0; i <= 12; i++) { const x = -186 + i * 31; k.line(`M${x},${-16 + (i % 3 ? 0 : 4)} L${x},14`, 4, GOLD); bead(k, x, 18, 7); } bead(k, 0, -170, 13); for (const x of [-120, -46, 46, 120]) k.flower(x, -70 - (120 - Math.abs(x)) * .3, 14); });
+  const horn = piece([-20, -60, 260, 120], (k) => { k.fill('M0,-7 L150,-9 C186,-14 206,-34 222,-50 L222,50 C206,34 186,14 150,9 L0,7Z', GOLD, 5); k.line('M40,8 C40,44 110,44 110,10', 8, GOLD); for (const x of [60, 76, 92]) k.line(`M${x},-8 L${x},-24`, 6, GOLD); });
+  const dhol = piece([-120, -70, 240, 140], (k) => { k.fill('M-96,-50 C-40,-66 40,-66 96,-50 L96,50 C40,66 -40,66 -96,50Z', '#8a3a1c', 6); for (let i = 0; i < 6; i++) k.line(`M${-90 + i * 32},-52 L${-74 + i * 32},52 L${-58 + i * 32},-54`, 4, '#fff3d6'); k.fill('M-100,-54 L-82,-56 L-82,56 L-100,54Z', GOLD, 4); k.fill('M100,-54 L82,-56 L82,56 L100,54Z', GOLD, 4); });
+  const jhaar = piece([-90, -330, 180, 900], (k) => { k.line('M0,-250 L0,540', 9, '#8a5a1c'); for (const [y, r] of [[-230, 26], [-170, 48], [-100, 70]]) { k.line(`M${-r},${y} Q0,${y + 40} ${r},${y}`, 6, GOLD); for (const u of [-1, -.5, 0, .5, 1]) bead(k, u * r, y - 14 + (1 - u * u) * 20, 10, '#fff3c0', 3); } bead(k, 0, -262, 13); }); // the tall lights carried on either side
+  const torana = piece([-190, -1010, 400, 1030], (k) => { // the marigold gate at the bride's door
+    for (const x of [-130, 130]) { k.fill(`M${x - 34},0 L${x - 34},-800 L${x + 34},-800 L${x + 34},0Z`, '#8a1c2c', 6); for (let i = 0; i < 25; i++) { bead(k, x - 18 + (i % 2) * 8, -20 - i * 31, 15, i % 3 ? '#f08a24' : '#ffd23f'); bead(k, x + 14 + (i % 2) * 8, -34 - i * 31, 15, i % 3 === 1 ? '#fff3d6' : '#f08a24'); } }
+    k.fill('M-180,-780 L-180,-850 C-120,-960 120,-960 180,-850 L180,-780 C110,-860 -110,-860 -180,-780Z', '#8a1c2c', 6); beads(k, [[-166, -826], [166, -826], [0, -970]], 17, 15, '#f08a24'); for (let i = 0; i < 6; i++) beads(k, [[-84 + i * 34, -836], [-84 + i * 34, -740 + (i % 2) * 40]], 6, 9, i % 2 ? '#fff3d6' : '#f08a24', 2);
+  });
+  function baraat(g, t) { // x 0..900: relatives dancing, the dhol, the band, and him in the middle of it
+    const hop = (p) => -Math.abs(Math.sin(t * 5 + p)) * 22, trot = -6 * Math.abs(sway(t, 4));
+    for (const [x, y] of [[40, 620], [330, 540], [1010, 600]]) jhaar(g, x, y, .015 * sway(t, 2, x), 1.15);
+    person(g, 'band', { x: 84, s: 1.12, y: GROUND - 20, nod: -.16 + .05 * sway(t, 5), aR: -1.5, bR: -.95, aL: -1.4, bL: -1.0, walk: t * 5 }); horn(g, 160, 764, -1.0 + .05 * sway(t, 5), .92);
+    chhatri(g, 520, 384 + trot, .03 * sway(t, 4), 1.02); at(g, 590, GROUND - 4 + trot, .012 * sway(t, 4), 1.1, 1, () => { ghodi(g); person(g, 'groom', { x: -40, y: -236, s: 1.12, sit: 1, nod: .02 + breathe(t), aR: -.55, bR: -.75, aL: -.3, bL: -.9 }); });
+    person(g, 'dholi', { x: 300, y: GROUND + 14 + hop(1) * .5, s: 1.16, nod: .12 * sway(t, 10), lean: -.05, aL: -.5, bL: -.5 + .3 * sway(t, 20) }); dhol(g, 330, 1010 + hop(1) * .5, .08, .95); person(g, 'aunty', { x: 1150, y: GROUND + 14 + hop(0), s: 1.1, f: -1, lean: .05 * sway(t, 5), aR: -2.6 + .2 * sway(t, 5), bR: -.4, aL: 2.5 + .2 * sway(t, 5), bL: .4 });
+  }
+  const burst = (g, x, y, r, u, col) => { g.save(); g.globalCompositeOperation = 'lighter'; g.strokeStyle = col; g.lineCap = 'round'; g.lineWidth = 6 * (1 - u) + 1; g.globalAlpha = 1 - u; for (let i = 0; i < 16; i++) { const a = i * TAU / 16, p = r * Math.sqrt(u); g.beginPath(); g.moveTo(x + Math.cos(a) * p * .55, y + Math.sin(a) * p * .55 + 40 * u * u); g.lineTo(x + Math.cos(a) * p, y + Math.sin(a) * p + 60 * u * u); g.stroke(); } g.restore(); };
+  const glow = (g, x, y, r, t) => { g.save(); g.globalCompositeOperation = 'lighter'; const q = g.createRadialGradient(x, y, 2, x, y, r); q.addColorStop(0, `rgba(255,220,130,${.5 + .06 * sway(t, 9, x)})`); q.addColorStop(1, 'rgba(255,150,40,0)'); g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); g.restore(); };
 
   // ---------- things ----------
   const house = piece([-330, -820, 660, 840], (k) => { // two floors, as he will write down
@@ -120,10 +220,13 @@ window.Art.extend((kit) => {
   };
   const close = (g, t, z = 1) => { g.save(); g.translate(540, 700); g.scale(z, z); g.rotate(.012 * sway(t, .9)); g.translate(-540, -700); book(g, 540, 720, 0, 1.16); };
   const scenes = {
-    window: { m: 'night', draw(g, { t, d }) {
-      stars(g, t); moon(g, 150, 330, 58); wall(g, 760, GROUND + 60, 0, .96);
-      const y = mix(1010, 1090, seg(t, .6, d)), b = .03 * sway(t, 1.6); person(g, 'bride', { x: 640, y, s: 1.08, lean: b, nod: .16 + b, aR: -2.85, bR: -.2, aL: -2.55, bL: -.45, walk: t * 2.2 }); rope(g, 726, 660, 1215, 7, t);
-      horse(g, 170, GROUND - 6, .016 * sway(t, 3), .74); person(g, 'groom', { x: 164, y: GROUND - 118, s: .66, sit: 1, nod: breathe(t), aR: -.6, bR: -.5 }); jhumar(g, -20, 860, 330, 830, 60, 14, t);
+    window: { m: 'night', draw(g, { t, d, b }) { // first the baraat, loud and golden; then the other side of the house
+      if (!b) { stars(g, t); torana(g, 1010, GROUND, 0, 1.05); at(g, 6, GROUND, 0, .82, 1, () => { g.translate(0, -GROUND); baraat(g, t); }); return; }
+      stars(g, t); moon(g, 150, 330, 58); at(g, 6, GROUND, 0, .3, 1, () => { g.translate(0, -GROUND); baraat(g, t); }); wall(g, 780, GROUND + 60, 0, .96);
+      const y = mix(1010, 1100, seg(t, 1.6, d)), q = .03 * sway(t, 1.6);
+      person(g, 'bride', { x: 650, y, s: 1.08, lean: q, nod: .12 + q, aR: -2.85, bR: -.2, aL: -2.55, bL: -.45, walk: t * 2.2 }); rope(g, 736, 660, 1215, 7, t);
+    }, over(g, { t, b }) {
+      if (!b) { for (const [x, y] of [[38, 560], [276, 494], [834, 544]]) glow(g, x, y, 190, t); for (const [x, y, p, c] of [[200, 300, 0, '#ffd23f'], [800, 280, .5, '#ff8fb0'], [500, 250, .8, '#9fe8ff']]) burst(g, x, y, 170, (t * .8 + p) % 1, c); } else glow(g, 160, 1080, 210, t);
     } },
     happy: { m: 'calm', draw(g, { t }) {
       tree(g, 560, GROUND, breathe(t) * .4, 1.12); person(g, 'girl', { x: 260, s: 1.42, nod: -.08 + breathe(t), aR: mix(-.3, -1.15, seg(t, .6, 1.6)), bR: -.4 }); person(g, 'him', { x: 820, s: 1.5, f: -1, nod: .02 + breathe(t, 2), aR: mix(-.3, -1.15, seg(t, .6, 1.6)), bR: -.4 });
@@ -143,12 +246,12 @@ window.Art.extend((kit) => {
     } },
     father: { m: 'night', draw(g, { t }) {
       stars(g, t); wall(g, 900, GROUND + 60, 0, .96); rope(g, 860, 660, 1215, 7, t); const k = seg(t, 0, 1.2);
-      person(g, 'bride', { x: 830, y: mix(1090, GROUND, k), s: 1.26, f: -1, nod: -.12 + breathe(t), lean: -.1 * seg(t, 1.4, 1.9), aR: -.6, bR: -1.4 }); person(g, 'dad', { x: 230, s: 1.42, nod: breathe(t, 3), aR: .1, bR: -.2 });
+      person(g, 'bride', { x: 830, y: mix(1090, GROUND, k), s: 1.26, f: -1, nod: -.12 + breathe(t), lean: -.1 * seg(t, 1.4, 1.9), aR: -.6, bR: -1.4 }); person(g, 'dadw', { x: 230, s: 1.42, nod: breathe(t, 3), aR: .1, bR: -.2 });
     } },
     payal: { m: 'deep', draw(g, { t, d }) { // he kneels and holds out his hand for the anklets
       stars(g, t); wall(g, 940, GROUND + 60, 0, .96); const k = seg(t, .2, 1.6), h = seg(t, d * .4, d * .6);
       person(g, 'bride', { x: 790, s: 1.46, f: -1, nod: mix(-.1, .26, k) + breathe(t), aR: mix(-.6, -.35, h), bR: mix(-1.4, -.5, h) });
-      person(g, 'dad', { x: 270, y: GROUND + 24, s: 1.42, sit: 1, nod: mix(0, -.2, k) + breathe(t, 3), lean: .16 * k, aR: mix(-.3, -1.2, k), bR: -.25 });
+      person(g, 'dadw', { x: 270, y: GROUND + 24, s: 1.42, sit: 1, nod: mix(0, -.2, k) + breathe(t, 3), lean: .16 * k, aR: mix(-.3, -1.2, k), bR: -.25 });
       for (let i = 0; i < 9; i++) { g.fillStyle = '#d99a22'; g.beginPath(); g.arc(716 + i * 11, 1224 + 9 * Math.sin(i / 8 * Math.PI) + 3 * sway(t, 9, i), 7, 0, TAU); g.fill(); }
     } },
     last: { m: 'grave', draw(g, { t, d }) { close(g, t, mix(1, 1.1, seg(t, 0, d))); for (let i = 0; i < 6; i++) scrawl(g, 140, 500 + i * 76, 330 - 60 * rnd(i), i); ink(g, 'लड़की,', 590, 690, 130, 1, '#8c1420', 330); ink(g, 'ठीक है।', 590, 840, 130, 1, '#8c1420', 340); g.restore(); } },
@@ -163,7 +266,8 @@ window.Art.extend((kit) => {
     } },
     empty: { m: 'court', draw(g, { t, d }) {
       at(g, 760, GROUND + 130, 0, 1.2, 1, () => wall(g)); jhumar(g, -20, 210, 1100, 210, 130, 30, t); rope(g, 760, 536, 620, 1, t); const k = seg(t, 0, 1.3);
-      person(g, 'groom', { x: mix(-160, 236, k), s: 1.5, walk: k < 1 ? t * 6 : null, nod: mix(0, .12, seg(t, d * .5, d * .7)) + breathe(t), aR: mix(-.2, -1.2, seg(t, d * .55, d * .75)), bR: -.3 });
+      person(g, 'uncle', { x: mix(-320, 60, k), s: 1.34, walk: k < 1 ? t * 6 : null, nod: -.06 + breathe(t, 2), aR: -.3, bR: -.4 });
+      person(g, 'groom', { x: mix(-160, 300, k), s: 1.5, walk: k < 1 ? t * 6 : null, nod: mix(0, .12, seg(t, d * .5, d * .7)) + breathe(t), aR: mix(-.2, -1.2, seg(t, d * .55, d * .75)), bR: -.3 });
       g.fillStyle = '#5b1d28'; g.strokeStyle = INK; g.lineWidth = 6; g.beginPath(); g.rect(660, 1040, 360, 40); g.fill(); g.stroke(); for (const x of [684, 960]) { g.beginPath(); g.rect(x, 1080, 34, 200); g.fill(); g.stroke(); } shut(g, 830, 966, 0, .95);
     } },
     line: { m: 'calm', draw(g, { t, d }) { close(g, t, mix(1, 1.08, seg(t, 0, d))); ink(g, 'लड़की,', 150, 620, 96, 1, '#a08468', 300); ink(g, 'ठीक है।', 150, 740, 96, 1, '#a08468', 320); ink(g, 'दूल्हा,', 590, 640, 116, seg(t, 1.6, 2.2), '#8c1420', 330); ink(g, 'ठीक नहीं', 590, 780, 108, seg(t, 2.2, 2.9), '#8c1420', 340); ink(g, 'है।', 590, 910, 108, seg(t, 2.8, 3.1), '#8c1420', 330); g.restore(); } },

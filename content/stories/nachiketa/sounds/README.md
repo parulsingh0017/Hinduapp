@@ -18,3 +18,10 @@ Real recordings from Freesound (through the FSD50K dataset), all CC0 1.0: free f
 - `horse.mp3`: "horse's whinny" by Kubuzz, freesound.org/s/347036
 - `birds.mp3`: "Birds Singing 01.wav" by DCPoke, freesound.org/s/387980
 - `gallop.mp3`: "Horse Galloping.wav" by Max_Headroom, freesound.org/s/175356
+- `dhol.mp3`: "Indian Percussion Loop 121 bpm" by stevysound, freesound.org/s/429539
+- `parade.mp3`: "Marching band drumming in parade" by SoundsAreGr8, freesound.org/s/340936
+- `cheer.mp3`: "Crowd cheering at parade" by SoundsAreGr8, freesound.org/s/340963
+- `fireworks.mp3`: "Fireworks Field Recording.wav" by morganpurkis, freesound.org/s/394175
+- `payal.mp3`: "Jingle-Bell.wav" by romulofs, freesound.org/s/127553
+- `car.mp3`: "CAR PASSAGE - 1" by SamuelGremaud, freesound.org/s/411841
+- `page.mp3`: "paper_rustle_1.wav" by StarTowerStudio, freesound.org/s/426816

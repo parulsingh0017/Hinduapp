@@ -74,17 +74,21 @@ def story():  # the whole tale in one reel
     hit('bowl', end('third') + .05, 1, 4, 3); bed('wind', at('fade'), end('fade') + .2, -27, .4, .4)
     hit('coins', at('gold') - .05, -8, 1.6); hit('gallop', at('gold', 1), -12, 2, .8); hit('horse', at('gold', 1) + .2, -13, 1.6); hit('chimes', at('land') - .1, -13, 2.5, 1.2)
     hit('steps', at('reject') - .3, -10, 1.6, .8); bed('night-kerala', at('teach') - .2, at('you'), -27, .6, 1); hit('bowl', end('you') + .05, 0, 6, 3)  # his answer, and almost nothing under it
+THROUGH = 'lowpass=f=420,lowpass=f=420'  # the wedding heard through a wall
 def diary1():
-    bed('night-kerala', 0, at('happy') - .1, -20, .03, .4); hit('impact', end('window') - .05, 1, 2.2, 1.6)          # the escape
-    bed('birds', at('happy') - .1, at('diary') - .15, -25, .5, .3); hit('chimes', at('happy') - .1, -13, 2.5, 1.2)   # the good months
-    hit('impact', end('diary') + .05, 3, 2.4, 1.8); bed('night-kerala', at('diary'), dur, -23, .4, .8)               # the birds stop when she finds the diary
-    hit('steps', at('father') - .2, -11, 1.4, .6); hit('chimes', end('payal') + .1, -7, 3, 1.8)                      # his steps; her anklets
+    c = at('window', 1); bed('dhol', 0, c + .1, -9, .01, .25); bed('parade', 0, c + .1, -15, .01, .25); hit('cheer', 0, -7, c + .1, .3); hit('fireworks', 0, -9, c + .4, .5, 5.2)  # the baraat, all at once
+    bed('dhol', c + .1, at('happy') - .1, -22, .2, .4, THROUGH); bed('night-kerala', c, at('happy') - .1, -25, .2, .4)     # then the quiet side of the house
+    bed('birds', at('happy') - .1, at('lake') + .2, -26, .5, .5); hit('chimes', at('happy') - .1, -14, 2.5, 1.2); hit('car', at('lake', 1, 1) - 3.2, -14, 6.5, 2)  # the good months, and a car
+    hit('page', at('diary', 1) - .1, -11, 1.6, .5); hit('impact', end('diary') + .05, 2, 2.4, 1.8)
+    bed('dhol', at('diary') - .1, at('father') - .1, -23, .4, .6, THROUGH); bed('dhol', at('father'), dur, -28, .6, 1, THROUGH); bed('night-kerala', at('tie'), dur, -26, .4, .8)  # they are still dancing at the front
+    hit('steps', at('father') - .2, -11, 1.4, .6); hit('payal', end('payal') + .12, -5, 1.6, .9)                          # his steps; her anklets
 def diary2():
-    bed('night-kerala', 0, at('rhouse') - .1, -23, .03, .4); hit('impact', end('last') - .05, 4, 2.4, 1.8)
-    bed('birds', at('rhouse') - .1, end('rlake'), -26, .4, .3)
-    for k in ('rhouse', 'rshop', 'rlake'): hit('coins', A[k]['b'][-1]['t'] - .15, -12, 1.1)                          # each thing on the list
-    hit('impact', end('truth') - .05, 4, 2.4, 1.8); bed('night-kerala', at('read') - .2, dur, -24, .5, .8); hit('bowl', end('read') + .02, -2, 5, 3.5)
-    hit('door', at('empty') - .4, -8, 2.0, .8, .6); hit('chimes', end('line') + .1, -8, 3, 1.8)
+    bed('night-kerala', 0, at('rhouse') - .1, -25, .03, .4); hit('page', 0, -12, 1.4, .5); hit('impact', end('last') - .05, 4, 2.4, 1.8)
+    bed('birds', at('rhouse') - .1, end('rlake'), -28, .4, .3)
+    for k in ('rhouse', 'rshop', 'rlake'): hit('page', A[k]['b'][-1]['t'] - .2, -11, 1.0, .4)                            # each thing on the list
+    hit('impact', end('truth') - .05, 4, 2.4, 1.8); bed('night-kerala', at('read') - .2, end('read') + .3, -25, .5, .5); hit('bowl', end('read') + .02, -2, 5, 3.5)
+    bed('dhol', at('empty') - .2, at('empty', 1), -14, .1, .15); bed('parade', at('empty') - .2, at('empty', 1), -19, .1, .15); hit('door', at('empty') - .4, -8, 2.0, .8, .6)  # the band stops dead
+    bed('night-kerala', at('empty', 1), dur, -28, .3, .8); hit('payal', end('line') + .15, -6, 1.6, .9)
 diary1() if key == 'reel-diary-1' else diary2() if key == 'reel-diary-2' else story() if 'story' in key else part2() if key.endswith('-2') else part1()
 mix[-int(.3 * SR):] *= np.linspace(1, 0, int(.3 * SR)); f = f'{D}/audio/{key}-1.mp3'
 m = subprocess.run(['ffmpeg', '-hide_banner', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', 'ebur128', '-f', 'null', '-'], input=mix.astype(np.float32).tobytes(), capture_output=True).stderr.decode(); I = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', m)[-1])
