@@ -1,0 +1,74 @@
+{
+ "id": "grandmother-en",
+ "lang": "en",
+ "title": "The second door",
+ "voice": "studio",
+ "follow": [
+  "",
+  "Follow",
+  " for the next story"
+ ],
+ "fiction": true,
+ "note": "Made up. Not based on any real family; say so in the caption.",
+ "parts": [
+  {
+   "id": 1,
+   "title": "The second door",
+   "lines": [
+    {
+     "s": "key",
+     "t": "The night they came to kill her,|her grandmother|unlocked the door.",
+     "k": "grandmother"
+    },
+    {
+     "s": "love",
+     "t": "Meera had committed one crime.|She loved a boy|from the wrong family.",
+     "k": "one crime"
+    },
+    {
+     "s": "village",
+     "t": "By sunset, the village had decided.|By morning,|they would call it an accident.",
+     "k": "an accident"
+    },
+    {
+     "s": "room",
+     "t": "They locked her in the storeroom.|Her own brothers|guarded the door.",
+     "k": "own brothers"
+    },
+    {
+     "s": "nani",
+     "t": "At midnight, she heard a key.|It was her grandmother.|The one who had told them everything.",
+     "k": "told them everything"
+    },
+    {
+     "s": "photo",
+     "t": "The old woman gave her|a faded photograph.|A young man, sixty years ago.",
+     "k": "sixty years ago"
+    },
+    {
+     "s": "photo",
+     "t": "I loved him, she said.|They gave me one night to forget him."
+    },
+    {
+     "s": "door",
+     "t": "Then she pushed back a shelf.|I told them so they would lock you in here.|It's the only room with a second door.",
+     "k": "second door"
+    },
+    {
+     "s": "run",
+     "t": "Meera ran."
+    },
+    {
+     "s": "dawn",
+     "t": "At dawn, the men came in.|The old woman was sitting there,|dressed as a bride.",
+     "k": "dressed as a bride"
+    },
+    {
+     "s": "dawn",
+     "t": "You came for a girl in love, she said.|You're sixty years late.",
+     "k": "sixty years late"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+{
+ "id": "raseed-hindi",
+ "title": "रसीद",
+ "voice": "note",
+ "fiction": true,
+ "note": "Made up. Not based on any real family; say so in the caption.",
+ "parts": [
+  {
+   "id": 1,
+   "title": "रसीद",
+   "lines": [
+    {
+     "s": "gate",
+     "t": "बारात दरवाज़े पर थी।|और दुल्हन ने|रसीद माँग ली।",
+     "en": "The groom's party was at the door.|And the bride|asked for a receipt.",
+     "k": "रसीद"
+    },
+    {
+     "s": "ask",
+     "t": "लड़के वालों ने कहा था,|हमें तो कुछ नहीं चाहिए।|बस एक गाड़ी दे दीजिए।",
+     "en": "The groom's family had said,|we don't want anything.|Just give us a car.",
+     "k": "कुछ नहीं"
+    },
+    {
+     "s": "car",
+     "t": "पिता ने ज़मीन बेच दी।|गाड़ी दरवाज़े पर खड़ी थी।",
+     "en": "Her father sold his land.|The car stood at the door.",
+     "k": "ज़मीन"
+    },
+    {
+     "s": "more",
+     "t": "फिर फेरों से ठीक पहले,|ससुर ने धीरे से कहा,|पाँच लाख और चाहिए।",
+     "en": "Then, just before the vows,|the groom's father said quietly,|five lakh more.",
+     "k": "पाँच लाख"
+    },
+    {
+     "s": "turban",
+     "t": "पिता ने अपनी पगड़ी|उनके पैरों में रख दी।",
+     "en": "Her father laid his turban|at their feet.",
+     "k": "पगड़ी"
+    },
+    {
+     "s": "rise",
+     "t": "तब दुल्हन उठी। बोली,|पैसे मिल जाएँगे।|पहले रसीद दीजिए।",
+     "en": "Then the bride stood up.|You'll get the money.|First, give me a receipt.",
+     "k": "रसीद"
+    },
+    {
+     "s": "rise",
+     "t": "सब लोग हँस पड़े।|ससुर ने पूछा, कैसी रसीद?",
+     "en": "Everyone laughed.|A receipt for what?"
+    },
+    {
+     "s": "rise",
+     "t": "दुल्हन ने कहा,|आपने अपना बेटा बेचा है।|अब ये मेरे घर रहेगा।",
+     "en": "The bride said,|you have sold your son.|Now he lives at my house.",
+     "k": "बेटा बेचा"
+    },
+    {
+     "s": "hush",
+     "t": "पूरे मंडप में|सन्नाटा छा गया।",
+     "en": "The whole wedding|fell silent.",
+     "k": "सन्नाटा"
+    },
+    {
+     "s": "crown",
+     "t": "उसने पगड़ी उठाई,|पिता के सिर पर रखी,|और बोली,|ये सौदा मुझे मंज़ूर नहीं।",
+     "en": "She picked up the turban,|put it on her father's head,|and said,|I don't accept this deal.",
+     "k": "मंज़ूर नहीं"
+    },
+    {
+     "s": "leave",
+     "t": "बारात लौट गई।|और गाड़ी वहीं खड़ी रही।",
+     "en": "The groom's party went home.|The car stayed where it was."
+    },
+    {
+     "s": "last",
+     "t": "अगली बार कोई कहे,|हमें कुछ नहीं चाहिए, बस,|तो रसीद माँग लेना।",
+     "en": "Next time someone says,|we don't want anything, just...|ask for the receipt.",
+     "k": "रसीद"
+    }
+   ]
+  }
+ ]
+}
