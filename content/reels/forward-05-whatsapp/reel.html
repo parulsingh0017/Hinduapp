@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>फ़ॉरवर्ड चाचा, केस 5: रात 12 बजे के बाद सरकार आपके मैसेज पढ़ती है?</title>
+<!--
+  Case 5, the first everyday (non-temple) forward: "after midnight the government reads your WhatsApp; two blue ticks
+  = read, three blue ticks = the government read it". Verdict ग़लत फ़ॉरवर्ड: WhatsApp has no third tick (two blue
+  ticks = read), messages are end-to-end encrypted (only sender and receiver can read them), and the government's own
+  PIB Fact Check has called this message fake. The useful turn at the end: the real danger is a link or an OTP request.
+  Pinky wins: चाचा 2 – 2 पिंकी. Face first, the bet by ~6 s, a comment prompt on the bet card ("आपको भी ये मैसेज
+  आया?"). No WhatsApp logo or branding: a generic chat screen.
+  Render: SOCIAL_CLONE_FOR=chacha,pinky CLONE_ROOM=0.12 ... npm run social:reel -- content/reels/forward-05-whatsapp --narrate <kokoro dir> [--variant b]
+-->
+<link rel="stylesheet" href="../mandir-kit/kit.css">
+</head>
+<body>
+<svg id="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="layer" id="spot"></div>
+<div class="layer" id="grain"></div>
+<div class="layer" id="vignette"></div>
+<div class="layer" id="endcard" style="opacity:0">
+  <div class="t0">फ़ॉरवर्ड चाचा · केस नं. 5</div>
+  <div class="t1">रात 12 बजे, सरकार और आपके मैसेज</div>
+  <div class="t2">फ़ैसला: <b style="color:#E2574A">ग़लत फ़ॉरवर्ड</b> · स्कोर: चाचा 2 – 2 पिंकी</div>
+  <div class="q">लिंक या OTP कोई माँगे, तो कभी मत देना 🔒<br>ये उस चाचा को भेजो जो रात को फ़ोन छुपाते हैं 📲</div>
+  <div class="src">PIB Fact Check (भारत सरकार) ने इस मैसेज को फ़र्ज़ी बताया है · WhatsApp के निजी मैसेज end-to-end encrypted होते हैं<br>WhatsApp में तीसरा टिक नहीं होता: दो नीले टिक = मैसेज पढ़ लिया गया</div>
+</div>
+<div class="layer"><div id="badge">केस नं. 5 · <b>रात 12 बजे का फ़ॉरवर्ड</b></div></div>
+<div class="layer"><div id="cap"></div></div>
+
+<script>
+const VARIANT = location.hash === '#b' ? 'b' : 'a';
+const C = (bubble, key, extra = {}) => ({ text: '', voice: 'chacha', bubble, key, ...extra });
+const P = (bubble, key, extra = {}) => ({ text: '', voice: 'pinky', bubble, key, ...extra });
+const HOOK = {
+  a: C('पिंकी, रात बारह बजे के बाद कोई मैसेज मत भेजना… सरकार पढ़ती है!', 'सरकार पढ़ती है'),
+  b: C('पिंकी, तीन नीले टिक का मतलब पता है? सरकार ने तेरा मैसेज पढ़ लिया!', 'तीन नीले टिक'),
+}[VARIANT];
+const BEATS = [
+  { scene: 'aangan', beat: 'hook', ...HOOK, sfx: 'pop' },
+  { scene: 'aangan', beat: 'dare', ...P('हीही, चाचा जी… फिर से फ़ॉरवर्ड? तो लगाओ शर्त!', 'शर्त') },
+  { scene: 'aangan', beat: 'bet', ...C('हाँ हाँ, लग गई शर्त!', 'शर्त', { sfx: 'stamp' }) },
+  { scene: 'card', beat: 'card', text: '', hold: 2.4, sfx: 'gong' },
+  { scene: 'phone', beat: 'read', ...C('देख, लिखा है… दो नीले टिक, मतलब तुमने पढ़ा।', 'दो नीले टिक', { sfx: 'pop' }) },
+  { scene: 'phone', beat: 'three', ...C('और तीन नीले टिक, मतलब सरकार ने पढ़ा!', 'तीन नीले टिक', { sfx: 'pop' }) },
+  { scene: 'phone', beat: 'nothird', ...P('चाचा जी, इसमें तीसरा टिक होता ही नहीं। दो नीले टिक, बस।', 'तीसरा टिक', { sfx: 'whoosh' }) },
+  { scene: 'phone', beat: 'lock', ...P('और हर मैसेज पर ताला लगा होता है… सिर्फ़ भेजने वाला और पढ़ने वाला ही खोल सकते हैं।', 'ताला', { sfx: 'bell' }) },
+  { scene: 'phone', beat: 'pib', ...P('और सरकार के पीआईबी फ़ैक्ट चेक ने खुद इस मैसेज को फ़र्ज़ी बताया है।', 'फ़र्ज़ी') },
+  { scene: 'phone', beat: 'verdict', text: '', hold: 1.0, silence: true },
+  { scene: 'phone', beat: 'stamp', ...C('अरे… तो मैं रात भर फ़ोन छुपाकर क्यों बैठा था?', 'छुपाकर', { sfx: ['stamp', 'wahwah'] }) },
+  { scene: 'aangan', beat: 'otp', ...P('असली ख़तरा ये है, चाचा जी… कोई लिंक भेजे या ओटीपी माँगे, तो कभी मत देना।', 'ओटीपी') },
+  { scene: 'aangan', beat: 'gm', ...C('अच्छा अच्छा… तो अब सबको गुड मॉर्निंग भेज दूँ?', 'गुड मॉर्निंग') },
+  { scene: 'aangan', beat: 'score', ...P('हीही! चाचा दो, पिंकी दो… मुक़ाबला बराबर!', 'बराबर', { sfx: 'tada' }) },
+  { scene: 'aangan', beat: 'send', ...P('और ये वीडियो उस चाचा को भेजो… जो रात को फ़ोन छुपाते हैं!', 'भेजो') },
+];
+const CAP_Y = { aangan: 372, card: 372, phone: 372 };
+const EP = { endLen: 4.0 };
+</script>
+<script src="../mandir-kit/kit.js"></script>
+<script>
+// ---------------- the courtyard at night: a wall clock at twelve ----------------
+const A = { root: el('g', { opacity: 0 }) };
+A.cam = el('g', {}, A.root);
+A.set = aangan(A.cam);
+A.clock = el('g', { transform: 'translate(560,1040)' }, A.cam);
+el('circle', { r: 62, fill: '#FFF6E8', stroke: INK, 'stroke-width': 6 }, A.clock);
+for (let k = 0; k < 12; k++) { const a = (k / 12) * Math.PI * 2; el('path', { d: `M${Math.sin(a) * 50},${-Math.cos(a) * 50} L${Math.sin(a) * 58},${-Math.cos(a) * 58}`, stroke: INK, 'stroke-width': 4 }, A.clock); }
+A.hh = el('path', { d: 'M0,6 L0,-34', stroke: INK, 'stroke-width': 7, 'stroke-linecap': 'round' }, A.clock);
+A.mh = el('path', { d: 'M0,8 L0,-48', stroke: '#C9362B', 'stroke-width': 5, 'stroke-linecap': 'round' }, A.clock);
+el('circle', { r: 6, fill: INK }, A.clock);
+A.ch = chacha(A.cam, 300, 1760, 1.0);
+A.pk = pinky(A.cam, 790, 1760, 1.08);
+A.score = scoreBoard(A.root);
+A.shh = el('text', { x: 470, y: 1180, 'font-family': 'Tiro', 'font-size': 64, fill: '#6B3A1E', opacity: 0 }, A.cam);
+A.shh.textContent = 'श्श्श…';
+
+// ---------------- the bet card ----------------
+const Cd = { root: el('g', { opacity: 0 }) };
+Cd.cam = el('g', {}, Cd.root);
+Cd.card = betCard(Cd.cam, 'सच निकला तो\nपिंकी रात को फ़ोन बंद', 'गलत निकला तो\nचाचा का फ़ॉरवर्ड बंद');
+Cd.card.g.setAttribute('opacity', 1);
+Cd.head = el('text', { x: 540, y: 640, 'text-anchor': 'middle', 'font-family': 'Tiro', 'font-size': 104, fill: '#F4C452', stroke: '#1E1410', 'stroke-width': 8, 'paint-order': 'stroke' }, Cd.cam);
+Cd.head.textContent = 'शर्त लग गई!';
+Cd.ask = el('g', {}, Cd.cam);
+el('rect', { x: 100, y: 700, width: 880, height: 130, rx: 30, fill: '#F4C452', stroke: '#1E1410', 'stroke-width': 6 }, Cd.ask);
+el('text', { x: 540, y: 785, 'text-anchor': 'middle', 'font-family': 'Mukta', 'font-weight': 700, 'font-size': 48, fill: '#1E1410' }, Cd.ask).textContent = 'आपको भी ये मैसेज आया? 👇';
+
+// ---------------- the phone, full screen: a generic chat with the forward, the ticks, the lock ----------------
+const Ph = { root: el('g', { opacity: 0 }) };
+Ph.cam = el('g', {}, Ph.root);
+el('rect', { x: -400, y: -400, width: 1900, height: 2700, fill: radial('phbg', [[0, '#3A3446'], [1, '#141018']], '50%', '50%', '70%') }, Ph.cam);
+Ph.phone = el('g', { transform: 'translate(540,1260)' }, Ph.cam);
+el('rect', { x: -380, y: -640, width: 760, height: 1280, rx: 70, fill: '#2A2A32', stroke: INK, 'stroke-width': 8 }, Ph.phone);
+el('rect', { x: -350, y: -600, width: 700, height: 1200, rx: 30, fill: '#ECE3D6' }, Ph.phone);
+el('rect', { x: -350, y: -600, width: 700, height: 110, rx: 30, fill: '#6B4E8A' }, Ph.phone);
+el('circle', { cx: -280, cy: -545, r: 32, fill: '#F4C452', stroke: INK, 'stroke-width': 3 }, Ph.phone);
+el('text', { x: -230, y: -532, 'font-family': 'Mukta', 'font-weight': 700, 'font-size': 38, fill: '#FFF6E8' }, Ph.phone).textContent = 'परिवार ग्रुप 🙏';
+// the forward itself
+const fwd = el('g', {}, Ph.phone);
+el('rect', { x: -320, y: -460, width: 600, height: 400, rx: 22, fill: '#FFFFFF', stroke: '#C9C0B2', 'stroke-width': 3 }, fwd);
+el('text', { x: -296, y: -420, 'font-family': 'Mukta', 'font-weight': 500, 'font-size': 26, fill: '#8A8278' }, fwd).textContent = '↪↪ कई बार फ़ॉरवर्ड किया गया';
+['🚨 कल से नए नियम! 🚨', 'रात 12 बजे के बाद', 'सरकार सब मैसेज पढ़ेगी!', '✔✔ नीले = आपने पढ़ा', '✔✔✔ नीले = सरकार ने पढ़ा', 'सबको भेजो!!!'].forEach((s, i) =>
+  el('text', { x: -296, y: -370 + i * 50, 'font-family': 'Mukta', 'font-weight': i === 0 || i === 4 ? 700 : 500, 'font-size': 36, fill: i === 4 ? '#C9362B' : '#1E1A18' }, fwd).textContent = s);
+// a sent message with its ticks, big: two blue ticks, then a fake third
+Ph.msg = el('g', { transform: 'translate(0,120)' }, Ph.phone);
+el('rect', { x: -60, y: -70, width: 380, height: 140, rx: 24, fill: '#DCEFD0', stroke: '#B8CFA8', 'stroke-width': 3 }, Ph.msg);
+el('text', { x: -36, y: -10, 'font-family': 'Mukta', 'font-weight': 500, 'font-size': 38, fill: '#1E1A18' }, Ph.msg).textContent = 'गुड नाइट 🙏';
+el('text', { x: 150, y: 46, 'font-family': 'Mukta', 'font-size': 26, fill: '#7A7268' }, Ph.msg).textContent = '12:01';
+Ph.ticks = [0, 1, 2].map((k) => el('path', { d: `M${232 + k * 24},34 l10,12 l20,-26`, stroke: '#3A8AE0', 'stroke-width': 7, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, Ph.msg));
+Ph.cross = el('path', { d: 'M270,4 L320,64 M320,4 L270,64', stroke: '#C9362B', 'stroke-width': 10, 'stroke-linecap': 'round', opacity: 0 }, Ph.msg);
+// the lock: only the two ends can open a message
+Ph.lock = el('g', { opacity: 0, transform: 'translate(0,400)' }, Ph.phone);
+el('rect', { x: -310, y: -110, width: 620, height: 220, rx: 30, fill: '#2A2418', opacity: 0.88 }, Ph.lock);
+el('path', { d: 'M-210,-10 L-210,-40 C-210,-90 -130,-90 -130,-40 L-130,-10', stroke: GOLD, 'stroke-width': 14, fill: 'none' }, Ph.lock);
+el('rect', { x: -240, y: -14, width: 140, height: 100, rx: 14, fill: GOLD, stroke: INK, 'stroke-width': 4 }, Ph.lock);
+el('text', { x: -60, y: -10, 'font-family': 'Mukta', 'font-weight': 700, 'font-size': 38, fill: '#FFF6E8' }, Ph.lock).textContent = 'मैसेज पर ताला 🔒';
+el('text', { x: -60, y: 46, 'font-family': 'Mukta', 'font-weight': 500, 'font-size': 30, fill: '#E8DCC4' }, Ph.lock).textContent = 'सिर्फ़ भेजने और पढ़ने वाला';
+Ph.pib = tag(Ph.cam, 'PIB फ़ैक्ट चेक: ये मैसेज फ़र्ज़ी है', 540, 860);
+Ph.meter = mysteryMeter(Ph.cam);
+Ph.stamp = verdictStamp(Ph.cam, 'galat');
+
+// ---------------- scenes ----------------
+const SHOT = { chacha: [1.75, 330, 1480], pinky: [1.75, 780, 1480], wide: [1.12, 540, 1430] };
+const CAM_KEYS = [[0, SHOT.chacha]].concat(TL.filter((l) => l.scene === 'aangan').map((l) => [l.start - 0.05, l.beat === 'score' ? SHOT.wide : SHOT[l.voice] || SHOT.wide, 0.28]));
+const SCENES = {
+  aangan: { root: A.root, draw(t) {
+    const [z, cx, cy] = keyed(t, CAM_KEYS);
+    shoot(A.cam, z, cx, cy);
+    A.set.flicker(t);
+    const lost = t >= at('stamp');
+    A.ch.pose(t, { mood: t < at('card') ? 'shock' : lost && t < at('gm') ? 'sheepish' : 'proud', phoneUp: t < at('dare') ? 0.55 : t >= at('gm') && t < at('score') ? 1 : 0.3, bob: 0.2 });
+    // the clock ticks over to twelve in the opening
+    const m = t < at('dare') ? lerp(-6, 0, clamp(t / Math.max(0.5, endOf('hook')))) : 0;
+    A.mh.setAttribute('transform', `rotate(${m * 6})`);
+    A.shh.setAttribute('opacity', t < at('dare') ? 0.8 + 0.2 * Math.sin(t * 6) : 0);
+    const pm = t < at('dare') ? 'wow' : t < at('bet') ? 'tease' : t < at('score') ? 'wow' : 'giggle';
+    A.pk.pose(t, { mood: pm, phoneUp: t >= at('otp') && t < at('gm') ? 1 : 0, bob: 0 });
+    A.score.set(2, t >= at('score') ? 2 : 1);
+    A.score.g.setAttribute('opacity', 1);
+    A.score.g.setAttribute('transform', `translate(860,300) scale(${t >= at('score') && t < at('score') + 0.6 ? 1 + 0.15 * Math.sin(((t - at('score')) / 0.6) * Math.PI) : 1})`);
+    return [540, 1300, 680];
+  } },
+  card: { root: Cd.root, draw(t) {
+    const k = clamp((t - at('card')) / 0.35);
+    shoot(Cd.cam, 1.0 + 0.04 * (1 - k), 540, 960);
+    Cd.card.c.pose(t, { mood: 'shock', phoneUp: 1, bob: 1 });
+    Cd.card.b.pose(t, { mood: 'wow', phoneUp: 0.6, bob: 0 });
+    Cd.head.setAttribute('transform', `translate(540,640) scale(${backOut(k)}) translate(-540,-640)`);
+    Cd.ask.setAttribute('opacity', clamp((t - at('card') - 0.4) / 0.3).toFixed(2));
+    return [540, 1000, 900];
+  } },
+  phone: { root: Ph.root, draw(t) {
+    const [z, cx, cy] = keyed(t, [[at('read'), [0.92, 540, 1150]], [at('three'), [1.3, 660, 1330], 0.7], [at('lock'), [1.05, 540, 1450], 0.8], [at('verdict'), [0.92, 540, 1150], 0.8]]);
+    shoot(Ph.cam, z, cx, cy);
+    // ticks: two blue on "read", a third on "three" (Chacha's claim), crossed out on "no third"
+    Ph.ticks.forEach((p, k) => p.setAttribute('opacity', k < 2 ? (t >= at('read') + 0.4 ? 1 : 0.25) : (t >= at('three') + 0.3 ? 1 : 0)));
+    Ph.ticks[2].setAttribute('stroke', t >= at('nothird') ? '#9A9088' : '#3A8AE0');
+    Ph.cross.setAttribute('opacity', t >= at('nothird') + 0.6 ? 1 : 0);
+    Ph.lock.setAttribute('opacity', (t >= at('lock') + 0.4 ? clamp((t - at('lock') - 0.4) / 0.3) : 0).toFixed(2));
+    placeTag(Ph.pib, t, t >= at('pib') ? beatK('pib', t, 0.5) * (1 - beatK('verdict', t, 0.3)) : 0);
+    const mOn = t >= at('verdict') - 0.2 ? 1 : 0;
+    Ph.meter.g.setAttribute('opacity', mOn);
+    Ph.meter.g.setAttribute('transform', 'translate(540,820) scale(0.8)');
+    Ph.meter.set(t, 0, t >= at('stamp') ? clamp((t - at('stamp')) / 0.6) : 0);
+    Ph.stamp.at(540, 1250, t >= at('stamp') ? clamp((t - at('stamp')) / 0.7) : 0);
+    return [540, 1150, 700];
+  } },
+};
+runReel(SCENES);
+</script>
+</body>
+</html>
