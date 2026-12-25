@@ -1,0 +1,96 @@
+{
+ "id": "nachiketa-story-en",
+ "lang": "en",
+ "title": "The boy who asked Death",
+ "source": "Katha Upanishad 1.1.1-1.2.19",
+ "open": "A father told his son:",
+ "follow": [
+  "",
+  "Follow",
+  " for the next story"
+ ],
+ "parts": [
+  {
+   "id": 1,
+   "title": "The boy who asked Death",
+   "lines": [
+    {
+     "s": "curse",
+     "v": "1.1.4",
+     "t": "Go! I give you|to Death!",
+     "k": "Death"
+    },
+    {
+     "s": "walk",
+     "v": null,
+     "t": "His father said it in anger.|But the boy took him at his word,|and walked to Death's house.",
+     "k": "Death's house"
+    },
+    {
+     "s": "wait1",
+     "v": "1.1.9",
+     "t": "Death wasn't home.|So he waited three nights,|with no food, and no water.",
+     "k": "three nights"
+    },
+    {
+     "s": "bow",
+     "v": "1.1.9",
+     "t": "When Death came back, he was ashamed.|He bowed to the boy,|and gave him three wishes.",
+     "k": "bowed"
+    },
+    {
+     "s": "boon1",
+     "v": "1.1.10",
+     "t": "The first wish?|Let my father's anger be gone.",
+     "k": "my father's anger"
+    },
+    {
+     "s": "boon2",
+     "v": "1.1.13-19",
+     "t": "The second?|Show me the way to heaven.|And Death did.",
+     "k": "heaven"
+    },
+    {
+     "s": "third",
+     "v": "1.1.20",
+     "t": "Then he made his third wish.|Tell me what happens|when we die.",
+     "k": "when we die"
+    },
+    {
+     "s": "fade",
+     "v": "1.1.21",
+     "t": "Death went quiet.|Ask me for anything else.",
+     "k": "anything else"
+    },
+    {
+     "s": "gold",
+     "v": "1.1.23",
+     "t": "Take gold. Take elephants.|Take horses."
+    },
+    {
+     "s": "land",
+     "v": "1.1.23-24",
+     "t": "Rule the whole earth.|Live as long as you like."
+    },
+    {
+     "s": "reject",
+     "v": "1.1.26-29",
+     "t": "The boy said,|all of that ends tomorrow.|I want the answer.",
+     "k": "the answer"
+    },
+    {
+     "s": "teach",
+     "v": "1.2.18",
+     "t": "So Death finally told him.|Your body will die.|But the one inside it|was never born, and never dies.",
+     "k": "never dies"
+    },
+    {
+     "s": "you",
+     "v": "1.2.18-19",
+     "t": "There is a part of you|that Death can never touch.",
+     "k": "never touch"
+    }
+   ]
+  }
+ ]
+}

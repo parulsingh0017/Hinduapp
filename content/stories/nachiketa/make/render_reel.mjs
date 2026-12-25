@@ -1,4 +1,4 @@
-/* Renders MP4s:  node make/render_reel.mjs reel-a|reel-b|reel-en|reel-de|hi|en|de [--still 0,3,12]   (needs playwright and ffmpeg)
+/* Renders MP4s:  node make/render_reel.mjs reel-story-en|reel-a|reel-b|reel-en|reel-de|hi|en|de [--still 0,3,12]   (needs playwright and ffmpeg)
    reel-a, reel-en and reel-de are Reel 1 in Hindi, English and German; reel-b is Hindi with the other opening; hi, en and de are the whole story as one film.
    Three browsers draw a third of the frames each; the MP4 lands in out/, which is not committed. */
 import { Buffer } from 'node:buffer';

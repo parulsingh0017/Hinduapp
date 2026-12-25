@@ -26,10 +26,10 @@ def cuts(x, chunks):  # where each caption starts: the pause nearest to where it
     for f in w[:-1]:
         g = f * T; c = [r for r in runs if abs(r[0] - g) < max(.6, T * .13) and r[2] > out[-1] + .35]; out.append(max(c, key=lambda r: min(r[1], .5) - abs(r[0] - g) * .5)[2] - .05 if c else g)
     return out
-GAP = {'boons': .4, 'boon1': .4, 'third': .8, 'fade': .8, 'refuse': .5, 'reject': .7, 'curse': .75, 'walk': .4, 'ask': .35, 'door': .5, 'wait1': .8, 'bow': .55}  # seconds of air after a line
+GAP = {'teach': .7, 'boons': .4, 'boon1': .4, 'third': .8, 'fade': .8, 'refuse': .5, 'reject': .7, 'curse': .75, 'walk': .4, 'ask': .35, 'door': .5, 'wait1': .8, 'bow': .55}  # seconds of air after a line
 t, L, V = .06, [], []
 for i, l in enumerate(p['lines']):
-    x = voice(i); ch = l['t'].split('|'); en = l['en'].split('|'); L.append({'s': l['s'], 't': round(t, 2), 'e': round(t + len(x) / SR, 2), 'b': [{'t': round(t + c, 2), 'x': a, 'y': en[k]} for k, (c, a) in enumerate(zip(cuts(x, ch), ch))], **({'k': l['k']} if l.get('k') else {})}); V.append((t, x)); t += len(x) / SR + GAP.get(l['s'], .3)
+    x = voice(i); ch = l['t'].split('|'); en = l.get('en', l['t']).split('|'); L.append({'s': l['s'], 't': round(t, 2), 'e': round(t + len(x) / SR, 2), 'b': [{'t': round(t + c, 2), 'x': a, 'y': en[k]} for k, (c, a) in enumerate(zip(cuts(x, ch), ch))], **({'k': l['k']} if l.get('k') else {})}); V.append((t, x)); t += len(x) / SR + GAP.get(l['s'], .3)
 dur = L[-1]['e'] + 2.4; N = int(dur * SR); mix = np.zeros(N)
 def put(x, at, g=1.0):
     a = int(max(0, at) * SR); n = min(len(x), N - a)
@@ -63,10 +63,18 @@ def part2():
     hit('coins', at('gold', 0, 1) - .05, -8, 1.6); hit('gallop', at('gold', 1, 1), -12, 2, .8); hit('horse', at('gold', 1, 1) + .3, -13, 1.6)
     hit('chimes', at('land') - .1, -13, 2.5, 1.2); hit('steps', at('reject') - .3, -9, 1.6, .8)
     bed('wind', at('fade', 0, 1) - .2, dur, -26, .4, .6); hit('impact', end('fade') + .1, 3, 2.3, 1.8)
-part2() if key.endswith('-2') else part1()
+def story():  # the whole tale in one reel
+    bed('fire', 0, at('walk') + .1, -20, .02); hit('ignite', 0, -4, 1.2); hit('impact', end('curse') - .1, 6, 2.6, 1.8)
+    bed('wind', at('walk') + .1, end('walk') + .3, -27); hit('steps', at('walk', 2) - .1, -6, 2.6, .8)
+    bed('night-kerala', at('wait1') - .1, at('bow') - .1, -21, .5, .7); hit('bowl', at('bow', 1), -3, 5, 3.5)
+    bed('birds', at('boon1'), end('boon1') + .2, -25, .4, .5); bed('fire', at('boon2') - .1, end('boon2') + .1, -22, .3, .4)
+    hit('bowl', end('third') + .05, 1, 4, 3); bed('wind', at('fade'), end('fade') + .2, -27, .4, .4)
+    hit('coins', at('gold') - .05, -8, 1.6); hit('gallop', at('gold', 1), -12, 2, .8); hit('horse', at('gold', 1) + .2, -13, 1.6); hit('chimes', at('land') - .1, -13, 2.5, 1.2)
+    hit('steps', at('reject') - .3, -10, 1.6, .8); bed('night-kerala', at('teach') - .2, at('you'), -27, .6, 1); hit('bowl', end('you') + .05, 0, 6, 3)  # his answer, and almost nothing under it
+story() if 'story' in key else part2() if key.endswith('-2') else part1()
 mix[-int(.3 * SR):] *= np.linspace(1, 0, int(.3 * SR)); f = f'{H}/audio/{key}-1.mp3'
 m = subprocess.run(['ffmpeg', '-hide_banner', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', 'ebur128', '-f', 'null', '-'], input=mix.astype(np.float32).tobytes(), capture_output=True).stderr.decode(); I = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', m)[-1])
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'volume={-14.5 - I}dB,alimiter=limit=0.84:attack=3:release=60:level=0', '-ar', str(SR), '-b:a', '192k', f], input=mix.astype(np.float32).tobytes(), check=True)  # one fixed gain: nothing lifts the pauses
-out = {'id': S['id'], 'lang': 'hi', 'title': S['title'], 'open': S.get('open'), 'next': S.get('next'), 'parts': [{'id': 1, 'title': p['title'], 'audio': f'audio/{key}-1.mp3', 'dur': round(dur, 2), 'lines': L}]}
+out = {'id': S['id'], 'lang': S.get('lang', 'hi'), 'follow': S.get('follow'), 'title': S['title'], 'open': S.get('open'), 'next': S.get('next'), 'parts': [{'id': 1, 'title': p['title'], 'audio': f'audio/{key}-1.mp3', 'dur': round(dur, 2), 'lines': L}]}
 open(f'{H}/story.{key}.js', 'w').write(f'// Written by make/build_reel.py. Do not edit.\n(window.STORIES ||= {{}})["{key}"] = {json.dumps(out, ensure_ascii=False)};\n'); print(key, round(dur, 1), 's', 'loudness before', I)
 for l in L: print(l['s'], l['t'], l['e'], [b['t'] for b in l['b']])
