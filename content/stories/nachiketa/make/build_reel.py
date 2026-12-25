@@ -1,6 +1,6 @@
 """Mixes a reel the way good ones sound: a clear voice, real pauses, and quiet recorded sounds only where something happens.
     python make/build_reel.py reel-hindi <folder of 1-NN.npy takes, 24 kHz>
-No drone, no echo, no time-stretching. Writes audio/<key>-1.mp3 and story.<key>.js. Needs numpy and ffmpeg."""
+No drone, no echo. A script may set "pace" (keep it under 1.1, or the voice sounds hurried) and "breath", the longest pause inside a line. Writes audio/<key>-1.mp3 and story.<key>.js. Needs numpy and ffmpeg."""
 import glob, json, os, re, subprocess, sys
 import numpy as np
 key, takes = sys.argv[1:3]; H = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); SR = 44100
@@ -15,9 +15,19 @@ EQ = {'woman': 'highpass=f=95,equalizer=f=320:t=q:w=1:g=-1.5,equalizer=f=3000:t=
       'note': 'highpass=f=75,equalizer=f=280:t=q:w=1:g=-2,equalizer=f=2200:t=q:w=0.7:g=6,highshelf=f=4000:g=6,aexciter=amount=1.6:drive=6:freq=5500,acompressor=threshold=0.09:ratio=2.2:attack=8:release=120',  # a dull phone voice note
       'studio': 'highpass=f=70,equalizer=f=180:t=q:w=1:g=2,equalizer=f=3200:t=q:w=1:g=-2,highshelf=f=5500:g=-4,acompressor=threshold=0.09:ratio=2:attack=8:release=140'}  # an already bright one
 VOICE = .1  # every line sits at this level; everything else is set in dB below it
+def tighten(x, most):  # shorten long silences inside a line, never the words
+    e = env(x); q = e < e.max() * .05; keep = np.ones(len(x), bool); i = 0
+    while i < len(q):
+        j = i
+        while j < len(q) and q[j]: j += 1
+        cut = (j - i) - int(most * 100)
+        if cut > 0 and i and j < len(q): m = (i + j - cut) // 2; keep[m * 441:(m + cut) * 441] = False
+        i = max(j, i + 1)
+    return x[keep]
 def voice(i):
     raw = np.load(f'{takes}/1-{i:02d}.npy').astype(np.float32)
-    x = trim(ff(['-f', 'f32le', '-ar', '24000', '-ac', '1', '-i', '-', '-af', EQ[S.get('voice', 'note')]], raw))
+    x = trim(ff(['-f', 'f32le', '-ar', '24000', '-ac', '1', '-i', '-', '-af', EQ[S.get('voice', 'note')] + (f",atempo={S['pace']}" if 'pace' in S else '')], raw))
+    if 'breath' in S: x = tighten(x, S['breath'])
     x *= VOICE / loud(x); k = 220; x[:k] *= np.linspace(0, 1, k); x[-1800:] *= np.linspace(1, 0, 1800); return x
 def cuts(x, chunks):  # where each caption starts: the pause nearest to where its share of the letters says
     w = np.cumsum([len(c) for c in chunks]) / sum(map(len, chunks)); e = env(x); q = e < e.max() * .08; runs = []; i = 0
