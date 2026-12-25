@@ -47,7 +47,8 @@ These signals and their names change. Re-check them against each platform's own 
 About a third of viewers leave in the first 3 seconds (the skip rate), and roughly another third by 10 seconds. So the first 3 seconds must:
 1. **Show a face doing something**, not a title card (Orchha's title-card opening had the worst skip rate, 43%).
 2. **Say the whole claim in under 2.5 seconds.** No "पिंकी, सुनो…" warm-up.
-3. **Raise a visual question** the viewer wants answered (why is he hiding in the dark? why is the stone on fire?).
+3. **Raise a visual question** the viewer wants answered (why is the stone on fire? what are three blue ticks?).
+4. **Bright and loud.** The WhatsApp cold open (a dark frame, a whispered line) lost nearly everyone at 3 s: on a bright feed a dark frame reads as nothing, and many people scroll with low volume. Open on the question itself, said at full voice, in daylight.
 
 And by 10 seconds the story must be moving: one dare, one bet, the card, no repeated lines.
 

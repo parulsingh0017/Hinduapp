@@ -35,22 +35,21 @@ const C = (bubble, key, extra = {}) => ({ text: '', voice: 'chacha', bubble, key
 const P = (bubble, key, extra = {}) => ({ text: '', voice: 'pinky', bubble, key, ...extra });
 // The A/B test is the first 3 seconds. A: a cold open, dark, only Chacha's face lit by his phone, the clock at 11:59,
 // the whole claim whispered in under 3 s; the lights snap on as Pinky catches him. B: the straight open.
-const COLD = VARIANT === 'a';
+// v2, after the cold open lost nearly everyone at 3 s (a dark frame and a whisper): the question itself, loud and in
+// daylight, over the forward with three blue ticks; straight onto the phone at 3 s; a new fact every 3-4 s; no dare,
+// no bet card. A: Chacha asks. B: Pinky asks the viewer.
+const COLD = false;
 const HOOK = {
-  a: C('श्श्श… बारह बजने वाले हैं, अब सरकार सबके मैसेज पढ़ेगी!', 'सरकार'),
-  b: C('पिंकी, रात बारह बजे के बाद कोई मैसेज मत भेजना… सरकार पढ़ती है!', 'सरकार पढ़ती है'),
+  a: C('क्या सरकार हमारे व्हाट्सऐप मैसेज पढ़ती है? ये देखो!', 'सरकार'),
+  b: P('क्या सरकार आपके व्हाट्सऐप मैसेज पढ़ती है? चलो देखते हैं!', 'सरकार'),
 }[VARIANT];
 const BEATS = [
   { scene: 'aangan', beat: 'hook', ...HOOK, sfx: 'pop' },
-  { scene: 'aangan', beat: 'dare', ...P('हीही, चाचा जी… फिर से फ़ॉरवर्ड? तो लगाओ शर्त!', 'शर्त', { sfx: 'stamp' }) },
-  { scene: 'aangan', beat: 'bet', ...C('हाँ हाँ, लग गई शर्त!', 'शर्त', { sfx: 'stamp' }) },
-  { scene: 'card', beat: 'card', text: '', hold: 2.4, sfx: 'gong' },
-  { scene: 'phone', beat: 'read', ...C('देख, लिखा है… दो नीले टिक, मतलब तुमने पढ़ा।', 'दो नीले टिक', { sfx: 'pop' }) },
   { scene: 'phone', beat: 'three', ...C('और तीन नीले टिक, मतलब सरकार ने पढ़ा!', 'तीन नीले टिक', { sfx: 'pop' }) },
   { scene: 'phone', beat: 'nothird', ...P('चाचा जी, इसमें तीसरा टिक होता ही नहीं। दो नीले टिक, बस।', 'तीसरा टिक', { sfx: 'whoosh' }) },
+  { scene: 'phone', beat: 'pib', ...P('और सरकार के पीआईबी फ़ैक्ट चेक ने खुद इस मैसेज को फ़र्ज़ी बताया है।', 'फ़र्ज़ी', { sfx: 'stamp' }) },
   { scene: 'phone', beat: 'lock', ...P('और हर मैसेज पर ताला लगा होता है… सिर्फ़ भेजने वाला और पढ़ने वाला ही खोल सकते हैं।', 'ताला', { sfx: 'bell' }) },
-  { scene: 'phone', beat: 'pib', ...P('और सरकार के पीआईबी फ़ैक्ट चेक ने खुद इस मैसेज को फ़र्ज़ी बताया है।', 'फ़र्ज़ी') },
-  { scene: 'phone', beat: 'verdict', text: '', hold: 1.0, silence: true },
+  { scene: 'phone', beat: 'verdict', text: '', hold: 0.8, silence: true },
   { scene: 'phone', beat: 'stamp', ...C('अरे… तो मैं रात भर फ़ोन छुपाकर क्यों बैठा था?', 'छुपाकर', { sfx: ['stamp', 'wahwah'] }) },
   { scene: 'aangan', beat: 'otp', ...P('असली ख़तरा ये है, चाचा जी… कोई लिंक भेजे या ओटीपी माँगे, तो कभी मत देना।', 'ओटीपी') },
   { scene: 'aangan', beat: 'gm', ...C('अच्छा अच्छा… तो अब सबको गुड मॉर्निंग भेज दूँ?', 'गुड मॉर्निंग') },
@@ -75,6 +74,14 @@ el('circle', { r: 6, fill: INK }, A.clock);
 A.ch = chacha(A.cam, 300, 1760, 1.0);
 A.pk = pinky(A.cam, 790, 1760, 1.08);
 A.score = scoreBoard(A.root);
+A.pic = el('g', { opacity: 0 }, A.cam);
+el('circle', { r: 150, fill: '#BFE0FF', opacity: 0.3, filter: SOFT }, A.pic);
+el('rect', { x: -130, y: -170, width: 260, height: 340, rx: 24, fill: '#2A2A32', stroke: INK, 'stroke-width': 6 }, A.pic);
+el('rect', { x: -112, y: -150, width: 224, height: 290, rx: 8, fill: '#ECE3D6' }, A.pic);
+el('text', { x: 0, y: -108, 'text-anchor': 'middle', 'font-family': 'Mukta', 'font-weight': 700, 'font-size': 26, fill: '#C9362B' }, A.pic).textContent = '🚨 नया नियम 🚨';
+[0, 1, 2].forEach((k) => el('path', { d: `M${-58 + k * 40},-20 l16,20 l34,-44`, stroke: '#3A8AE0', 'stroke-width': 12, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, A.pic));
+el('text', { x: 0, y: 50, 'text-anchor': 'middle', 'font-family': 'Mukta', 'font-weight': 700, 'font-size': 30, fill: '#1E1A18' }, A.pic).textContent = '= सरकार ने पढ़ा!';
+el('text', { x: 0, y: 112, 'text-anchor': 'middle', 'font-family': 'Mukta', 'font-weight': 500, 'font-size': 22, fill: '#8A8278' }, A.pic).textContent = '↪↪ फ़ॉरवर्ड';
 A.shh = el('text', { x: 470, y: 1180, 'font-family': 'Tiro', 'font-size': 64, fill: '#6B3A1E', opacity: 0 }, A.cam);
 A.shh.textContent = 'श्श्श…';
 // the cold open's darkness: everything black except a pool of phone light on Chacha's face
@@ -132,23 +139,22 @@ Ph.stamp = verdictStamp(Ph.cam, 'galat');
 
 // ---------------- scenes ----------------
 const SHOT = { chacha: [1.75, 330, 1480], pinky: [1.75, 780, 1480], wide: [1.12, 540, 1430] };
-const CAM_KEYS = [[0, SHOT.chacha]].concat(TL.filter((l) => l.scene === 'aangan').map((l) => [l.start - 0.05, l.beat === 'score' ? SHOT.wide : SHOT[l.voice] || SHOT.wide, 0.28]));
+const CAM_KEYS = [[0, SHOT[HOOK.voice]]].concat(TL.filter((l) => l.scene === 'aangan').map((l) => [l.start - 0.05, l.beat === 'score' ? SHOT.wide : SHOT[l.voice] || SHOT.wide, 0.28]));
 const SCENES = {
   aangan: { root: A.root, draw(t) {
     const [z, cx, cy] = keyed(t, CAM_KEYS);
     shoot(A.cam, z, cx, cy);
     A.set.flicker(t);
-    const lost = t >= at('stamp');
-    A.ch.pose(t, { mood: t < at('card') ? 'shock' : lost && t < at('gm') ? 'sheepish' : 'proud', phoneUp: t < at('dare') ? 0.55 : t >= at('gm') && t < at('score') ? 1 : 0.3, bob: 0.2 });
-    // the clock ticks over to twelve in the opening
-    const m = t < at('dare') ? lerp(-6, 0, clamp(t / Math.max(0.5, endOf('hook')))) : 0;
-    A.mh.setAttribute('transform', `rotate(${m * 6})`);
-    A.shh.setAttribute('opacity', t < at('dare') ? 0.8 + 0.2 * Math.sin(t * 6) : 0);
-    const darkOn = COLD && t < at('dare') ? 1 : 0;
-    A.dark.setAttribute('opacity', darkOn);
-    A.glow.setAttribute('opacity', darkOn ? 0.35 + 0.08 * Math.sin(t * 7) : 0);
-    const pm = t < at('dare') ? 'wow' : t < at('bet') ? 'tease' : t < at('score') ? 'wow' : 'giggle';
-    A.pk.pose(t, { mood: pm, phoneUp: t >= at('otp') && t < at('gm') ? 1 : 0, bob: 0 });
+    const opening = t < at('three');
+    A.ch.pose(t, { mood: opening ? 'shock' : t < at('gm') ? 'sheepish' : 'proud', phoneUp: opening ? 0.55 : t >= at('gm') && t < at('score') ? 1 : 0.3, bob: opening ? 0.6 : 0.2 });
+    A.pic.setAttribute('opacity', opening && VARIANT === 'a' ? 1 : 0);
+    A.pic.setAttribute('transform', `translate(560,${1420 + Math.sin(t * 3) * 8}) rotate(${6 + Math.sin(t * 2) * 3}) scale(${0.9 + 0.08 * backOut(clamp(t / 0.4))})`);
+    A.mh.setAttribute('transform', 'rotate(0)');
+    A.shh.setAttribute('opacity', 0);
+    A.dark.setAttribute('opacity', 0);
+    A.glow.setAttribute('opacity', 0);
+    const pm = opening ? 'wow' : t < at('score') ? 'wow' : 'giggle';
+    A.pk.pose(t, { mood: pm, phoneUp: (opening && VARIANT === 'b') || (t >= at('otp') && t < at('gm')) ? 1 : 0, bob: 0 });
     A.score.set(2, t >= at('score') ? 2 : 1);
     A.score.g.setAttribute('opacity', 1);
     A.score.g.setAttribute('transform', `translate(860,300) scale(${t >= at('score') && t < at('score') + 0.6 ? 1 + 0.15 * Math.sin(((t - at('score')) / 0.6) * Math.PI) : 1})`);
@@ -164,10 +170,10 @@ const SCENES = {
     return [540, 1000, 900];
   } },
   phone: { root: Ph.root, draw(t) {
-    const [z, cx, cy] = keyed(t, [[at('read'), [0.92, 540, 1150]], [at('three'), [1.3, 660, 1330], 0.7], [at('lock'), [1.05, 540, 1450], 0.8], [at('verdict'), [0.92, 540, 1150], 0.8]]);
+    const [z, cx, cy] = keyed(t, [[at('three'), [1.0, 560, 1250]], [at('three') + 0.3, [1.3, 660, 1330], 0.6], [at('pib'), [0.95, 540, 1150], 0.6], [at('lock'), [1.05, 540, 1450], 0.6], [at('verdict'), [0.92, 540, 1150], 0.6]]);
     shoot(Ph.cam, z, cx, cy);
     // ticks: two blue on "read", a third on "three" (Chacha's claim), crossed out on "no third"
-    Ph.ticks.forEach((p, k) => p.setAttribute('opacity', k < 2 ? (t >= at('read') + 0.4 ? 1 : 0.25) : (t >= at('three') + 0.3 ? 1 : 0)));
+    Ph.ticks.forEach((p, k) => p.setAttribute('opacity', k < 2 ? 1 : (t >= at('three') + 0.2 ? 1 : 0)));
     Ph.ticks[2].setAttribute('stroke', t >= at('nothird') ? '#9A9088' : '#3A8AE0');
     Ph.cross.setAttribute('opacity', t >= at('nothird') + 0.6 ? 1 : 0);
     Ph.lock.setAttribute('opacity', (t >= at('lock') + 0.4 ? clamp((t - at('lock') - 0.4) / 0.3) : 0).toFixed(2));
