@@ -24,12 +24,13 @@ def spread(w, sr):
 near = lambda w, ws: any(difflib.SequenceMatcher(None, w, g).ratio() >= .6 for g in ws)
 for i, l in enumerate(json.load(open(script))['parts'][0]['lines']):
     if only and i not in only: continue
-    t = re.sub(r'\s+', ' ', l['t'].replace('|', ' ')); n = len(t.split()); sp = .75 if n <= 6 else .85 if n <= 9 else .95; takes = []; k = 'loud' if l['s'] == 'curse' else 'story'
+    t = re.sub(r'\s+', ' ', l['t'].replace('|', ' ')); n = len(t.split()); sp = .75 if n <= 6 else .85 if n <= 9 else .95; takes = []; k = 'loud' if l.get('loud') else 'story'
     for a in range(int(os.environ.get('TAKES', '3'))):
         t0 = time.time(); w, sr, _ = tts.infer(ref_file=f'{O}/ref_{k}_{os.getpid()}.wav', ref_text=REF[k][2], gen_text=' ' + t, nfe_step=24, speed=sp, seed=int(os.environ.get('SEED', '100')) + a, remove_silence=False, show_info=lambda *x: None)
         w = np.asarray(w, np.float32); h = asr({'raw': w.copy(), 'sampling_rate': sr}, generate_kwargs={'language': 'hindi', 'task': 'transcribe'})['text']
         A, B = norm(t).split(), norm(h).split(); s = difflib.SequenceMatcher(None, norm(t), norm(h)).ratio()
         if not B or not near(A[0], B[:2]) or not near(A[-1], B[-2:]): s = min(s, .55)
         p = spread(w, sr); takes.append((s, p, w, h)); np.save(f'{O}/1-{i:02d}.{a}.npy', w); print(i, a, round(s, 2), 'spread', round(p, 1), f'{len(w) / sr:.1f}s {time.time() - t0:.0f}', h, flush=True)
+        if a and max(x[0] for x in takes) >= .97: break  # two takes are enough when one is clean
     top = max(x[0] for x in takes); s, p, w, h = max((x for x in takes if x[0] >= top - .015), key=lambda x: x[1]); np.save(f'{O}/1-{i:02d}.npy', w); print('KEPT', i, round(s, 2), round(p, 1), flush=True)
 print('DONE')

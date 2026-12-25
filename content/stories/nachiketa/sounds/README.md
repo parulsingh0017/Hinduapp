@@ -13,3 +13,8 @@ Real recordings from Freesound (through the FSD50K dataset), all CC0 1.0: free f
 - `wind.mp3`: "Wind deep blow" by otreck, freesound.org/s/432056
 - `door.mp3`: "Door Open Close Heavy Wooden Medium Creak Seal Theatre" by LampEight, freesound.org/s/402464
 - `night-kerala.mp3`: "KOLLAM.WAV" by aumguy, freesound.org/s/162438
+- `coins.mp3`: "dropping coins" by ssierra1202, freesound.org/s/391942
+- `chimes.mp3`: "Bar chimes 01.wav" by ubik83, freesound.org/s/399234
+- `horse.mp3`: "horse's whinny" by Kubuzz, freesound.org/s/347036
+- `birds.mp3`: "Birds Singing 01.wav" by DCPoke, freesound.org/s/387980
+- `gallop.mp3`: "Horse Galloping.wav" by Max_Headroom, freesound.org/s/175356

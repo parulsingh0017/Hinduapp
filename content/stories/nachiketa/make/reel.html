@@ -10,7 +10,7 @@ const g = document.getElementById('c').getContext('2d'), F = (n) => `400 ${n}px 
 let P, shots, face = 'Yatra One', film = null, segs = [];
 const fonts = () => Promise.all([document.fonts.load(F(90), 'मौत'), document.fonts.load(F(90), 'Aä1')]);
 const REEL = { hi: ['नचिकेता की कहानी: भाग 1', 'भाग 2 के लिए ', 'फ़ॉलो कीजिए', ''], en: ['The boy who asked Death: Part 1', '', 'Follow', ' for part 2'], de: ['Der Junge, der den Tod fragte: Teil 1', '', 'Folgen', ' für Teil 2'] }; let say = REEL.hi, lead = null;
-window.start = async (story) => { say = REEL[story.lang]; lead = story.open; if (story.lang !== 'hi') face = 'Gloock'; await fonts(); return cut(story.parts[0]); };
+window.start = async (story) => { say = REEL[story.lang]; lead = story.open; if (story.next) say = [say[0], say[1].replace(/\d/, story.next), say[2], say[3].replace(/\d/, story.next)]; if (story.lang !== 'hi') face = 'Gloock'; await fonts(); return cut(story.parts[0]); };
 function cut(p) {
   P = p; shots = [];
   P.lines.forEach((l, i) => { const s = shots[shots.length - 1]; if (s && s.key === l.s) s.lines.push(l); else shots.push({ key: l.s, t: i ? l.t - .2 : 0, lines: [l] }); });
