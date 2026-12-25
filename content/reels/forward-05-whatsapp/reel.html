@@ -148,7 +148,7 @@ const SCENES = {
     const opening = t < at('three');
     A.ch.pose(t, { mood: opening ? 'shock' : t < at('gm') ? 'sheepish' : 'proud', phoneUp: opening ? 0.55 : t >= at('gm') && t < at('score') ? 1 : 0.3, bob: opening ? 0.6 : 0.2 });
     A.pic.setAttribute('opacity', opening && VARIANT === 'a' ? 1 : 0);
-    A.pic.setAttribute('transform', `translate(560,${1420 + Math.sin(t * 3) * 8}) rotate(${6 + Math.sin(t * 2) * 3}) scale(${0.9 + 0.08 * backOut(clamp(t / 0.4))})`);
+    A.pic.setAttribute("transform", `translate(522,${1430 + Math.sin(t * 3) * 6}) rotate(${4 + Math.sin(t * 2) * 2}) scale(${0.76 + 0.06 * backOut(clamp(t / 0.4))})`);
     A.mh.setAttribute('transform', 'rotate(0)');
     A.shh.setAttribute('opacity', 0);
     A.dark.setAttribute('opacity', 0);
