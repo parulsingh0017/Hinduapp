@@ -112,7 +112,15 @@ def synth(voice_dir, lines_path, out_dir):
             near = lambda w, ws: any(difflib.SequenceMatcher(None, w, g).ratio() >= 0.6 for g in ws)  # Whisper misspells (सूरच, और for ओर)
             # Count repeats too: "बिना तेल, बिना बाती" heard as "तेल बिना बाती" is a missing word.
             pool, missing = list(got), []
+            # Whisper writes numbers as digits ("बारह हज़ार" → "12,000") and splits or joins words ("किलो मीटर",
+            # "बाप्रे"): a number word counts as heard if the transcript has digits, any word if it appears inside
+            # the transcript with the spaces taken out.
+            NUM = {"एक", "दो", "तीन", "चार", "पांच", "छह", "सात", "आठ", "नौ", "दस", "बारह", "पंद्रह", "बीस", "सौ", "हजार", "लाख", "करोड", "प्रतिशत"}
+            has_digits = bool(re.search(r"[0-9०-९]", heard))
+            joined = "".join(got)
             for w in want:
+                if (has_digits and w in NUM) or (len(w) >= 2 and w in joined):
+                    continue
                 match = next((g for g in pool if difflib.SequenceMatcher(None, w, g).ratio() >= 0.6), None)
                 if match is not None:
                     pool.remove(match)
