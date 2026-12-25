@@ -58,7 +58,8 @@ def part2():
     bed('wind', at('refuse', 1) - .2, at('bow') - .1, -27, .4, .4)
     bed('night-kerala', at('bow') - .2, end('bow') + .2, -22, .3, .5); hit('chimes', at('boons', 2) - .1, -9, 3, 1.5)  # three nights, three wishes
     bed('birds', at('boon1'), end('boon1') + .2, -25, .5, .6)                                                    # home, and his father
-    hit('impact', L[6]['e'] - .1, 3, 2.2, 1.6)                                                                   # he asks for Death's secret
+    bed('fire', at('boon2') - .1, end('boon2') + .1, -22, .3, .4)                                                # the fire that leads to heaven
+    hit('impact', end('third') - .1, 3, 2.2, 1.6)                                                                   # he asks for Death's secret
     hit('coins', at('gold', 0, 1) - .05, -8, 1.6); hit('gallop', at('gold', 1, 1), -12, 2, .8); hit('horse', at('gold', 1, 1) + .3, -13, 1.6)
     hit('chimes', at('land') - .1, -13, 2.5, 1.2); hit('steps', at('reject') - .3, -9, 1.6, .8)
     bed('wind', at('fade', 0, 1) - .2, dur, -26, .4, .6); hit('impact', end('fade') + .1, 3, 2.3, 1.8)
