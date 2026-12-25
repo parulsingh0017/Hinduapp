@@ -26,7 +26,7 @@ def cuts(x, chunks):  # where each caption starts: the pause nearest to where it
     for f in w[:-1]:
         g = f * T; c = [r for r in runs if abs(r[0] - g) < max(.6, T * .13) and r[2] > out[-1] + .35]; out.append(max(c, key=lambda r: min(r[1], .5) - abs(r[0] - g) * .5)[2] - .05 if c else g)
     return out
-GAP = {'boons': .4, 'boon1': .4, 'third': .8, 'refuse': .5, 'reject': .7, 'curse': .75, 'walk': .4, 'ask': .35, 'door': .5, 'wait1': .8, 'bow': .55}  # seconds of air after a line
+GAP = {'boons': .4, 'boon1': .4, 'third': .8, 'fade': .8, 'refuse': .5, 'reject': .7, 'curse': .75, 'walk': .4, 'ask': .35, 'door': .5, 'wait1': .8, 'bow': .55}  # seconds of air after a line
 t, L, V = .06, [], []
 for i, l in enumerate(p['lines']):
     x = voice(i); ch = l['t'].split('|'); en = l['en'].split('|'); L.append({'s': l['s'], 't': round(t, 2), 'e': round(t + len(x) / SR, 2), 'b': [{'t': round(t + c, 2), 'x': a, 'y': en[k]} for k, (c, a) in enumerate(zip(cuts(x, ch), ch))], **({'k': l['k']} if l.get('k') else {})}); V.append((t, x)); t += len(x) / SR + GAP.get(l['s'], .3)
@@ -61,7 +61,7 @@ def part2():
     hit('impact', L[6]['e'] - .1, 3, 2.2, 1.6)                                                                   # he asks for Death's secret
     hit('coins', at('gold', 0, 1) - .05, -8, 1.6); hit('gallop', at('gold', 1, 1), -12, 2, .8); hit('horse', at('gold', 1, 1) + .3, -13, 1.6)
     hit('chimes', at('land') - .1, -13, 2.5, 1.2); hit('steps', at('reject') - .3, -9, 1.6, .8)
-    bed('wind', at('fade') - .2, dur, -26, .4, .6); hit('impact', end('fade') + .1, 3, 2.3, 1.8)
+    bed('wind', at('fade', 0, 1) - .2, dur, -26, .4, .6); hit('impact', end('fade') + .1, 3, 2.3, 1.8)
 part2() if key.endswith('-2') else part1()
 mix[-int(.3 * SR):] *= np.linspace(1, 0, int(.3 * SR)); f = f'{H}/audio/{key}-1.mp3'
 m = subprocess.run(['ffmpeg', '-hide_banner', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', 'ebur128', '-f', 'null', '-'], input=mix.astype(np.float32).tobytes(), capture_output=True).stderr.decode(); I = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', m)[-1])

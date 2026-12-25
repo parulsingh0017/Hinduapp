@@ -342,7 +342,7 @@ const Art = (() => {
       person(g, 'yama', { x: 760, s: 1.38, grim: 1, f: n === 1 ? 1 : -1, nod: .1 + breathe(t), aR: n === 1 ? -.3 : -1.7, bR: n === 1 ? -.4 : -.7 }); person(g, 'boy', { x: 250, s: 1.04, nod: -.24, aR: n === 2 ? -1.3 : -.3, bR: -.6 });
     } },
     gold: { m: 'riches', draw(g, { t, n, u }) {
-      const k = n ? seg(u, 0, .9) : 0, k2 = n ? seg(u, 1, 2) : 0, k3 = n ? seg(u, 2, 3) : 0;
+      const k = n ? seg(u, 0, .9) : 0, k2 = n ? seg(u, .6, 1.4) : 0, k3 = n ? seg(u, 1.4, 2.1) : 0;
       elephant(g, mix(1500, 820, k2), GROUND - 10, .012 * sway(t, 3), 1.28, -1); horse(g, mix(-500, 190, k3), GROUND - 20, .02 * sway(t, 5), 1);
       coins(g, 470, mix(1700, GROUND, k), 0, 1.25); person(g, 'boy', { x: 470, y: GROUND - 196 * k, s: .72, nod: -.1, aR: -.2, bR: -.3 });
       for (let i = 0; i < 26 && n; i++) { const y = ((u * 420 + rnd(i) * 1500) % 1500) - 100; g.fillStyle = 'rgba(180,110,10,.8)'; g.beginPath(); g.ellipse(rnd(i + 40) * 1080, y, 15, 15 * Math.abs(sway(t, 5, i)) + 2, 0, 0, TAU); g.fill(); }
