@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>मंदिर का रहस्य, केस 4: हनुमान चालीसा में सूरज की दूरी?</title>
+<!--
+  Case 4: the viral forward that the Hanuman Chalisa gives the distance to the sun ("जुग सहस्र जोजन पर भानू").
+  The popular reading: yug = 12,000, sahasra = 1,000, yojan = 8 miles → 9.6 crore miles ≈ 15.36 crore km; the real
+  average Earth–Sun distance is about 14.96 crore km (about 2.7% off). But the yojan has different lengths in different
+  texts, and "yug" can be read other ways, so the match depends on the units chosen. Verdict आधा सच, and the episode
+  hands the score to the comments: "चाचा जीते या पिंकी? कमेंट में फ़ैसला करो!" Believers vs sceptics, never faith vs
+  mockery. Hanuman ji is shown only through symbols (the gada, the sun as a fruit), never a drawn face.
+  Built on the first three episodes' numbers: face first, the bet by ~6 s, the guess on the bet card, ~40 s, calm voices.
+  Render: SOCIAL_CLONE_FOR=chacha,pinky CLONE_ROOM=0.12 ... npm run social:reel -- content/reels/mandir-04-chalisa --narrate <kokoro dir> [--variant b]
+-->
+<link rel="stylesheet" href="../mandir-kit/kit.css">
+</head>
+<body>
+<svg id="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="layer" id="spot"></div>
+<div class="layer" id="grain"></div>
+<div class="layer" id="vignette"></div>
+<div class="layer" id="endcard" style="opacity:0">
+  <div class="t0">मंदिर का रहस्य · केस नं. 4</div>
+  <div class="t1">हनुमान चालीसा और सूरज की दूरी</div>
+  <div class="t2">फ़ैसला: <b style="color:#E8A23A">आधा सच</b> · स्कोर: आप तय करो 👇</div>
+  <div class="q">चाचा जीते या पिंकी? कमेंट में फ़ैसला करो!<br>ये उस चाचा को भेजो जो हर फ़ॉरवर्ड आगे भेजते हैं 📲</div>
+  <div class="src">पृथ्वी से सूरज की औसत दूरी: लगभग 14.96 करोड़ km (1 AU) · जोजन की लंबाई अलग-अलग ग्रंथों में अलग है<br>गणना: 12,000 × 1,000 × 8 मील = 9.6 करोड़ मील ≈ 15.36 करोड़ km</div>
+</div>
+<div class="layer"><div id="badge">केस नं. 4 · <b>हनुमान चालीसा और सूरज</b></div></div>
+<div class="layer"><div id="cap"></div></div>
+
+<script>
+const VARIANT = location.hash === '#b' ? 'b' : 'a';
+const C = (bubble, key, extra = {}) => ({ text: '', voice: 'chacha', bubble, key, ...extra });
+const P = (bubble, key, extra = {}) => ({ text: '', voice: 'pinky', bubble, key, ...extra });
+const HOOK = {
+  a: C('पिंकी, हनुमान चालीसा में सूरज की दूरी लिखी है… सैकड़ों साल पहले!', 'सूरज की दूरी'),
+  b: C('पिंकी, बता… सूरज कितनी दूर है? हनुमान चालीसा में लिखा है!', 'हनुमान चालीसा'),
+}[VARIANT];
+const BEATS = [
+  { scene: 'aangan', beat: 'hook', ...HOOK, sfx: 'pop' },
+  { scene: 'aangan', beat: 'dare', ...P('अच्छा जी? तो साबित करो… लगाओ शर्त!', 'शर्त') },
+  { scene: 'aangan', beat: 'bet', ...C('हाँ हाँ, लग गई शर्त!', 'शर्त', { sfx: 'stamp' }) },
+  { scene: 'card', beat: 'card', text: '', hold: 2.4, sfx: 'gong' },
+  { scene: 'calc', beat: 'verse', ...C('जुग सहस्र जोजन पर भानू… यही लिखा है ना?', 'भानू', { sfx: 'bell' }) },
+  { scene: 'calc', beat: 'yug', ...P('ठीक है, गिनती करते हैं… जुग, यानी बारह हज़ार।', 'बारह हज़ार', { sfx: 'pop' }) },
+  { scene: 'calc', beat: 'sahasra', ...P('सहस्र, यानी एक हज़ार।', 'एक हज़ार', { sfx: 'pop' }) },
+  { scene: 'calc', beat: 'yojan', ...P('और एक जोजन, यानी आठ मील।', 'आठ मील', { sfx: 'pop' }) },
+  { scene: 'calc', beat: 'total', ...P('कुल मिलाकर… करीब पंद्रह करोड़ किलोमीटर।', 'पंद्रह करोड़', { sfx: 'whoosh' }) },
+  { scene: 'space', beat: 'real', ...C('और असली दूरी कितनी है?', 'असली') },
+  { scene: 'space', beat: 'wow', ...P('असली… करीब पंद्रह करोड़! अरे बाप रे, लगभग वही!', 'लगभग वही', { sfx: 'tada' }) },
+  { scene: 'space', beat: 'jai', ...C('देखा? बोलो, हनुमान जी की जय!', 'जय') },
+  { scene: 'space', beat: 'but', ...P('रुकिए चाचा जी… जोजन की लंबाई हर ग्रंथ में अलग है। किसी में कम, किसी में ज़्यादा।', 'अलग') },
+  { scene: 'space', beat: 'verdict', text: '', hold: 1.0, silence: true },
+  { scene: 'space', beat: 'stamp', ...C('आधा सच? सिर्फ़ तीन प्रतिशत का फ़र्क है!', 'तीन प्रतिशत', { sfx: 'stamp' }) },
+  { scene: 'aangan', beat: 'judge', ...P('तो आप ही बताओ… चाचा जीते या पिंकी? कमेंट में फ़ैसला करो!', 'कमेंट', { sfx: 'pop' }) },
+  { scene: 'aangan', beat: 'bajrang', ...C('और बोलो… जय बजरंगबली!', 'जय बजरंगबली', { sfx: 'bell' }) },
+];
+const CAP_Y = { aangan: 372, card: 372, calc: 372, space: 372 };
+const EP = { endLen: 4.0 };
+</script>
+<script src="../mandir-kit/kit.js"></script>
+<script>
+// ---------------- the courtyard ----------------
+const A = { root: el('g', { opacity: 0 }) };
+A.cam = el('g', {}, A.root);
+A.set = aangan(A.cam);
+A.ch = chacha(A.cam, 300, 1760, 1.0);
+A.pk = pinky(A.cam, 790, 1760, 1.08);
+A.score = scoreBoard(A.root);
+// the forward on Chacha's phone: a small card with the verse and a sun
+A.pic = el('g', { opacity: 0 }, A.cam);
+el('circle', { r: 120, fill: '#FFB43A', opacity: 0.3, filter: SOFT }, A.pic);
+el('rect', { x: -95, y: -120, width: 190, height: 240, rx: 18, fill: '#2A2A32', stroke: INK, 'stroke-width': 5 }, A.pic);
+el('rect', { x: -80, y: -104, width: 160, height: 196, rx: 6, fill: '#F7E2BE' }, A.pic);
+el('circle', { cx: 0, cy: -40, r: 38, fill: '#FFB43A', stroke: '#C9602A', 'stroke-width': 4 }, A.pic);
+el('text', { y: 30, 'text-anchor': 'middle', 'font-family': 'Tiro', 'font-size': 22, fill: '#6B3A1E' }, A.pic).textContent = 'जुग सहस्र जोजन';
+el('text', { y: 58, 'text-anchor': 'middle', 'font-family': 'Tiro', 'font-size': 22, fill: '#6B3A1E' }, A.pic).textContent = 'पर भानू';
+el('text', { y: 112, 'text-anchor': 'middle', 'font-family': 'Mukta', 'font-weight': 700, 'font-size': 26, fill: '#FFF6E8' }, A.pic).textContent = '↪↪ फ़ॉरवर्ड';
+// the judge card at the end: the score is the viewers' call
+A.judge = el('g', { opacity: 0 }, A.root);
+el('rect', { x: 140, y: 600, width: 800, height: 170, rx: 36, fill: '#F4C452', stroke: '#1E1410', 'stroke-width': 6 }, A.judge);
+el('text', { x: 540, y: 672, 'text-anchor': 'middle', 'font-family': 'Mukta', 'font-weight': 700, 'font-size': 50, fill: '#1E1410' }, A.judge).textContent = 'चाचा जीते या पिंकी?';
+el('text', { x: 540, y: 738, 'text-anchor': 'middle', 'font-family': 'Mukta', 'font-weight': 700, 'font-size': 40, fill: '#6B3A1E' }, A.judge).textContent = 'कमेंट में फ़ैसला करो 👇';
+
+// ---------------- the bet card ----------------
+const Cd = { root: el('g', { opacity: 0 }) };
+Cd.cam = el('g', {}, Cd.root);
+Cd.card = betCard(Cd.cam, 'सच निकला तो\nपिंकी बाँटेगी बूँदी', 'गलत निकला तो\nचाचा का फ़ॉरवर्ड बंद');
+Cd.card.g.setAttribute('opacity', 1);
+Cd.head = el('text', { x: 540, y: 640, 'text-anchor': 'middle', 'font-family': 'Tiro', 'font-size': 104, fill: '#F4C452', stroke: '#1E1410', 'stroke-width': 8, 'paint-order': 'stroke' }, Cd.cam);
+Cd.head.textContent = 'शर्त लग गई!';
+Cd.ask = el('g', {}, Cd.cam);
+el('rect', { x: 100, y: 700, width: 880, height: 130, rx: 30, fill: '#F4C452', stroke: '#1E1410', 'stroke-width': 6 }, Cd.ask);
+el('text', { x: 540, y: 785, 'text-anchor': 'middle', 'font-family': 'Mukta', 'font-weight': 700, 'font-size': 46, fill: '#1E1410' }, Cd.ask).textContent = 'आपका अंदाज़ा? सच या फ़ॉरवर्ड? 👇';
+
+// ---------------- the maths: the verse on a manuscript strip, Pinky's phone calculator ----------------
+const K = { root: el('g', { opacity: 0 }) };
+K.cam = el('g', {}, K.root);
+el('rect', { x: -400, y: -400, width: 1900, height: 2700, fill: radial('calcbg', [[0, '#F7E2BE'], [0.6, '#E2B888'], [1, '#A86E48']], '50%', '45%', '70%') }, K.cam);
+// the manuscript strip with the verse, the key words lighting up as they're counted
+K.strip = el('g', {}, K.cam);
+el('rect', { x: 70, y: 640, width: 940, height: 190, rx: 20, fill: '#F4D9A8', stroke: '#8A5A22', 'stroke-width': 6 }, K.strip);
+dotsAlong(K.strip, 'M90,660 L990,660 L990,810 L90,810 Z', '#A86E48', 30, 4, 0.7);
+K.words = [['जुग', 225], ['सहस्र', 415], ['जोजन', 625], ['पर भानू', 850]].map(([w, x]) => {
+  const t = el('text', { x, y: 760, 'text-anchor': 'middle', 'font-family': 'Tiro', 'font-size': 70, fill: '#6B3A1E' }, K.strip); t.textContent = w; return t;
+});
+// the phone
+K.phone = el('g', { transform: 'translate(540,1290)' }, K.cam);
+el('rect', { x: -270, y: -420, width: 540, height: 840, rx: 54, fill: '#F29AB8', stroke: INK, 'stroke-width': 8 }, K.phone);
+el('rect', { x: -240, y: -380, width: 480, height: 760, rx: 22, fill: '#1E1A24' }, K.phone);
+K.lines = [0, 1, 2, 3].map((i) => { const t = el('text', { x: 210, y: -270 + i * 92, 'text-anchor': 'end', 'font-family': 'Mukta', 'font-weight': 700, 'font-size': 58, fill: '#DDEBFF', opacity: 0 }, K.phone); return t; });
+K.lines[0].textContent = '12,000'; K.lines[1].textContent = '× 1,000'; K.lines[2].textContent = '× 8 मील';
+K.lines[3].textContent = '= 9.6 करोड़ मील';
+el('path', { d: 'M-200,60 L210,60', stroke: '#5A5468', 'stroke-width': 4 }, K.phone);
+K.km = el('text', { x: 0, y: 220, 'text-anchor': 'middle', 'font-family': 'Mukta', 'font-weight': 700, 'font-size': 58, fill: '#F4C452', opacity: 0 }, K.phone);
+K.km.textContent = '≈ 15.36 करोड़ km';
+K.kmGlow = el('circle', { cx: 0, cy: 200, r: 200, fill: '#F4C452', opacity: 0, filter: SOFT }, K.phone);
+
+// ---------------- space: Earth, the Sun, the two distances; the gada and the sun as a fruit ----------------
+const Sp = { root: el('g', { opacity: 0 }) };
+Sp.cam = el('g', {}, Sp.root);
+Sp.sky = nightSky(Sp.cam, { horizon: 2400 });
+Sp.sun = el('g', { transform: 'translate(540,880)' }, Sp.cam);
+el('circle', { r: 260, fill: '#FFB43A', opacity: 0.35, filter: SOFT }, Sp.sun);
+el('circle', { r: 170, fill: '#FFB43A', stroke: '#E8762A', 'stroke-width': 10 }, Sp.sun);
+el('circle', { r: 120, fill: '#FFD27A' }, Sp.sun);
+// the sun as a ripe fruit: a little leaf on top (लील्यो ताहि मधुर फल जानू)
+el('path', { d: 'M0,-170 C30,-230 90,-230 110,-200 C70,-200 30,-190 0,-170Z', fill: '#4E8A3A', stroke: INK, 'stroke-width': 4 }, Sp.sun);
+Sp.earth = el('g', { transform: 'translate(540,1700)' }, Sp.cam);
+el('circle', { r: 70, fill: '#3E7AC0', stroke: INK, 'stroke-width': 5 }, Sp.earth);
+el('path', { d: 'M-40,-30 C-10,-50 20,-30 10,0 C0,20 -30,10 -40,-30Z M20,20 C40,10 55,30 40,45 C25,50 15,35 20,20Z', fill: '#5AA84A' }, Sp.earth);
+// the distance arrow and the two numbers
+Sp.arrow = el('path', { d: 'M540,1610 L540,1070', stroke: '#FFF6E8', 'stroke-width': 8, 'stroke-dasharray': '18 14', fill: 'none', opacity: 0 }, Sp.cam);
+Sp.tagChalisa = el('g', { opacity: 0 }, Sp.cam);
+el('rect', { x: 600, y: 1240, width: 420, height: 120, rx: 24, fill: '#F4C452', stroke: INK, 'stroke-width': 5 }, Sp.tagChalisa);
+el('text', { x: 810, y: 1290, 'text-anchor': 'middle', 'font-family': 'Mukta', 'font-weight': 700, 'font-size': 34, fill: '#6B3A1E' }, Sp.tagChalisa).textContent = 'चालीसा से';
+el('text', { x: 810, y: 1340, 'text-anchor': 'middle', 'font-family': 'Mukta', 'font-weight': 700, 'font-size': 44, fill: '#1E1410' }, Sp.tagChalisa).textContent = '15.36 करोड़ km';
+Sp.tagReal = el('g', { opacity: 0 }, Sp.cam);
+el('rect', { x: 60, y: 1240, width: 420, height: 120, rx: 24, fill: '#DDEBFF', stroke: INK, 'stroke-width': 5 }, Sp.tagReal);
+el('text', { x: 270, y: 1290, 'text-anchor': 'middle', 'font-family': 'Mukta', 'font-weight': 700, 'font-size': 34, fill: '#2A4A7A' }, Sp.tagReal).textContent = 'असली दूरी';
+el('text', { x: 270, y: 1340, 'text-anchor': 'middle', 'font-family': 'Mukta', 'font-weight': 700, 'font-size': 44, fill: '#1E1410' }, Sp.tagReal).textContent = '14.96 करोड़ km';
+// the gada: Hanuman ji, shown only by his mace and a saffron streak toward the sun
+Sp.gada = el('g', { opacity: 0 }, Sp.cam);
+el('path', { d: 'M-260,0 C-180,-8 -100,-8 0,0', stroke: '#F2A93A', 'stroke-width': 30, 'stroke-linecap': 'round', opacity: 0.45, filter: SOFT }, Sp.gada);
+el('rect', { x: -6, y: -8, width: 120, height: 16, rx: 6, fill: '#8A5A22', stroke: INK, 'stroke-width': 3 }, Sp.gada);
+el('circle', { cx: 150, cy: 0, r: 46, fill: GOLD, stroke: '#8A5A12', 'stroke-width': 5 }, Sp.gada);
+[-1, 1].forEach((s) => el('path', { d: `M120,${s * 30} L180,${s * 30}`, stroke: '#8A5A12', 'stroke-width': 4 }, Sp.gada));
+el('path', { d: 'M196,0 L222,0', stroke: '#8A5A12', 'stroke-width': 8, 'stroke-linecap': 'round' }, Sp.gada);
+// the yojan problem: three rulers of different lengths
+Sp.rulers = el('g', { opacity: 0 }, Sp.cam);
+[[300, 'जोजन ?'], [480, 'जोजन ?'], [680, 'जोजन ?']].forEach(([w, l], i) => {
+  const y = 1080 + i * 90;
+  el('rect', { x: 540 - w / 2, y, width: w, height: 44, rx: 8, fill: '#FFF6E8', stroke: INK, 'stroke-width': 4 }, Sp.rulers);
+  for (let k = 0; k <= 10; k++) el('path', { d: `M${540 - w / 2 + (w * k) / 10},${y} l0,${k % 5 ? 12 : 22}`, stroke: INK, 'stroke-width': 3 }, Sp.rulers);
+  el('text', { x: 540 + w / 2 + 20, y: y + 34, 'font-family': 'Mukta', 'font-weight': 700, 'font-size': 34, fill: '#FFF6E8' }, Sp.rulers).textContent = l;
+});
+Sp.meter = mysteryMeter(Sp.cam);
+Sp.stamp = verdictStamp(Sp.cam, 'aadha');
+
+// ---------------- scenes ----------------
+const SHOT = { chacha: [1.75, 330, 1480], pinky: [1.75, 780, 1480], wide: [1.12, 540, 1430] };
+const CAM_KEYS = [[0, SHOT.chacha]].concat(TL.filter((l) => l.scene === 'aangan').map((l) => [l.start - 0.05, l.beat === 'judge' || l.beat === 'bajrang' ? SHOT.wide : SHOT[l.voice] || SHOT.wide, 0.28]));
+const SCENES = {
+  aangan: { root: A.root, draw(t) {
+    const [z, cx, cy] = keyed(t, CAM_KEYS);
+    shoot(A.cam, z, cx, cy);
+    A.set.flicker(t);
+    const end = t >= at('judge');
+    A.ch.pose(t, { mood: t < at('card') ? 'shock' : 'proud', phoneUp: t < at('dare') ? 1 : 0.3, bob: t < at('dare') ? 1 : 0.2, safa: end ? 1 : 0 });
+    A.pic.setAttribute('opacity', t < at('dare') ? 1 : 0);
+    A.pic.setAttribute('transform', `translate(555,${1500 + Math.sin(t * 3) * 8}) rotate(${6 + Math.sin(t * 2) * 3}) scale(0.85)`);
+    // Pinky: one wink, on the dare; otherwise wide-eyed or laughing
+    const pm = t < at('dare') ? 'wow' : t < at('bet') ? 'tease' : t < at('judge') ? 'wow' : t < at('bajrang') ? 'giggle' : 'namaste';
+    A.pk.pose(t, { mood: pm, phoneUp: t >= at('judge') && t < at('bajrang') ? 1 : 0, bob: 0 });
+    A.score.set(2, 1);
+    A.score.g.setAttribute('opacity', 1);
+    A.score.g.setAttribute('transform', 'translate(860,300)');
+    A.judge.setAttribute('opacity', (end ? clamp((t - at('judge') - 0.4) / 0.4) : 0).toFixed(2));
+    return [540, 1300, 680];
+  } },
+  card: { root: Cd.root, draw(t) {
+    const k = clamp((t - at('card')) / 0.35);
+    shoot(Cd.cam, 1.0 + 0.04 * (1 - k), 540, 960);
+    Cd.card.c.pose(t, { mood: 'proud', phoneUp: 1, bob: 1 });
+    Cd.card.b.pose(t, { mood: 'wow', phoneUp: 0.6, bob: 0 });
+    Cd.head.setAttribute('transform', `translate(540,640) scale(${backOut(k)}) translate(-540,-640)`);
+    Cd.ask.setAttribute('opacity', clamp((t - at('card') - 0.4) / 0.3).toFixed(2));
+    return [540, 1000, 900];
+  } },
+  calc: { root: K.root, draw(t) {
+    shoot(K.cam, 1.0, 540, 1000);
+    // each word of the verse lights up as it's counted; the calculator fills in line by line
+    const lit = [at('yug'), at('sahasra'), at('yojan'), at('verse')];
+    K.words.forEach((w, i) => { const on = i === 3 ? t >= at('verse') && t < at('yug') : t >= lit[i]; w.setAttribute('fill', on ? '#C9362B' : '#6B3A1E'); });
+    [at('yug'), at('sahasra'), at('yojan'), at('total')].forEach((s, i) => K.lines[i].setAttribute('opacity', (t >= s + 0.3 ? clamp((t - s - 0.3) / 0.25) : 0).toFixed(2)));
+    const k = t >= at('total') ? clamp((t - at('total') - 1.0) / 0.4) : 0;
+    K.km.setAttribute('opacity', k.toFixed(2));
+    K.kmGlow.setAttribute('opacity', (0.25 * k).toFixed(2));
+    return t >= at('total') ? [540, 1500, 520] : [540, 1100, 680];
+  } },
+  space: { root: Sp.root, draw(t) {
+    const [z, cx, cy] = keyed(t, [[at('real'), [1.0, 540, 1180]], [at('but'), [1.05, 540, 1240], 0.8], [at('verdict'), [1.0, 540, 1120], 0.8]]);
+    shoot(Sp.cam, z, cx, cy);
+    Sp.sky.twinkle(t);
+    Sp.sun.setAttribute('transform', `translate(540,880) scale(${1 + 0.02 * Math.sin(t * 2)})`);
+    const a = clamp((t - at('real') - 0.2) / 0.6);
+    Sp.arrow.setAttribute('opacity', a.toFixed(2));
+    Sp.tagChalisa.setAttribute('opacity', a.toFixed(2));
+    Sp.tagReal.setAttribute('opacity', (t >= at('wow') ? clamp((t - at('wow') - 0.3) / 0.4) : 0).toFixed(2));
+    // on "jai", the gada streaks up toward the sun
+    const g = t >= at('jai') && t < at('but') ? clamp((t - at('jai')) / 1.2) : 0;
+    Sp.gada.setAttribute('opacity', (g > 0 ? 1 : 0));
+    Sp.gada.setAttribute('transform', `translate(${lerp(120, 380, ease(g))},${lerp(1500, 1000, ease(g))}) rotate(-62)`);
+    Sp.rulers.setAttribute('opacity', (t >= at('but') && t < at('verdict') ? clamp((t - at('but') - 0.4) / 0.4) : 0).toFixed(2));
+    const mOn = t >= at('verdict') - 0.2 ? 1 : 0;
+    Sp.meter.g.setAttribute('opacity', mOn);
+    Sp.meter.g.setAttribute('transform', 'translate(540,560) scale(0.8)');
+    Sp.meter.set(t, 0.5, t >= at('stamp') ? clamp((t - at('stamp')) / 0.6) : 0);
+    Sp.stamp.at(540, 1180, t >= at('stamp') ? clamp((t - at('stamp')) / 0.7) : 0);
+    return [540, 1200, 700];
+  } },
+};
+runReel(SCENES);
+</script>
+</body>
+</html>
