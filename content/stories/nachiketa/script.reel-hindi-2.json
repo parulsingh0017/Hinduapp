@@ -2,33 +2,45 @@
  "id": "nachiketa-reel-hindi-2",
  "title": "मौत का जवाब",
  "source": "Katha Upanishad 1.1.9-27",
- "open": "मौत ने एक बच्चे से कहा:",
+ "open": "एक बच्चे ने मौत से पूछा:",
  "next": 3,
  "parts": [
   {
    "id": 1,
-   "title": "तीन वरदान",
+   "title": "मौत का राज़",
    "lines": [
     {
-     "s": "boons",
-     "v": "1.1.9",
-     "t": "तीन वरदान देता हूँ!|जो चाहे माँग ले!",
-     "en": "I grant you three wishes!|Ask for anything!",
-     "k": "तीन",
-     "loud": 1
+     "s": "third",
+     "v": "1.1.20",
+     "t": "मरने के बाद|क्या होता है?|सच सच बताइए!",
+     "en": "What happens|after we die?|Tell me the truth!",
+     "k": "मरने के बाद"
+    },
+    {
+     "s": "refuse",
+     "v": "1.1.21",
+     "t": "यमराज चुप हो गए।|बोले, ये मत पूछ,|कुछ और माँग ले।",
+     "en": "Yamraj fell silent.|Don't ask that, he said,|ask for something else."
     },
     {
      "s": "bow",
      "v": "1.1.9",
-     "t": "यमराज शर्मिंदा थे।|उनके दरवाज़े पर|एक मेहमान,|तीन रात भूखा बैठा रहा था।",
-     "en": "Yamraj was ashamed.|At his own door|a guest|had sat hungry for three nights.",
-     "k": "मेहमान"
+     "t": "बात ये थी कि वो बच्चा|तीन रात मौत के दरवाज़े पर|भूखा बैठा रहा था।",
+     "en": "You see, that child|had sat three nights at Death's door,|hungry.",
+     "k": "भूखा"
+    },
+    {
+     "s": "boons",
+     "v": "1.1.9",
+     "t": "यमराज को शर्म आई।|उन्होंने कहा,|तीन वरदान माँग ले।",
+     "en": "Yamraj was ashamed.|He said,|ask me for three wishes.",
+     "k": "तीन वरदान"
     },
     {
      "s": "boon1",
      "v": "1.1.10",
-     "t": "पहला वरदान उसने|अपने लिए नहीं माँगा।|बोला, मेरे पिता का|गुस्सा उतर जाए।",
-     "en": "His first wish|was not for himself.|He said, let my father's|anger be gone.",
+     "t": "पहले में उसने माँगा,|मेरे पिता का|गुस्सा उतर जाए।",
+     "en": "With the first he asked,|let my father's|anger be gone.",
      "k": "पिता"
     },
     {
@@ -38,24 +50,11 @@
      "en": "The same father|who had given him to Death."
     },
     {
-     "s": "boon2",
-     "v": "1.1.13-19",
-     "t": "दूसरे में उसने|स्वर्ग का रास्ता पूछा।|यमराज ने वो भी बता दिया।",
-     "en": "With the second he asked|the way to heaven.|Yamraj told him that too.",
-     "k": "स्वर्ग"
-    },
-    {
      "s": "third",
      "v": "1.1.20",
-     "t": "फिर उसने पूछा,|मरने के बाद|क्या होता है?",
-     "en": "Then he asked:|after we die,|what happens?",
-     "k": "मरने के बाद"
-    },
-    {
-     "s": "refuse",
-     "v": "1.1.21",
-     "t": "यमराज चुप हो गए।|बोले, ये मत पूछ,|कुछ और माँग ले।",
-     "en": "Yamraj fell silent.|Don't ask that, he said,|ask for something else."
+     "t": "और आख़िरी वरदान में|उसने मौत से|मौत का राज़ माँग लिया।",
+     "en": "And with the last wish|he asked Death|for the secret of death.",
+     "k": "राज़"
     },
     {
      "s": "gold",

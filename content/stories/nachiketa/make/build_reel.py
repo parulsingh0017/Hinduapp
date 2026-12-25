@@ -26,7 +26,7 @@ def cuts(x, chunks):  # where each caption starts: the pause nearest to where it
     for f in w[:-1]:
         g = f * T; c = [r for r in runs if abs(r[0] - g) < max(.6, T * .13) and r[2] > out[-1] + .35]; out.append(max(c, key=lambda r: min(r[1], .5) - abs(r[0] - g) * .5)[2] - .05 if c else g)
     return out
-GAP = {'boons': .7, 'boon1': .4, 'third': 1.1, 'refuse': .45, 'reject': .7, 'curse': .75, 'walk': .4, 'ask': .35, 'door': .5, 'wait1': .8, 'bow': .55}  # seconds of air after a line
+GAP = {'boons': .4, 'boon1': .4, 'third': .8, 'refuse': .5, 'reject': .7, 'curse': .75, 'walk': .4, 'ask': .35, 'door': .5, 'wait1': .8, 'bow': .55}  # seconds of air after a line
 t, L, V = .06, [], []
 for i, l in enumerate(p['lines']):
     x = voice(i); ch = l['t'].split('|'); en = l['en'].split('|'); L.append({'s': l['s'], 't': round(t, 2), 'e': round(t + len(x) / SR, 2), 'b': [{'t': round(t + c, 2), 'x': a, 'y': en[k]} for k, (c, a) in enumerate(zip(cuts(x, ch), ch))], **({'k': l['k']} if l.get('k') else {})}); V.append((t, x)); t += len(x) / SR + GAP.get(l['s'], .3)
@@ -54,15 +54,13 @@ def part1():
     hit('bowl', at('bow', 3) + .1, 0, 6, 4)                                                                                       # silence, and then the bow
     hit('impact', A['hookb']['e'] + .1, 2, 2.3, 1.8); bed('wind', at('hookb'), dur, -30, .5, .6)
 def part2():
-    hit('chimes', 0, -9, 3, 1.5); hit('impact', end('boons') - .1, 3, 2.4, 1.8)                                  # Death offers
-    bed('night-kerala', at('bow') - .2, at('boon1') - .1, -24, .4, .6); hit('bowl', at('bow') - .1, -7, 4, 3)    # his shame
+    bed('wind', 0, at('refuse') - .1, -26, .05, .4); hit('bowl', L[0]['e'] + .05, 2, 5, 3.5)                      # the question, then nothing at all
+    bed('wind', at('refuse', 1) - .2, at('bow') - .1, -27, .4, .4)
+    bed('night-kerala', at('bow') - .2, end('bow') + .2, -22, .3, .5); hit('chimes', at('boons', 2) - .1, -9, 3, 1.5)  # three nights, three wishes
     bed('birds', at('boon1'), end('boon1') + .2, -25, .5, .6)                                                    # home, and his father
-    bed('fire', at('boon2') - .1, end('boon2') + .1, -21, .3, .4); hit('ignite', at('boon2') - .1, -9, 1.2)      # the fire that leads to heaven
-    hit('bowl', end('third') + .05, 1, 5, 3.5)                                                                   # the question, then nothing at all
-    bed('wind', at('refuse', 1) - .2, at('gold') + .1, -27, .4, .4)
+    hit('impact', L[6]['e'] - .1, 3, 2.2, 1.6)                                                                   # he asks for Death's secret
     hit('coins', at('gold', 0, 1) - .05, -8, 1.6); hit('gallop', at('gold', 1, 1), -12, 2, .8); hit('horse', at('gold', 1, 1) + .3, -13, 1.6)
-    hit('chimes', at('land') - .1, -13, 2.5, 1.2)
-    hit('steps', at('reject') - .3, -9, 1.6, .8)
+    hit('chimes', at('land') - .1, -13, 2.5, 1.2); hit('steps', at('reject') - .3, -9, 1.6, .8)
     bed('wind', at('fade') - .2, dur, -26, .4, .6); hit('impact', end('fade') + .1, 3, 2.3, 1.8)
 part2() if key.endswith('-2') else part1()
 mix[-int(.3 * SR):] *= np.linspace(1, 0, int(.3 * SR)); f = f'{H}/audio/{key}-1.mp3'
