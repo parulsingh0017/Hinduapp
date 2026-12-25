@@ -111,14 +111,16 @@ const Art = (() => {
   function arm(g, A, x, y, a, b) { // shoulder at x,y; a = upper angle, b = elbow bend (0 hangs down, minus = forward)
     at(g, x, y, a, 1, 1, () => { A[0](g); A[1](g, 0, 98, b); });
   }
+  const CAST = {}; // puppets other stories bring: [head, torso, leg, lap, arm], with skirt: true when one piece covers both legs
   /** One puppet. p: x, y (feet or seat), s, f (1 faces right), sit, walk phase, aL/bL aR/bR arms, nod, lean. */
   function person(g, kind, p) {
-    const K = { boy: [headBoy, boyTorso, boyLeg, boyLap, boyArm], father: [headFather, fatherTorso, fatherLeg, fatherLap, fatherArm], yama: [p.grim ? yamaGrim : yamaSmile, yamaTorso, yamaLeg, yamaLap, yamaArm] }[kind];
+    const K = CAST[kind] || { boy: [headBoy, boyTorso, boyLeg, boyLap, boyArm], father: [headFather, fatherTorso, fatherLeg, fatherLap, fatherArm], yama: [p.grim ? yamaGrim : yamaSmile, yamaTorso, yamaLeg, yamaLap, yamaArm] }[kind];
     const { x, y = GROUND, s = 1, f = 1, sit = 0, walk = null, nod = 0, lean = 0, aL = .12, bL = -.2, aR = -.12, bR = -.35 } = p;
     const hs = kind === 'boy' ? 1.16 : 1; // a child's head is bigger for his body
     at(g, x, y, 0, s, f, () => {
       const hip = sit ? -96 : -226;
       if (sit) K[3](g, 0, hip + 10);
+      else if (K.skirt) K[2](g, 0, hip, walk == null ? 0 : Math.sin(walk) * .06);
       else { const w = walk == null ? .07 : Math.sin(walk) * .36, w2 = walk == null ? -.05 : -w; K[2](g, -8, hip, w2); K[2](g, 8, hip, w); }
       at(g, 0, hip + 4, lean, 1, 1, () => {
         arm(g, K[4], -58, -166, aL, bL);
@@ -416,6 +418,7 @@ const Art = (() => {
       g.globalCompositeOperation = 'multiply'; MG = g;
       layer(g, a, () => s.draw(LG, c), L, R); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
       if (s.over) s.over(g, c);
+      if (s.diya) { g.fillStyle = '#7a3516'; g.strokeStyle = INK; g.lineWidth = 4; const p = new Path2D('M494,1204 C500,1252 580,1252 586,1204 C560,1214 520,1214 494,1204Z'); g.fill(p); g.stroke(p); }
       g.restore(); g.save(); g.globalCompositeOperation = 'multiply'; ground(g); g.restore();
       overlay(g, c.T, L, R); flame(g, FL.x, FL.y, 1, c.T); valance(g, L, R, 1322);
     }
@@ -431,6 +434,11 @@ const Art = (() => {
   }
   /** Between parts: nothing but the lamp, exactly where it always is. */
   function lone(g, T, L, R) { g.globalAlpha = 1; g.fillStyle = '#12060a'; g.fillRect(L, 0, R - L, 1920); flame(g, FL.x, FL.y, 1, T); pelmet(g, L, R); }
-  return { frame, lone, scenes: Object.keys(S), calm(v) { still = v; } };
+  /** Another story's puppets and scenes: Art.extend((kit) => ({ cast, scenes })). See ../diary/scenes.js. */
+  function extend(make) {
+    const kit = { piece, at, rod, person, torso, legPiece, lapPiece, armPiece, FACE, INK, GROUND, TAU, seg, mix, clamp, rnd, sway, breathe, tree, hills, horse, coins, moon, stars, flame };
+    const { cast, scenes } = make(kit); Object.assign(CAST, cast); for (const k in scenes) S[k] = { diya: true, ...scenes[k] };
+  }
+  return { extend, frame, lone, scenes: Object.keys(S), calm(v) { still = v; } };
 })();
 if (typeof window !== 'undefined') window.Art = Art;

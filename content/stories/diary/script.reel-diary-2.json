@@ -1,0 +1,73 @@
+{
+ "id": "diary-hindi-2",
+ "title": "डायरी",
+ "voice": "note",
+ "fiction": true,
+ "note": "Made up. Not based on any real family; say so in the caption. The saris are for climbing down: never draw a rope near a neck or a ceiling.",
+ "follow": [
+  "नई कहानी के लिए ",
+  "फ़ॉलो कीजिए",
+  ""
+ ],
+ "parts": [
+  {
+   "id": 1,
+   "title": "डायरी",
+   "lines": [
+    {
+     "s": "last",
+     "t": "डायरी के आख़िरी पन्ने पर|लिखा था,|लड़की, ठीक है।",
+     "en": "On the diary's last page|it said:|The girl. She'll do.",
+     "k": "लड़की, ठीक है"
+    },
+    {
+     "s": "diary",
+     "t": "ये उसी लड़के की डायरी थी,|जिससे आज|उसकी शादी थी।",
+     "en": "It was the diary of the boy|she was marrying|that day."
+    },
+    {
+     "s": "rhouse",
+     "t": "जिस दिन वो घर छोड़ने आया,|उस दिन लिखा था,|घर, दो मंज़िल का।",
+     "en": "The day he walked her home,|he had written:|House, two floors.",
+     "k": "घर"
+    },
+    {
+     "s": "rshop",
+     "t": "जिस दिन जन्मदिन मनाया,|उस दिन लिखा था,|दुकान, बड़े बाज़ार में।",
+     "en": "The day of her birthday:|he had written,|Shop, in the main market.",
+     "k": "दुकान"
+    },
+    {
+     "s": "rlake",
+     "t": "और झील वाले दिन,|गाड़ी, पिता से लेनी है।",
+     "en": "And the day at the lake:|Car, get it from the father.",
+     "k": "गाड़ी"
+    },
+    {
+     "s": "truth",
+     "t": "वो प्यार नहीं था।|वो दहेज की लिस्ट थी।",
+     "en": "It wasn't love.|It was a dowry list.",
+     "k": "दहेज की लिस्ट"
+    },
+    {
+     "s": "read",
+     "t": "और वो डायरी|उसके कमरे में,|पिता ने ही रखी थी।",
+     "en": "And the one who left|the diary in her room|was her father.",
+     "k": "पिता ने ही"
+    },
+    {
+     "s": "empty",
+     "t": "बारात अंदर आई,|तो दुल्हन नहीं थी।|बस वो डायरी पड़ी थी।",
+     "en": "When the groom's party came in,|the bride was gone.|Only the diary lay there."
+    },
+    {
+     "s": "line",
+     "t": "और उसमें एक नई|लाइन लिखी थी,|दूल्हा, ठीक नहीं है।",
+     "en": "And in it|was one new line:|The groom. He won't do.",
+     "k": "दूल्हा, ठीक नहीं है"
+    }
+   ]
+  }
+ ],
+ "open": ""
+}

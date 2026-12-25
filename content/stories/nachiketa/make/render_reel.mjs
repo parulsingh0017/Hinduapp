@@ -3,13 +3,14 @@
    Three browsers draw a third of the frames each; the MP4 lands in out/, which is not committed. */
 import { Buffer } from 'node:buffer';
 import { spawn } from 'node:child_process';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const HERE = join(dirname(fileURLToPath(import.meta.url)), '..'), [key, flag, list] = process.argv.slice(2), FPS = 30, N = 3, out = join(HERE, 'out'); mkdirSync(out, { recursive: true });
-const window = {}; new Function('window', readFileSync(join(HERE, `story.${key}.js`), 'utf8'))(window); const story = window.STORIES[key];
+const DIR = [HERE, ...readdirSync(join(HERE, '..')).map((d) => join(HERE, '..', d))].find((d) => existsSync(join(d, `story.${key}.js`))); // the story's own folder
+const window = {}; new Function('window', readFileSync(join(DIR, `story.${key}.js`), 'utf8'))(window); const story = window.STORIES[key];
 const film = !key.startsWith('reel'), pieces = [], TITLE = { hi: { face: 'Yatra One', gold: 2, rows: ['एक सवाल,', 'जिसका जवाब', 'मौत ने भी', 'नहीं दिया'] }, en: { face: 'Gloock', gold: 1, rows: ['The question', 'Death', 'refused', 'to answer'] }, de: { face: 'Gloock', gold: 0, rows: ['Der Tod', 'verweigert', 'die Antwort'] } };
 let words, dur = story.parts[0].dur;
 if (film) { // whole frames per piece, so picture and sound add up to the same length
@@ -38,4 +39,4 @@ if (film) { // about 29 MB whatever the length, small enough to sit beside the p
   for (const a of [[...list, '-map', '0:v', ...v, '-pass', '1', '-f', 'null', '-'], [...list, ...src, '-filter_complex', snd, '-map', '0:v', '-map', '[a]', ...v, '-pass', '2', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', join(out, `nachiketa-${key}.mp4`)]]) { const f = run(a); f.stdin.end(); await f.done; }
   console.log(key, total, 'frames', dur.toFixed(1), 's'); process.exit();
 }
-const m = run(['-f', 'concat', '-safe', '0', '-i', join(out, `${key}.txt`), '-i', join(HERE, story.parts[0].audio), '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', join(out, `${key}.mp4`)]); m.stdin.end(); await m.done; console.log(key, total, 'frames');
+const m = run(['-f', 'concat', '-safe', '0', '-i', join(out, `${key}.txt`), '-i', join(DIR, story.parts[0].audio), '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', join(out, `${key}.mp4`)]); m.stdin.end(); await m.done; console.log(key, total, 'frames');

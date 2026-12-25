@@ -1,11 +1,11 @@
 {
- "id": "diary-hindi",
+ "id": "diary-hindi-1",
  "title": "डायरी",
  "voice": "note",
  "fiction": true,
  "note": "Made up. Not based on any real family; say so in the caption. The saris are for climbing down: never draw a rope near a neck or a ceiling.",
  "follow": [
-  "ऐसी और कहानियों के लिए ",
+  "भाग 2 के लिए ",
   "फ़ॉलो कीजिए",
   ""
  ],
@@ -60,26 +60,10 @@
      "k": "डायरी"
     },
     {
-     "s": "diary",
-     "t": "हर मुलाक़ात की तारीख़ थी।|और हर तारीख़ के आगे|एक चीज़ लिखी थी।",
-     "en": "Every date they'd had was there.|And beside each one|he had written down a thing."
-    },
-    {
-     "s": "list",
-     "t": "घर, दो मंज़िल का।|दुकान, बड़े बाज़ार में।|गाड़ी, पिता से लेनी है।",
-     "en": "House, two floors.|Shop, in the main market.|Car, get it from the father."
-    },
-    {
-     "s": "list",
-     "t": "और सबसे नीचे लिखा था,|लड़की, ठीक है।",
-     "en": "And at the very bottom:|The girl. She'll do.",
-     "k": "लड़की, ठीक है"
-    },
-    {
-     "s": "truth",
-     "t": "वो प्यार नहीं था।|वो दहेज की लिस्ट थी।",
-     "en": "It wasn't love.|It was a dowry list.",
-     "k": "दहेज की लिस्ट"
+     "s": "tie",
+     "t": "उसने बस एक पन्ना पढ़ा,|और साड़ियाँ बाँधने लगी।",
+     "en": "She read just one page,|and began tying saris together.",
+     "k": "एक पन्ना"
     },
     {
      "s": "father",
@@ -88,12 +72,14 @@
      "k": "पिता"
     },
     {
-     "s": "father",
-     "t": "पिता ने धीरे से कहा,|पायल उतार दे बेटी।|आवाज़ होगी।",
+     "s": "payal",
+     "t": "पिता ने धीरे से कहा,|पायल उतार दे बेटा।|आवाज़ आएगी।",
      "en": "He said softly,|take off your anklets, child.|They'll hear.",
      "k": "पायल"
     }
    ]
   }
- ]
+ ],
+ "next": 2,
+ "open": ""
 }
