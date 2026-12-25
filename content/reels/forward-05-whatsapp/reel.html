@@ -33,13 +33,16 @@
 const VARIANT = location.hash === '#b' ? 'b' : 'a';
 const C = (bubble, key, extra = {}) => ({ text: '', voice: 'chacha', bubble, key, ...extra });
 const P = (bubble, key, extra = {}) => ({ text: '', voice: 'pinky', bubble, key, ...extra });
+// The A/B test is the first 3 seconds. A: a cold open, dark, only Chacha's face lit by his phone, the clock at 11:59,
+// the whole claim whispered in under 3 s; the lights snap on as Pinky catches him. B: the straight open.
+const COLD = VARIANT === 'a';
 const HOOK = {
-  a: C('पिंकी, रात बारह बजे के बाद कोई मैसेज मत भेजना… सरकार पढ़ती है!', 'सरकार पढ़ती है'),
-  b: C('पिंकी, तीन नीले टिक का मतलब पता है? सरकार ने तेरा मैसेज पढ़ लिया!', 'तीन नीले टिक'),
+  a: C('श्श्श… बारह बजने वाले हैं, अब सरकार सबके मैसेज पढ़ेगी!', 'सरकार'),
+  b: C('पिंकी, रात बारह बजे के बाद कोई मैसेज मत भेजना… सरकार पढ़ती है!', 'सरकार पढ़ती है'),
 }[VARIANT];
 const BEATS = [
   { scene: 'aangan', beat: 'hook', ...HOOK, sfx: 'pop' },
-  { scene: 'aangan', beat: 'dare', ...P('हीही, चाचा जी… फिर से फ़ॉरवर्ड? तो लगाओ शर्त!', 'शर्त') },
+  { scene: 'aangan', beat: 'dare', ...P('हीही, चाचा जी… फिर से फ़ॉरवर्ड? तो लगाओ शर्त!', 'शर्त', { sfx: 'stamp' }) },
   { scene: 'aangan', beat: 'bet', ...C('हाँ हाँ, लग गई शर्त!', 'शर्त', { sfx: 'stamp' }) },
   { scene: 'card', beat: 'card', text: '', hold: 2.4, sfx: 'gong' },
   { scene: 'phone', beat: 'read', ...C('देख, लिखा है… दो नीले टिक, मतलब तुमने पढ़ा।', 'दो नीले टिक', { sfx: 'pop' }) },
@@ -74,6 +77,13 @@ A.pk = pinky(A.cam, 790, 1760, 1.08);
 A.score = scoreBoard(A.root);
 A.shh = el('text', { x: 470, y: 1180, 'font-family': 'Tiro', 'font-size': 64, fill: '#6B3A1E', opacity: 0 }, A.cam);
 A.shh.textContent = 'श्श्श…';
+// the cold open's darkness: everything black except a pool of phone light on Chacha's face
+const darkGrad = el('radialGradient', { id: 'phoneglow', gradientUnits: 'userSpaceOnUse', cx: 380, cy: 1330, r: 360 }, defs);
+[[0, 0], [0.55, 0.35], [1, 0.94]].forEach(([o, a]) => el('stop', { offset: o, 'stop-color': '#06040A', 'stop-opacity': a }, darkGrad));
+A.dark = el('rect', { x: -600, y: -600, width: 2400, height: 3200, fill: 'url(#phoneglow)', opacity: 0 }, A.cam);
+A.glow = el('circle', { cx: 420, cy: 1310, r: 120, fill: '#BFE0FF', opacity: 0, filter: SOFT }, A.cam);
+// the clock and the श्श्श stay visible in the dark: they tell you why he's panicking
+A.cam.appendChild(A.clock); A.cam.appendChild(A.shh);
 
 // ---------------- the bet card ----------------
 const Cd = { root: el('g', { opacity: 0 }) };
@@ -134,6 +144,9 @@ const SCENES = {
     const m = t < at('dare') ? lerp(-6, 0, clamp(t / Math.max(0.5, endOf('hook')))) : 0;
     A.mh.setAttribute('transform', `rotate(${m * 6})`);
     A.shh.setAttribute('opacity', t < at('dare') ? 0.8 + 0.2 * Math.sin(t * 6) : 0);
+    const darkOn = COLD && t < at('dare') ? 1 : 0;
+    A.dark.setAttribute('opacity', darkOn);
+    A.glow.setAttribute('opacity', darkOn ? 0.35 + 0.08 * Math.sin(t * 7) : 0);
     const pm = t < at('dare') ? 'wow' : t < at('bet') ? 'tease' : t < at('score') ? 'wow' : 'giggle';
     A.pk.pose(t, { mood: pm, phoneUp: t >= at('otp') && t < at('gm') ? 1 : 0, bob: 0 });
     A.score.set(2, t >= at('score') ? 2 : 1);

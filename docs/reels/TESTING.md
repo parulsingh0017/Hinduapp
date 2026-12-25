@@ -42,10 +42,20 @@ These signals and their names change. Re-check them against each platform's own 
    - **A rule needs two wins.** A result becomes a rule only after it wins **twice** (two reels, or two series). Then add it to "What we know" below, and from then on every reel uses it by default.
 6. **Next reel, next variable.** Don't test two things at once, and don't re-test a settled rule unless the numbers drift.
 
+## The first 3 seconds (a standing rule)
+
+About a third of viewers leave in the first 3 seconds (the skip rate), and roughly another third by 10 seconds. So the first 3 seconds must:
+1. **Show a face doing something**, not a title card (Orchha's title-card opening had the worst skip rate, 43%).
+2. **Say the whole claim in under 2.5 seconds.** No "पिंकी, सुनो…" warm-up.
+3. **Raise a visual question** the viewer wants answered (why is he hiding in the dark? why is the stone on fire?).
+
+And by 10 seconds the story must be moving: one dare, one bet, the card, no repeated lines.
+
 ## 3. The backlog (top = test first)
 
 | # | Variable | A | B | Primary metric |
 |---|---|---|---|---|
+| 0 | **The first 3 seconds** | Cold open (a dark scene, the claim whispered, the lights snap on) | Straight open (the claim said to Pinky in daylight) | Skip rate |
 | 1 | **Hook line** | A claim ("…ईंटें पानी में तैरती हैं!", "…the bricks float in water!") | A question ("…तैरेगी या डूबेगी?", "…will it float or sink?") | Skip rate |
 | 2 | **First frame** | The claim in big type over the subject | A character's face, close-up | Skip rate |
 | 3 | **Length** | About 60 s (full story) | About 30 s (hook, bet, test, verdict, teaser) | Completion, then sends |
