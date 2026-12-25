@@ -35,7 +35,7 @@ const VARIANT = location.hash === '#b' ? 'b' : 'a';
 const C = (bubble, key, extra = {}) => ({ text: '', voice: 'chacha', bubble, key, ...extra });
 const P = (bubble, key, extra = {}) => ({ text: '', voice: 'pinky', bubble, key, ...extra });
 const HOOK = {
-  a: C('पिंकी, हनुमान चालीसा में सूरज की दूरी लिखी है… सैकड़ों साल पहले!', 'सूरज की दूरी'),
+  a: C('अरे पिंकी, हनुमान चालीसा में सूरज की दूरी लिखी है… सैकड़ों साल पहले!', 'सूरज की दूरी'),
   b: C('पिंकी, बता… सूरज कितनी दूर है? हनुमान चालीसा में लिखा है!', 'हनुमान चालीसा'),
 }[VARIANT];
 const BEATS = [
@@ -53,7 +53,7 @@ const BEATS = [
   { scene: 'space', beat: 'jai', ...C('देखा? बोलो, हनुमान जी की जय!', 'जय') },
   { scene: 'space', beat: 'but', ...P('रुकिए चाचा जी… जोजन की लंबाई हर ग्रंथ में अलग है। किसी में कम, किसी में ज़्यादा।', 'अलग') },
   { scene: 'space', beat: 'verdict', text: '', hold: 1.0, silence: true },
-  { scene: 'space', beat: 'stamp', ...C('आधा सच? सिर्फ़ तीन प्रतिशत का फ़र्क है!', 'तीन प्रतिशत', { sfx: 'stamp' }) },
+  { scene: 'space', beat: 'stamp', ...C('अरे, आधा सच क्यों? फ़र्क तो सिर्फ़ तीन प्रतिशत का है!', 'तीन प्रतिशत', { sfx: 'stamp' }) },
   { scene: 'aangan', beat: 'judge', ...P('तो आप ही बताओ… चाचा जीते या पिंकी? कमेंट में फ़ैसला करो!', 'कमेंट', { sfx: 'pop' }) },
   { scene: 'aangan', beat: 'bajrang', ...C('और बोलो… जय बजरंगबली!', 'जय बजरंगबली', { sfx: 'bell' }) },
 ];
