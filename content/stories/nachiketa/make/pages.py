@@ -21,7 +21,7 @@ DE = '''de: { name: 'Deutsch', hook: 'Die Frage, die der Tod nicht beantworten w
       dl: 'Herunterladen', dlName: 'Reel herunterladen', back: 'Zurück', wait: 'Das Video wird vorbereitet…', saved: 'Das Video wurde zum Speichern übergeben.', no: 'Das hat nicht geklappt. Bitte noch einmal tippen.', cant: 'Hier geht das nicht. Öffnen Sie die Seite im Browser am Computer.',
       about: '<p>Aus der Katha-Upanishad, einem Sanskrit-Text aus Indien, meist ins erste Jahrtausend v. Chr. datiert. Der Vater und seine Gaben: 1.1.1–4. Drei Nächte und drei Wünsche: 1.1.9–19. Die Frage: 1.1.20. Angebote und Ablehnung: 1.1.21–29. Die Antwort: 1.2.18. Die Flamme ohne Rauch, groß wie ein Daumen: 2.1.12–13.</p><p>Im Original ist der Tod der Gott Yama. Der Büffel, auf dem er reitet, stammt aus späterer Überlieferung. Der Vergleich mit der Lampe hinter der Leinwand ist unsere eigene Idee.</p><p>Die Stimme ist computergeneriert.</p>' }'''
 # Offered by the Download button. The MP4s are not in git: make them with render_reel.mjs and publish them beside the page.
-REELS = [{'file': f'reels/{f}.mp4', 'save': f'nachiketa-{l}.mp4', 'name': n} for f, l, n in [('reel-a', 'hindi', 'हिन्दी'), ('reel-en', 'english', 'English'), ('reel-de', 'german', 'Deutsch')]]
+REELS = [{'file': f'reels/{f}.mp4', 'save': f'nachiketa-{l}.mp4', 'name': n} for f, l, n in [('reel-hindi', 'hindi', 'हिन्दी'), ('reel-en', 'english', 'English'), ('reel-de', 'german', 'Deutsch')]]
 def page(file, title, desc, kind, langs, words, subs, url, reels=[]):
     langs = [l for l in langs if os.path.exists(f'{H}/story.{l}.js')]  # a language appears once its narration is built
     if not langs: return print('skipped', file, '(no narration yet)')
