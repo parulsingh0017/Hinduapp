@@ -65,7 +65,8 @@
     {
      "s": "gold",
      "v": "1.1.23",
-     "t": "Take gold. Take elephants.|Take horses."
+     "t": "Take gold, take elephants,|take horses.",
+     "n": 1
     },
     {
      "s": "land",
@@ -92,5 +93,6 @@
     }
    ]
   }
- ]
+ ],
+ "voice": "studio"
 }

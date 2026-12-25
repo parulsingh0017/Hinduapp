@@ -10,10 +10,12 @@ rms = lambda x: np.sqrt((x ** 2).mean() + 1e-12)
 def env(x, h=441): n = len(x) // h; return np.sqrt((x[:n * h].reshape(n, h) ** 2).mean(1) + 1e-12)
 def trim(x): e = env(x); on = np.where(e > e.max() * .03)[0]; return x[max(0, on[0] * 441 - 1300): on[-1] * 441 + 4400]
 def loud(x): e = env(x); return np.sqrt((e[e > e.max() * .1] ** 2).mean())
+EQ = {'note': 'highpass=f=75,equalizer=f=280:t=q:w=1:g=-2,equalizer=f=2200:t=q:w=0.7:g=6,highshelf=f=4000:g=6,aexciter=amount=1.6:drive=6:freq=5500,acompressor=threshold=0.09:ratio=2.2:attack=8:release=120',  # a dull phone voice note
+      'studio': 'highpass=f=70,equalizer=f=180:t=q:w=1:g=2,equalizer=f=3200:t=q:w=1:g=-2,highshelf=f=5500:g=-4,acompressor=threshold=0.09:ratio=2:attack=8:release=140'}  # an already bright one
 VOICE = .1  # every line sits at this level; everything else is set in dB below it
 def voice(i):
     raw = np.load(f'{takes}/1-{i:02d}.npy').astype(np.float32)
-    x = trim(ff(['-f', 'f32le', '-ar', '24000', '-ac', '1', '-i', '-', '-af', 'highpass=f=75,equalizer=f=280:t=q:w=1:g=-2,equalizer=f=2200:t=q:w=0.7:g=6,highshelf=f=4000:g=6,aexciter=amount=1.6:drive=6:freq=5500,acompressor=threshold=0.09:ratio=2.2:attack=8:release=120'], raw))
+    x = trim(ff(['-f', 'f32le', '-ar', '24000', '-ac', '1', '-i', '-', '-af', EQ[S.get('voice', 'note')]], raw))
     x *= VOICE / loud(x); k = 220; x[:k] *= np.linspace(0, 1, k); x[-1800:] *= np.linspace(1, 0, 1800); return x
 def cuts(x, chunks):  # where each caption starts: the pause nearest to where its share of the letters says
     w = np.cumsum([len(c) for c in chunks]) / sum(map(len, chunks)); e = env(x); q = e < e.max() * .08; runs = []; i = 0
@@ -29,7 +31,7 @@ def cuts(x, chunks):  # where each caption starts: the pause nearest to where it
 GAP = {'teach': .7, 'boons': .4, 'boon1': .4, 'third': .8, 'fade': .8, 'refuse': .5, 'reject': .7, 'curse': .75, 'walk': .4, 'ask': .35, 'door': .5, 'wait1': .8, 'bow': .55}  # seconds of air after a line
 t, L, V = .06, [], []
 for i, l in enumerate(p['lines']):
-    x = voice(i); ch = l['t'].split('|'); en = l.get('en', l['t']).split('|'); L.append({'s': l['s'], 't': round(t, 2), 'e': round(t + len(x) / SR, 2), 'b': [{'t': round(t + c, 2), 'x': a, 'y': en[k]} for k, (c, a) in enumerate(zip(cuts(x, ch), ch))], **({'k': l['k']} if l.get('k') else {})}); V.append((t, x)); t += len(x) / SR + GAP.get(l['s'], .3)
+    x = voice(i); ch = l['t'].split('|'); en = l.get('en', l['t']).split('|'); L.append({'s': l['s'], 't': round(t, 2), 'e': round(t + len(x) / SR, 2), 'b': [{'t': round(t + c, 2), 'x': a, 'y': en[k]} for k, (c, a) in enumerate(zip(cuts(x, ch), ch))], **{k: l[k] for k in ('k', 'n') if k in l}}); V.append((t, x)); t += len(x) / SR + GAP.get(l['s'], .3)
 dur = L[-1]['e'] + 2.4; N = int(dur * SR); mix = np.zeros(N)
 def put(x, at, g=1.0):
     a = int(max(0, at) * SR); n = min(len(x), N - a)

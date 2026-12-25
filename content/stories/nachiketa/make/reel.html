@@ -30,7 +30,7 @@ window.at = (T) => { if (film) filmAt(T); else reelAt(T); };
 function picture(T, extra = 0) {
   const i = Math.max(0, shots.findLastIndex((s) => T >= s.t)), s = shots[i], n = Math.max(0, s.lines.findLastIndex((l) => T >= l.t - .05));
   // the first shot starts already sharp, so the cover frame is a finished picture
-  Art.frame(g, { key: s.key, prev: i ? shots[i - 1].key : null, t: T - s.t + extra + (i ? 0 : 1) + (lead && s.key === 'bow' ? 1 : 0), d: s.end - s.t, n, u: Math.max(0, T - s.lines[n].t) + extra, T: T + extra }, 0, 1080);
+  Art.frame(g, { key: s.key, prev: i ? shots[i - 1].key : null, t: T - s.t + extra + (i ? 0 : 1) + (lead && s.key === 'bow' ? 1 : 0), d: s.end - s.t, n: s.lines[n].n ?? n, u: Math.max(0, T - s.lines[n].t) + extra, T: T + extra }, 0, 1080);
 }
 function reelAt(T) {
   picture(T);
