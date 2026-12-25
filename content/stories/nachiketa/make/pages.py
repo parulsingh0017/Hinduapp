@@ -2,12 +2,12 @@
 The URLs are what the share buttons send. Pass new ones if the pages move; an empty one hides the buttons."""
 import json, os, sys
 H = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); URL = sys.argv[1:3] if len(sys.argv) > 2 else ['https://claude.ai/artifact/Ss5AJidzKXYsW8WPJNvF1W', 'https://claude.ai/artifact/HAbBiT8nxuQcGxE6L94Ged']
-HI = '''hi: { name: 'हिन्दी', hook: 'एक सवाल, जिसका जवाब मौत ने भी नहीं दिया', start: 'कहानी सुनिए', resume: (n) => `भाग ${n} से आगे सुनिए`, meta: (m) => `5 भाग, ${m} मिनट, आवाज़ के साथ`, part: (n) => `भाग ${n}`, play: 'चलाएँ', pause: 'रोकें',
+HI = '''hi: { name: 'हिन्दी', hook: 'जा, तुझे मौत को दिया!', start: 'कहानी सुनिए', resume: (n) => `भाग ${n} से आगे सुनिए`, meta: () => '2 भाग, डेढ़ मिनट, आवाज़ के साथ', part: (n) => `भाग ${n}`, play: 'चलाएँ', pause: 'रोकें',
       question: 'आप होते, तो क्या लेते?', offers: ['सोना', 'पूरा राज', 'लंबी उम्र', 'जवाब'],
       none: 'आपने कुछ नहीं चुना। नचिकेता ने जवाब चुना था।', verdict: ['आपने सोना चुना था। नचिकेता ने कहा: ये तो कल तक का है।', 'आपने राज चुना था। नचिकेता ने कहा: ये तो कल तक का है।', 'आपने लंबी उम्र चुनी थी। नचिकेता ने कहा: पूरी उम्र भी छोटी ही है।', 'आपने वही चुना, जो नचिकेता ने चुना था।'],
-      clue: 'लौ हर सीन में थी। क्या आपने उसे पहले देखा था?', again: 'फिर से देखिए', send: 'WhatsApp पर भेजिए', copy: 'लिंक कॉपी करें', copied: 'कॉपी हो गया', share: 'एक सवाल है, जिसका जवाब मौत ने भी देने से मना कर दिया। अंत तक देखना:', src: 'ये कहानी कहाँ से आई?',
+      clue: 'पर मौत क्या छुपा रही थी? जवाब भाग 3 में, जल्द।', again: 'फिर से देखिए', send: 'WhatsApp पर भेजिए', copy: 'लिंक कॉपी करें', copied: 'कॉपी हो गया', share: 'गुस्से में पिता ने बेटे को मौत को दे दिया, और बेटा सच में चल पड़ा। अंत तक देखना:', src: 'ये कहानी कहाँ से आई?',
       dl: 'डाउनलोड', dlName: 'रील डाउनलोड कीजिए', back: 'वापस', wait: 'वीडियो तैयार हो रहा है…', saved: 'वीडियो सेव के लिए भेज दिया।', no: 'डाउनलोड नहीं हुआ। फिर से दबाइए।', cant: 'यहाँ डाउनलोड नहीं हो सकता। इस पेज को कंप्यूटर के ब्राउज़र में खोलिए।',
-      about: '<p>कठ उपनिषद: पिता और दान 1.1.1–4, तीन रातें और वरदान 1.1.9–19, सवाल 1.1.20, लालच और इनकार 1.1.21–29, जवाब 1.2.18, अँगूठे जितनी बिना धुएँ की लौ 2.1.12–13।</p><p>भैंसा यमराज की परंपरागत सवारी है; उपनिषद में उसका ज़िक्र नहीं। कठपुतली, पर्दा और दीये की तुलना हमारी अपनी है।</p><p>आवाज़ AI से बनाई गई है।</p>' }'''
+      about: '<p>कठ उपनिषद: पिता और दान 1.1.1–4, तीन रातें और वरदान 1.1.9–10, सवाल 1.1.20, लालच और इनकार 1.1.21–29। दूसरा वरदान, स्वर्ग की अग्नि (1.1.12–19), कहानी छोटी रखने के लिए यहाँ नहीं है।</p><p>आवाज़ AI से बनाई गई है।</p>' }'''
 EN = '''en: { name: 'English', hook: 'The question Death refused to answer', start: 'Watch the story', resume: (n) => `Continue from part ${n}`, meta: (m) => `5 parts, ${m} minutes, with sound`, part: (n) => `Part ${n}`, play: 'Play', pause: 'Pause',
       question: 'What would you have taken?', offers: ['The gold', 'The kingdom', 'A longer life', 'The answer'],
       none: 'You did not choose. The boy chose the answer.', verdict: ['You took the gold. The boy said: this only lasts until tomorrow.', 'You took the kingdom. The boy said: this only lasts until tomorrow.', 'You took a longer life. The boy said: even a whole life is short.', 'You chose what the boy chose.'],
@@ -21,7 +21,14 @@ DE = '''de: { name: 'Deutsch', hook: 'Die Frage, die der Tod nicht beantworten w
       dl: 'Herunterladen', dlName: 'Reel herunterladen', back: 'Zurück', wait: 'Das Video wird vorbereitet…', saved: 'Das Video wurde zum Speichern übergeben.', no: 'Das hat nicht geklappt. Bitte noch einmal tippen.', cant: 'Hier geht das nicht. Öffnen Sie die Seite im Browser am Computer.',
       about: '<p>Aus der Katha-Upanishad, einem Sanskrit-Text aus Indien, meist ins erste Jahrtausend v. Chr. datiert. Der Vater und seine Gaben: 1.1.1–4. Drei Nächte und drei Wünsche: 1.1.9–19. Die Frage: 1.1.20. Angebote und Ablehnung: 1.1.21–29. Die Antwort: 1.2.18. Die Flamme ohne Rauch, groß wie ein Daumen: 2.1.12–13.</p><p>Im Original ist der Tod der Gott Yama. Der Büffel, auf dem er reitet, stammt aus späterer Überlieferung. Der Vergleich mit der Lampe hinter der Leinwand ist unsere eigene Idee.</p><p>Die Stimme ist computergeneriert.</p>' }'''
 # Offered by the Download button. The MP4s are not in git: make them with render_reel.mjs and publish them beside the page.
-REELS = [{'file': f'reels/{f}.mp4', 'save': f'nachiketa-{l}.mp4', 'name': n} for f, l, n in [('reel-hindi', 'hindi', 'हिन्दी'), ('reel-en', 'english', 'English'), ('reel-de', 'german', 'Deutsch')]]
+def hindi():  # the Hindi page plays the reels' own narration, one part per reel
+    import re
+    parts = [json.loads(re.search(r'\] = (.*);', open(f'{H}/story.{k}.js').read()).group(1))['parts'][0] | {'id': i + 1} for i, k in enumerate(['reel-hindi', 'reel-hindi-2'])]
+    for l in parts[1]['lines']:
+        if l['s'] == 'land': l['choice'] = 1  # Death has offered everything: the page asks what you would take
+    open(f'{H}/story.hi.js', 'w').write(f'// Written by make/pages.py from the reels. Do not edit.\n(window.STORIES ||= {{}})["hi"] = {json.dumps({"id": "nachiketa", "lang": "hi", "title": "मौत का जवाब", "parts": parts}, ensure_ascii=False)};\n')
+hindi()
+REELS = [{'file': f'reels/{f}.mp4', 'save': f'nachiketa-{l}.mp4', 'name': n} for f, l, n in [('reel-hindi', 'hindi-1', 'हिन्दी, भाग 1'), ('reel-hindi-2', 'hindi-2', 'हिन्दी, भाग 2'), ('reel-en', 'english', 'English'), ('reel-de', 'german', 'Deutsch')]]
 def page(file, title, desc, kind, langs, words, subs, url, reels=[]):
     langs = [l for l in langs if os.path.exists(f'{H}/story.{l}.js')]  # a language appears once its narration is built
     if not langs: return print('skipped', file, '(no narration yet)')
@@ -59,5 +66,5 @@ window.PAGE = {{ langs: {json.dumps(langs)}, subs: {json.dumps(subs)}, url: {jso
 </body>
 </html>
 ''')
-page('hindi.html', 'मौत का जवाब', 'A five-part narrated story in Hindi, told with Indian shadow puppets on a glowing cloth: a boy asks Death the one question Death will not answer. Tap to play, choose what you would have taken, and watch to the end for the twist. Part 1 can be downloaded as a short vertical video in Hindi, English or German. From the Katha Upanishad. Like an Instagram story or a short animated film.', 'hindi', ['hi'], HI, True, URL[0], REELS)
+page('hindi.html', 'मौत का जवाब', 'A two-part narrated story in Hindi, told with Indian shadow puppets on a glowing cloth: a boy asks Death the one question Death will not answer. Tap to play, choose what you would have taken, and see what the boy chose. Each part can be downloaded as a short vertical video. From the Katha Upanishad. Like an Instagram story or a short animated film.', 'hindi', ['hi'], HI, True, URL[0], REELS)
 page('west.html', 'The boy who asked Death', 'A five-part narrated story in English and German, told with Indian shadow puppets on a glowing cloth: a boy asks Death the one question Death will not answer. Tap to play, choose what you would have taken, and watch to the end for the twist. Part 1 can be downloaded as a short vertical video in Hindi, English or German. From the Katha Upanishad. Like an Instagram story or a short animated film.', 'west', ['en', 'de'], EN + ',\n    ' + DE, False, URL[1], REELS)

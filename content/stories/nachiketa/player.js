@@ -1,4 +1,4 @@
-/* Plays the five parts back to back on one audio element. The picture and the captions follow the audio clock,
+/* Plays the parts back to back on one audio element. The picture and the captions follow the audio clock,
    so pausing, seeking and slow phones never pull them apart. PAGE (set in the html) holds the languages and words. */
 {
   const $ = (id) => document.getElementById(id), Art = window.Art, P = window.PAGE, mem = { get(k) { try { return localStorage.getItem('nachiketa.' + k); } catch { return null; } }, set(k, v) { try { localStorage.setItem('nachiketa.' + k, v); } catch { /* private window */ } } };
@@ -6,7 +6,7 @@
   const audio = new Audio(); audio.preload = 'auto';
   const hash = location.hash.slice(1), nav = (navigator.language || '').slice(0, 2), pick = [hash, mem.get('lang'), nav].find((l) => P.langs.includes(l));
   let lang = pick || P.langs[0], part = 0, mode = 'poster', choice = null, asked = false, timer = 0, sub = mem.get('sub') === '1', clock = 0, stamp = 0, shown = '';
-  const story = () => window.STORIES[lang], W = () => P.words[lang], cur = () => story().parts[part];
+  const story = () => window.STORIES[lang], W = () => P.words[lang], cur = () => story().parts[part], N = () => story().parts.length;
 
   // ---- picture ----
   const cv = $('art'), g = cv.getContext('2d'); let vw = 0, vh = 0;
@@ -46,8 +46,8 @@
     $('bar').hidden = mode === 'poster'; $('tap').setAttribute('aria-label', mode === 'pause' ? w.play : w.pause); $('tap').hidden = !['play', 'pause'].includes(mode);
     $('pp').setAttribute('aria-label', mode === 'pause' ? w.play : w.pause); $('pp').innerHTML = mode === 'pause' ? '<svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg>';
     $('sub').hidden = !P.subs; $('sub').setAttribute('aria-pressed', sub);
-    $('hook').textContent = w.hook; const at = +(mem.get('part') || 0); $('start').textContent = at > 0 && at < 5 ? w.resume(at + 1) : w.start;
-    $('where').textContent = W().part(part + 1) + ' / 5'; [...$('parts').children].forEach((b, i) => { b.setAttribute('aria-label', w.part(i + 1) + ': ' + story().parts[i].title); b.setAttribute('aria-current', i === (at < 5 ? at : 0)); });
+    $('hook').textContent = w.hook; const at = +(mem.get('part') || 0); $('start').textContent = at > 0 && at < N() ? w.resume(at + 1) : w.start;
+    $('where').textContent = W().part(part + 1) + ' / ' + N(); [...$('parts').children].forEach((b, i) => { b.setAttribute('aria-label', w.part(i + 1) + ': ' + story().parts[i].title); b.setAttribute('aria-current', i === (at < N() ? at : 0)); });
     $('meta').textContent = w.meta(Math.round(story().parts.reduce((a, p) => a + p.dur, 0) / 60));
     $('q').textContent = w.question; [...$('ask').querySelectorAll('button')].forEach((b, i) => { b.textContent = w.offers[i]; });
     $('langs').hidden = P.langs.length < 2; [...$('langs').children].forEach((b) => b.setAttribute('aria-pressed', b.dataset.l === lang));
@@ -66,21 +66,21 @@
     $('no').textContent = W().part(i + 1); $('name').textContent = cur().title; audio.load(); set('inter'); audio.muted = true; audio.play().then(() => { if (mode === 'inter') { audio.pause(); audio.currentTime = 0; } }).catch(() => {}).finally(() => { audio.muted = false; }); timer = setTimeout(play, 1500);
   }
   function ask() { audio.pause(); clock = audio.currentTime; asked = true; stamp = performance.now(); set('ask'); const u = $('ask').querySelector('u'); u.getAnimations().forEach((a) => a.cancel()); u.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], { duration: 14000, fill: 'both' }); clearTimeout(timer); timer = setTimeout(play, 14000); }
-  audio.addEventListener('ended', () => { if (part < 4) open(part + 1); else { mem.set('part', 0); set('end'); } });
+  audio.addEventListener('ended', () => { if (part < N() - 1) open(part + 1); else { mem.set('part', 0); set('end'); } });
   const toggle = () => { if (mode === 'play') { audio.pause(); set('pause'); } else if (mode === 'pause') play(); };
   function tick(now) {
     if (mode === 'play') {
       const t = audio.currentTime; clock = Math.abs(t - clock) > .25 || audio.paused ? t : Math.max(clock, clock + (t - clock) * .2 + Math.min(.05, (now - tick.last) / 1000) * .8);
-      const c = cur().lines.find((l) => l.choice); if (c && !asked && t >= c.e + .1 && t < c.e + 1) ask(); else if (c && t > c.e + 1) asked = true;
+      const c = cur().lines.find((l) => l.choice); if (c && !asked && t >= c.e - .06 && t < c.e + 1) ask(); else if (c && t > c.e + 1) asked = true;
     }
     tick.last = now; draw(now); caption(); if (mode !== 'inter') bars(); requestAnimationFrame(tick);
   }
   tick.last = 0;
 
   // ---- hands ----
-  for (let i = 0; i < 5; i++) { const b = el('button'); b.append(el('i')); b.firstChild.append(el('b')); b.onclick = () => open(i); $('bar').append(b); }
-  for (let i = 0; i < 5; i++) { const b = el('button', i + 1); b.onclick = () => { choice = null; open(i); }; $('parts').append(b); }
-  $('start').onclick = () => { const at = +(mem.get('part') || 0); choice = null; if (at > 0 && at < 5) { load(at); play(); } else open(0); };
+  for (let i = 0; i < N(); i++) { const b = el('button'); b.append(el('i')); b.firstChild.append(el('b')); b.onclick = () => open(i); $('bar').append(b); }
+  for (let i = 0; i < N(); i++) { const b = el('button', i + 1); b.onclick = () => { choice = null; open(i); }; $('parts').append(b); }
+  $('start').onclick = () => { const at = +(mem.get('part') || 0); choice = null; if (at > 0 && at < N()) { load(at); play(); } else open(0); };
   $('tap').onclick = $('pp').onclick = toggle; $('again').onclick = () => { choice = null; open(0); };
   $('sub').onclick = () => { sub = !sub; mem.set('sub', sub ? '1' : '0'); ui(); };
   $('ask').querySelectorAll('button').forEach((b, i) => { b.onclick = () => { choice = i; clearTimeout(timer); play(); }; });
@@ -101,7 +101,7 @@
       };
     }
   }).catch(() => {});
-  addEventListener('keydown', (e) => { if (e.target.closest('button,a,summary') && e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; if (e.key === ' ') { e.preventDefault(); toggle(); } if (['play', 'pause'].includes(mode)) { if (e.key === 'ArrowRight' && part < 4) open(part + 1); if (e.key === 'ArrowLeft') open(Math.max(0, clock < 3 ? part - 1 : part)); } });
+  addEventListener('keydown', (e) => { if (e.target.closest('button,a,summary') && e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; if (e.key === ' ') { e.preventDefault(); toggle(); } if (['play', 'pause'].includes(mode)) { if (e.key === 'ArrowRight' && part < N() - 1) open(part + 1); if (e.key === 'ArrowLeft') open(Math.max(0, clock < 3 ? part - 1 : part)); } });
   addEventListener('visibilitychange', () => { if (document.hidden && mode === 'play') toggle(); });
   window.NACHIKETA = { open, seek: (i, t) => open(i, t), state: () => ({ mode, part, clock, choice, lang }) };
   ui(); requestAnimationFrame(tick);

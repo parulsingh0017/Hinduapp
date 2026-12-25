@@ -48,7 +48,7 @@ h1, h2 { font: 400 clamp(28px, calc(var(--vh) * 4.6), 50px)/1.14 var(--title); t
 details { font-size: 15px; color: var(--soft); max-width: 36em; text-align: start; } summary { min-height: 44px; display: grid; place-items: center; cursor: pointer; text-align: center; } details p + p { margin-top: 8px; } details a { color: var(--gold); }
 #foot { display: flex; align-items: center; justify-content: center; } #dl { min-height: 44px; padding: 0 14px; color: var(--gold); font-size: 17px; display: inline-flex; align-items: center; gap: 8px; } #dl svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 #poster:has(#dl:not([hidden])) { gap: 6px; padding-bottom: calc(2px + env(safe-area-inset-bottom, 0px)); } #poster:has(~ #get:not([hidden])) { visibility: hidden; }
-#get { z-index: 4; background: var(--night); } #get { gap: 6px; padding-inline: 12px; } #get h2 { font-size: 20px; } #files { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; max-width: 440px; }
+#get { z-index: 4; background: var(--night); } #get { gap: 6px; padding-inline: 12px; } #get h2 { font-size: 20px; } #files { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; width: 100%; max-width: 440px; }
 #files button { min-height: 58px; border-radius: 12px; background: var(--red); padding: 5px 4px; display: grid; align-content: center; } #files strong { font: 400 18px/1.2 var(--title); }
 #getmsg { min-height: 1.4em; font-size: 14px; line-height: 1.4; } #getback { min-height: 44px; padding: 0 20px; color: var(--gold); }
 [hidden] { display: none !important; }
