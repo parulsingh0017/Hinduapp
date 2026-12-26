@@ -1,9 +1,9 @@
 """The same story as handmade puppets that really move. For each shot: what the picture shows (make_pictures.py draws it) and what happens in it (move.py acts it out).
 Everyone is an adult and nobody is real. Pictures never ask for writing."""
 HIM = "a handsome, charming adult Indian man of 28 as a high-end animated film character, slim, strong jaw, neat short black beard, thick eyebrows, wavy black hair, warm brown eyes with soft eyelids"
-GROOM = HIM + ", dressed as a groom in a cream sherwani of real embroidered fabric, a maroon stole and a wrapped pink safa turban with a fan crest that covers his hair"
+GROOM = HIM + ", dressed as a groom in a cream sherwani of real embroidered fabric, a maroon stole and a wrapped pink safa turban with a fan crest that covers his hair, plain chest with buttons only"
 HER = "a beautiful adult Indian woman of 25 as a high-end animated film character, with long dark wavy hair, large expressive brown eyes and a tiny nose pin"
-MA = "a stern, elegant 55 year old Indian mother as a high-end animated film character, with a grey streaked bun, sharp eyebrows, red bindi, gold jhumka earrings and a bottle green silk saree with a gold border"
+MA = "a stern, elegant 58 year old Indian mother as a high-end animated film character, with an older lined face, wrinkles around the eyes and mouth, tired cheeks, silver grey hair in a bun, sharp eyebrows, red bindi, gold jhumka earrings and a bottle green silk saree with a gold border"
 DAD = "a gentle 58 year old Indian father as a high-end animated film character, with thin grey hair, grey moustache, round glasses, beige kurta and brown Nehru jacket"
 LOOK = ", handcrafted look, matte sculpted skin, layered paper and real fabric textures, appealing natural proportions, subtle realistic expressions, detailed miniature Indian set, warm cinematic light, rich colours, shallow depth of field, vertical frame"
 SHOTS = {
@@ -16,8 +16,8 @@ SHOTS = {
  'doubt': f"Close-up of {GROOM}, looking down with hurt and doubt, a glass-like tear on his clay cheek, dark background with blurred orange lights" + LOOK,
  'enter': f"{GROOM}, pushing open a wooden door and looking into a bride's empty miniature bedroom at night, bed with a red lehenga and rose petals, window open with white curtains in moonlight" + LOOK,
  'mirror': f"Over the shoulder of {GROOM}, facing a large plain wooden mirror in a dim miniature bedroom, his stunned face reflected in it, a red lipstick lying on the table, warm lamp" + LOOK,
- 'open': f"{GROOM}, sitting on the edge of a bed at night, holding a plain cream letter in both hands and reading it, eyes wide, lamp beside him" + LOOK,
- 'mother': f"{MA}, standing in the doorway of a dark miniature bedroom at night, looking straight at the camera with cold guilty eyes, warm light behind her" + LOOK,
+ 'open': f"Medium close-up of {GROOM}, sitting on the edge of a bed at night, holding a plain cream letter in both hands and reading it, eyes wide, lamp beside him" + LOOK,
+ 'mother': f"Medium close-up from the waist up of {MA}, standing in the doorway of a dark miniature bedroom at night, looking straight at the camera with cold guilty eyes, warm light behind her" + LOOK,
 }
 STILL = " Stop-motion clay animation. The camera moves very slowly. Clothes, colours and faces stay the same."
 MOVES = {

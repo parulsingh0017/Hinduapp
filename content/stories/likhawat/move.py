@@ -18,5 +18,6 @@ with torch.no_grad():
             clean = keep * first + (1 - keep) * clean; z = clean if i == 2 else (1 - S[i + 1]) * clean + S[i + 1] * rnd(); log(name, 'pass', i + 1)
         torch.save(z, f'{out}/{name}.pt'); y = vae.decode((z * std + mean).to(B)).sample[0].float().clamp(-1, 1); log(name, 'decoded')
         y = ((y.permute(1, 2, 3, 0) + 1) * 127.5).round().byte().numpy(); os.makedirs(f'{out}/{name}', exist_ok=True)
+        ref = np.asarray(im).astype(np.float32); m0, d0 = ref.mean((0, 1)), ref.std((0, 1)); base = y[4:9].astype(np.float32); m1, d1 = base.mean((0, 1, 2)), base.std((0, 1, 2)); y = ((y - m1) / d1 * d0 + m0).clip(0, 255).astype(np.uint8)  # it likes to over-colour: bring every frame back to the drawn picture
         for k, a in enumerate(y): Image.fromarray(a).save(f'{out}/{name}/{k:03d}.png')
         log(name, 'saved', len(y))
