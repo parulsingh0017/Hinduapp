@@ -3,7 +3,7 @@ import gc, os, sys, time
 import torch
 from diffusers import AutoencoderKL, FlowMatchEulerDiscreteScheduler, ZImagePipeline, ZImageTransformer2DModel
 from transformers import AutoModelForCausalLM, AutoTokenizer
-from shots import SHOTS
+import importlib; SHOTS = importlib.import_module(os.environ.get("LIST", "shots")).SHOTS
 M, out, seed, names = sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4:]; os.makedirs(out, exist_ok=True); W, H, B = int(os.environ.get('W', 576)), int(os.environ.get('H', 1024)), torch.bfloat16
 torch.set_num_threads(4); tick = time.time(); log = lambda *a: print(*a, round(time.time() - tick), 's', flush=True); sch = FlowMatchEulerDiscreteScheduler.from_pretrained(f'{M}/scheduler')
 # the reader and the painter do not fit in memory together, so read every description first

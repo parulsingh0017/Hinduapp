@@ -1,0 +1,43 @@
+"""The same story as handmade puppets that really move. For each shot: what the picture shows (make_pictures.py draws it) and what happens in it (move.py acts it out).
+Everyone is an adult and nobody is real. Pictures never ask for writing."""
+HIM = "a stylised clay puppet of an adult 28 year old Indian man, slim, with a neat short black beard, thick eyebrows, wavy black hair and large expressive brown eyes"
+GROOM = HIM + ", dressed as a groom in a cream sherwani of real embroidered fabric, a maroon stole and a wrapped pink safa turban with a fan crest that covers his hair"
+HER = "a stylised clay puppet of an adult 25 year old Indian woman with long dark wavy hair, large expressive brown eyes and a tiny nose pin"
+MA = "a stylised clay puppet of a stern 55 year old Indian mother with a grey streaked bun, sharp eyebrows, red bindi, gold jhumka earrings and a bottle green silk saree with a gold border"
+DAD = "a stylised clay puppet of a gentle 58 year old Indian father with thin grey hair, grey moustache, round glasses, beige kurta and brown Nehru jacket"
+LOOK = ", handmade stop-motion animation film, sculpted clay skin with faint fingerprints, real miniature fabric, detailed miniature cardboard and wood set, warm cinematic light, shallow depth of field, vertical frame"
+SHOTS = {
+ 'left': f"Medium close-up of {GROOM}, sitting alone in a miniature wedding mandap at night with marigold garlands, looking up in shock, mouth slightly open. The seat beside him holds only a fallen red bridal dupatta. Clay guests out of focus behind" + LOOK,
+ 'stir': "A group of adult Indian wedding guests as stylised clay puppets in colourful sarees, kurtas and turbans, gasping with hands near their mouths, under string lights and marigolds at night" + LOOK,
+ 'calm': f"Close-up of {MA}, standing perfectly calm among blurred shocked clay wedding guests, eyes lowered, lips pressed together, hiding something, marigold garlands behind" + LOOK,
+ 'call': f"Medium close-up of {HER}, in a yellow kurta with red mehndi on her hands, lying on her bed at night, talking on a phone and smiling shyly, bedside lamp and string lights" + LOOK,
+ 'hisphone': f"Medium close-up of {HIM}, in a grey t-shirt, leaning on a terrace railing at night, talking on a phone and laughing, a miniature Indian town with tiny lit windows behind him" + LOOK,
+ 'gossip': "Close-up of two middle-aged Indian aunties as stylised clay puppets in bright silk sarees and gold jewellery, one whispering in the other's ear behind her hand, both looking sideways, string lights behind" + LOOK,
+ 'doubt': f"Close-up of {GROOM}, looking down with hurt and doubt, a glass-like tear on his clay cheek, dark background with blurred orange lights" + LOOK,
+ 'enter': f"{GROOM}, pushing open a wooden door and looking into a bride's empty miniature bedroom at night, bed with a red lehenga and rose petals, window open with white curtains in moonlight" + LOOK,
+ 'mirror': f"Over the shoulder of {GROOM}, facing a large plain wooden mirror in a dim miniature bedroom, his stunned face reflected in it, a red lipstick lying on the table, warm lamp" + LOOK,
+ 'open': f"{GROOM}, sitting on the edge of a bed at night, holding a plain cream letter in both hands and reading it, eyes wide, lamp beside him" + LOOK,
+ 'mother': f"{MA}, standing in the doorway of a dark miniature bedroom at night, looking straight at the camera with cold guilty eyes, warm light behind her" + LOOK,
+}
+STILL = " Stop-motion clay animation. The camera moves very slowly. Clothes, colours and faces stay the same."
+MOVES = {
+ 'left': "The clay groom breathes heavily, slowly turns his head to the empty seat beside him, then looks up in shock. He blinks. Marigold petals fall.",
+ 'stir': "The clay wedding guests gasp and raise their hands to their mouths, turn to each other and whisper, heads shaking.",
+ 'calm': "The clay mother stands still, slowly lifts her eyes to the camera and then looks away to the side. The guests behind her keep whispering and moving.",
+ 'call': "The clay woman talks on the phone, smiles shyly, tilts her head and plays with her hair. She blinks.",
+ 'hisphone': "The clay man talks on the phone and laughs, nodding his head, shoulders moving. The town lights twinkle behind him.",
+ 'gossip': "One clay auntie whispers in the other's ear, her hand moving. The other widens her eyes, turns her head and looks sideways.",
+ 'doubt': "The clay groom slowly lowers his head, closes his eyes and shakes his head slightly. A tear rolls down his cheek.",
+ 'enter': "The clay groom pushes the wooden door open, takes one step in and looks around the empty room. White curtains blow in the wind.",
+ 'mirror': "The clay groom steps closer to the mirror and leans in, his reflection moving with him, his face falling.",
+ 'open': "The clay groom reads the letter, his hands trembling, the paper shaking. He slowly raises his face in disbelief.",
+ 'mother': "The clay mother stands in the doorway, slowly steps forward out of the shadow and stares into the camera. Her earrings swing.",
+ # Part 2
+ 'shout': "The clay groom shouts in anger and pain, raises the crumpled letter in his fist and shakes it.",
+ 'answer': "The clay mother lifts her chin proudly and speaks coldly, then looks away.",
+ 'father': "The clay father folds his hands, bows his head and speaks with tears in his eyes, his hands trembling.",
+ 'shop': "The clay father slowly pulls down the metal shutter of his small shop at night, then rests his hand on it and lowers his head.",
+ 'sold': "The clay groom takes off his pink turban with both hands, holds it to his chest and cries as he speaks.",
+ 'station': "The clay bride sits on the platform bench, holds the phone to her ear and wipes a tear. The train behind her blows steam.",
+ 'train': "The clay bride stands at the open train door holding the handrail and looks back. The train slowly starts to move and her shawl blows in the wind.",
+}
