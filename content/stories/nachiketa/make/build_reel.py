@@ -11,7 +11,8 @@ rms = lambda x: np.sqrt((x ** 2).mean() + 1e-12)
 def env(x, h=441): n = len(x) // h; return np.sqrt((x[:n * h].reshape(n, h) ** 2).mean(1) + 1e-12)
 def trim(x): e = env(x); on = np.where(e > e.max() * .03)[0]; return x[max(0, on[0] * 441 - 1300): on[-1] * 441 + 4400]
 def loud(x): e = env(x); return np.sqrt((e[e > e.max() * .1] ** 2).mean())
-EQ = {'soft': 'highpass=f=90,equalizer=f=2400:t=q:w=1:g=2,acompressor=threshold=0.09:ratio=1.8:attack=12:release=180',  # make/disguise.py has already shaped her
+EQ = {'groom': 'highpass=f=70,equalizer=f=220:t=q:w=1:g=1,equalizer=f=3200:t=q:w=0.9:g=2.5,highshelf=f=6500:g=2,acompressor=threshold=0.06:ratio=2.4:attack=8:release=160',  # a young man, close and hurt
+      'soft': 'highpass=f=90,equalizer=f=2400:t=q:w=1:g=2,acompressor=threshold=0.09:ratio=1.8:attack=12:release=180',  # make/disguise.py has already shaped her
       'actor': 'highpass=f=80,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=2800:t=q:w=0.9:g=3,highshelf=f=6000:g=2.5,acompressor=threshold=0.09:ratio=2:attack=8:release=130',  # a clean studio take, disguised
       'woman': 'highpass=f=95,equalizer=f=320:t=q:w=1:g=-1.5,equalizer=f=3000:t=q:w=0.9:g=2,highshelf=f=6000:g=3,acompressor=threshold=0.09:ratio=2:attack=8:release=130',
       'note': 'highpass=f=75,equalizer=f=280:t=q:w=1:g=-2,equalizer=f=2200:t=q:w=0.7:g=6,highshelf=f=4000:g=6,aexciter=amount=1.6:drive=6:freq=5500,acompressor=threshold=0.09:ratio=2.2:attack=8:release=120',  # a dull phone voice note
@@ -42,11 +43,11 @@ def cuts(x, chunks):  # where each caption starts: the pause nearest to where it
     for f in w[:-1]:
         g = f * T; c = [r for r in runs if abs(r[0] - g) < max(.6, T * .13) and r[2] > out[-1] + .35]; out.append(max(c, key=lambda r: min(r[1], .5) - abs(r[0] - g) * .5)[2] - .05 if c else g)
     return out
-GAP = {'window': .45, 'meet': .4, 'find': .55, 'page': .55, 'face': .7, 'rain': .45, 'call': .4, 'bike': .45, 'house': .6, 'ring': .9, 'odd': .55, 'teach': .7, 'boons': .4, 'boon1': .4, 'third': .8, 'fade': .8, 'refuse': .5, 'reject': .7, 'curse': .75, 'walk': .4, 'ask': .35, 'door': .5, 'wait1': .8, 'bow': .55, 'happy': .35, 'house': .45, 'shop': .45, 'lake': .5, 'diary': .55, 'tie': .5, 'father': .8, 'last': .8, 'rhouse': .4, 'rshop': .4, 'rlake': .6, 'truth': .7, 'read': .8, 'empty': .45}  # seconds of air after a line
+GAP = {'left': .75, 'stir': .6, 'call': .6, 'gossip': .4, 'doubt': .75, 'enter': .35, 'mehndi': .5, 'mirror': .7, 'paper': .55, 'open': .7, 'window': .45, 'meet': .4, 'find': .55, 'page': .55, 'face': .7, 'rain': .45, 'call': .4, 'bike': .45, 'house': .6, 'ring': .9, 'odd': .55, 'teach': .7, 'boons': .4, 'boon1': .4, 'third': .8, 'fade': .8, 'refuse': .5, 'reject': .7, 'curse': .75, 'walk': .4, 'ask': .35, 'door': .5, 'wait1': .8, 'bow': .55, 'happy': .35, 'house': .45, 'shop': .45, 'lake': .5, 'diary': .55, 'tie': .5, 'father': .8, 'last': .8, 'rhouse': .4, 'rshop': .4, 'rlake': .6, 'truth': .7, 'read': .8, 'empty': .45}  # seconds of air after a line
 t, L, V = .06, [], []
 for i, l in enumerate(p['lines']):
     x = voice(i); ch = l['t'].split('|'); en = l.get('en', l['t']).split('|'); L.append({'s': l['s'], 't': round(t, 2), 'e': round(t + len(x) / SR, 2), 'b': [{'t': round(t + c, 2), 'x': a, 'y': en[k]} for k, (c, a) in enumerate(zip(l.get('at') or cuts(x, ch), ch))], **{k: l[k] for k in ('k', 'n') if k in l}}); V.append((t, x)); t += len(x) / SR + GAP.get(l['s'], .3)
-dur = L[-1]['e'] + 2.4; N = int(dur * SR); mix = np.zeros(N)
+dur = L[-1]['e'] + S.get('tail', 2.4); N = int(dur * SR); mix = np.zeros(N)
 def put(x, at, g=1.0):
     a = int(max(0, at) * SR); n = min(len(x), N - a)
     if n > 0: mix[a:a + n] += g * x[:n]
@@ -105,7 +106,15 @@ def diary2():
     hit('impact', end('truth') - .05, 4, 2.4, 1.8); bed('night-kerala', at('read') - .2, end('read') + .3, -25, .5, .5); hit('bowl', end('read') + .02, -2, 5, 3.5)
     bed('dhol', at('empty') - .2, at('empty', 1), -14, .1, .15); bed('parade', at('empty') - .2, at('empty', 1), -19, .1, .15); hit('door', at('empty') - .4, -8, 2.0, .8, .6)  # the band stops dead
     bed('night-kerala', at('empty', 1), dur, -28, .3, .8); hit('payal', end('line') + .15, -6, 1.6, .9)
-diary1() if key == 'reel-diary-1' else diary2() if key == 'reel-diary-2' else story() if 'story' in key else part2() if key.endswith('-2') else part1()
+def likhawat1():
+    hit('impact', end('left') - .1, 4, 2.4, 1.8); bed('dhol', 0, at('stir') - .1, -15, .01, .05); bed('parade', 0, at('stir') - .1, -20, .01, .05); bed('fire', 0, at('stir'), -25, .02, .2)  # the band is still playing, and then it is not
+    v = at('stir', 1); hit('bowl', v - .35, -7, 4, 3); bed('wind', at('stir') - .1, at('call') - .15, -27, .1, .3)
+    c, q = at('call') - .1, at('gossip') - .15; bed('crickets', c, q, -30, .3, .1); bed('swarmandal', c, q, -26, .3, .12)          # last night was happy, and it stops dead
+    bed('fire', q, at('enter') - .1, -28, .1, .2); hit('impact', end('doubt') - .05, -2, 2, 1.6)
+    e = at('enter'); hit('door', e - .45, -8, 2.2, .8, .6); hit('steps', at('mehndi') - .5, -14, 1.8, .6); bed('dhol', e, at('mirror') - .1, -29, .4, .8, THROUGH); bed('night-kerala', e, at('open') - .1, -29, .4, .3)
+    hit('bowl', at('mirror') - .1, -9, 4, 3); hit('swarmandal-run', end('mirror') - .2, -18, 2.4, 1.6)
+    hit('page', at('open') - .05, -9, 1.6, .5); bed('wind', at('open'), dur, -27, .3, .8); hit('impact', at('open', 1), -4, 1.6, 1.2); hit('impact', at('mother', 1) + .05, 6, 2.8, 2.2); bed('dhol', end('mother') + .1, dur, -27, .3, .8, THROUGH)
+likhawat1() if key == 'reel-likhawat-1' else diary1() if key == 'reel-diary-1' else diary2() if key == 'reel-diary-2' else story() if 'story' in key else part2() if key.endswith('-2') else part1()
 mix[-int(.3 * SR):] *= np.linspace(1, 0, int(.3 * SR)); f = f'{D}/audio/{key}-1.mp3'
 m = subprocess.run(['ffmpeg', '-hide_banner', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', 'ebur128', '-f', 'null', '-'], input=mix.astype(np.float32).tobytes(), capture_output=True).stderr.decode(); I = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', m)[-1])
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'volume={-14.5 - I}dB,alimiter=limit=0.84:attack=3:release=60:level=0', '-ar', str(SR), '-b:a', '192k', f], input=mix.astype(np.float32).tobytes(), check=True)  # one fixed gain: nothing lifts the pauses

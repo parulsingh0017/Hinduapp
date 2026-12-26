@@ -1,0 +1,23 @@
+"""Every picture in the reel, in words. make_pictures.py draws them. The same words for the same person each time are what keep a face the same.
+Nobody here is real, everybody is an adult, and no picture asks for writing: Hindi lettering is added by film.js, where it is spelled right."""
+HIM = "a handsome 28 year old North Indian man with warm brown skin, short wavy black hair, neat short beard, strong eyebrows and tired expressive eyes"
+GROOM = HIM + ", dressed as a groom in a cream sherwani with subtle gold embroidery, a maroon stole, and a pink safa turban with a small kalgi brooch"
+HER = "a beautiful 25 year old North Indian woman with warm brown skin, long dark wavy hair, soft round face, small nose pin and large expressive eyes"
+MA = "a dignified 55 year old North Indian mother with a stern narrow face, grey streaked hair tied in a bun, red bindi, gold jhumka earrings, bottle green silk saree with a gold border"
+LOOK = ", still from a modern Hindi drama film, semi-realistic, natural skin texture, realistic proportions, soft cinematic lighting, rich warm colours, shallow depth of field, 35mm lens, vertical frame"
+SHOTS = {
+ 'left': f"Medium close-up of {GROOM}, sitting alone in a decorated wedding mandap at night, looking up in shock with wet eyes, lips slightly parted. The cushion beside him is empty with only a red bridal dupatta lying on it. Marigold garlands, small sacred fire glowing in front, blurred guests standing up behind him" + LOOK,
+ 'stir': "Crowded North Indian wedding at night under fairy lights and marigolds, a group of adult guests in sarees, kurtas and turbans gasping and whispering to each other, hands over mouths, shocked faces, looking toward the camera" + LOOK,
+ 'calm': f"Close-up of {MA}. She stands perfectly still and calm among blurred shocked wedding guests, eyes lowered, lips pressed together as if hiding something. Half of her face is in shadow, marigold garlands and fairy lights behind" + LOOK,
+ 'call': f"Close-up of {HER}, wearing a simple yellow haldi kurta, dark red mehndi on her hands, lying on her bed at night talking on a mobile phone, smiling shyly with love, soft bedside lamp, fairy lights on the wall" + LOOK,
+ 'hisphone': f"{HIM}, wearing a plain grey t-shirt, leaning on a terrace railing at night talking on a mobile phone and laughing softly, happy and in love, string lights and a small Indian town glowing behind him" + LOOK,
+ 'gossip': "Close-up of two middle-aged North Indian aunties in bright silk sarees and gold jewellery at a wedding, one whispering into the other's ear behind her hand, eyes looking sideways with suspicion, fairy lights blurred behind them" + LOOK,
+ 'doubt': f"Extreme close-up of the face of {GROOM}, looking down with hurt and doubt, jaw tight, one tear on his cheek, dark blurred background with orange wedding lights" + LOOK,
+ 'enter': f"{GROOM}, seen from behind, standing in the open doorway of a bride's bedroom at night, one hand on the door frame. The room is empty and dim, bed covered with a red bridal lehenga and scattered rose petals, open window with white curtains blowing in moonlight" + LOOK,
+ 'mehndi': "Close-up still life on a bed at night: a green mehndi cone, a small steel bowl of dark mehndi paste, red glass bangles, rose petals and a gold maang tikka left behind on a red bridal dupatta, warm lamp light, no people" + LOOK,
+ 'mirror': f"{GROOM}, seen in the reflection of a large plain dressing table mirror in a dim bedroom, stepping toward the mirror and staring at it, stunned. He is small in the lower part of the mirror. The upper half of the mirror is empty clear dark glass. An open red lipstick lies on the table, one warm lamp" + LOOK,
+ 'paper': "Close-up of a folded cream coloured paper lying on a dark wooden bedroom floor beside a fallen red rose and one broken red glass bangle, a strip of warm light from the door falling on it, the edge of a cream sherwani and a man's juttis stepping close, no text" + LOOK,
+ 'open': f"Close-up of the hands of an Indian groom in cream sherwani sleeves unfolding a creased cream paper covered with blurred handwriting in blue ink, his face out of focus above the paper, tense, warm lamp light" + LOOK,
+ 'mother': f"{MA}. She stands silently in the doorway of a dark bedroom at night, looking straight at the camera with guilty, cold eyes, one hand gripping her saree. Warm wedding lights glow behind her, her face half in shadow, dramatic and tense" + LOOK,
+ 'face': f"Close-up of {GROOM}, holding an opened letter low in the frame, lifting his eyes in disbelief and heartbreak, tears in his eyes, dark bedroom behind him, warm side light on his face" + LOOK,
+}
