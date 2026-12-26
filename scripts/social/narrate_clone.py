@@ -38,7 +38,7 @@ SR = 24000
 
 def spoken(text):
     # "!" and "?" read as cues to perform: the voice gets plain stops (the screen keeps them).
-    return re.sub(r"\s+", " ", text.replace("—", ",").replace("…", ",").replace("!", "।").replace("?", "।")).strip(" ,")
+    return re.sub(r"\s+", " ", text.replace("|", " ").replace("—", ",").replace("…", ",").replace("!", "।").replace("?", "।")).strip(" ,")
 
 
 def norm(text):
@@ -58,6 +58,19 @@ def load(path):
         import librosa
         x = librosa.resample(x, orig_sr=sr, target_sr=SR)
     return x
+
+
+def pitch_spread(x, sr):
+    """How much the pitch moves (5th to 95th percentile, in semitones): higher is livelier."""
+    import pyworld
+    f0, _ = pyworld.harvest(np.asarray(x, dtype=np.float64), sr, f0_floor=60, f0_ceil=500, frame_period=10)
+    v = f0[f0 > 0]
+    return float(12 * np.log2(np.percentile(v, 95) / np.percentile(v, 5))) if len(v) > 20 else 0.0
+
+
+# CLONE_EQ=note: the chain the Nachiketa reel used to brighten a dull phone voice note (applied after the cache)
+EQ = {"note": "highpass=f=75,equalizer=f=280:t=q:w=1:g=-2,equalizer=f=2200:t=q:w=0.7:g=6,highshelf=f=4000:g=6,"
+              "aexciter=amount=1.6:drive=6:freq=5500,acompressor=threshold=0.09:ratio=2.2:attack=8:release=120"}
 
 
 def synth(voice_dir, lines_path, out_dir):
@@ -86,7 +99,7 @@ def synth(voice_dir, lines_path, out_dir):
 
     def take(who, text, speed):
         """Generate, check with Whisper, retry on missing words; keep the best take."""
-        key = hashlib.sha1(json.dumps([open(ref[who][0], "rb").read().hex()[:4096], ref[who][1], text, speed, "v3-calm"]).encode()).hexdigest()[:16]
+        key = hashlib.sha1(json.dumps([open(ref[who][0], "rb").read().hex()[:4096], ref[who][1], text, speed, "v3-calm", os.environ.get("CLONE_EXPRESSIVE", ""), os.environ.get("CLONE_NFE", "32")]).encode()).hexdigest()[:16]
         hit = os.path.join(cache_dir, f"{key}.npz")
         # A cached take that scored below CLONE_RETAKE (default 0.6) is done again, with fresh seeds.
         retake = False
@@ -97,7 +110,8 @@ def synth(voice_dir, lines_path, out_dir):
                 return c["wav"], float(c["score"])
             print(f"   cached take scored {float(c['score']):.2f}: retaking")
             retake = True
-        best, best_score = None, -1
+        best, best_score, takes = None, -1, []
+        expressive = os.environ.get("CLONE_EXPRESSIVE") == "1"
         # CLONE_NFE (default 32) and CLONE_TRIES (default 3) trade quality for speed on a CPU; CLONE_GOOD is the
         # Whisper match that ends the retries early (default 0.88).
         for attempt in range(int(os.environ.get("CLONE_TRIES", "3"))):
@@ -141,10 +155,20 @@ def synth(voice_dir, lines_path, out_dir):
             if want and got and (missing or not near(want[0], got[:2]) or not near(want[-1], got[-2:])):
                 score = min(score, 0.55)
             print(f"   try {attempt + 1}: {score:.2f} heard «{heard.strip()}»")
+            takes.append((score, np.asarray(wav, dtype=np.float32)))
             if score > best_score:
                 best, best_score = np.asarray(wav, dtype=np.float32), score
-            if score >= float(os.environ.get("CLONE_GOOD", "0.88")):
+            if expressive:
+                # CLONE_EXPRESSIVE=1: always at least two takes; stop early only on a near-perfect one
+                if attempt >= 1 and best_score >= 0.97:
+                    break
+            elif score >= float(os.environ.get("CLONE_GOOD", "0.88")):
                 break
+        if expressive and len(takes) > 1:
+            # among the clearest takes, the one whose pitch moves most: lively, not flat ("nobody forgives a flat voice")
+            clear = [w for sc, w in takes if sc >= best_score - 0.015]
+            best = max(clear, key=lambda w: pitch_spread(w, SR))
+            print(f"   kept the liveliest of {len(clear)} clear takes: spread {pitch_spread(best, SR):.1f} semitones")
         np.savez(hit, wav=best, score=best_score)
         return best, best_score
 
@@ -197,6 +221,14 @@ def synth(voice_dir, lines_path, out_dir):
                         a, b = os.path.join(tmp, "a.wav"), os.path.join(tmp, "b.wav")
                         write(a, x, SR)
                         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a, "-af", f"atempo={1 + (1 - pace) * 0.6:.3f}", b], check=True)
+                        x = trim(read(b)[0], SR)
+                if os.environ.get("CLONE_EQ") in EQ:
+                    import subprocess, tempfile
+                    from animate_voice import read, write
+                    with tempfile.TemporaryDirectory() as tmp:
+                        a, b = os.path.join(tmp, "a.wav"), os.path.join(tmp, "b.wav")
+                        write(a, x / (np.abs(x).max() or 1) * 0.7, SR)
+                        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a, "-af", EQ[os.environ["CLONE_EQ"]], b], check=True)
                         x = trim(read(b)[0], SR)
                 # CLONE_ROOM=0.12 puts every cloned voice in the same small room (a short early-reflection tail), so
                 # two voices cloned from different phone recordings sound like people in one place.

@@ -154,12 +154,20 @@ function caption(t) {
   if (l.hideCap) { capEl.style.opacity = 0; capEl.dataset.line = ''; if (window.chachaBubble) chachaBubble(null, t); return; }
   if (l.bubble) { capEl.style.opacity = 0; capEl.dataset.line = ''; if (window.chachaBubble) chachaBubble(l.hideBubble ? null : l, t); return; }
   if (window.chachaBubble) chachaBubble(null, t);
-  const html = l.text.replace(l.key, `<span class="k">${l.key}</span>`);
-  if (capEl.dataset.line !== String(l.start)) { capEl.innerHTML = html; capEl.dataset.line = String(l.start); }
+  // "a|b|c": the line's caption beats, shown one at a time, each for its share of the letters
+  const beats = l.text.split('|');
+  const w = beats.map((b) => b.length), tot = w.reduce((x, y) => x + y, 0);
+  const u = clamp((t - l.start - 0.1) / Math.max(0.3, l.end - l.start - 0.3));
+  let bi = 0, acc = 0;
+  for (; bi < beats.length - 1; bi++) { acc += w[bi] / tot; if (u < acc) break; }
+  const html = beats[bi].replace(l.key, `<span class="k">${l.key}</span>`);
+  const tag = `${l.start}#${bi}`;
+  const b0 = l.start + (tot ? (w.slice(0, bi).reduce((x, y) => x + y, 0) / tot) * (l.end - l.start - 0.3) : 0);
+  if (capEl.dataset.line !== tag) { capEl.innerHTML = html; capEl.dataset.line = tag; }
   capEl.style.top = `${CAP_Y[l.scene]}px`;
-  const k = clamp((t - l.start) / 0.2);
+  const k = clamp((t - (beats.length > 1 ? b0 : l.start)) / 0.16);
   capEl.style.opacity = k;
-  capEl.style.transform = `translateY(${(1 - k) * 12}px)`;
+  capEl.style.transform = `translateY(${(1 - k) * 12}px) scale(${0.96 + 0.04 * k})`;
 }
 function runReel(SCENES) {
   const SCENE_ROOT = Object.fromEntries(Object.keys(SCENES).map((k) => [k, SCENES[k].root]));

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>कथा के कड़वे सच: इक्कीस दिन… ये दरवाज़ा कोई नहीं खोलेगा!</title>
+<!--
+  कथा के कड़वे सच, Puri: why Lord Jagannath has no hands. The Purushottama-kshetra legend (told as कथा): King
+  Indradyumna found a sacred log in the sea; no craftsman could carve it; an old carpenter agreed on one condition, that
+  no one open the door for 21 days; after about two weeks the sounds stopped; the anxious queen made the king open it;
+  the carpenter had vanished and the three deities, Jagannath, Balabhadra and Subhadra, stood unfinished, without hands
+  or feet; a voice told the king to worship them as they were. Open loop: who was the carpenter (part 2).
+  Built from the Nachiketa reel's lessons (the story session's chat): cold open on the most dramatic line in huge type;
+  a "बात बस इतनी सी थी" flashback; tension that climbs; captions in 2-5-word beats with one gold key word, Yatra One
+  with a thick outline; coloured leather puppets laid on the lit cloth with multiply, punched holes; the cloth's colour
+  follows the mood; near-silence and real sounds only on events; one storyteller voice, three takes a line, the liveliest
+  clear take kept, brightened with the voice-note EQ. The deities are drawn in the Pattachitra manner, and shown only at
+  the reveal.
+  Render: SOCIAL_CLONE_FOR=narrator CLONE_EXPRESSIVE=1 CLONE_EQ=note CLONE_NFE=24 ... npm run social:reel -- content/reels/katha-02-jagannath --narrate <kokoro dir> [--variant b]
+-->
+<link rel="stylesheet" href="../mandir-kit/kit.css">
+<style>
+  @font-face { font-family: Yatra; src: url(../fonts/YatraOne-Regular.ttf); }
+  #panel { position: absolute; left: 0; right: 0; top: 1330px; bottom: 0; background: #1A0B08; border-top: 10px dotted #C23A22; }
+  #cap { font-family: Yatra, serif; font-size: 92px; line-height: 1.18; color: #FFF3D6; left: 50px; right: 50px;
+    -webkit-text-stroke: 3px #2A0C06; paint-order: stroke fill; text-shadow: 0 6px 0 #2A0C06; }
+  #cap .k { color: #FFC94A; }
+  #open { position: absolute; left: 36px; right: 36px; top: 1380px; text-align: center; }
+  #open .lead { font-family: Yatra, serif; font-size: 58px; color: #FFF3D6; -webkit-text-stroke: 2px #2A0C06; paint-order: stroke fill; }
+  #open .shout { font-family: Yatra, serif; font-size: 112px; line-height: 1.1; color: #FFC94A; margin-top: 14px; text-wrap: balance;
+    -webkit-text-stroke: 4px #2A0C06; paint-order: stroke fill; text-shadow: 0 8px 0 #2A0C06; }
+  #badge { top: 120px; }
+  #endcard .t1 { font-family: Yatra, serif; }
+</style>
+</head>
+<body>
+<svg id="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="layer" id="spot"></div>
+<div class="layer" id="grain"></div>
+<div class="layer" id="vignette"></div>
+<div class="layer"><div id="panel"></div></div>
+<div class="layer" id="endcard" style="opacity:0">
+  <div class="t0">कथा के कड़वे सच · जगन्नाथ पुरी</div>
+  <div class="t1">भगवान के हाथ क्यों नहीं हैं?</div>
+  <div class="t2">राजा इंद्रद्युम्न और बूढ़े बढ़ई की कथा</div>
+  <div class="q">आप राजा होते, तो दरवाज़ा खोलते? 👇<br>भाग 2: वो बूढ़ा बढ़ई कौन था? फ़ॉलो कीजिए</div>
+  <div class="src">कथा: पुरुषोत्तम क्षेत्र की परंपरा (स्कंद पुराण के पुरुषोत्तम माहात्म्य से जुड़ी लोक-कथा) · जय जगन्नाथ 🙏</div>
+</div>
+<div class="layer"><div id="badge">कथा के कड़वे सच · <b>जगन्नाथ पुरी</b></div></div>
+<div class="layer"><div id="open"><div class="lead"></div><div class="shout">इक्कीस दिन… ये दरवाज़ा कोई नहीं खोलेगा!</div></div></div>
+<div class="layer"><div id="cap"></div></div>
+
+<script>
+const VARIANT = location.hash === '#b' ? 'b' : 'a';
+const N = (text, key, extra = {}) => ({ text, voice: 'narrator', key, ...extra });
+const BEATS = [
+  { scene: 'door', beat: 'hook', ...N('इक्कीस दिन तक… ये दरवाज़ा कोई नहीं खोलेगा!', 'दरवाज़ा', { mood: 'loud', hideCap: true, snd: ['impact', -14] }) },
+  { scene: 'door', beat: 'why', ...N('और इसी दरवाज़े की वजह से…|आज भगवान जगन्नाथ के|हाथ नहीं हैं।', 'हाथ') },
+  { scene: 'sea', beat: 'log', ...N('बात बस इतनी सी थी।|राजा इंद्रद्युम्न को|समुद्र में एक पवित्र लकड़ी मिली।', 'लकड़ी', { snd: ['wind', -20] }) },
+  { scene: 'sea', beat: 'nobody', ...N('उससे भगवान की मूर्ति बननी थी।|पर कोई कारीगर|उसे गढ़ ही नहीं पाया।', 'गढ़') },
+  { scene: 'door', beat: 'old', ...N('फिर आया एक बूढ़ा बढ़ई।|बोला: मैं बनाऊँगा।|पर मेरी एक शर्त है।', 'शर्त', { snd: ['steps', -16] }) },
+  { scene: 'work', beat: 'knock', ...N('दरवाज़ा बंद हुआ।|और अंदर से दिन-रात|ठक-ठक की आवाज़ आती रही।', 'ठक-ठक', { snd: ['door', -18] }) },
+  { scene: 'work', beat: 'quiet', ...N('दो हफ़्ते बीते।|और फिर…|अचानक सब शांत हो गया।', 'शांत') },
+  { scene: 'queen', beat: 'queen', ...N('रानी घबरा गईं।|कहीं वो बूढ़ा|भूखा-प्यासा मर तो नहीं गया?', 'घबरा') },
+  { scene: 'queen', beat: 'open', ...N('रानी की ज़िद पर…|राजा ने दरवाज़ा|खोल दिया।', 'खोल', { snd: ['door', -10] }) },
+  { scene: 'trio', beat: 'trio', ...N('अंदर बढ़ई ग़ायब था।|और सामने थे तीन भगवान…|जगन्नाथ, बलभद्र और सुभद्रा।', 'तीन भगवान', { snd: ['bowl', -8] }) },
+  { scene: 'trio', beat: 'half', ...N('अधूरे।|ना हाथ, ना पैर।|बस बड़ी-बड़ी गोल आँखें।', 'अधूरे') },
+  { scene: 'trio', beat: 'voice', ...N('राजा रो पड़े।|तभी आवाज़ आई:|मुझे ऐसे ही पूजो।', 'ऐसे ही', { snd: ['chimes', -14] }) },
+  { scene: 'loop', beat: 'who', ...N('पर वो बूढ़ा बढ़ई|आख़िर था कौन…|जो बिना कुछ लिए ग़ायब हो गया?', 'कौन', { snd: ['impact', -16] }) },
+];
+const CAP_Y = { door: 1420, sea: 1420, work: 1420, queen: 1420, trio: 1420, loop: 1420 };
+const EP = { endLen: 4.5 };
+</script>
+<script src="../mandir-kit/kit.js"></script>
+<script>
+// ---------------- the lit cloth: its colour follows the mood ----------------
+const PAL = {
+  anger: ['#FFE2A0', '#EE6A2C', '#6D0F12'], day: ['#FFF0B8', '#F2A53C', '#8A2F14'], night: ['#FDEEC4', '#7FA3A8', '#18304A'],
+  gold: ['#FFF6D0', '#F6B73C', '#9A3412'], dawn: ['#FFE8C8', '#E98A5A', '#4A1A3A'],
+};
+let CLOTH = 0;
+function cloth(parent, pal) {
+  const g = el('g', {}, parent);
+  const [a, b, c] = PAL[pal];
+  el('rect', { x: -500, y: -800, width: 2080, height: 2140, fill: radial('cl' + (CLOTH++), [[0, a], [0.55, b], [1, c]], '50%', '58%', '72%') }, g);
+  for (let k = 0; k < 16; k++) el('path', { d: `M${k * 72},-200 l0,1530`, stroke: c, 'stroke-width': 2, opacity: 0.12 }, g);
+  el('rect', { x: -40, y: 200, width: 1160, height: 46, fill: '#7A1414' }, g);
+  for (let k = 0; k < 30; k++) el('path', { d: `M${k * 40 - 20},246 q20,30 40,0`, fill: '#7A1414' }, g);
+  dotsAlong(g, 'M0,224 L1080,224', '#FFC94A', 54, 5, 0.95);
+  el('rect', { x: -40, y: 1240, width: 1160, height: 100, fill: '#4A140A' }, g);
+  return g;
+}
+// ---------------- coloured leather puppets ----------------
+const INK2 = '#210A08', HOLE = '#FFF1C8';
+const FACE = 'M-26,12 C-30,-6 -66,-28 -66,-78 C-66,-136 -22,-160 14,-152 C46,-146 58,-122 58,-104 L62,-92 L86,-66 C86,-58 76,-56 68,-56 L77,-46 L67,-40 L73,-31 L63,-25 C62,-8 40,-3 26,-6 L28,12 Z';
+const ink = (w = 5) => ({ stroke: INK2, 'stroke-width': w, 'stroke-linejoin': 'round' });
+function holes(g, d, n, r = 4.5) { dotsAlong(g, d, HOLE, n, r, 1); }
+function eye(g, x, y, s = 1) {
+  el('path', { d: `M${x - 20 * s},${y + 2 * s} Q${x},${y - 17 * s} ${x + 22 * s},${y} Q${x + 2 * s},${y + 14 * s} ${x - 20 * s},${y + 2 * s}Z`, fill: HOLE }, g);
+  el('circle', { cx: x + 4 * s, cy: y - 1 * s, r: 7.5 * s, fill: INK2 }, g);
+  el('path', { d: `M${x - 26 * s},${y - 13 * s} Q${x},${y - 30 * s} ${x + 25 * s},${y - 15 * s}`, stroke: INK2, 'stroke-width': 5 * s, fill: 'none' }, g);
+}
+// o: skin, cloth, cloth2, crown, beard (white), hair, female, old
+function puppet(parent, x, y, s, o) {
+  const g = el('g', { style: 'mix-blend-mode: multiply' }, parent);
+  const body = el('g', {}, g);
+  if (o.female) {
+    el('path', { d: 'M-50,-300 C-70,-200 -100,-80 -120,0 L120,0 C100,-80 70,-200 50,-300 Z', fill: o.cloth, ...ink() }, body);
+    el('path', { d: 'M-40,-300 C10,-250 60,-120 110,-10', stroke: o.cloth2, 'stroke-width': 30, fill: 'none' }, body);
+    holes(body, 'M-112,-20 C-40,-6 40,-6 112,-20', 11);
+  } else {
+    el('path', { d: 'M-46,-150 L-60,0 L-10,0 L0,-120 L10,0 L60,0 L46,-150 Z', fill: o.cloth2, ...ink() }, body);
+    el('path', { d: 'M-58,-310 C-70,-240 -66,-180 -52,-140 L52,-140 C66,-180 70,-240 58,-310 C30,-330 -30,-330 -58,-310 Z', fill: o.cloth, ...ink() }, body);
+    holes(body, 'M-50,-150 C-10,-136 10,-136 50,-150', 7);
+    holes(body, 'M-46,-60 L-46,-10', 4, 3.5); holes(body, 'M46,-60 L46,-10', 4, 3.5);
+  }
+  holes(body, 'M-40,-290 C-12,-276 12,-276 40,-290', 6, 4);
+  const head = el('g', { transform: 'translate(0,-318) scale(0.62)' }, body);
+  el('path', { d: FACE, fill: o.skin, ...ink(6) }, head);
+  if (o.hair) el('path', { d: 'M58,-112 C40,-128 20,-112 -4,-112 C-18,-108 -16,-84 -26,-70 C-34,-52 -56,-46 -62,-58 C-76,-100 -62,-166 4,-164 C40,-163 60,-140 58,-112Z', fill: o.hair, ...ink(4) }, head);
+  if (o.female) el('path', { d: 'M-40,-150 C-90,-150 -100,-80 -70,-50 C-60,-80 -50,-110 -20,-140 Z', fill: o.hair || '#2A0F12', ...ink(4) }, head);
+  if (o.beard) {
+    el('path', { d: 'M58,-118 C36,-128 8,-120 -10,-104 C-20,-84 -26,-58 -44,-40 C-70,-52 -80,-108 -62,-134 C-40,-172 48,-170 58,-118Z', fill: o.beard, ...ink(4) }, head);
+    el('path', { d: 'M70,-52 C40,-58 10,-58 -20,-72 C-34,-30 -10,40 34,112 C46,60 82,10 70,-52Z', fill: o.beard, ...ink(5) }, head);
+  }
+  if (o.crown) {
+    el('path', { d: 'M-70,-118 C-78,-160 -60,-176 -56,-200 C-46,-250 -20,-280 4,-330 C24,-280 52,-250 60,-200 C62,-172 70,-158 64,-126 C26,-146 -30,-142 -70,-118Z', fill: '#E8B23C', ...ink(6) }, head);
+    holes(head, 'M-60,-140 C-20,-160 20,-160 58,-144', 9, 5); el('circle', { cx: 2, cy: -220, r: 14, fill: '#C23A22', ...ink(3) }, head);
+  }
+  eye(head, 30, -84, 1);
+  if (o.female) { el('circle', { cx: 52, cy: -110, r: 6, fill: '#C23A22' }, head); el('circle', { cx: -30, cy: -50, r: 12, fill: '#E8B23C', ...ink(3) }, head); }
+  const arm = el('path', { stroke: INK2, 'stroke-width': 30, 'stroke-linecap': 'round', fill: 'none' }, body);
+  const armIn = el('path', { stroke: o.skin, 'stroke-width': 20, 'stroke-linecap': 'round', fill: 'none' }, body);
+  const tool = el('g', { opacity: o.chisel ? 1 : 0 }, body);
+  el('rect', { x: -6, y: -44, width: 12, height: 60, fill: '#8A6A3A', ...ink(3) }, tool); el('path', { d: 'M-8,16 L8,16 L4,40 L-4,40 Z', fill: '#B8B6B0', ...ink(3) }, tool);
+  return {
+    g,
+    pose({ reach = 0, facing = 1, age = o.old ? 0.5 : 0, dx = 0, dy = 0, bob = 0, fade = 1, t = 0, kneel = 0 } = {}) {
+      g.setAttribute('transform', `translate(${x + dx},${y + dy - Math.abs(Math.sin(t * 4)) * 6 * bob}) scale(${s * facing},${s * (1 - 0.06 * age - 0.2 * kneel)})`);
+      g.setAttribute('opacity', fade);
+      body.setAttribute('transform', `rotate(${age * 12 + kneel * 10} 0 -40)`);
+      const hx = lerp(46, 160, reach), hy = lerp(-160, -300, reach);
+      const d = `M40,-290 Q${hx - 8},${(hy - 290) / 2 + 30} ${hx},${hy}`;
+      arm.setAttribute('d', d); armIn.setAttribute('d', d);
+      tool.setAttribute('transform', `translate(${hx},${hy}) rotate(${-20 + reach * 40})`);
+    },
+  };
+}
+// ---------------- the three deities, in the Pattachitra manner (shown only at the reveal) ----------------
+function deity(parent, x, y, s, face, robe, roundEyes) {
+  const g = el('g', { transform: `translate(${x},${y}) scale(${s})` }, parent);
+  el('path', { d: 'M-80,0 L-100,-200 L100,-200 L80,0 Z', fill: robe, ...ink(6) }, g);
+  dotsAlong(g, 'M-90,-60 L90,-60', '#FFE07A', 9, 6, 1);
+  el('path', { d: 'M-150,-260 L-100,-250 L-100,-210 L-150,-220 Z M150,-260 L100,-250 L100,-210 L150,-220 Z', fill: face, ...ink(6) }, g);
+  el('path', { d: 'M-110,-200 C-130,-300 -120,-420 0,-430 C120,-420 130,-300 110,-200 Z', fill: face, ...ink(7) }, g);
+  el('path', { d: 'M-120,-400 C-110,-470 -60,-500 0,-520 C60,-500 110,-470 120,-400 C60,-420 -60,-420 -120,-400 Z', fill: '#E8B23C', ...ink(6) }, g);
+  dotsAlong(g, 'M-100,-420 C-40,-440 40,-440 100,-420', '#C23A22', 9, 6, 1);
+  el('circle', { cx: 0, cy: -500, r: 14, fill: '#C23A22', ...ink(3) }, g);
+  const ew = roundEyes ? 40 : 34, eh = roundEyes ? 40 : 26;
+  [-52, 52].forEach((ex) => {
+    el('ellipse', { cx: ex, cy: -320, rx: ew + 6, ry: eh + 6, fill: '#C23A22', ...ink(4) }, g);
+    el('ellipse', { cx: ex, cy: -320, rx: ew, ry: eh, fill: '#FFFDF4', ...ink(3) }, g);
+    el('circle', { cx: ex, cy: -320, r: roundEyes ? 16 : 13, fill: INK2 }, g);
+  });
+  el('path', { d: 'M-50,-250 Q0,-212 50,-250', stroke: '#C23A22', 'stroke-width': 12, fill: 'none', 'stroke-linecap': 'round' }, g);
+  el('path', { d: 'M-12,-370 L0,-392 L12,-370 Z', fill: face === '#1E1A1A' ? '#E8B23C' : '#C23A22' }, g);
+  return g;
+}
+function door(parent, x, y, w, h) {
+  const g = el('g', {}, parent);
+  el('rect', { x: x - w / 2 - 30, y: y - h - 30, width: w + 60, height: h + 30, fill: '#5A2A12', ...ink(6) }, g);
+  const leafL = el('g', {}, g), leafR = el('g', {}, g);
+  [[leafL, -1], [leafR, 1]].forEach(([lf, sd]) => {
+    el('rect', { x: sd < 0 ? x - w / 2 : x, y: y - h, width: w / 2, height: h, fill: '#8A4A22', ...ink(5) }, lf);
+    for (let k = 1; k < 5; k++) el('path', { d: `M${sd < 0 ? x - w / 2 : x},${y - h + (k * h) / 5} l${w / 2},0`, stroke: INK2, 'stroke-width': 3, opacity: 0.6 }, lf);
+    el('circle', { cx: x + sd * 22, cy: y - h / 2, r: 9, fill: '#E8B23C', ...ink(3) }, lf);
+  });
+  return { g, leafL, leafR, open(k) { leafL.setAttribute('transform', `translate(${x - w / 2},0) scale(${1 - 0.85 * k},1) translate(${-(x - w / 2)},0)`); leafR.setAttribute('transform', `translate(${x + w / 2},0) scale(${1 - 0.85 * k},1) translate(${-(x + w / 2)},0)`); } };
+}
+const scene = (pal) => { const S = { root: el('g', { opacity: 0 }) }; S.cam = el('g', {}, S.root); cloth(S.cam, pal); return S; };
+const KING = { skin: '#B5622C', cloth: '#3A5A9A', cloth2: '#C23A22', crown: 1, hair: '#2A0F12' };
+const OLD = { skin: '#8D5A3C', cloth: '#D99A22', cloth2: '#B5622C', beard: '#ECE2C8', old: 1, chisel: 1 };
+const QUEEN = { skin: '#C8752F', cloth: '#A8301F', cloth2: '#E8B23C', female: 1, hair: '#2A0F12' };
+
+const D = scene('anger');
+D.door = door(D.cam, 540, 1240, 240, 520);
+D.old = puppet(D.cam, 230, 1240, 1.5, OLD);
+D.king = puppet(D.cam, 860, 1240, 1.5, KING);
+const Sea = scene('day');
+Sea.waves = [0, 1, 2].map((k) => el('path', { fill: ['#2F6A8A', '#3E7FA0', '#4E94B4'][k], opacity: 0.95, ...ink(4) }, Sea.cam));
+Sea.log = el('g', {}, Sea.cam);
+el('ellipse', { cx: 0, cy: 0, rx: 230, ry: 40, fill: '#7A4A22', ...ink(6) }, Sea.log);
+el('path', { d: 'M-200,-6 C-100,-20 100,-20 200,-6', stroke: '#4A2A12', 'stroke-width': 5, fill: 'none' }, Sea.log);
+Sea.glow = el('ellipse', { cx: 0, cy: -10, rx: 300, ry: 90, fill: '#FFF6D0', opacity: 0.6, filter: SOFT }, Sea.log);
+Sea.king = puppet(Sea.cam, 200, 1240, 1.4, KING);
+Sea.broken = el('g', { opacity: 0 }, Sea.cam);
+[[700, -30], [820, 20], [930, -10]].forEach(([bx, r]) => { const b = el('g', { transform: `translate(${bx},1180) rotate(${r})` }, Sea.broken); el('rect', { x: -8, y: -60, width: 16, height: 60, fill: '#8A6A3A', ...ink(3) }, b); el('path', { d: 'M-10,0 L10,0 L2,14 L8,22 L-6,30 Z', fill: '#B8B6B0', ...ink(3) }, b); });
+const W = scene('night');
+W.door = door(W.cam, 540, 1240, 360, 640);
+W.slit = el('rect', { x: 360, y: 1226, width: 360, height: 14, fill: '#FFE07A', filter: GLOW }, W.cam);
+W.knock = [0, 1].map((k) => { const t = el('text', { x: k ? 800 : 250, y: k ? 700 : 820, 'text-anchor': 'middle', 'font-family': 'Yatra', 'font-size': 96, fill: '#FFF3D6', stroke: INK2, 'stroke-width': 6, 'paint-order': 'stroke', opacity: 0 }, W.cam); t.textContent = 'ठक!'; return t; });
+W.days = el('text', { x: 540, y: 470, 'text-anchor': 'middle', 'font-family': 'Yatra', 'font-size': 84, fill: '#FFF3D6', stroke: INK2, 'stroke-width': 6, 'paint-order': 'stroke' }, W.cam);
+const Q = scene('dawn');
+Q.door = door(Q.cam, 700, 1240, 300, 560);
+Q.burst = el('path', { d: 'M550,1240 L550,680 L850,680 L850,1240 Z', fill: '#FFF6D0', opacity: 0, filter: GLOW }, Q.cam);
+Q.queen = puppet(Q.cam, 230, 1240, 1.45, QUEEN);
+Q.king = puppet(Q.cam, 430, 1240, 1.5, KING);
+const T = scene('gold');
+T.halo = el('ellipse', { cx: 540, cy: 860, rx: 560, ry: 420, fill: '#FFF6D0', opacity: 0, filter: SOFT }, T.cam);
+T.stand = el('path', { d: 'M90,1240 L990,1240 L960,1160 L120,1160 Z', fill: '#A8301F', ...ink(6) }, T.cam);
+dotsAlong(T.cam, 'M130,1200 L950,1200', '#FFE07A', 26, 7, 1);
+T.trio = el('g', { opacity: 0 }, T.cam);
+deity(T.trio, 230, 1160, 0.98, '#F5EEDC', '#C23A22', true);     // Balabhadra: white, on the left
+deity(T.trio, 540, 1160, 0.78, '#F2C14E', '#2E7D4E', false);    // Subhadra: yellow, smallest, in the middle
+deity(T.trio, 850, 1160, 0.95, '#1E1A1A', '#E8B23C', true);     // Jagannath: dark, on the right
+T.rays = el('g', { opacity: 0 }, T.cam);
+for (let k = 0; k < 18; k++) { const a = (k / 18) * Math.PI * 2; el('path', { d: `M${540 + Math.cos(a) * 520},${760 + Math.sin(a) * 520} L${540 + Math.cos(a) * 640},${760 + Math.sin(a) * 640}`, stroke: '#FFF6D0', 'stroke-width': 10, 'stroke-linecap': 'round' }, T.rays); }
+T.king = puppet(T.cam, 1010, 1240, 0.9, KING);
+const L = scene('night');
+L.room = el('path', { d: 'M180,1240 L180,560 L900,560 L900,1240 Z', fill: '#3A1E10', opacity: 0.85, ...ink(5) }, L.cam);
+L.light = el('path', { d: 'M640,1240 L760,560 L900,560 L900,1240 Z', fill: '#FFF6D0', opacity: 0.55, filter: SOFT }, L.cam);
+L.chisel = el('g', { transform: 'translate(420,1215) rotate(-80) scale(1.6)' }, L.cam);
+el('rect', { x: -6, y: -44, width: 12, height: 60, fill: '#8A6A3A', ...ink(3) }, L.chisel); el('path', { d: 'M-8,16 L8,16 L4,40 L-4,40 Z', fill: '#B8B6B0', ...ink(3) }, L.chisel);
+L.steps = [0, 1, 2, 3, 4].map((k) => el('ellipse', { cx: 500 + k * 60, cy: 1225 - k * 4, rx: 16, ry: 8, fill: INK2, opacity: 0 }, L.cam));
+L.old = puppet(L.cam, 820, 1240, 1.3, OLD);
+L.q = el('text', { x: 540, y: 520, 'text-anchor': 'middle', 'font-family': 'Yatra', 'font-size': 200, fill: '#FFF3D6', stroke: INK2, 'stroke-width': 8, 'paint-order': 'stroke', opacity: 0 }, L.cam); L.q.textContent = '?';
+
+// ---------------- scenes ----------------
+const openEl = document.getElementById('open');
+openEl.querySelector('.lead').textContent = VARIANT === 'b' ? 'जगन्नाथ के हाथ क्यों नहीं हैं? क्योंकि किसी ने कहा था:' : 'एक बूढ़े बढ़ई ने राजा से कहा:';
+const SCENES = {
+  door: { root: D.root, draw(t) {
+    const oldBeat = t >= at('old');
+    shoot(D.cam, lerp(1.0, 1.04, clamp(t / 5)), 540, 760);
+    D.door.open(0);
+    D.old.pose({ reach: t < at('why') ? 1 : oldBeat ? 0.8 : 0.4, t, bob: t < at('why') ? 0.4 : 0 });
+    D.king.pose({ facing: -1, reach: 0.1, t });
+    return [oldBeat ? 300 : 300, 820, 620];
+  } },
+  sea: { root: Sea.root, draw(t) {
+    shoot(Sea.cam, 1.0, 540, 740);
+    Sea.waves.forEach((p, k) => { const y0 = 1060 + k * 60, a = 18 - k * 4, ph = t * (1.2 + k * 0.3) + k; let d = `M-60,1340 L-60,${y0}`; for (let x = -60; x <= 1140; x += 60) d += ` Q${x + 30},${y0 - a * Math.sin(ph + x / 90)} ${x + 60},${y0}`; p.setAttribute('d', d + ' L1140,1340 Z'); });
+    const lg = t < at('nobody') ? 1 : 0;
+    Sea.log.setAttribute('transform', `translate(${lg ? 640 : 760},${lg ? 1080 + Math.sin(t * 2) * 10 : 1150}) rotate(${lg ? Math.sin(t * 1.5) * 3 : 0})`);
+    Sea.glow.setAttribute('opacity', (0.45 + 0.15 * Math.sin(t * 3)).toFixed(2));
+    Sea.broken.setAttribute('opacity', t >= at('nobody') + 1.6 ? 1 : 0);
+    Sea.king.pose({ reach: lg ? 0.9 : 0.3, t });
+    return [620, 980, 640];
+  } },
+  work: { root: W.root, draw(t) {
+    shoot(W.cam, 1.0, 540, 760);
+    W.door.open(0);
+    const quiet = t >= at('quiet') + 2.0;
+    W.knock.forEach((k, i) => { const ph = (t * 1.6 + i * 0.5) % 1; k.setAttribute('opacity', quiet ? 0 : (ph < 0.3 ? 1 : 0)); k.setAttribute('transform', `rotate(${i ? 8 : -8} ${i ? 800 : 250} ${i ? 700 : 820})`); });
+    W.slit.setAttribute('opacity', quiet ? 0.15 : 0.8 + 0.2 * Math.sin(t * 9));
+    const day = t < at('quiet') ? Math.min(13, 1 + Math.floor((t - at('knock')) * 3)) : 14;
+    W.days.textContent = `दिन ${day.toLocaleString('hi-IN')}`;
+    return [540, 900, 640];
+  } },
+  queen: { root: Q.root, draw(t) {
+    shoot(Q.cam, 1.0, 540, 740);
+    const k = t >= at('open') + 1.4 ? clamp((t - at('open') - 1.4) / 0.6) : 0;
+    Q.door.open(ease(k));
+    Q.burst.setAttribute('opacity', (0.9 * k).toFixed(2));
+    Q.queen.pose({ reach: t < at('open') ? 0.6 + 0.2 * Math.sin(t * 6) : 0.9, t, bob: t < at('open') ? 0.6 : 0 });
+    Q.king.pose({ reach: t >= at('open') ? 1 : 0.2, dx: t >= at('open') ? 60 * clamp((t - at('open')) / 1.2) : 0, t });
+    return [k > 0 ? 700 : 330, 900, 640];
+  } },
+  trio: { root: T.root, draw(t) {
+    const zoom = t >= at('half') && t < at('voice') ? 1.18 : 1.0;
+    shoot(T.cam, lerp(zoom, zoom * 1.03, clamp((t - at('trio')) / 10)), 540, zoom > 1 ? 800 : 760);
+    const r = clamp((t - at('trio') - 1.2) / 1.2);
+    T.trio.setAttribute('opacity', r.toFixed(2));
+    T.halo.setAttribute('opacity', (0.6 * r * (0.85 + 0.15 * Math.sin(t * 2))).toFixed(2));
+    T.rays.setAttribute('opacity', (t >= at('voice') + 1.4 ? 0.85 : 0).toString());
+    T.rays.setAttribute('transform', `rotate(${t * 6} 540 760)`);
+    T.king.g.setAttribute('opacity', t >= at('voice') ? 1 : 0);
+    T.king.pose({ facing: -1, kneel: t >= at('voice') ? clamp((t - at('voice')) / 0.8) : 0, reach: 0.2, t });
+    return [540, 800, 700];
+  } },
+  loop: { root: L.root, draw(t) {
+    shoot(L.cam, lerp(1.0, 1.06, clamp((t - at('who')) / 6)), 540, 820);
+    const k = clamp((t - at('who') - 0.6) / 2.6);
+    L.old.pose({ fade: 1 - k, dx: 60 * k, t });
+    L.steps.forEach((s, i) => s.setAttribute('opacity', clamp(k * 5 - i) * 0.7));
+    L.q.setAttribute('opacity', clamp((t - at('who') - 2.6) / 0.5).toFixed(2));
+    return [760, 900, 640];
+  } },
+};
+runReel(SCENES);
+const _render = window.render;
+window.render = (t) => { _render(t); openEl.style.opacity = t < at('why') - 0.1 ? 1 : 0; };
+</script>
+</body>
+</html>
