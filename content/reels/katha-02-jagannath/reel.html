@@ -57,7 +57,7 @@ const BEATS = [
   { scene: 'door', beat: 'why', ...N('और इसी दरवाज़े की वजह से…|आज भगवान जगन्नाथ के|हाथ नहीं हैं।', 'हाथ') },
   { scene: 'sea', beat: 'log', ...N('बात बस इतनी सी थी।|राजा इंद्रद्युम्न को|समुद्र में एक पवित्र लकड़ी मिली।', 'लकड़ी', { snd: ['wind', -20] }) },
   { scene: 'sea', beat: 'nobody', ...N('उससे भगवान की मूर्ति बननी थी।|पर कोई कारीगर|उसे गढ़ ही नहीं पाया।', 'गढ़') },
-  { scene: 'door', beat: 'old', ...N('फिर आया एक बूढ़ा बढ़ई।|बोला: मैं बनाऊँगा।|पर मेरी एक शर्त है।', 'शर्त', { snd: ['steps', -16] }) },
+  { scene: 'door', beat: 'old', ...N('फिर आया एक बूढ़ा बढ़ई।|बोला: ये मूर्ति मैं बनाऊँगा।|पर मेरी एक शर्त है।', 'शर्त', { snd: ['steps', -16] }) },
   { scene: 'work', beat: 'knock', ...N('दरवाज़ा बंद हुआ।|और अंदर से दिन-रात|ठक-ठक की आवाज़ आती रही।', 'ठक-ठक', { snd: ['door', -18] }) },
   { scene: 'work', beat: 'quiet', ...N('दो हफ़्ते बीते।|और फिर…|अचानक सब शांत हो गया।', 'शांत') },
   { scene: 'queen', beat: 'queen', ...N('रानी घबरा गईं।|कहीं वो बूढ़ा|भूखा-प्यासा मर तो नहीं गया?', 'घबरा') },
@@ -227,17 +227,23 @@ L.q = el('text', { x: 540, y: 520, 'text-anchor': 'middle', 'font-family': 'Yatr
 // ---------------- scenes ----------------
 const openEl = document.getElementById('open');
 openEl.querySelector('.lead').textContent = VARIANT === 'b' ? 'जगन्नाथ के हाथ क्यों नहीं हैं? क्योंकि किसी ने कहा था:' : 'एक बूढ़े बढ़ई ने राजा से कहा:';
+// Tighter framing for every scene: the figures fill the panel (they stood small at the
+// bottom with empty wall above). ZM zooms in; DY lowers the camera's aim onto the figures.
+const ZM = 1.2, DY = 250;
+const shootZ = (cam, z, cx, cy) => shoot(cam, z * ZM, cx, cy + DY);
+// Spotlights were placed for the wide shot; move them with the camera.
+const spotZ = ([x, y, r]) => [540 + (x - 540) * ZM, 960 + (y - 960 - DY) * ZM + DY * 0, r * ZM];
 const SCENES = {
   door: { root: D.root, draw(t) {
     const oldBeat = t >= at('old');
-    shoot(D.cam, lerp(1.0, 1.04, clamp(t / 5)), 540, 760);
+    shootZ(D.cam, lerp(1.0, 1.04, clamp(t / 5)), 540, 760);
     D.door.open(0);
     D.old.pose({ reach: t < at('why') ? 1 : oldBeat ? 0.8 : 0.4, t, bob: t < at('why') ? 0.4 : 0 });
     D.king.pose({ facing: -1, reach: 0.1, t });
     return [oldBeat ? 300 : 300, 820, 620];
   } },
   sea: { root: Sea.root, draw(t) {
-    shoot(Sea.cam, 1.0, 540, 740);
+    shootZ(Sea.cam, 1.0, 540, 740);
     Sea.waves.forEach((p, k) => { const y0 = 1060 + k * 60, a = 18 - k * 4, ph = t * (1.2 + k * 0.3) + k; let d = `M-60,1340 L-60,${y0}`; for (let x = -60; x <= 1140; x += 60) d += ` Q${x + 30},${y0 - a * Math.sin(ph + x / 90)} ${x + 60},${y0}`; p.setAttribute('d', d + ' L1140,1340 Z'); });
     const lg = t < at('nobody') ? 1 : 0;
     Sea.log.setAttribute('transform', `translate(${lg ? 640 : 760},${lg ? 1080 + Math.sin(t * 2) * 10 : 1150}) rotate(${lg ? Math.sin(t * 1.5) * 3 : 0})`);
@@ -247,7 +253,7 @@ const SCENES = {
     return [620, 980, 640];
   } },
   work: { root: W.root, draw(t) {
-    shoot(W.cam, 1.0, 540, 760);
+    shootZ(W.cam, 1.0, 540, 760);
     W.door.open(0);
     const quiet = t >= at('quiet') + 2.0;
     W.knock.forEach((k, i) => { const ph = (t * 1.6 + i * 0.5) % 1; k.setAttribute('opacity', quiet ? 0 : (ph < 0.3 ? 1 : 0)); k.setAttribute('transform', `rotate(${i ? 8 : -8} ${i ? 800 : 250} ${i ? 700 : 820})`); });
@@ -257,7 +263,7 @@ const SCENES = {
     return [540, 900, 640];
   } },
   queen: { root: Q.root, draw(t) {
-    shoot(Q.cam, 1.0, 540, 740);
+    shootZ(Q.cam, 1.0, 540, 740);
     const k = t >= at('open') + 1.4 ? clamp((t - at('open') - 1.4) / 0.6) : 0;
     Q.door.open(ease(k));
     Q.burst.setAttribute('opacity', (0.9 * k).toFixed(2));
@@ -266,8 +272,8 @@ const SCENES = {
     return [k > 0 ? 700 : 330, 900, 640];
   } },
   trio: { root: T.root, draw(t) {
-    const zoom = t >= at('half') && t < at('voice') ? 1.18 : 1.0;
-    shoot(T.cam, lerp(zoom, zoom * 1.03, clamp((t - at('trio')) / 10)), 540, zoom > 1 ? 800 : 760);
+    const zoom = t >= at('half') && t < at('voice') ? 1.08 : 1.0;
+    shoot(T.cam, lerp(zoom, zoom * 1.03, clamp((t - at('trio')) / 10)) * 1.12, 540, (zoom > 1 ? 880 : 900));
     const r = clamp((t - at('trio') - 1.2) / 1.2);
     T.trio.setAttribute('opacity', r.toFixed(2));
     T.halo.setAttribute('opacity', (0.6 * r * (0.85 + 0.15 * Math.sin(t * 2))).toFixed(2));
@@ -278,7 +284,7 @@ const SCENES = {
     return [540, 800, 700];
   } },
   loop: { root: L.root, draw(t) {
-    shoot(L.cam, lerp(1.0, 1.06, clamp((t - at('who')) / 6)), 540, 820);
+    shootZ(L.cam, lerp(1.0, 1.06, clamp((t - at('who')) / 6)), 540, 820);
     const k = clamp((t - at('who') - 0.6) / 2.6);
     L.old.pose({ fade: 1 - k, dx: 60 * k, t });
     L.steps.forEach((s, i) => s.setAttribute('opacity', clamp(k * 5 - i) * 0.7));
