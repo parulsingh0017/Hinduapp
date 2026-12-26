@@ -52,6 +52,13 @@ About a third of viewers leave in the first 3 seconds (the skip rate), and rough
 
 And by 10 seconds the story must be moving: one dare, one bet, the card, no repeated lines.
 
+## A reel the user rejected before posting (Ratna Bhandar, 26 Dec), and why
+
+- **No story, only facts.** "Last counted in 1978… the key went missing in 2018… an inquiry…" is a news report. A reel needs someone who wants something, a condition, a promise broken, a reveal, and an open question.
+- **The subject was missing.** A Puri episode with no Jagannath, Balabhadra and Subhadra on screen. Put the thing the audience loves at the centre.
+- **Black cut-outs on orange read as bland.** Use painted, coloured puppets on a cloth whose colour follows the mood.
+- **Frame the figures large.** Figures standing small at the bottom with empty wall above look empty on a phone. Characters' heads should sit in the upper half of the picture.
+
 ## What the best reel so far did (Nachiketa, 26 Dec: 1,439 views, 34 likes, 12 profile visits)
 
 Built in the story session (content/stories/nachiketa on claude/determined-bohr-xac9tq). About 7× the reach of any Forward Chacha episode, with a *worse* skip rate (40.1%): it won after the first 3 seconds, so Instagram kept pushing it for 9 hours.
