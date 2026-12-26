@@ -13,10 +13,10 @@ SHOTS = {
  'call': f"Medium close-up of {HER}, in a yellow kurta with red mehndi on her hands, lying on her bed at night, talking on a phone and smiling shyly, bedside lamp and string lights" + LOOK,
  'hisphone': f"Medium close-up of {HIM}, in a grey t-shirt, leaning on a terrace railing at night, talking on a phone and laughing, a miniature Indian town with tiny lit windows behind him" + LOOK,
  'gossip': "Close-up of two middle-aged Indian aunties as high-end animated film characters in bright silk sarees and gold jewellery, one whispering in the other's ear behind her hand, both looking sideways, string lights behind" + LOOK,
- 'doubt': f"Close-up of {GROOM}, looking down with hurt and doubt, a glass-like tear on his clay cheek, dark background with blurred orange lights" + LOOK,
+ 'doubt': f"Close-up of {GROOM}, heartbroken, looking down, eyebrows pinched up in the middle, eyes wet and red, the corners of his mouth pulled down, trembling lower lip, not smiling, one tear on his cheek, dark background with blurred orange lights" + LOOK,
  'enter': f"{GROOM}, pushing open a wooden door and looking into a bride's empty miniature bedroom at night, bed with a red lehenga and rose petals, window open with white curtains in moonlight" + LOOK,
  'mirror': f"Over the shoulder of {GROOM}, facing a large plain wooden mirror in a dim miniature bedroom, his stunned face reflected in it, a red lipstick lying on the table, warm lamp" + LOOK,
- 'open': f"Medium close-up of {GROOM}, sitting on the edge of a bed at night, holding a plain cream letter in both hands and reading it, eyes wide, lamp beside him" + LOOK,
+ 'open': f"Medium close-up of {GROOM}, sitting on the edge of a bed at night, holding a plain cream letter in both hands and reading it with horror, face frozen, eyebrows raised together in pain, eyes wide and wet, mouth open and turned down, not smiling, lamp beside him" + LOOK,
  'mother': f"Medium close-up from the waist up of {MA}, standing in the doorway of a dark miniature bedroom at night, looking straight at the camera with cold guilty eyes, warm light behind her" + LOOK,
 }
 STILL = " Stop-motion clay animation. The camera moves very slowly. Clothes, colours and faces stay the same."
