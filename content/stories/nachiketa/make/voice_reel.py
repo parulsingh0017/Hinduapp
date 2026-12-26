@@ -11,6 +11,7 @@ note, script, O = sys.argv[1:4]; only = [int(x) for x in sys.argv[4:]]; os.maked
 REF = {'story': (42.68, 51.2, 'बहुत पुरानी बात है, गंगा के किनारे एक छोटा सा गाँव था, जहाँ सुबह-सुबह घंटियों की आवाज़ गूँजती थी, और ढोल की थाप।'),
        'loud': (15.8, 25.75, 'आज सुबह एक ज़बरदस्त मैसेज आया है! आठ सौ साल पुराने एक मंदिर के खंभे से सा रे गा मा निकलता है! जल्दी से सबको आगे भेजो!')}
 if os.environ.get('REF'): a, b, w = os.environ['REF'].split('|'); REF = {'story': (float(a), float(b), w), 'loud': (float(a), float(b), w)}  # another speaker: start|end|exact words
+if os.environ.get('REFLOUD'): a, b, w = os.environ['REFLOUD'].split('|'); REF['loud'] = (float(a), float(b), w)  # the same speaker, at full voice
 for k, (a, b, _) in REF.items(): subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(a), '-to', str(b), '-i', note, '-ar', '24000', '-ac', '1', f'{O}/ref_{k}_{os.getpid()}.wav'], check=True)
 F = lambda f: dl('SPRINGLab/F5-Hindi-24KHz', f)
 dl('charactr/vocos-mel-24khz', 'pytorch_model.bin')
