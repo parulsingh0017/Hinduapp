@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>कथा के कड़वे सच, भाग 1: अपनी जवानी मुझे दे दे!</title>
+<!--
+  "कथा के कड़वे सच": true, little-told stories from the scriptures that sound unbelievable, told the way the Nachiketa reel
+  was (1,439 views against our best 207): the shock line someone really said, in big gold type on the first frame; one
+  storyteller voice (cloned from the man's calm storytelling sample; his excited sample only for the shout); big captions
+  in a bottom panel; a new turn every few seconds; real recorded sounds only on events, no drone; an open question at the end.
+  Part 1, Yayati (Mahabharata, Adi Parva; Bhagavata Purana 9.18-19): King Yayati secretly married Sharmishtha, his queen
+  Devayani's maid; Devayani's father Shukracharya cursed him with old age at once; the curse could pass to a son who gave
+  his youth; four sons refused, the youngest, Puru, agreed; after a thousand years Yayati said desire is never sated, as
+  ghee only makes a fire blaze higher; he returned the youth and made Puru king. Puru's line led to the Kauravas and
+  Pandavas; the son who refused, Yadu, to the Yadavas (part 2). Shadow puppets, no faces drawn.
+  Render: SOCIAL_CLONE_FOR=narrator CLONE_ROOM=0 ... npm run social:reel -- content/reels/katha-01-yayati --narrate <kokoro dir>
+-->
+<link rel="stylesheet" href="../mandir-kit/kit.css">
+<style>
+  #panel { position: absolute; left: 0; right: 0; top: 1180px; bottom: 0; background: #160A06; border-top: 8px dotted #B8402A; }
+  #cap { font-size: 74px; line-height: 1.22; color: #FFF3DC; text-shadow: none; left: 60px; right: 60px; }
+  #cap .k { color: #F4C452; }
+  #open { position: absolute; left: 40px; right: 40px; top: 1250px; text-align: center; }
+  #open .lead { font-family: Mukta, sans-serif; font-weight: 700; font-size: 54px; color: #FFF3DC; }
+  #open .shout { font-family: Tiro, serif; font-size: 118px; line-height: 1.12; color: #F4C452; margin-top: 18px; text-wrap: balance; }
+  #badge { top: 240px; }
+</style>
+</head>
+<body>
+<svg id="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="layer" id="spot"></div>
+<div class="layer" id="grain"></div>
+<div class="layer" id="vignette"></div>
+<div class="layer"><div id="panel"></div></div>
+<div class="layer" id="endcard" style="opacity:0">
+  <div class="t0">कथा के कड़वे सच · भाग 1</div>
+  <div class="t1">अपनी जवानी मुझे दे दे!</div>
+  <div class="t2">राजा ययाति की कहानी · महाभारत</div>
+  <div class="q">आप पुरु होते, तो क्या करते? 👇<br>भाग 2: जिस बेटे ने मना किया, उसका क्या हुआ?</div>
+  <div class="src">स्रोत: महाभारत, आदि पर्व (ययाति उपाख्यान) · भागवत पुराण, स्कंध 9, अध्याय 18–19</div>
+</div>
+<div class="layer"><div id="badge">कथा के कड़वे सच · <b>भाग 1</b></div></div>
+<div class="layer"><div id="open"><div class="lead">एक पिता ने बेटे से कहा:</div><div class="shout">अपनी जवानी मुझे दे दे!</div></div></div>
+<div class="layer"><div id="cap"></div></div>
+
+<script>
+const VARIANT = location.hash === '#b' ? 'b' : 'a';
+const N = (text, key, extra = {}) => ({ text, voice: 'narrator', key, ...extra });
+const BEATS = [
+  { scene: 'open', beat: 'hook', ...N('अपनी जवानी मुझे दे दे!', 'जवानी', { mood: 'loud', hideCap: true, snd: ['impact', -12] }) },
+  { scene: 'open', beat: 'who', ...N('ये माँग एक पिता ने सच में की थी… राजा ययाति ने।', 'राजा ययाति') },
+  { scene: 'secret', beat: 'queen', ...N('राजा की रानी थी, देवयानी।', 'देवयानी', { snd: ['door', -14] }) },
+  { scene: 'secret', beat: 'maid', ...N('पर राजा ने छुपकर, रानी की दासी शर्मिष्ठा से भी शादी कर ली।', 'छुपकर') },
+  { scene: 'curse', beat: 'curse', ...N('रानी के पिता शुक्राचार्य को पता चला, तो श्राप दिया: तू इसी पल बूढ़ा हो जाएगा!', 'बूढ़ा', { snd: ['wind', -10] }) },
+  { scene: 'curse', beat: 'way', ...N('राजा गिड़गिड़ाए। तो एक ही रास्ता मिला: कोई बेटा अपनी जवानी दे दे।', 'जवानी') },
+  { scene: 'sons', beat: 'four', ...N('चार बेटों ने साफ़ मना कर दिया।', 'मना', { snd: ['steps', -14] }) },
+  { scene: 'sons', beat: 'puru', ...N('पर सबसे छोटा बेटा, पुरु, बोला: ले लीजिए पिताजी।', 'पुरु') },
+  { scene: 'swap', beat: 'swap', ...N('राजा फिर से जवान हो गए… और बेटा बूढ़ा।', 'बेटा बूढ़ा', { snd: ['chimes', -12] }) },
+  { scene: 'fire', beat: 'years', ...N('हज़ार साल बाद, राजा ने एक बात कही।', 'हज़ार साल', { snd: ['fire', -10] }) },
+  { scene: 'fire', beat: 'ghee', ...N('इच्छा कभी पूरी नहीं होती… जैसे आग में घी डालो, तो आग और भड़कती है।', 'घी') },
+  { scene: 'crown', beat: 'return', ...N('उन्होंने बेटे को जवानी लौटा दी… और पुरु को राजा बना दिया।', 'राजा', { snd: ['bowl', -10] }) },
+  { scene: 'tree', beat: 'line', ...N('पुरु के वंश में आगे चलकर पैदा हुए… कौरव और पांडव।', 'कौरव और पांडव') },
+  { scene: 'tree', beat: 'loop', ...N('पर जिस बेटे ने मना किया था… उसके वंश में कौन पैदा हुआ?', 'कौन', { snd: ['bowl', -8] }) },
+];
+const CAP_Y = { open: 1300, secret: 1300, curse: 1300, sons: 1300, swap: 1300, fire: 1300, crown: 1300, tree: 1300 };
+const EP = { endLen: 4.5 };
+</script>
+<script src="../mandir-kit/kit.js"></script>
+<script>
+// ---------------- the shadow theatre: a lit cloth, a scalloped valance, and puppets without faces ----------------
+const SH = '#2A120A';
+function stage(parent, warm = 1) {
+  const g = el('g', {}, parent);
+  el('rect', { x: -400, y: -700, width: 1880, height: 1900, fill: radial('cloth' + Math.random().toString(36).slice(2, 6), [[0, warm ? '#FFC870' : '#F2B66A'], [0.55, '#E8823A'], [1, '#8A3414']], '50%', '62%', '70%') }, g);
+  for (let k = 0; k < 14; k++) el('path', { d: `M${k * 80},0 l0,1180`, stroke: '#C86A2A', 'stroke-width': 2, opacity: 0.25 }, g);
+  el('rect', { x: -10, y: 160, width: 1100, height: 40, fill: '#7A1E14' }, g);
+  for (let k = 0; k < 28; k++) el('path', { d: `M${k * 40},200 q20,26 40,0`, fill: '#7A1E14' }, g);
+  dotsAlong(g, 'M0,186 L1080,186', '#F4C452', 54, 4, 0.9);
+  el('rect', { x: -10, y: 1090, width: 1100, height: 90, fill: '#5A1A0E' }, g);
+  dotsAlong(g, 'M0,1100 L1080,1100', '#F4C452', 54, 4, 0.9);
+  return g;
+}
+// figure: a puppet silhouette. o: crown | beard (a sage's beard and topknot) | female | veil | small (a boy)
+function figure(parent, x, y, s, o = {}) {
+  const g = el('g', {}, parent);
+  const body = el('g', {}, g);
+  const f = { fill: SH };
+  if (o.female) el('path', { d: 'M-46,-300 C-60,-220 -90,-90 -110,0 L110,0 C90,-90 60,-220 46,-300 Z', ...f }, body);
+  else el('path', { d: 'M-52,-300 C-62,-210 -70,-90 -64,0 L64,0 C70,-90 62,-210 52,-300 Z', ...f }, body);
+  el('path', { d: 'M-70,-300 C-40,-326 40,-326 70,-300 L58,-250 L-58,-250 Z', ...f }, body);
+  el('rect', { x: -14, y: -330, width: 28, height: 34, ...f }, body);
+  el('path', { d: 'M-36,-350 C-38,-392 -8,-404 14,-396 C28,-390 32,-374 32,-364 L46,-352 L33,-346 C35,-336 31,-326 22,-321 L23,-312 L-22,-312 C-36,-322 -37,-338 -36,-350 Z', ...f }, body);
+  el('circle', { cx: 8, cy: -362, r: 5, fill: '#F2A24A', opacity: 0.85 }, body);
+  if (o.crown) { el('path', { d: 'M-38,-384 L-44,-440 L-24,-410 L-8,-458 L8,-414 L26,-452 L34,-410 L46,-434 L38,-384 Z', ...f }, body); dotsAlong(body, 'M-30,-398 L30,-398', '#F2A24A', 5, 3.5, 0.85); }
+  if (o.beard) { el('path', { d: 'M-30,-336 C-30,-290 -10,-262 0,-250 C10,-262 30,-290 30,-336 Z', ...f }, body); el('circle', { cx: 0, cy: -400, r: 18, ...f }, body); }
+  if (o.veil) el('path', { d: 'M-48,-344 C-56,-410 56,-410 48,-344 L70,-260 L-70,-260 Z', ...f }, body);
+  if (o.female && !o.veil) el('circle', { cx: 30, cy: -370, r: 16, ...f }, body);
+  // perforations, as on leather shadow puppets: rows of small holes that the lamp shines through
+  dotsAlong(body, o.female ? 'M-70,-120 C-20,-100 20,-100 70,-120' : 'M-58,-120 C-20,-104 20,-104 58,-120', '#F2A24A', 9, 4, 0.75);
+  dotsAlong(body, 'M-44,-270 C-14,-256 14,-256 44,-270', '#F2A24A', 7, 3.5, 0.75);
+  dotsAlong(body, 'M0,-250 L0,-140', '#F2A24A', 6, 3.5, 0.6);
+  const arm = el('path', { stroke: SH, 'stroke-width': 20, 'stroke-linecap': 'round', fill: 'none' }, body);
+  const hand = el('circle', { r: 15, ...f }, body);
+  const staff = el('path', { stroke: SH, 'stroke-width': 10, 'stroke-linecap': 'round', opacity: 0 }, g);
+  return {
+    g,
+    // age 0..1 bends him over a stick; reach -1..1 points the arm; facing -1 turns away; fade dims
+    pose({ age = 0, reach = 0, facing = 1, fade = 1, dx = 0, dy = 0, kneel = 0 } = {}) {
+      const sc = s * (o.small ? 0.72 : 1);
+      g.setAttribute('transform', `translate(${x + dx},${y + dy}) scale(${sc * facing},${sc * (1 - 0.1 * age - 0.25 * kneel)})`);
+      g.setAttribute('opacity', fade);
+      body.setAttribute('transform', `rotate(${age * 16} 0 -40)`);
+      const hx = lerp(48, 170, Math.max(0, reach)), hy = lerp(-150, -300, Math.max(0, reach)) + (reach < 0 ? 0 : 0);
+      arm.setAttribute('d', `M44,-290 Q${hx - 10},${(hy - 290) / 2 + 20} ${hx},${hy}`);
+      hand.setAttribute('cx', hx); hand.setAttribute('cy', hy);
+      staff.setAttribute('opacity', age > 0.4 ? 1 : 0);
+      staff.setAttribute('d', 'M110,-170 L150,0');
+    },
+  };
+}
+function scene(name, warm) { const S = { root: el('g', { opacity: 0 }) }; S.cam = el('g', {}, S.root); S.stage = stage(S.cam, warm); return S; }
+const pillar = (p, x) => { el('rect', { x: x - 26, y: 420, width: 52, height: 680, fill: SH, opacity: 0.55 }, p); el('path', { d: `M${x - 50},420 L${x + 50},420 L${x + 34},392 L${x - 34},392 Z`, fill: SH, opacity: 0.55 }, p); };
+
+// the opening: the king pointing at his son
+const O = scene('open', 1);
+[160, 920].forEach((x) => pillar(O.cam, x));
+O.king = figure(O.cam, 640, 1090, 1.6, { crown: 1 });
+O.son = figure(O.cam, 330, 1090, 1.6, { small: 1 });
+// the secret: the queen on the left; behind a curtain, the king with the maid
+const Se = scene('secret', 0);
+Se.queen = figure(Se.cam, 230, 1090, 1.5, { female: 1, crown: 1 });
+Se.curtain = el('path', { d: 'M470,230 C520,500 450,800 500,1090 L560,1090 C520,800 590,500 540,230 Z', fill: '#7A1E14', opacity: 0.9 }, Se.cam);
+Se.king = figure(Se.cam, 700, 1090, 1.5, { crown: 1 });
+Se.maid = figure(Se.cam, 880, 1090, 1.42, { female: 1, veil: 1 });
+// the curse: the sage points; the king withers
+const Cu = scene('curse', 0);
+Cu.sage = figure(Cu.cam, 280, 1090, 1.6, { beard: 1 });
+Cu.king = figure(Cu.cam, 760, 1090, 1.6, { crown: 1 });
+Cu.bolt = el('path', { d: 'M450,560 L560,620 L520,640 L660,700', stroke: '#FFF3DC', 'stroke-width': 10, fill: 'none', opacity: 0, 'stroke-linejoin': 'round' }, Cu.cam);
+// the five sons
+const So = scene('sons', 1);
+So.father = figure(So.cam, 170, 1090, 1.45, { crown: 1 });
+So.sons = [380, 520, 660, 800, 940].map((x, i) => figure(So.cam, x, 1090, 1.25 - i * 0.06, {}));
+// the swap: light flows from the son to the father
+const Sw = scene('swap', 1);
+Sw.father = figure(Sw.cam, 340, 1090, 1.6, { crown: 1 });
+Sw.son = figure(Sw.cam, 760, 1090, 1.45, {});
+Sw.beam = el('path', { d: 'M700,700 C600,560 480,560 400,700', stroke: '#FFF3DC', 'stroke-width': 18, fill: 'none', opacity: 0, filter: GLOW, 'stroke-linecap': 'round' }, Sw.cam);
+// the fire: ghee poured on flames
+const Fi = scene('fire', 1);
+Fi.flames = [0, 1, 2, 3, 4].map((k) => el('path', { fill: k % 2 ? '#FFE07A' : '#FF7A1E', filter: k % 2 ? '' : GLOW }, Fi.cam));
+el('path', { d: 'M360,1090 L720,1090 L680,1000 L400,1000 Z', fill: SH }, Fi.cam);
+Fi.pot = el('g', {}, Fi.cam);
+el('path', { d: 'M-50,0 C-70,-60 -30,-110 0,-110 C30,-110 70,-60 50,0 Z', fill: SH }, Fi.pot);
+el('rect', { x: -22, y: -134, width: 44, height: 26, rx: 6, fill: SH }, Fi.pot);
+Fi.drip = el('path', { stroke: '#F4C452', 'stroke-width': 10, fill: 'none', 'stroke-linecap': 'round', opacity: 0 }, Fi.cam);
+Fi.king = figure(Fi.cam, 230, 1090, 1.3, { crown: 1 });
+// the crown passes to Puru
+const Cr = scene('crown', 0);
+Cr.father = figure(Cr.cam, 330, 1090, 1.6, {});
+Cr.puru = figure(Cr.cam, 760, 1090, 1.6, {});
+Cr.crown = el('path', { d: 'M-36,-12 L-40,-60 L-20,-34 L0,-74 L20,-34 L40,-60 L36,-12 Z', fill: GOLD, stroke: '#8A5A12', 'stroke-width': 4 }, Cr.cam);
+// the family tree: Puru's line rising to the Kauravas and Pandavas; the son who refused, and a question
+const Tr = scene('tree', 0);
+Tr.vine = el('path', { d: 'M700,1060 C700,900 620,820 640,700 C660,600 760,560 760,460', stroke: SH, 'stroke-width': 16, fill: 'none', 'stroke-linecap': 'round' }, Tr.cam);
+Tr.puru = figure(Tr.cam, 700, 1090, 0.9, { crown: 1 });
+Tr.clan = el('g', { opacity: 0 }, Tr.cam);
+[[590, 'कौरव'], [890, 'पांडव']].forEach(([cx, lab]) => {
+  [-60, 0, 60].forEach((d) => { const f = figure(Tr.clan, cx + d, 470, 0.42, { crown: 1 }); f.pose({}); });
+  el('text', { x: cx, y: 520, 'text-anchor': 'middle', 'font-family': 'Tiro', 'font-size': 48, fill: '#3A1408' }, Tr.clan).textContent = lab;
+});
+Tr.yadu = figure(Tr.cam, 260, 1090, 0.9, {});
+Tr.vine2 = el('path', { d: 'M260,1060 C260,900 340,820 320,700 C300,600 230,560 240,460', stroke: SH, 'stroke-width': 16, fill: 'none', 'stroke-linecap': 'round', 'stroke-dasharray': 1400, 'stroke-dashoffset': 1400 }, Tr.cam);
+Tr.q = el('g', { opacity: 0, transform: 'translate(240,380)' }, Tr.cam);
+el('circle', { r: 90, fill: '#FFF3DC', opacity: 0.5, filter: SOFT }, Tr.q);
+el('text', { y: 50, 'text-anchor': 'middle', 'font-family': 'Tiro', 'font-size': 160, fill: SH }, Tr.q).textContent = '?';
+
+// ---------------- scenes ----------------
+const openEl = document.getElementById('open');
+// The A/B test is the small line above the shout: who said it (A), or how shocking it is (B). Same voice in both.
+openEl.querySelector('.lead').textContent = VARIANT === 'b' ? 'महाभारत की सबसे चौंकाने वाली माँग:' : 'एक पिता ने बेटे से कहा:';
+const SCENES = {
+  open: { root: O.root, draw(t) {
+    shoot(O.cam, lerp(1.0, 1.06, clamp(t / 6)), 540, 640);
+    O.king.pose({ reach: 1 });
+    O.son.pose({ facing: 1 });
+    return [540, 760, 640];
+  } },
+  secret: { root: Se.root, draw(t) {
+    shoot(Se.cam, 1.0, 540, 640);
+    Se.queen.pose({});
+    const k = clamp((t - at('maid')) / 0.8);
+    Se.king.pose({ reach: 0.3 * k, dx: -40 * (1 - k) });
+    Se.maid.pose({ facing: -1, fade: 0.3 + 0.7 * k });
+    return [lerp(300, 780, k), 760, 600];
+  } },
+  curse: { root: Cu.root, draw(t) {
+    shoot(Cu.cam, 1.0, 540, 640);
+    Cu.sage.pose({ reach: t >= at('curse') ? 1 : 0 });
+    const a = t >= at('curse') + 1.6 ? clamp((t - at('curse') - 1.6) / 1.2) : 0;
+    Cu.king.pose({ age: a, facing: -1, kneel: t >= at('way') ? clamp((t - at('way')) / 0.6) : 0 });
+    Cu.bolt.setAttribute('opacity', t >= at('curse') + 1.4 && t < at('curse') + 2.2 ? 1 : 0);
+    return [760, 760, 620];
+  } },
+  sons: { root: So.root, draw(t) {
+    shoot(So.cam, 1.0, 540, 640);
+    So.father.pose({ age: 1, reach: 0.5 });
+    const d = Math.max(0.1, endOf('four') - at('four'));
+    So.sons.forEach((s, i) => {
+      if (i < 4) { const k = clamp((t - at('four') - i * d / 4) / 0.4); s.pose({ facing: k > 0.5 ? -1 : 1, fade: 1 - 0.55 * k }); }
+      else { const k = clamp((t - at('puru')) / 0.8); s.pose({ dx: -200 * ease(k), reach: 0.4 * k }); }
+    });
+    return [t >= at('puru') ? 740 : 560, 760, 640];
+  } },
+  swap: { root: Sw.root, draw(t) {
+    shoot(Sw.cam, 1.0, 540, 640);
+    const k = clamp((t - at('swap') - 0.3) / 1.6);
+    Sw.father.pose({ age: 1 - ease(k), reach: 0.2 });
+    Sw.son.pose({ age: ease(k), facing: -1 });
+    Sw.beam.setAttribute('opacity', (Math.sin(k * Math.PI) * 0.9).toFixed(2));
+    return [540, 700, 640];
+  } },
+  fire: { root: Fi.root, draw(t) {
+    shoot(Fi.cam, 1.0, 540, 640);
+    const pour = t >= at('ghee') ? 1 : 0;
+    const grow = 1 + (t >= at('ghee') ? clamp((t - at('ghee')) / 3) * 1.1 : 0);
+    Fi.flames.forEach((p, k) => {
+      const x = 470 + k * 36, h = (180 + 50 * Math.sin(t * 9 + k)) * grow * (k % 2 ? 0.7 : 1), w = 60 - (k % 2) * 20, sw = Math.sin(t * 6 + k) * 16;
+      p.setAttribute('d', `M${x - w},1000 C${x - w * 1.2},${1000 - h * 0.5} ${x + sw},${1000 - h * 0.85} ${x + sw},${1000 - h} C${x + sw + 6},${1000 - h * 0.85} ${x + w * 1.2},${1000 - h * 0.5} ${x + w},1000Z`);
+    });
+    Fi.pot.setAttribute('transform', `translate(${pour ? 470 : 440},${pour ? 690 : 720}) rotate(${pour ? 70 : 10})`);
+    Fi.drip.setAttribute('d', 'M540,700 C548,760 552,830 556,900');
+    Fi.drip.setAttribute('opacity', pour ? 0.9 : 0);
+    Fi.king.pose({ reach: pour ? 1 : 0.85 });
+    return [540, 820, 700];
+  } },
+  crown: { root: Cr.root, draw(t) {
+    shoot(Cr.cam, 1.0, 540, 640);
+    Cr.father.pose({ reach: 0.6 });
+    Cr.puru.pose({ facing: -1 });
+    const k = ease(clamp((t - at('return') - 1.2) / 1.4));
+    const cx = lerp(330 + 0, 760, k), cy = lerp(1090 - 1.6 * 440, 1090 - 1.6 * 404, k) - Math.sin(k * Math.PI) * 120;
+    Cr.crown.setAttribute('transform', `translate(${cx},${cy}) scale(1.5)`);
+    return [cx, cy + 300, 600];
+  } },
+  tree: { root: Tr.root, draw(t) {
+    shoot(Tr.cam, 1.0, 540, 640);
+    Tr.puru.pose({});
+    Tr.yadu.pose({ facing: -1 });
+    Tr.clan.setAttribute('opacity', clamp((t - at('line') - 0.6) / 0.6).toFixed(2));
+    const k = clamp((t - at('loop') - 0.3) / 1.4);
+    Tr.vine2.setAttribute('stroke-dashoffset', (1400 * (1 - k)).toFixed(0));
+    Tr.q.setAttribute('opacity', clamp((t - at('loop') - 1.6) / 0.5).toFixed(2));
+    return [t >= at('loop') ? 260 : 720, 700, 640];
+  } },
+};
+runReel(SCENES);
+// the opening title (the shout, in big gold type) stands from the very first frame until the narrator takes over
+const _render = window.render;
+window.render = (t) => { _render(t); openEl.style.opacity = t < at('who') - 0.1 ? 1 : 0; };
+</script>
+</body>
+</html>

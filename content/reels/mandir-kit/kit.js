@@ -151,6 +151,7 @@ const endEl = document.getElementById('endcard'), badgeEl = document.getElementB
 function caption(t) {
   const l = TL.find((x) => t >= x.start && t < x.end + 0.15);
   if (!l || t >= END_START) { capEl.style.opacity = 0; if (window.chachaBubble) chachaBubble(null, t); return; }
+  if (l.hideCap) { capEl.style.opacity = 0; capEl.dataset.line = ''; if (window.chachaBubble) chachaBubble(null, t); return; }
   if (l.bubble) { capEl.style.opacity = 0; capEl.dataset.line = ''; if (window.chachaBubble) chachaBubble(l.hideBubble ? null : l, t); return; }
   if (window.chachaBubble) chachaBubble(null, t);
   const html = l.text.replace(l.key, `<span class="k">${l.key}</span>`);

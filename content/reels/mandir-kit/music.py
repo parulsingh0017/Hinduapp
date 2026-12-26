@@ -70,17 +70,19 @@ if pay:
     k = np.clip((t - a) / 0.3, 0, 1) * np.clip((b + 0.6 - t) / 0.6, 0, 1)
     gate = 1 - 0.95 * np.clip(k * 2, 0, 1)
 
-# Bed: a tanpura-like drone on C, a slow low two-note pulse (mystery), a breathy pad.
+# Bed: a tanpura-like drone on C, a slow low two-note pulse (mystery), a breathy pad. NO_BED (set by an episode's
+# music.py) leaves it out: a clear voice and real sounds only where something happens.
 C = 130.81
-drone = sum((1 / h) * np.sin(2 * np.pi * C * h * t + h) for h in range(1, 7)) * (0.7 + 0.3 * np.sin(2 * np.pi * 0.11 * t))
-L += drone * 0.03
-R += drone * 0.03
-for s in np.arange(0.2, dur, 1.6):
-    add(thud(65.4, 0.9, 0.3, 0.18), s)
-    add(thud(61.7, 0.9, 0.3, 0.14), s + 0.8)
-pad = lowpass(rng.standard_normal(n), 500) * 0.025 * (0.6 + 0.4 * np.sin(2 * np.pi * 0.05 * t))
-L += pad
-R += pad[::-1] if len(pad) else pad
+if not globals().get("NO_BED"):
+    drone = sum((1 / h) * np.sin(2 * np.pi * C * h * t + h) for h in range(1, 7)) * (0.7 + 0.3 * np.sin(2 * np.pi * 0.11 * t))
+    L += drone * 0.03
+    R += drone * 0.03
+    for s in np.arange(0.2, dur, 1.6):
+        add(thud(65.4, 0.9, 0.3, 0.18), s)
+        add(thud(61.7, 0.9, 0.3, 0.14), s + 0.8)
+    pad = lowpass(rng.standard_normal(n), 500) * 0.025 * (0.6 + 0.4 * np.sin(2 * np.pi * 0.05 * t))
+    L += pad
+    R += pad[::-1] if len(pad) else pad
 
 
 # HOME_AMBIENCE (set by an episode's music.py): under the courtyard and the bet card the mystery bed gives way to a
@@ -174,6 +176,22 @@ for l in tl["lines"]:
     for kind in ([l["sfx"]] if isinstance(l.get("sfx"), str) else l.get("sfx") or []):
         add(sfx(kind), l["start"] + 0.12, 0.9, 0.9)
 
+# Real recordings (content/reels/sounds, CC0) on the beats that ask for them: "snd": "fire" or ["bowl", -6] (dB).
+import os as _os
+import subprocess as _sp
+_SND = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "sounds")  # content/reels/sounds
+def recording(name, seconds=6.0):
+    path = _os.path.join(_SND, name + ".mp3")
+    raw = _sp.run(["ffmpeg", "-v", "error", "-i", path, "-t", str(seconds), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, np.float32).astype(np.float64)
+    fade = min(len(x), int(0.4 * SR))
+    if fade:
+        x[-fade:] *= np.linspace(1, 0, fade)
+    return x / (np.abs(x).max() or 1)
+for l in tl["lines"]:
+    if l.get("snd"):
+        name, db = (l["snd"], -8) if isinstance(l["snd"], str) else l["snd"]
+        add(recording(name) * 0.5 * 10 ** (db / 20), l["start"] + 0.05)
 add(bell(1046.5, 3.0, 0.08), 0.05)
 end = next((r for r in tl["runs"] if r["scene"] == "end"), None)
 if end:
