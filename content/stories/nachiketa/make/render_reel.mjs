@@ -27,7 +27,7 @@ if (flag === '--still') { const [b, p] = await open(); for (const t of list.spli
 const run = (args) => { const f = spawn('ffmpeg', ['-v', 'error', '-y', ...args], { stdio: ['pipe', 'inherit', 'inherit'] }); f.done = new Promise((ok, no) => f.on('close', (c) => (c ? no(new Error('ffmpeg ' + c)) : ok()))); return f; };
 const total = Math.round(dur * FPS), size = Math.ceil(total / N), bits = [];
 await Promise.all(Array.from({ length: N }, async (_, k) => {
-  const file = join(out, `${key}.${k}.mp4`); bits[k] = file; const [b, p] = await open(), f = run(['-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-pix_fmt', 'yuv420p', '-threads', '1', file]);
+  const file = join(out, `${key}.${k}.mp4`); bits[k] = file; const [b, p] = await open(), f = run(['-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-preset', story.art === 'film' ? 'medium' : 'veryfast', '-crf', story.art === 'film' ? '24' : '19', '-pix_fmt', 'yuv420p', '-threads', '1', file]);
   for (let i = k * size; i < Math.min(total, (k + 1) * size); i++) if (!f.stdin.write(await grab(p, i / FPS))) await new Promise((r) => f.stdin.once('drain', r));
   f.stdin.end(); await f.done; await b.close();
 }));

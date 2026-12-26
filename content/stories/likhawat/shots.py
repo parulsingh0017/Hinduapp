@@ -4,6 +4,7 @@ HIM = "a handsome 28 year old North Indian man with warm brown skin, short wavy 
 GROOM = HIM + ", dressed as a groom in a cream sherwani with subtle gold embroidery, a maroon stole, and a pink safa turban with a small kalgi brooch"
 HER = "a beautiful 25 year old North Indian woman with warm brown skin, long dark wavy hair, soft round face, small nose pin and large expressive eyes"
 MA = "a dignified 55 year old North Indian mother with a stern narrow face, grey streaked hair tied in a bun, red bindi, gold jhumka earrings, bottle green silk saree with a gold border"
+DAD = "a gentle 58 year old North Indian father with thin grey hair, grey moustache, round wire glasses, a tired kind face, wearing a simple beige kurta and a brown Nehru jacket"
 LOOK = ", still from a modern Hindi drama film, semi-realistic, natural skin texture, realistic proportions, soft cinematic lighting, rich warm colours, shallow depth of field, 35mm lens, vertical frame"
 SHOTS = {
  'left': f"Medium close-up of {GROOM}, sitting alone in a decorated wedding mandap at night, looking up in shock with wet eyes, lips slightly parted. The cushion beside him is empty with only a red bridal dupatta lying on it. Marigold garlands, small sacred fire glowing in front, blurred guests standing up behind him" + LOOK,
@@ -20,4 +21,14 @@ SHOTS = {
  'open': "First-person view looking down at a young man's own two hands with warm brown skin and cream embroidered sherwani cuffs, holding open a small creased cream letter with deep fold lines. The page is filled with out-of-focus blue handwriting. Dark bedroom floor far below, warm lamp light from the left, only the hands and the letter are visible, no face" + LOOK,
  'mother': f"{MA}. She stands silently in the doorway of a dark bedroom at night, looking straight at the camera with guilty, cold eyes, one hand gripping her saree. Warm wedding lights glow behind her, her face half in shadow, dramatic and tense" + LOOK,
  'face': f"Close-up of {GROOM}, holding an opened letter low in the frame, lifting his eyes in disbelief and heartbreak, tears in his eyes, dark bedroom behind him, warm side light on his face" + LOOK,
+ # Part 2
+ 'shout': f"Medium close-up of {GROOM}, standing in the wedding mandap at night, shouting in anger and pain, crumpled cream letter raised in his fist, tears in his eyes, shocked guests blurred behind him, marigolds and fairy lights" + LOOK,
+ 'hush': f"Wide shot of a North Indian wedding mandap at night with marigold garlands, {GROOM} facing {MA} across the mandap, all adult guests standing frozen and silent around them, dramatic warm light" + LOOK,
+ 'answer': f"Close-up of {MA}. She lifts her chin proudly with cold hard eyes, speaking, marigold garlands and blurred wedding guests behind her, half of her face in shadow" + LOOK,
+ 'father': f"Medium close-up of {DAD}. He stands with folded hands, head slightly bowed, eyes full of tears and shame, in front of a wedding mandap at night, blurred guests behind" + LOOK,
+ 'shop': f"{DAD}, seen from the side at night, slowly pulling down the metal shutter of his small old cloth shop in an Indian market street, a last look inside, one yellow bulb, sad and quiet, plain shutter without any writing" + LOOK,
+ 'reading': f"Close-up of {GROOM}, looking down at a letter held low in both hands, brows tight, slowly understanding, warm fire light from below, dark blurred wedding behind him" + LOOK,
+ 'sold': f"Close-up of {GROOM}, looking straight ahead with a broken expression, tears running, lips trembling as he speaks, his pink safa turban now taken off and held against his chest, short wavy hair messy, blurred wedding lights behind" + LOOK,
+ 'station': f"{HER}, wearing a red and gold bridal lehenga with a brown shawl around her shoulders, sitting alone on a bench of an Indian railway platform at night, holding a mobile phone to her ear, eyes wet, a small bag beside her, a blue train waiting behind her" + LOOK,
+ 'train': f"{HER}, wearing a red and gold bridal lehenga and a brown shawl, standing at the open door of a blue Indian train at night, holding the handrail, looking back with hope and sadness, platform lights, light mist" + LOOK,
 }

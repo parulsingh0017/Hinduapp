@@ -107,7 +107,7 @@ def diary2():
     bed('dhol', at('empty') - .2, at('empty', 1), -14, .1, .15); bed('parade', at('empty') - .2, at('empty', 1), -19, .1, .15); hit('door', at('empty') - .4, -8, 2.0, .8, .6)  # the band stops dead
     bed('night-kerala', at('empty', 1), dur, -28, .3, .8); hit('payal', end('line') + .15, -6, 1.6, .9)
 def likhawat1():
-    hit('impact', end('left') - .1, 4, 2.4, 1.8); bed('dhol', 0, at('stir') - .1, -15, .01, .05); bed('parade', 0, at('stir') - .1, -20, .01, .05); bed('fire', 0, at('stir'), -25, .02, .2)  # the band is still playing, and then it is not
+    hit('impact', end('left') + .06, 4, 2.4, 1.8); bed('dhol', 0, at('stir') - .1, -20, .01, .05); bed('parade', 0, at('stir') - .1, -25, .01, .05); bed('fire', 0, at('stir'), -25, .02, .2)  # the band is still playing, and then it is not
     v = at('stir', 1); hit('bowl', v - .35, -7, 4, 3); bed('wind', at('stir') - .1, at('call') - .15, -27, .1, .3)
     c, q = at('call') - .1, at('gossip') - .15; bed('crickets', c, q, -30, .3, .1); bed('swarmandal', c, q, -26, .3, .12)          # last night was happy, and it stops dead
     bed('fire', q, at('enter') - .1, -28, .1, .2); hit('impact', end('doubt') - .05, -2, 2, 1.6)
