@@ -52,6 +52,18 @@ About a third of viewers leave in the first 3 seconds (the skip rate), and rough
 
 And by 10 seconds the story must be moving: one dare, one bet, the card, no repeated lines.
 
+## What the best reel so far did (Nachiketa, 26 Dec: 1,439 views, 34 likes, 12 profile visits)
+
+Built in the story session (content/stories/nachiketa on claude/determined-bohr-xac9tq). About 7× the reach of any Forward Chacha episode, with a *worse* skip rate (40.1%): it won after the first 3 seconds, so Instagram kept pushing it for 9 hours.
+1. **A shock line someone really said, in big type on the first frame:** "एक पिता ने बेटे से कहा: / जा! मैंने तुझे मौत को दिया!" Conflict, not a question; readable with the sound off.
+2. **Big captions in a bottom panel** all the way through, the picture in the top two-thirds.
+3. **One storyteller voice**, cloned from a calm storytelling sample, the excited sample only for the shout. Two cloned characters bantering is what read as "generated".
+4. **Every beat answers a question and opens a bigger one**, ending on an open one ("…तो इस बच्चे के आगे क्यों झुकी?") that sets up Part 2.
+5. **Real recorded sounds only on events** (fire, a singing bowl, wind), no drone, no echo, no time-stretch.
+6. **85% of viewers were 18–34.** Scripture stories told as drama reach the young, not just the devout.
+
+The कथा के कड़वे सच series (content/reels/katha-*) is built on these.
+
 ## 3. The backlog (top = test first)
 
 | # | Variable | A | B | Primary metric |
