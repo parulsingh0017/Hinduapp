@@ -1,18 +1,18 @@
 """The same story as handmade puppets that really move. For each shot: what the picture shows (make_pictures.py draws it) and what happens in it (move.py acts it out).
 Everyone is an adult and nobody is real. Pictures never ask for writing."""
-HIM = "a stylised clay puppet of an adult 28 year old Indian man, slim, with a neat short black beard, thick eyebrows, wavy black hair and large expressive brown eyes"
+HIM = "a handsome, charming adult Indian man of 28 as a high-end animated film character, slim, strong jaw, neat short black beard, thick eyebrows, wavy black hair, warm brown eyes with soft eyelids"
 GROOM = HIM + ", dressed as a groom in a cream sherwani of real embroidered fabric, a maroon stole and a wrapped pink safa turban with a fan crest that covers his hair"
-HER = "a stylised clay puppet of an adult 25 year old Indian woman with long dark wavy hair, large expressive brown eyes and a tiny nose pin"
-MA = "a stylised clay puppet of a stern 55 year old Indian mother with a grey streaked bun, sharp eyebrows, red bindi, gold jhumka earrings and a bottle green silk saree with a gold border"
-DAD = "a stylised clay puppet of a gentle 58 year old Indian father with thin grey hair, grey moustache, round glasses, beige kurta and brown Nehru jacket"
-LOOK = ", handmade stop-motion animation film, sculpted clay skin with faint fingerprints, real miniature fabric, detailed miniature cardboard and wood set, warm cinematic light, shallow depth of field, vertical frame"
+HER = "a beautiful adult Indian woman of 25 as a high-end animated film character, with long dark wavy hair, large expressive brown eyes and a tiny nose pin"
+MA = "a stern, elegant 55 year old Indian mother as a high-end animated film character, with a grey streaked bun, sharp eyebrows, red bindi, gold jhumka earrings and a bottle green silk saree with a gold border"
+DAD = "a gentle 58 year old Indian father as a high-end animated film character, with thin grey hair, grey moustache, round glasses, beige kurta and brown Nehru jacket"
+LOOK = ", handcrafted look, matte sculpted skin, layered paper and real fabric textures, appealing natural proportions, subtle realistic expressions, detailed miniature Indian set, warm cinematic light, rich colours, shallow depth of field, vertical frame"
 SHOTS = {
  'left': f"Medium close-up of {GROOM}, sitting alone in a miniature wedding mandap at night with marigold garlands, looking up in shock, mouth slightly open. The seat beside him holds only a fallen red bridal dupatta. Clay guests out of focus behind" + LOOK,
- 'stir': "A group of adult Indian wedding guests as stylised clay puppets in colourful sarees, kurtas and turbans, gasping with hands near their mouths, under string lights and marigolds at night" + LOOK,
+ 'stir': "A group of adult Indian wedding guests as high-end animated film characters in colourful sarees, kurtas and turbans, gasping with hands near their mouths, under string lights and marigolds at night" + LOOK,
  'calm': f"Close-up of {MA}, standing perfectly calm among blurred shocked clay wedding guests, eyes lowered, lips pressed together, hiding something, marigold garlands behind" + LOOK,
  'call': f"Medium close-up of {HER}, in a yellow kurta with red mehndi on her hands, lying on her bed at night, talking on a phone and smiling shyly, bedside lamp and string lights" + LOOK,
  'hisphone': f"Medium close-up of {HIM}, in a grey t-shirt, leaning on a terrace railing at night, talking on a phone and laughing, a miniature Indian town with tiny lit windows behind him" + LOOK,
- 'gossip': "Close-up of two middle-aged Indian aunties as stylised clay puppets in bright silk sarees and gold jewellery, one whispering in the other's ear behind her hand, both looking sideways, string lights behind" + LOOK,
+ 'gossip': "Close-up of two middle-aged Indian aunties as high-end animated film characters in bright silk sarees and gold jewellery, one whispering in the other's ear behind her hand, both looking sideways, string lights behind" + LOOK,
  'doubt': f"Close-up of {GROOM}, looking down with hurt and doubt, a glass-like tear on his clay cheek, dark background with blurred orange lights" + LOOK,
  'enter': f"{GROOM}, pushing open a wooden door and looking into a bride's empty miniature bedroom at night, bed with a red lehenga and rose petals, window open with white curtains in moonlight" + LOOK,
  'mirror': f"Over the shoulder of {GROOM}, facing a large plain wooden mirror in a dim miniature bedroom, his stunned face reflected in it, a red lipstick lying on the table, warm lamp" + LOOK,
