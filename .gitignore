@@ -45,3 +45,5 @@ example
 # web preview build
 /preview-web
 /.preview-build
+
+__pycache__/
