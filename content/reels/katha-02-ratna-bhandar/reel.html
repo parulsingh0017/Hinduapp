@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>कथा के कड़वे सच: भगवान के ख़ज़ाने की चाबी ग़ायब!</title>
+<!--
+  कथा के कड़वे सच, a temple case: the Ratna Bhandar (treasury) of the Jagannath temple, Puri. Facts, from news reports:
+  the last full inventory was in 1978 (70 days; 454 gold and 293 silver articles). In April 2018 the key to the inner
+  chamber could not be found; on 5 June 2018 the state ordered a judicial inquiry (Justice Raghubir Das Commission);
+  days later a sealed envelope marked "Ratna Bhandar inner room key (duplicate)" turned up in the district record room.
+  On 14 July 2024 the treasury was opened after 46 years; the duplicate keys fitted none of the three locks, which were
+  broken, and the government ordered an inquiry into why. No public answer has been confirmed on the original key.
+  The snakes are told as a claim ("लोग कहते हैं"), not as fact. Lord Jagannath is never drawn: the temple, the door,
+  the locks, the key. Built like Part 1 (Yayati): the shout in big type first, one narrator, big captions, real sounds.
+  Render: SOCIAL_CLONE_FOR=narrator ... npm run social:reel -- content/reels/katha-02-ratna-bhandar --narrate <kokoro dir> [--variant b]
+-->
+<link rel="stylesheet" href="../mandir-kit/kit.css">
+<style>
+  #panel { position: absolute; left: 0; right: 0; top: 1180px; bottom: 0; background: #160A06; border-top: 8px dotted #B8402A; }
+  #cap { font-size: 74px; line-height: 1.22; color: #FFF3DC; text-shadow: none; left: 60px; right: 60px; }
+  #cap .k { color: #F4C452; }
+  #open { position: absolute; left: 40px; right: 40px; top: 1250px; text-align: center; }
+  #open .lead { font-family: Mukta, sans-serif; font-weight: 700; font-size: 54px; color: #FFF3DC; }
+  #open .shout { font-family: Tiro, serif; font-size: 118px; line-height: 1.12; color: #F4C452; margin-top: 18px; text-wrap: balance; }
+  #badge { top: 240px; }
+</style>
+</head>
+<body>
+<svg id="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="layer" id="spot"></div>
+<div class="layer" id="grain"></div>
+<div class="layer" id="vignette"></div>
+<div class="layer"><div id="panel"></div></div>
+<div class="layer" id="endcard" style="opacity:0">
+  <div class="t0">कथा के कड़वे सच · मंदिर का राज़</div>
+  <div class="t1">भगवान के ख़ज़ाने की चाबी ग़ायब!</div>
+  <div class="t2">रत्न भंडार, जगन्नाथ मंदिर, पुरी</div>
+  <div class="q">असली चाबी कहाँ गई? आपका अंदाज़ा 👇<br>भाग 2: रत्न भंडार के अंदर क्या है?</div>
+  <div class="src">स्रोत: समाचार रिपोर्टें (2018, जुलाई 2024): 1978 की गिनती, 2018 की न्यायिक जाँच, 14 जुलाई 2024 को ताले तोड़े गए<br>साँपों वाली बात एक दावा है, प्रमाणित तथ्य नहीं</div>
+</div>
+<div class="layer"><div id="badge">कथा के कड़वे सच · <b>मंदिर का राज़</b></div></div>
+<div class="layer"><div id="open"><div class="lead"></div><div class="shout">भगवान के ख़ज़ाने की चाबी… ग़ायब!</div></div></div>
+<div class="layer"><div id="cap"></div></div>
+
+<script>
+const VARIANT = location.hash === '#b' ? 'b' : 'a';
+const N = (text, key, extra = {}) => ({ text, voice: 'narrator', key, ...extra });
+const BEATS = [
+  { scene: 'open', beat: 'hook', ...N('भगवान के ख़ज़ाने की चाबी… ग़ायब हो गई!', 'ग़ायब', { mood: 'loud', hideCap: true, snd: ['impact', -12] }) },
+  { scene: 'open', beat: 'what', ...N('ये है पुरी के जगन्नाथ मंदिर का रत्न भंडार… भगवान का ख़ज़ाना।', 'रत्न भंडार') },
+  { scene: 'bhandar', beat: 'count', ...N('इसकी आख़िरी पूरी गिनती हुई थी, उन्नीस सौ अठहत्तर में।', 'उन्नीस सौ अठहत्तर', { snd: ['chimes', -14] }) },
+  { scene: 'bhandar', beat: 'gold', ...N('तब सिर्फ़ सोने के ही… चार सौ चौवन गहने गिने गए थे।', 'चार सौ चौवन') },
+  { scene: 'key', beat: 'missing', ...N('फिर दो हज़ार अठारह में, भीतरी कमरे की जाँच होनी थी… पर चाबी मिली ही नहीं!', 'चाबी', { snd: ['door', -12] }) },
+  { scene: 'key', beat: 'probe', ...N('हंगामा हुआ, और सरकार ने न्यायिक जाँच बिठा दी।', 'न्यायिक जाँच') },
+  { scene: 'envelope', beat: 'envelope', ...N('कुछ ही दिन बाद, एक सीलबंद लिफ़ाफ़ा मिला। उस पर लिखा था: डुप्लीकेट चाबी।', 'डुप्लीकेट', { snd: ['steps', -14] }) },
+  { scene: 'locks', beat: 'open24', ...N('फिर आया जुलाई दो हज़ार चौबीस। छियालीस साल बाद, ख़ज़ाना खोलने टीम पहुँची।', 'छियालीस साल') },
+  { scene: 'locks', beat: 'fail', ...N('पर वो डुप्लीकेट चाबी… किसी ताले में लगी ही नहीं।', 'किसी ताले') },
+  { scene: 'locks', beat: 'break', ...N('आख़िर में, तीनों ताले तोड़ने पड़े।', 'तोड़ने', { snd: ['impact', -6] }) },
+  { scene: 'loop', beat: 'where', ...N('तो असली चाबी कहाँ गई? इसका जवाब अब तक सामने नहीं आया।', 'कहाँ गई', { snd: ['wind', -14] }) },
+  { scene: 'loop', beat: 'snakes', ...N('और अंदर क्या मिला? लोग कहते हैं, ख़ज़ाने की रखवाली… साँप करते थे!', 'साँप', { snd: ['bowl', -8] }) },
+];
+const CAP_Y = { open: 1300, bhandar: 1300, key: 1300, envelope: 1300, locks: 1300, loop: 1300 };
+const EP = { endLen: 4.5 };
+</script>
+<script src="../mandir-kit/kit.js"></script>
+<script>
+// ---------------- the shadow theatre: a lit cloth, a scalloped valance, and puppets without faces ----------------
+const SH = '#2A120A';
+function stage(parent, warm = 1) {
+  const g = el('g', {}, parent);
+  el('rect', { x: -400, y: -700, width: 1880, height: 1900, fill: radial('cloth' + Math.random().toString(36).slice(2, 6), [[0, warm ? '#FFC870' : '#F2B66A'], [0.55, '#E8823A'], [1, '#8A3414']], '50%', '62%', '70%') }, g);
+  for (let k = 0; k < 14; k++) el('path', { d: `M${k * 80},0 l0,1180`, stroke: '#C86A2A', 'stroke-width': 2, opacity: 0.25 }, g);
+  el('rect', { x: -10, y: 160, width: 1100, height: 40, fill: '#7A1E14' }, g);
+  for (let k = 0; k < 28; k++) el('path', { d: `M${k * 40},200 q20,26 40,0`, fill: '#7A1E14' }, g);
+  dotsAlong(g, 'M0,186 L1080,186', '#F4C452', 54, 4, 0.9);
+  el('rect', { x: -10, y: 1090, width: 1100, height: 90, fill: '#5A1A0E' }, g);
+  dotsAlong(g, 'M0,1100 L1080,1100', '#F4C452', 54, 4, 0.9);
+  return g;
+}
+// figure: a puppet silhouette. o: crown | beard (a sage's beard and topknot) | female | veil | small (a boy)
+function figure(parent, x, y, s, o = {}) {
+  const g = el('g', {}, parent);
+  const body = el('g', {}, g);
+  const f = { fill: SH };
+  if (o.female) el('path', { d: 'M-46,-300 C-60,-220 -90,-90 -110,0 L110,0 C90,-90 60,-220 46,-300 Z', ...f }, body);
+  else el('path', { d: 'M-52,-300 C-62,-210 -70,-90 -64,0 L64,0 C70,-90 62,-210 52,-300 Z', ...f }, body);
+  el('path', { d: 'M-70,-300 C-40,-326 40,-326 70,-300 L58,-250 L-58,-250 Z', ...f }, body);
+  el('rect', { x: -14, y: -330, width: 28, height: 34, ...f }, body);
+  el('path', { d: 'M-36,-350 C-38,-392 -8,-404 14,-396 C28,-390 32,-374 32,-364 L46,-352 L33,-346 C35,-336 31,-326 22,-321 L23,-312 L-22,-312 C-36,-322 -37,-338 -36,-350 Z', ...f }, body);
+  el('circle', { cx: 8, cy: -362, r: 5, fill: '#F2A24A', opacity: 0.85 }, body);
+  if (o.crown) { el('path', { d: 'M-38,-384 L-44,-440 L-24,-410 L-8,-458 L8,-414 L26,-452 L34,-410 L46,-434 L38,-384 Z', ...f }, body); dotsAlong(body, 'M-30,-398 L30,-398', '#F2A24A', 5, 3.5, 0.85); }
+  if (o.beard) { el('path', { d: 'M-30,-336 C-30,-290 -10,-262 0,-250 C10,-262 30,-290 30,-336 Z', ...f }, body); el('circle', { cx: 0, cy: -400, r: 18, ...f }, body); }
+  if (o.veil) el('path', { d: 'M-48,-344 C-56,-410 56,-410 48,-344 L70,-260 L-70,-260 Z', ...f }, body);
+  if (o.female && !o.veil) el('circle', { cx: 30, cy: -370, r: 16, ...f }, body);
+  // perforations, as on leather shadow puppets: rows of small holes that the lamp shines through
+  dotsAlong(body, o.female ? 'M-70,-120 C-20,-100 20,-100 70,-120' : 'M-58,-120 C-20,-104 20,-104 58,-120', '#F2A24A', 9, 4, 0.75);
+  dotsAlong(body, 'M-44,-270 C-14,-256 14,-256 44,-270', '#F2A24A', 7, 3.5, 0.75);
+  dotsAlong(body, 'M0,-250 L0,-140', '#F2A24A', 6, 3.5, 0.6);
+  const arm = el('path', { stroke: SH, 'stroke-width': 20, 'stroke-linecap': 'round', fill: 'none' }, body);
+  const hand = el('circle', { r: 15, ...f }, body);
+  const staff = el('path', { stroke: SH, 'stroke-width': 10, 'stroke-linecap': 'round', opacity: 0 }, g);
+  return {
+    g,
+    // age 0..1 bends him over a stick; reach -1..1 points the arm; facing -1 turns away; fade dims
+    pose({ age = 0, reach = 0, facing = 1, fade = 1, dx = 0, dy = 0, kneel = 0 } = {}) {
+      const sc = s * (o.small ? 0.72 : 1);
+      g.setAttribute('transform', `translate(${x + dx},${y + dy}) scale(${sc * facing},${sc * (1 - 0.1 * age - 0.25 * kneel)})`);
+      g.setAttribute('opacity', fade);
+      body.setAttribute('transform', `rotate(${age * 16} 0 -40)`);
+      const hx = lerp(48, 170, Math.max(0, reach)), hy = lerp(-150, -300, Math.max(0, reach)) + (reach < 0 ? 0 : 0);
+      arm.setAttribute('d', `M44,-290 Q${hx - 10},${(hy - 290) / 2 + 20} ${hx},${hy}`);
+      hand.setAttribute('cx', hx); hand.setAttribute('cy', hy);
+      staff.setAttribute('opacity', age > 0.4 ? 1 : 0);
+      staff.setAttribute('d', 'M110,-170 L150,0');
+    },
+  };
+}
+function scene(name, warm) { const S = { root: el('g', { opacity: 0 }) }; S.cam = el('g', {}, S.root); S.stage = stage(S.cam, warm); return S; }
+const pillar = (p, x) => { el('rect', { x: x - 26, y: 420, width: 52, height: 680, fill: SH, opacity: 0.55 }, p); el('path', { d: `M${x - 50},420 L${x + 50},420 L${x + 34},392 L${x - 34},392 Z`, fill: SH, opacity: 0.55 }, p); };
+
+
+// a padlock and a key, drawn as shadow-puppet pieces
+function padlock(parent, x, y, s = 1) {
+  const g = el('g', { transform: `translate(${x},${y}) scale(${s})` }, parent);
+  const shackle = el('path', { d: 'M-34,-10 L-34,-60 C-34,-110 34,-110 34,-60 L34,-10', stroke: SH, 'stroke-width': 16, fill: 'none' }, g);
+  el('rect', { x: -56, y: -14, width: 112, height: 96, rx: 14, fill: SH }, g);
+  el('circle', { cx: 0, cy: 22, r: 10, fill: '#F2A24A' }, g); el('rect', { x: -4, y: 24, width: 8, height: 26, fill: '#F2A24A' }, g);
+  dotsAlong(g, 'M-44,70 L44,70', '#F2A24A', 6, 3.5, 0.8);
+  return { g, shackle };
+}
+function keyShape(parent) {
+  const g = el('g', {}, parent);
+  el('circle', { cx: 0, cy: 0, r: 46, fill: 'none', stroke: SH, 'stroke-width': 18 }, g);
+  el('rect', { x: 40, y: -9, width: 170, height: 18, fill: SH }, g);
+  el('rect', { x: 170, y: 6, width: 16, height: 34, fill: SH }, g); el('rect', { x: 196, y: 6, width: 14, height: 24, fill: SH }, g);
+  return g;
+}
+// the Jagannath temple's silhouette: a tall curved spire (deul) with the wheel and flag on top
+function deul(parent, x, y, s = 1) {
+  const g = el('g', { transform: `translate(${x},${y}) scale(${s})` }, parent);
+  el('path', { d: 'M-150,0 L-150,-120 L-120,-140 C-130,-330 -80,-520 0,-600 C80,-520 130,-330 120,-140 L150,-120 L150,0 Z', fill: SH, opacity: 0.8 }, g);
+  for (let k = 1; k < 9; k++) el('path', { d: `M${-118 + k * 2},${-140 - k * 50} L${118 - k * 2},${-140 - k * 50}`, stroke: '#F2A24A', 'stroke-width': 3, opacity: 0.35 }, g);
+  el('circle', { cx: 0, cy: -640, r: 34, fill: 'none', stroke: SH, 'stroke-width': 10 }, g);
+  for (let k = 0; k < 8; k++) { const a = (k / 8) * Math.PI * 2; el('path', { d: `M0,-640 L${Math.cos(a) * 30},${-640 + Math.sin(a) * 30}`, stroke: SH, 'stroke-width': 5 }, g); }
+  el('path', { d: 'M0,-676 L0,-760', stroke: SH, 'stroke-width': 6 }, g);
+  const flag = el('path', { fill: '#C83A1E' }, g);
+  el('path', { d: 'M-260,0 L-260,-200 L-160,-230 L-160,0 Z M260,0 L260,-200 L160,-230 L160,0 Z', fill: SH, opacity: 0.6 }, g);
+  return { g, flag };
+}
+const O = scene('open', 1);
+O.deul = deul(O.cam, 540, 1090, 1.05);
+O.key = el('g', { opacity: 0.95 }, O.cam); const ok = keyShape(O.key);
+O.q = el('text', { x: 860, y: 520, 'font-family': 'Tiro', 'font-size': 150, fill: SH, 'text-anchor': 'middle' }, O.cam); O.q.textContent = '?';
+const Bh = scene('bhandar', 1);
+el('path', { d: 'M230,1090 L230,520 C230,380 850,380 850,520 L850,1090 Z', fill: SH, opacity: 0.85 }, Bh.cam);
+Bh.glow = el('ellipse', { cx: 540, cy: 900, rx: 260, ry: 150, fill: '#FFE07A', opacity: 0.5, filter: SOFT }, Bh.cam);
+Bh.chest = el('g', {}, Bh.cam);
+el('path', { d: 'M380,1060 L700,1060 L700,900 L380,900 Z M380,900 C380,820 700,820 700,900 Z', fill: '#3A1E0E', stroke: '#F4C452', 'stroke-width': 4 }, Bh.chest);
+Bh.coins = [0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => el('circle', { r: 16, fill: GOLD, stroke: '#8A5A12', 'stroke-width': 3, opacity: 0 }, Bh.cam));
+Bh.ledger = el('g', { opacity: 0, transform: 'translate(820,560) rotate(6)' }, Bh.cam);
+el('rect', { x: -130, y: -110, width: 260, height: 220, rx: 10, fill: '#F7E2BE', stroke: SH, 'stroke-width': 5 }, Bh.ledger);
+el('text', { x: 0, y: -50, 'text-anchor': 'middle', 'font-family': 'Mukta', 'font-weight': 700, 'font-size': 40, fill: SH }, Bh.ledger).textContent = '1978';
+el('text', { x: 0, y: 10, 'text-anchor': 'middle', 'font-family': 'Mukta', 'font-weight': 700, 'font-size': 30, fill: '#8A3A12' }, Bh.ledger).textContent = 'सोना: 454';
+el('text', { x: 0, y: 56, 'text-anchor': 'middle', 'font-family': 'Mukta', 'font-weight': 500, 'font-size': 26, fill: '#6B3A1E' }, Bh.ledger).textContent = 'चाँदी: 293';
+const Ke = scene('key', 0);
+el('rect', { x: 290, y: 380, width: 500, height: 710, fill: SH, opacity: 0.85 }, Ke.cam);
+el('path', { d: 'M540,380 L540,1090', stroke: '#F2A24A', 'stroke-width': 4, opacity: 0.5 }, Ke.cam);
+Ke.locks = [600, 760, 920].map((yy) => padlock(Ke.cam, 540, yy, 0.9));
+Ke.ring = el('g', { transform: 'translate(880,520)' }, Ke.cam);
+el('circle', { r: 50, fill: 'none', stroke: SH, 'stroke-width': 10 }, Ke.ring);
+Ke.q = el('text', { x: 880, y: 680, 'font-family': 'Tiro', 'font-size': 140, fill: SH, 'text-anchor': 'middle', opacity: 0 }, Ke.cam); Ke.q.textContent = '?';
+Ke.stamp = el('g', { opacity: 0, transform: 'translate(250,520) rotate(-12)' }, Ke.cam);
+el('rect', { x: -150, y: -50, width: 300, height: 100, rx: 10, fill: 'none', stroke: '#9A1E14', 'stroke-width': 8 }, Ke.stamp);
+el('text', { y: 16, 'text-anchor': 'middle', 'font-family': 'Tiro', 'font-size': 52, fill: '#9A1E14' }, Ke.stamp).textContent = 'न्यायिक जाँच';
+const En = scene('envelope', 1);
+En.env = el('g', {}, En.cam);
+el('rect', { x: -260, y: -160, width: 520, height: 320, rx: 12, fill: '#E8D2A8', stroke: SH, 'stroke-width': 6 }, En.env);
+el('path', { d: 'M-260,-160 L0,30 L260,-160', fill: 'none', stroke: SH, 'stroke-width': 5 }, En.env);
+el('circle', { cx: 0, cy: 30, r: 34, fill: '#9A1E14' }, En.env);
+el('text', { y: 110, 'text-anchor': 'middle', 'font-family': 'Mukta', 'font-weight': 700, 'font-size': 34, fill: SH }, En.env).textContent = 'भीतरी कक्ष की चाबी';
+el('text', { y: 150, 'text-anchor': 'middle', 'font-family': 'Mukta', 'font-weight': 700, 'font-size': 38, fill: '#9A1E14' }, En.env).textContent = '(डुप्लीकेट)';
+En.key = el('g', { opacity: 0 }, En.cam); keyShape(En.key);
+const Lo = scene('locks', 0);
+el('rect', { x: 290, y: 380, width: 500, height: 710, fill: SH, opacity: 0.85 }, Lo.cam);
+Lo.locks = [600, 760, 920].map((yy) => padlock(Lo.cam, 540, yy, 0.9));
+Lo.team = [110, 200, 880, 970].map((x, i) => figure(Lo.cam, x, 1090, 1.35, {}));
+Lo.torch = [120, 990].map((x) => el('circle', { cx: x + (x < 540 ? 40 : -40), cy: 640, r: 60, fill: '#FFE07A', opacity: 0.45, filter: SOFT }, Lo.cam));
+Lo.key = el('g', { opacity: 0 }, Lo.cam); keyShape(Lo.key);
+Lo.cross = el('path', { d: 'M760,560 L860,660 M860,560 L760,660', stroke: '#9A1E14', 'stroke-width': 16, 'stroke-linecap': 'round', opacity: 0 }, Lo.cam);
+const Lp = scene('loop', 0);
+el('path', { d: 'M260,1090 L260,420 L820,420 L820,1090 Z', fill: SH, opacity: 0.9 }, Lp.cam);
+Lp.light = el('path', { d: 'M420,1090 L420,520 L660,520 L660,1090 Z', fill: '#FFE07A', opacity: 0 }, Lp.cam);
+Lp.glow = el('ellipse', { cx: 540, cy: 820, rx: 200, ry: 300, fill: '#FFE07A', opacity: 0, filter: SOFT }, Lp.cam);
+Lp.snakes = el('g', { opacity: 0 }, Lp.cam);
+[[470, 1], [610, -1]].forEach(([x, d]) => { el('path', { d: `M${x + 60 * d},1086 C${x - 40 * d},1040 ${x + 50 * d},960 ${x},880 L${x},800`, stroke: SH, 'stroke-width': 30, fill: 'none', 'stroke-linecap': 'round' }, Lp.snakes); el('path', { d: `M${x},700 C${x - 52},712 ${x - 50},800 ${x},826 C${x + 50},800 ${x + 52},712 ${x},700 Z`, fill: SH }, Lp.snakes); el('ellipse', { cx: x, cy: 690, rx: 20, ry: 24, fill: SH }, Lp.snakes); dotsAlong(Lp.snakes, `M${x - 28},740 C${x - 10},760 ${x + 10},760 ${x + 28},740`, '#F2A24A', 5, 3.5, 0.9); });
+Lp.q = el('text', { x: 540, y: 520, 'font-family': 'Tiro', 'font-size': 170, fill: '#FFF3DC', 'text-anchor': 'middle', opacity: 0 }, Lp.cam); Lp.q.textContent = '?';
+
+// ---------------- scenes ----------------
+const openEl = document.getElementById('open');
+openEl.querySelector('.lead').textContent = VARIANT === 'b' ? 'छियालीस साल से बंद था ये ख़ज़ाना:' : 'पुरी, जगन्नाथ मंदिर:';
+const SCENES = {
+  open: { root: O.root, draw(t) {
+    shoot(O.cam, lerp(1.0, 1.05, clamp(t / 6)), 540, 640);
+    O.deul.flag.setAttribute('d', `M0,-760 L${70 + 8 * Math.sin(t * 6)},${-742 + 6 * Math.sin(t * 5)} L0,-722 Z`);
+    O.key.setAttribute('transform', `translate(760,${560 + Math.sin(t * 2) * 14}) rotate(${-20 + Math.sin(t * 1.6) * 6}) scale(0.9)`);
+    O.key.setAttribute('opacity', (0.95 - 0.5 * clamp((t - 1.5) / 1.5)).toFixed(2));
+    return [540, 640, 620];
+  } },
+  bhandar: { root: Bh.root, draw(t) {
+    shoot(Bh.cam, 1.0, 540, 640);
+    Bh.glow.setAttribute('opacity', (0.45 + 0.1 * Math.sin(t * 3)).toFixed(2));
+    Bh.coins.forEach((c, i) => { const k = clamp((t - at('gold') - i * 0.12) / 0.3); c.setAttribute('cx', 410 + (i % 5) * 64); c.setAttribute('cy', 880 - Math.floor(i / 5) * 34 - 30 * k); c.setAttribute('opacity', k); });
+    Bh.ledger.setAttribute('opacity', clamp((t - at('count') - 0.4) / 0.4).toFixed(2));
+    return [540, 860, 600];
+  } },
+  key: { root: Ke.root, draw(t) {
+    shoot(Ke.cam, 1.0, 540, 640);
+    Ke.q.setAttribute('opacity', t >= at('missing') + 2.2 ? 1 : 0);
+    Ke.ring.setAttribute('transform', `translate(880,${520 + Math.sin(t * 4) * 6}) rotate(${Math.sin(t * 3) * 10})`);
+    Ke.stamp.setAttribute('opacity', t >= at('probe') + 0.6 ? 1 : 0);
+    return [540, 760, 640];
+  } },
+  envelope: { root: En.root, draw(t) {
+    shoot(En.cam, 1.0, 540, 640);
+    const k = ease(clamp((t - at('envelope')) / 0.8));
+    En.env.setAttribute('transform', `translate(540,${lerp(1300, 720, k)}) rotate(${lerp(-12, -3, k)})`);
+    const kk = clamp((t - at('envelope') - 2.4) / 0.6);
+    En.key.setAttribute('opacity', kk); En.key.setAttribute('transform', `translate(${lerp(500, 420, kk)},${lerp(720, 430, kk)}) rotate(-14) scale(0.9)`);
+    return [540, 680, 620];
+  } },
+  locks: { root: Lo.root, draw(t) {
+    shoot(Lo.cam, 1.0, 540, 640);
+    Lo.team.forEach((f, i) => f.pose({ facing: i < 2 ? 1 : -1, reach: (i === 1 || i === 2) ? 0.7 : 0.2 }));
+    Lo.torch.forEach((c, i) => c.setAttribute('opacity', (0.35 + 0.1 * Math.sin(t * 7 + i)).toFixed(2)));
+    const trying = t >= at('fail') && t < at('break');
+    Lo.key.setAttribute('opacity', trying ? 1 : 0);
+    Lo.key.setAttribute('transform', `translate(${360 + Math.sin(t * 22) * (trying ? 6 : 0)},${760}) scale(0.7)`);
+    Lo.cross.setAttribute('opacity', t >= at('fail') + 1.2 && t < at('break') ? 1 : 0);
+    const br = t >= at('break') + 0.9;
+    Lo.locks.forEach((l, i) => { const k = br ? clamp((t - at('break') - 0.9 - i * 0.15) / 0.5) : 0; l.shackle.setAttribute('transform', `rotate(${-40 * k} 34 -10) translate(0,${-20 * k})`); l.g.setAttribute('transform', `translate(540,${[600, 760, 920][i] + 260 * k * k}) rotate(${30 * k}) scale(0.9)`); l.g.setAttribute('opacity', 1 - 0.6 * k); });
+    return [540, 760, 640];
+  } },
+  loop: { root: Lp.root, draw(t) {
+    shoot(Lp.cam, lerp(1.0, 1.08, clamp((t - at('where')) / 8)), 540, 700);
+    const open = clamp((t - at('where') - 0.4) / 1.2);
+    Lp.light.setAttribute('opacity', (0.7 * open).toFixed(2));
+    Lp.glow.setAttribute('opacity', (0.5 * open).toFixed(2));
+    Lp.snakes.setAttribute('opacity', t >= at('snakes') + 2.2 ? clamp((t - at('snakes') - 2.2) / 0.5) : 0);
+    Lp.q.setAttribute('opacity', t >= at('snakes') + 3.2 ? 1 : 0);
+    return [540, 800, 640];
+  } },
+};
+runReel(SCENES);
+const _render = window.render;
+window.render = (t) => { _render(t); openEl.style.opacity = t < at('what') - 0.1 ? 1 : 0; };
+</script>
+</body>
+</html>
