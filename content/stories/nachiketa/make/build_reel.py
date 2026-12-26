@@ -11,7 +11,8 @@ rms = lambda x: np.sqrt((x ** 2).mean() + 1e-12)
 def env(x, h=441): n = len(x) // h; return np.sqrt((x[:n * h].reshape(n, h) ** 2).mean(1) + 1e-12)
 def trim(x): e = env(x); on = np.where(e > e.max() * .03)[0]; return x[max(0, on[0] * 441 - 1300): on[-1] * 441 + 4400]
 def loud(x): e = env(x); return np.sqrt((e[e > e.max() * .1] ** 2).mean())
-EQ = {'actor': 'highpass=f=80,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=2800:t=q:w=0.9:g=3,highshelf=f=6000:g=2.5,acompressor=threshold=0.09:ratio=2:attack=8:release=130',  # a clean studio take, disguised
+EQ = {'soft': 'highpass=f=90,equalizer=f=2400:t=q:w=1:g=2,acompressor=threshold=0.09:ratio=1.8:attack=12:release=180',  # make/disguise.py has already shaped her
+      'actor': 'highpass=f=80,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=2800:t=q:w=0.9:g=3,highshelf=f=6000:g=2.5,acompressor=threshold=0.09:ratio=2:attack=8:release=130',  # a clean studio take, disguised
       'woman': 'highpass=f=95,equalizer=f=320:t=q:w=1:g=-1.5,equalizer=f=3000:t=q:w=0.9:g=2,highshelf=f=6000:g=3,acompressor=threshold=0.09:ratio=2:attack=8:release=130',
       'note': 'highpass=f=75,equalizer=f=280:t=q:w=1:g=-2,equalizer=f=2200:t=q:w=0.7:g=6,highshelf=f=4000:g=6,aexciter=amount=1.6:drive=6:freq=5500,acompressor=threshold=0.09:ratio=2.2:attack=8:release=120',  # a dull phone voice note
       'studio': 'highpass=f=70,equalizer=f=180:t=q:w=1:g=2,equalizer=f=3200:t=q:w=1:g=-2,highshelf=f=5500:g=-4,acompressor=threshold=0.09:ratio=2:attack=8:release=140'}  # an already bright one
@@ -91,8 +92,8 @@ def diary1():
     f, m, r, k, h, q, o, y, p, z = [at(n) for n in ('face', 'meet', 'rain', 'bike', 'house', 'ring', 'odd', 'find', 'page', 'father')]
     hit('impact', 0, 4, 1.6, 1.2); bed('dhol', 0, f - .1, -17, .01, .3); bed('parade', 0, f - .1, -21, .01, .3); hit('fireworks', 0, -10, 3, 1, 5.2)   # his party, and her on the wall
     bed('dhol', f - .1, m - .1, -25, .2, .4, THROUGH); bed('crickets', f - .1, m - .1, -30, .2, .3)
-    bed('swarmandal', m - .5, o - .25, -20, .5, .12)                                                                  # love has a tune, and it stops dead
-    bed('rain', r - .3, k - .1, -22, .3, .4); bed('bike', k - .2, h - .15, -20, .3, .4); bed('birds', h - .1, q, -30, .3, .4); hit('chimes', at('ring', 1) + .1, -11, 3, 1.5)
+    bed('swarmandal', m - .5, o - .25, -27, .5, .12)                                                                  # love has a tune, and it stops dead
+    bed('rain', r - .3, k - .1, -29, .3, .4); bed('bike', k - .2, h - .15, -28, .3, .4); bed('birds', h - .1, q, -30, .3, .4); hit('chimes', at('ring', 1) + .1, -17, 3, 1.5)
     bed('crickets', o - .1, y - .15, -30, .3, .1); bed('wind', o - .1, y - .15, -27, .3, .1); hit('pencil', at('odd', 2) - .1, -13, 1.6, .4); hit('bowl', end('odd', 0) + .02, -5, 4, 3)  # something is off
     v = at('find', 1) - .1; bed('dhol', y - .15, v, -10, .02, .15); bed('parade', y - .15, v, -15, .02, .15); hit('cheer', y - .15, -8, v - y + .15, .2); hit('fireworks', y - .15, -10, v - y + .15, .3, 5.2)  # the wedding day, all at once
     bed('dhol', v, z - .1, -24, .1, .6, THROUGH); hit('page', p - .15, -11, 1.6, .5); hit('impact', end('page') + .02, 4, 2.6, 2)
