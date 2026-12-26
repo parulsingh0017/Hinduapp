@@ -115,7 +115,16 @@ def synth(voice_dir, lines_path, out_dir):
             # Whisper writes numbers as digits ("बारह हज़ार" → "12,000") and splits or joins words ("किलो मीटर",
             # "बाप्रे"): a number word counts as heard if the transcript has digits, any word if it appears inside
             # the transcript with the spaces taken out.
-            NUM = {"एक", "दो", "तीन", "चार", "पांच", "छह", "सात", "आठ", "नौ", "दस", "बारह", "पंद्रह", "बीस", "सौ", "हजार", "लाख", "करोड", "प्रतिशत"}
+            # Hindi number words 1-100 and the big units, in norm() spelling (no nasal marks or nukta, short i and u)
+            NUM = set(norm(" ".join("""एक दो तीन चार पांच छह सात आठ नौ दस ग्यारह बारह तेरह चौदह पंद्रह सोलह सत्रह अठारह उन्नीस बीस
+                इक्कीस बाईस तेईस चौबीस पच्चीस छब्बीस सत्ताईस अट्ठाईस उनतीस तीस इकतीस बत्तीस तैंतीस चौंतीस पैंतीस छत्तीस
+                सैंतीस अड़तीस उनतालीस चालीस इकतालीस बयालीस तैंतालीस चवालीस पैंतालीस छियालीस सैंतालीस अड़तालीस उनचास पचास
+                इक्यावन बावन तिरपन चौवन पचपन छप्पन सत्तावन अट्ठावन उनसठ साठ इकसठ बासठ तिरसठ चौंसठ पैंसठ छियासठ सड़सठ
+                अड़सठ उनहत्तर सत्तर इकहत्तर बहत्तर तिहत्तर चौहत्तर पचहत्तर छिहत्तर सतहत्तर अठहत्तर उन्यासी अस्सी इक्यासी
+                बयासी तिरासी चौरासी पचासी छियासी सत्तासी अट्ठासी नवासी नब्बे इक्यानवे बानवे तिरानवे चौरानवे पंचानवे छियानवे
+                सत्तानवे अट्ठानवे निन्यानवे सौ हज़ार लाख करोड़ प्रतिशत""".split())).split())
+            # words Whisper writes in English letters ("duplicate", "WhatsApp") count against the missing ones
+            latin = len(re.findall(r"[A-Za-z]+", heard))
             has_digits = bool(re.search(r"[0-9०-९]", heard))
             joined = "".join(got)
             for w in want:
@@ -126,6 +135,7 @@ def synth(voice_dir, lines_path, out_dir):
                     pool.remove(match)
                 elif len(w) >= 2:
                     missing.append(w)
+            missing = missing[latin:] if latin else missing
             if missing:
                 print(f"   missing words: {missing}")
             if want and got and (missing or not near(want[0], got[:2]) or not near(want[-1], got[-2:])):
