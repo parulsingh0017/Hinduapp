@@ -1,18 +1,17 @@
 {
  "id": "diary-hindi-1",
  "title": "डायरी",
- "voice": "woman",
+ "voice": "actor",
  "open": "",
  "next": 2,
  "fiction": true,
- "note": "Made up. Not based on any real family; say so in the caption. The bride tells it herself. The saris are for climbing down: never draw a rope near a neck or a ceiling. Never say dahej in this part.",
+ "note": "Made up. Not based on any real family; say so in the caption. The bride tells it herself. The saris are for climbing down: never draw a rope near a neck or a ceiling. Never say dahej in this part. Lines 1-6 are a real recorded performance (not in git); 7-13 are cloned from it.",
  "follow": [
   "भाग 2 के लिए ",
   "फ़ॉलो कीजिए",
   ""
  ],
- "pace": 1.07,
- "breath": 0.32,
+ "breath": 0.42,
  "parts": [
   {
    "id": 1,
@@ -20,9 +19,9 @@
    "lines": [
     {
      "s": "window",
-     "t": "मेरी बारात दरवाज़े पर थी।|और मैं|खिड़की से भाग रही थी।",
-     "en": "My groom's party was at the door.|And I|was escaping by the window.",
-     "k": "खिड़की से"
+     "t": "मेरी बारात दरवाज़े पर थी,|और मैं खिड़की पर|रस्सी बाँधकर भाग रही थी।",
+     "en": "My groom's party was at the door,|and I tied a rope at the window|and was running away.",
+     "k": "भाग रही थी"
     },
     {
      "s": "face",
@@ -31,26 +30,36 @@
      "k": "बहुत प्यार"
     },
     {
-     "s": "rain",
-     "t": "छह महीने पहले,|पापा की दुकान के बाहर, बारिश में,|उसने अपना छाता मुझे दे दिया।",
-     "en": "Six months before,|outside Papa's shop, in the rain,|he gave me his umbrella.",
-     "k": "छाता"
+     "s": "meet",
+     "t": "हम छह महीने पहले मिले थे,|और वो|बहुत अच्छा था।",
+     "en": "We had met six months before,|and he|was so good to me.",
+     "k": "बहुत अच्छा",
+     "at": [
+      0,
+      1.65,
+      2.35
+     ]
     },
     {
-     "s": "call",
-     "t": "फिर हर रात फ़ोन पर बातें।|कब सुबह हो जाती,|पता ही नहीं चलता।",
-     "en": "Then calls every night.|Morning would come|and we never noticed."
+     "s": "rain",
+     "t": "बारिश में अपना छाता|मुझे दे दिया करता था।",
+     "en": "In the rain he would give me|his own umbrella.",
+     "k": "अपना छाता",
+     "at": [
+      0,
+      1.9
+     ]
     },
     {
      "s": "bike",
-     "t": "उसकी बाइक पर|मैंने बाँहें फैला दीं।|वो बोला, शादी के बाद|गाड़ी में घुमाऊँगा।",
-     "en": "On his bike|I spread my arms wide.|He said, after the wedding|I'll drive you in a car."
+     "t": "और अपनी बाइक पर|बिठाकर मुझे घुमाता था।",
+     "en": "And take me riding|on his bike."
     },
     {
      "s": "house",
-     "t": "घर छोड़ते हुए उसने कहा,|कितना सुंदर है।|मुझे लगा, मेरी बात कर रहा है।",
-     "en": "Dropping me home he said,|so beautiful.|I thought he meant me.",
-     "k": "मेरी बात"
+     "t": "मुझे घर छोड़ने आता था,|और बोला, कितना सुंदर।|मैंने सोचा,|मेरे बारे में बात कर रहा है।",
+     "en": "He would drop me home,|and he said, so beautiful.|I thought|he was talking about me.",
+     "k": "कितना सुंदर"
     },
     {
      "s": "ring",
@@ -71,13 +80,13 @@
      "k": "शादी के दिन"
     },
     {
-     "s": "diary",
+     "s": "find",
      "t": "और शादी के दिन,|वो डायरी|मेरे कमरे में पड़ी थी।",
      "en": "And on our wedding day,|that diary|was lying in my room.",
      "k": "मेरे कमरे में"
     },
     {
-     "s": "diary",
+     "s": "page",
      "t": "मैंने बस एक पन्ना पढ़ा।|और मेरे हाथ काँपने लगे।",
      "en": "I read just one page.|And my hands began to shake.",
      "k": "एक पन्ना"
@@ -96,5 +105,6 @@
     }
    ]
   }
- ]
+ ],
+ "art": "flat"
 }

@@ -11,3 +11,7 @@ A made-up story in two Hindi reels. Say so in the caption: काल्पनि
 
     python make/build_reel.py reel-diary-1 <takes folder>
     node make/render_reel.mjs reel-diary-1
+
+## The modern look
+`flat.js` draws the reel full-frame in a flat modern style (`"art": "flat"` in the script); `scenes.js` is the older puppet version.
+The voice is a real performance plus lines cloned from it, disguised with `../nachiketa/make/disguise.py` so it does not sound like the speaker. Samples stay out of git.

@@ -235,13 +235,15 @@ window.Art.extend((kit) => {
   };
   const close = (g, t, z = 1) => { g.save(); g.translate(540, 700); g.scale(z, z); g.rotate(.012 * sway(t, .9)); g.translate(-540, -700); book(g, 540, 720, 0, 1.16); };
   const scenes = {
-    window: { m: 'night', draw(g, { t, d, b }) { // first the baraat, loud and golden; then the other side of the house
-      if (!b) { stars(g, t); torana(g, 1010, GROUND, 0, 1.05); at(g, 6, GROUND, 0, .82, 1, () => { g.translate(0, -GROUND); baraat(g, t); }); return; }
+    window: { m: 'night', draw(g, { t, d }) { // the first frame is already the shock: she is halfway down the wall
       stars(g, t); moon(g, 150, 330, 58); at(g, 6, GROUND, 0, .3, 1, () => { g.translate(0, -GROUND); baraat(g, t); }); wall(g, 780, GROUND + 60, 0, .96);
       const y = mix(1010, 1100, seg(t, 1.6, d)), q = .03 * sway(t, 1.6);
       person(g, 'bride', { x: 650, y, s: 1.08, lean: q, nod: .12 + q, aR: -2.85, bR: -.2, aL: -2.55, bL: -.45, walk: t * 2.2 }); rope(g, 736, 660, 1215, 7, t);
-    }, over(g, { t, b }) {
-      if (!b) { for (const [x, y] of [[38, 560], [276, 494], [834, 544]]) glow(g, x, y, 190, t); for (const [x, y, p, c] of [[200, 300, 0, '#ffd23f'], [800, 280, .5, '#ff8fb0'], [500, 250, .8, '#9fe8ff']]) burst(g, x, y, 170, (t * .8 + p) % 1, c); } else glow(g, 160, 1080, 210, t);
+    }, over(g, { t }) { glow(g, 160, 1080, 210, t); } },
+    baraat: { m: 'night', draw(g, { t }) { // round the front, loud and golden
+      stars(g, t); torana(g, 1010, GROUND, 0, 1.05); at(g, 6, GROUND, 0, .82, 1, () => { g.translate(0, -GROUND); baraat(g, t); });
+    }, over(g, { t }) {
+      for (const [x, y] of [[38, 560], [276, 494], [834, 544]]) glow(g, x, y, 190, t); for (const [x, y, p, c] of [[200, 300, 0, '#ffd23f'], [800, 280, .5, '#ff8fb0'], [500, 250, .8, '#9fe8ff']]) burst(g, x, y, 170, (t * .8 + p) % 1, c);
     } },
     face: { m: 'deep', draw(g, { t, d }) { // close on her, still holding the rope
       stars(g, t); const z = mix(1, 1.07, seg(t, 0, d)); at(g, 540, 700, 0, z, 1, () => { g.translate(-540, -700); at(g, 940, 1500, 0, 1.5, 1, () => wall(g)); person(g, 'bride', { x: 430, y: 1960, s: 2.75, nod: mix(.04, .2, seg(t, .8, 2.4)) + breathe(t), aR: -.5, bR: -.4 }); });

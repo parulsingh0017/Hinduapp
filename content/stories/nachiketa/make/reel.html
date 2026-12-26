@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="hi"><meta charset="utf-8"><title>Reel frame</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Gloock&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Gloock&family=Baloo+2:wght@700&display=swap">
 <body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
-<script src="../art.js"></script><script src="../../diary/scenes.js"></script>
+<script src="../art.js"></script><script src="../../diary/scenes.js"></script><script src="../../diary/flat.js"></script>
 <script>
 /* One 1080x1920 frame of a reel at any second: draws the page's own scenes, with captions placed clear of Instagram's
    buttons (nothing that matters above y 240 or below y 1540). make/render_reel.mjs steps through it. */
-const g = document.getElementById('c').getContext('2d'), F = (n) => `400 ${n}px "${face}"`, INK = '#1b0608', CREAM = '#fff3d6', GOLD = '#ffc94a';
+const g = document.getElementById('c').getContext('2d'), F = (n) => `${face === 'Baloo 2' ? 700 : 400} ${n}px "${face}"`, INK = '#1b0608', CREAM = '#fff3d6', GOLD = '#ffc94a';
 let P, shots, face = 'Yatra One', film = null, segs = [];
 const fonts = () => Promise.all([document.fonts.load(F(90), 'मौत'), document.fonts.load(F(90), 'Aä1')]);
-const REEL = { hi: ['नचिकेता की कहानी: भाग 1', 'भाग 2 के लिए ', 'फ़ॉलो कीजिए', ''], en: ['The boy who asked Death: Part 1', '', 'Follow', ' for part 2'], de: ['Der Junge, der den Tod fragte: Teil 1', '', 'Folgen', ' für Teil 2'] }; let say = REEL.hi, lead = null, made = false;
-window.start = async (story) => { say = REEL[story.lang]; lead = story.open; made = story.fiction; if (story.next) say = [say[0], say[1].replace(/\d/, story.next), say[2], say[3].replace(/\d/, story.next)]; if (story.follow) say = ['', ...story.follow]; if (story.lang !== 'hi') face = 'Gloock'; await fonts(); return cut(story.parts[0]); };
+const REEL = { hi: ['नचिकेता की कहानी: भाग 1', 'भाग 2 के लिए ', 'फ़ॉलो कीजिए', ''], en: ['The boy who asked Death: Part 1', '', 'Follow', ' for part 2'], de: ['Der Junge, der den Tod fragte: Teil 1', '', 'Folgen', ' für Teil 2'] }; let say = REEL.hi, lead = null, made = false, flat = false;
+window.start = async (story) => { say = REEL[story.lang]; lead = story.open; made = story.fiction; if (story.next) say = [say[0], say[1].replace(/\d/, story.next), say[2], say[3].replace(/\d/, story.next)]; if (story.follow) say = ['', ...story.follow]; if (story.lang !== 'hi') face = 'Gloock'; flat = story.art === 'flat'; if (flat) face = 'Baloo 2'; await fonts(); return cut(story.parts[0]); };
 function cut(p) {
   P = p; shots = [];
   P.lines.forEach((l, i) => { const s = shots[shots.length - 1]; if (s && s.key === l.s) s.lines.push(l); else shots.push({ key: l.s, t: i ? l.t - .2 : 0, lines: [l] }); });
@@ -30,7 +30,7 @@ window.at = (T) => { if (film) filmAt(T); else reelAt(T); };
 function picture(T, extra = 0) {
   const i = Math.max(0, shots.findLastIndex((s) => T >= s.t)), s = shots[i], n = Math.max(0, s.lines.findLastIndex((l) => T >= l.t - .05));
   // the first shot starts already sharp, so the cover frame is a finished picture
-  Art.frame(g, { key: s.key, prev: i ? shots[i - 1].key : null, t: T - s.t + extra + (i ? 0 : 1) + (lead && s.key === 'bow' ? 1 : 0), d: s.end - s.t, n: s.lines[n].n ?? n, b: Math.max(0, s.lines[n].b.findLastIndex((x) => T >= x.t - .1)), u: Math.max(0, T - s.lines[n].t) + extra, T: T + extra }, 0, 1080);
+  (flat ? window.Flat : Art).frame(g, { key: s.key, prev: i ? shots[i - 1].key : null, t: T - s.t + extra + (i ? 0 : 1) + (lead && s.key === 'bow' ? 1 : 0), d: s.end - s.t, n: s.lines[n].n ?? n, b: Math.max(0, s.lines[n].b.findLastIndex((x) => T >= x.t - .1)), u: Math.max(0, T - s.lines[n].t) + extra, T: T + extra }, 0, 1080);
 }
 function reelAt(T) {
   picture(T);
@@ -38,7 +38,7 @@ function reelAt(T) {
   if (first.poster && T < P.lines[1].t - .2) { title({ rows: first.poster, gold: first.gold }); let n = 58; g.font = F(n); n = Math.min(n, n * 940 / g.measureText(say[0]).width); row([[say[0], CREAM]], 540, 1462, n); return; }
   if (lead != null) { // an empty opening text means plain captions from the first word.
     // the newer reels: who is speaking, then the shout itself; and the follow card only once the last question has landed
-    if (lead && T < P.lines[1].t - .15) { row([[lead, CREAM]], 540, 1420, 62); let n = 104; let bits = first.b.map((b) => b.x); const tail = bits.join(' ').length > 26 ? bits.pop() : null; const s = bits.join(' '); g.font = F(n); n = Math.min(n, n * 960 / g.measureText(s).width); row([[s, GOLD]], 540, 1536, n); if (tail) row([[tail, CREAM]], 540, 1650, 76); return; }
+    if (lead && T < P.lines[1].t - .15) { row([[lead, CREAM]], 540, 1420, 62); let n = 104; let bits = first.b.map((b) => b.x); const tail = bits.join(' ').length > 26 ? bits.pop() : null; const s = bits.join(' '); g.font = F(n); n = Math.min(n, n * 960 / g.measureText(s).width); const punch = P.lines[0].k && tail?.includes(P.lines[0].k); row([[s, punch ? CREAM : GOLD]], 540, 1536, n); if (tail) row([[tail, punch ? GOLD : CREAM]], 540, 1650, punch ? 104 : 76); return; }
     if (T > P.lines[P.lines.length - 1].e + .35) { row([[say[1], CREAM], [say[2], GOLD], [say[3], CREAM]], 540, 1474, 84); if (made) row([['काल्पनिक कहानी', CREAM]], 540, 1560, 44); return; }
   }
   let line, beat; for (const l of P.lines) for (const b of l.b) if (T >= b.t - .07) { line = l; beat = b; }

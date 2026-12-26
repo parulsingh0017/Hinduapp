@@ -11,7 +11,8 @@ rms = lambda x: np.sqrt((x ** 2).mean() + 1e-12)
 def env(x, h=441): n = len(x) // h; return np.sqrt((x[:n * h].reshape(n, h) ** 2).mean(1) + 1e-12)
 def trim(x): e = env(x); on = np.where(e > e.max() * .03)[0]; return x[max(0, on[0] * 441 - 1300): on[-1] * 441 + 4400]
 def loud(x): e = env(x); return np.sqrt((e[e > e.max() * .1] ** 2).mean())
-EQ = {'woman': 'highpass=f=95,equalizer=f=320:t=q:w=1:g=-1.5,equalizer=f=3000:t=q:w=0.9:g=2,highshelf=f=6000:g=3,acompressor=threshold=0.09:ratio=2:attack=8:release=130',
+EQ = {'actor': 'highpass=f=80,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=2800:t=q:w=0.9:g=3,highshelf=f=6000:g=2.5,acompressor=threshold=0.09:ratio=2:attack=8:release=130',  # a clean studio take, disguised
+      'woman': 'highpass=f=95,equalizer=f=320:t=q:w=1:g=-1.5,equalizer=f=3000:t=q:w=0.9:g=2,highshelf=f=6000:g=3,acompressor=threshold=0.09:ratio=2:attack=8:release=130',
       'note': 'highpass=f=75,equalizer=f=280:t=q:w=1:g=-2,equalizer=f=2200:t=q:w=0.7:g=6,highshelf=f=4000:g=6,aexciter=amount=1.6:drive=6:freq=5500,acompressor=threshold=0.09:ratio=2.2:attack=8:release=120',  # a dull phone voice note
       'studio': 'highpass=f=70,equalizer=f=180:t=q:w=1:g=2,equalizer=f=3200:t=q:w=1:g=-2,highshelf=f=5500:g=-4,acompressor=threshold=0.09:ratio=2:attack=8:release=140'}  # an already bright one
 VOICE = .1  # every line sits at this level; everything else is set in dB below it
@@ -40,10 +41,10 @@ def cuts(x, chunks):  # where each caption starts: the pause nearest to where it
     for f in w[:-1]:
         g = f * T; c = [r for r in runs if abs(r[0] - g) < max(.6, T * .13) and r[2] > out[-1] + .35]; out.append(max(c, key=lambda r: min(r[1], .5) - abs(r[0] - g) * .5)[2] - .05 if c else g)
     return out
-GAP = {'face': .7, 'rain': .45, 'call': .4, 'bike': .45, 'house': .6, 'ring': .9, 'odd': .55, 'teach': .7, 'boons': .4, 'boon1': .4, 'third': .8, 'fade': .8, 'refuse': .5, 'reject': .7, 'curse': .75, 'walk': .4, 'ask': .35, 'door': .5, 'wait1': .8, 'bow': .55, 'window': .5, 'happy': .35, 'house': .45, 'shop': .45, 'lake': .5, 'diary': .55, 'tie': .5, 'father': .8, 'last': .8, 'rhouse': .4, 'rshop': .4, 'rlake': .6, 'truth': .7, 'read': .8, 'empty': .45}  # seconds of air after a line
+GAP = {'window': .45, 'meet': .4, 'find': .55, 'page': .55, 'face': .7, 'rain': .45, 'call': .4, 'bike': .45, 'house': .6, 'ring': .9, 'odd': .55, 'teach': .7, 'boons': .4, 'boon1': .4, 'third': .8, 'fade': .8, 'refuse': .5, 'reject': .7, 'curse': .75, 'walk': .4, 'ask': .35, 'door': .5, 'wait1': .8, 'bow': .55, 'happy': .35, 'house': .45, 'shop': .45, 'lake': .5, 'diary': .55, 'tie': .5, 'father': .8, 'last': .8, 'rhouse': .4, 'rshop': .4, 'rlake': .6, 'truth': .7, 'read': .8, 'empty': .45}  # seconds of air after a line
 t, L, V = .06, [], []
 for i, l in enumerate(p['lines']):
-    x = voice(i); ch = l['t'].split('|'); en = l.get('en', l['t']).split('|'); L.append({'s': l['s'], 't': round(t, 2), 'e': round(t + len(x) / SR, 2), 'b': [{'t': round(t + c, 2), 'x': a, 'y': en[k]} for k, (c, a) in enumerate(zip(cuts(x, ch), ch))], **{k: l[k] for k in ('k', 'n') if k in l}}); V.append((t, x)); t += len(x) / SR + GAP.get(l['s'], .3)
+    x = voice(i); ch = l['t'].split('|'); en = l.get('en', l['t']).split('|'); L.append({'s': l['s'], 't': round(t, 2), 'e': round(t + len(x) / SR, 2), 'b': [{'t': round(t + c, 2), 'x': a, 'y': en[k]} for k, (c, a) in enumerate(zip(l.get('at') or cuts(x, ch), ch))], **{k: l[k] for k in ('k', 'n') if k in l}}); V.append((t, x)); t += len(x) / SR + GAP.get(l['s'], .3)
 dur = L[-1]['e'] + 2.4; N = int(dur * SR); mix = np.zeros(N)
 def put(x, at, g=1.0):
     a = int(max(0, at) * SR); n = min(len(x), N - a)
@@ -87,16 +88,15 @@ def story():  # the whole tale in one reel
     hit('steps', at('reject') - .3, -10, 1.6, .8); bed('night-kerala', at('teach') - .2, at('you'), -27, .6, 1); hit('bowl', end('you') + .05, 0, 6, 3)  # his answer, and almost nothing under it
 THROUGH = 'lowpass=f=420,lowpass=f=420'  # the wedding heard through a wall
 def diary1():
-    c = at('window', 1); r, o, y = at('rain'), at('odd'), at('diary')
-    bed('dhol', 0, c + .1, -9, .01, .25); bed('parade', 0, c + .1, -15, .01, .25); hit('cheer', 0, -7, c + .1, .3); hit('fireworks', 0, -9, c + .4, .5, 5.2)  # the baraat, all at once
-    bed('dhol', c + .1, end('face') + .2, -23, .2, .5, THROUGH); bed('crickets', c, r - .1, -29, .2, .4)     # then the quiet side of the house
-    bed('swarmandal', r - .5, o - .25, -17, .5, .12)                                                          # love has a tune, and it stops dead
-    bed('rain', r - .3, at('call') + .1, -23, .4, .5); hit('phone', at('call') - .1, -17, 1.0, .3); bed('crickets', at('call'), at('bike'), -31, .4, .4)
-    bed('bike', at('bike') - .2, at('house') - .1, -21, .3, .5); bed('birds', at('house') - .1, at('ring'), -30, .3, .4); hit('chimes', at('ring', 1) + .1, -11, 3, 1.5)
-    bed('crickets', o - .1, y - .1, -31, .3, .3); bed('wind', o - .1, y, -28, .3, .3); hit('pencil', at('odd', 2) - .1, -13, 1.6, .4); hit('bowl', end('odd', 0) + .02, -5, 4, 3)  # something is off
-    bed('dhol', y - .1, at('father') - .1, -22, .4, .6, THROUGH); hit('page', at('diary', 0, 1) - .15, -11, 1.6, .5); hit('impact', end('diary') + .02, 4, 2.6, 2)  # the wedding outside, the page inside
-    bed('dhol', at('father'), dur, -29, .6, 1, THROUGH); bed('crickets', at('father'), dur, -30, .4, .8)
-    hit('steps', at('father') - .2, -11, 1.4, .6); hit('payal', end('payal') + .12, -5, 1.6, .9)
+    f, m, r, k, h, q, o, y, p, z = [at(n) for n in ('face', 'meet', 'rain', 'bike', 'house', 'ring', 'odd', 'find', 'page', 'father')]
+    hit('impact', 0, 4, 1.6, 1.2); bed('dhol', 0, f - .1, -17, .01, .3); bed('parade', 0, f - .1, -21, .01, .3); hit('fireworks', 0, -10, 3, 1, 5.2)   # his party, and her on the wall
+    bed('dhol', f - .1, m - .1, -25, .2, .4, THROUGH); bed('crickets', f - .1, m - .1, -30, .2, .3)
+    bed('swarmandal', m - .5, o - .25, -20, .5, .12)                                                                  # love has a tune, and it stops dead
+    bed('rain', r - .3, k - .1, -22, .3, .4); bed('bike', k - .2, h - .15, -20, .3, .4); bed('birds', h - .1, q, -30, .3, .4); hit('chimes', at('ring', 1) + .1, -11, 3, 1.5)
+    bed('crickets', o - .1, y - .15, -30, .3, .1); bed('wind', o - .1, y - .15, -27, .3, .1); hit('pencil', at('odd', 2) - .1, -13, 1.6, .4); hit('bowl', end('odd', 0) + .02, -5, 4, 3)  # something is off
+    v = at('find', 1) - .1; bed('dhol', y - .15, v, -10, .02, .15); bed('parade', y - .15, v, -15, .02, .15); hit('cheer', y - .15, -8, v - y + .15, .2); hit('fireworks', y - .15, -10, v - y + .15, .3, 5.2)  # the wedding day, all at once
+    bed('dhol', v, z - .1, -24, .1, .6, THROUGH); hit('page', p - .15, -11, 1.6, .5); hit('impact', end('page') + .02, 4, 2.6, 2)
+    bed('dhol', z, dur, -29, .6, 1, THROUGH); bed('crickets', z, dur, -30, .4, .8); hit('steps', z - .2, -11, 1.4, .6); hit('payal', end('payal') + .12, -5, 1.6, .9)
 def diary2():
     bed('night-kerala', 0, at('rhouse') - .1, -25, .03, .4); hit('page', 0, -12, 1.4, .5); hit('impact', end('last') - .05, 4, 2.4, 1.8)
     bed('birds', at('rhouse') - .1, end('rlake'), -28, .4, .3)
@@ -109,5 +109,6 @@ mix[-int(.3 * SR):] *= np.linspace(1, 0, int(.3 * SR)); f = f'{D}/audio/{key}-1.
 m = subprocess.run(['ffmpeg', '-hide_banner', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', 'ebur128', '-f', 'null', '-'], input=mix.astype(np.float32).tobytes(), capture_output=True).stderr.decode(); I = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', m)[-1])
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'volume={-14.5 - I}dB,alimiter=limit=0.84:attack=3:release=60:level=0', '-ar', str(SR), '-b:a', '192k', f], input=mix.astype(np.float32).tobytes(), check=True)  # one fixed gain: nothing lifts the pauses
 out = {'id': S['id'], 'lang': S.get('lang', 'hi'), 'follow': S.get('follow'), 'title': S['title'], 'open': S.get('open'), 'fiction': S.get('fiction', False), 'next': S.get('next'), 'parts': [{'id': 1, 'title': p['title'], 'audio': f'audio/{key}-1.mp3', 'dur': round(dur, 2), 'lines': L}]}
+if 'art' in S: out['art'] = S['art']
 open(f'{D}/story.{key}.js', 'w').write(f'// Written by make/build_reel.py. Do not edit.\n(window.STORIES ||= {{}})["{key}"] = {json.dumps(out, ensure_ascii=False)};\n'); print(key, round(dur, 1), 's', 'loudness before', I)
 for l in L: print(l['s'], l['t'], l['e'], [b['t'] for b in l['b']])
