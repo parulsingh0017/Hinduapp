@@ -46,9 +46,9 @@
   // her message, in lipstick, written on as he reads it
   function lipstick(g, k, box) {
     const L = ['तुमसे प्यार है।', 'इसीलिए', 'जा रही हूँ।']; g.save(); g.translate(box.x, box.y); g.rotate(-.05); g.font = `700 ${box.s}px "Kalam"`; g.textAlign = 'center';
-    L.forEach((s, i) => { const q = clamp(k * L.length - i); if (!q) return; const w = g.measureText(s).width, y = i * box.s * 1.22; g.save(); g.beginPath(); g.rect(-w / 2 - 20, y - box.s * 1.2, (w + 40) * q, box.s * 1.8); g.clip(); g.fillStyle = g.strokeStyle = 'rgba(120,6,26,.55)'; g.lineWidth = 9; g.lineJoin = 'round'; g.strokeText(s, 3, y + 4); g.fillStyle = g.strokeStyle = '#d5143a'; g.lineWidth = 4; g.strokeText(s, 0, y); g.fillText(s, 0, y); g.globalAlpha = .35; g.fillStyle = '#ff8fa3'; g.fillText(s, -2, y - 3); g.restore(); }); g.restore();
+    L.forEach((s, i) => { const q = clamp(k * L.length - i); if (!q) return; const w = g.measureText(s).width, y = i * box.s * 1.22; g.save(); g.beginPath(); g.rect(-w / 2 - 20, y - box.s * 1.2, (w + 40) * q, box.s * 1.8); g.clip(); g.fillStyle = 'rgba(60,0,10,.45)'; g.fillText(s, 4, y + 5); g.fillStyle = '#c40d30'; g.fillText(s, 0, y); g.globalAlpha = .22; g.fillStyle = '#ff9fb0'; g.fillText(s, -1.5, y - 2); g.restore(); }); g.restore();
   }
-  let BOX = { x: 540, y: 560, s: 118 };
+  let BOX = { x: 400, y: 880, s: 108 };
   function frame(g, o) { // o.beats = when each caption of this shot starts, in the shot's own seconds
     const list = CUT[o.key], i = Math.max(0, list.findLastIndex((c) => o.b >= c[0])), [from, name, cam, light, air] = list[i], st = from ? o.beats[from] - .1 : 0, en = i + 1 < list.length ? o.beats[list[i + 1][0]] - .1 : o.d, u = clamp((o.t - st) / (en - st)), k = u * .75 + ease(u) * .25, T = o.T, m = (a) => a[0] + (a[1] - a[0]) * k;
     const s = SHAKE[o.key] && name === 'open' ? .004 * SHAKE[o.key] : 0, jx = s * (Math.sin(T * 41) + Math.sin(T * 67 + 1)), jy = s * (Math.sin(T * 53 + 2) + Math.sin(T * 71)); const fl = light === 'fire' ? .1 * (Math.sin(T * 7.3) + Math.sin(T * 11.9 + 1) + .6 * Math.sin(T * 23)) : .025 * Math.sin(T * 2.1);
