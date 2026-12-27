@@ -2,11 +2,11 @@
  "id": "doosra-beta",
  "lang": "hi",
  "title": "दूसरा बेटा",
- "voice": "son",
+ "voice": "groom",
  "breath": 0.4,
- "tail": 1.6,
+ "tail": 2.2,
  "open": "",
- "art": "film",
+ "art": "clips",
  "fiction": true,
  "parts": [
   {
@@ -66,5 +66,10 @@
     }
    ]
   }
+ ],
+ "follow": [
+  "क्या माँ ने ",
+  "सही किया?",
+  ""
  ]
 }

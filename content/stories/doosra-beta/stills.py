@@ -1,9 +1,10 @@
 """Still pictures with a camera on them:  python stills.py <story.js> <pictures folder> <upscaler.pth> <out folder> [times,...]
 A quick, cheap version for testing a story. Each shot pushes in, drifts a little, and cuts closer on its second line. Writes one 1080x1920 jpg per frame."""
-import sys, os, re, json, cv2, numpy as np, torch
+import sys, os, re, json, glob, cv2, numpy as np, torch
 from spandrel import ModelLoader
-js, D, esr, O = sys.argv[1:5]; P = json.loads(re.search(r'= (\{.*\});', open(js).read()).group(1))['parts'][0]; os.makedirs(O, exist_ok=True); torch.set_num_threads(4); W, H = 1080, 1920
+js, D, esr, O = sys.argv[1:5]; P = json.loads(re.search(r'\] = (\{.*\});', open(js).read()).group(1))['parts'][0]; os.makedirs(O, exist_ok=True); torch.set_num_threads(4); W, H = 1080, 1920
 net = ModelLoader(device='cpu').load_from_file(esr).model.eval()
+newest = lambda name: sorted(glob.glob(f'{D}/{name}-[0-9]*.png'))[-1]  # a redrawn picture replaces the older one
 def big(f, w=1512):  # sharp enough to push into
     a = cv2.imread(f); x = torch.from_numpy(a[..., ::-1].copy()).permute(2, 0, 1)[None].float() / 255
     with torch.no_grad(): y = net(x)[0].permute(1, 2, 0).clamp(0, 1).numpy()[..., ::-1] * 255
@@ -20,7 +21,7 @@ for i, l in enumerate(P['lines']):
 ends = [s[0] for s in shots[1:]] + [P['dur']]; pic = {}; n = round(P['dur'] * 30); todo = [round(float(t) * 30) for t in sys.argv[5].split(',')] if len(sys.argv) > 5 else range(n)
 for f in todo:
     T = f / 30; k = max(i for i, s in enumerate(shots) if T >= s[0]); st, name, z0, z1, cx, cy = shots[k]; u = min(1, (T - st) / (ends[k] - st)); u = .7 * u + .3 * u * u * (3 - 2 * u)
-    if name not in pic: pic = {name: big(f'{D}/{name}-61.png')}; name == 'degree' and pic.update(degree=printed(pic[name], big(f'{D}/photo-61.png')))
+    if name not in pic: pic = {name: big(newest(name))}; name == 'degree' and pic.update(degree=printed(pic[name], big(newest('photo'))))
     a = pic[name]; h, w = a.shape[:2]; punch = 1 + .05 * max(0, 1 - (T - st) / .14); z = (z0 + (z1 - z0) * u) * punch * W / w; j = 5 if name in ('shout', 'out') else 1.6
     sx = j * (np.sin(T * 1.9) + .6 * np.sin(T * 4.3 + 1) + (.5 * np.sin(T * 37) if j > 3 else 0)); sy = j * (np.sin(T * 2.3 + 2) + (.5 * np.sin(T * 43) if j > 3 else 0)); Z = z * w / W; ox = cx * W - cx * w * z + sx; oy = cy * H - cy * h * z + sy
     ox = min(0, max(W - w * z, ox)); oy = min(0, max(H - h * z, oy)); im = cv2.warpAffine(a, np.float32([[z, 0, ox], [0, z, oy]]), (W, H), flags=cv2.INTER_AREA if z < 1 else cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE); cv2.imwrite(f'{O}/{f:05d}.jpg', im, [1, 93])
