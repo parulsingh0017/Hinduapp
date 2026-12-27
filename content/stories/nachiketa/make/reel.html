@@ -43,7 +43,8 @@ function reelAt(T) {
   }
   let line, beat; for (const l of P.lines) for (const b of l.b) if (T >= b.t - .07) { line = l; beat = b; }
   if (lead == null && line === P.lines[P.lines.length - 1] && beat === line.b[line.b.length - 1]) { row([[say[1], CREAM], [say[2], GOLD], [say[3], CREAM]], 540, 1474, 84); return; }
-  if (beat && T < line.e + .5) caption(beat.x, line.k);
+  const next = P.lines[P.lines.indexOf(line) + 1]; // a caption leaves with its own picture
+  if (beat && T < Math.min(line.e + .5, next ? next.t - .2 : 1e9)) caption(beat.x, line.k);
 }
 
 /* The whole story as one film: the five parts with their title cards, the choice held on screen, and the flame at the end.
