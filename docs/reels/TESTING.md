@@ -52,6 +52,16 @@ About a third of viewers leave in the first 3 seconds (the skip rate), and rough
 
 And by 10 seconds the story must be moving: one dare, one bet, the card, no repeated lines.
 
+## Measuring how lively a voice is (learned 27 Dec)
+
+- **Measure the bare voice, never the soundtrack.** Fire, bowls and chimes have pitches of their own: the same
+  Jagannath voice measured 12.7 semitones bare and 28.6 in its finished soundtrack. Nachiketa's '16.2' was its soundtrack.
+- **Like for like, the pipeline is the same.** Nachiketa's own voice code on its own lines: 14.2 (bare). Jagannath
+  through narrate_clone.py with CLONE_FAITHFUL=1: 12.7. The gap is the writing.
+- **The liveliest lines are someone's words, a cry, or a question** (Nachiketa: "मौत घर पर ही नहीं है!" 15.2,
+  "क्यों झुकी?" 15.2). The flattest are descriptions ("…की आवाज़ आती रही" 7.4). Write sounds and speech as the
+  line itself ("ठक! ठक! ठक!"), not a report of them.
+
 ## A reel the user rejected before posting (Ratna Bhandar, 26 Dec), and why
 
 - **No story, only facts.** "Last counted in 1978… the key went missing in 2018… an inquiry…" is a news report. A reel needs someone who wants something, a condition, a promise broken, a reveal, and an open question.
