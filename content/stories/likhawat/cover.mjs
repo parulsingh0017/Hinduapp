@@ -1,15 +1,14 @@
-/* Reel covers: node cover.mjs <out.png> <top.jpg> <top y%> <bottom.jpg> <bottom y%> <line 1> <line 2> <part>
-   1080x1920; everything that matters sits in the middle 1080x1440, which is what the profile grid shows. */
+/* A reel cover like a film poster: one picture, one line.  node cover.mjs <out.png> <picture.jpg> <small line> <big line> <part>
+   1080x1920; the profile grid shows only the middle 1080x1440 (from 240 to 1680), so the words stay inside it. */
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const [out, top, ty, low, ly, one, two, part] = process.argv.slice(2), img = (f) => `data:image/jpeg;base64,${readFileSync(f).toString('base64')}`;
-const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
-await p.setContent(`<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&display=swap"><style>*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;position:relative;background:#14060a;font-family:'Baloo 2';overflow:hidden}
-.h{position:absolute;left:0;width:1080px;background-size:1300px auto;background-position-x:50%}.t{top:0;height:1010px;background-image:url(${img(top)});background-position-y:${ty}}.l{top:1010px;height:910px;background-size:1120px auto;background-image:url(${img(low)});background-position-y:${ly}}
-.s{position:absolute;left:0;top:790px;width:1080px;height:440px;background:linear-gradient(#14060a00,#14060af2 28%,#14060af2 72%,#14060a00)}
-.w{position:absolute;left:40px;width:1000px;text-align:center;line-height:1.25;-webkit-text-stroke:14px #14060a;paint-order:stroke fill;font-weight:800}
-.p{position:absolute;left:44px;top:280px;background:#b3182b;color:#fff3dc;font-size:52px;font-weight:800;padding:10px 30px;border-radius:14px}</style>
-<div class="h t"></div><div class="h l"></div><div class="s"></div><div class="w" id="a" style="top:850px;color:#fff3dc">${one}</div><div class="w" id="b" style="top:1000px;color:#ffc83d">${two}</div><div class="p">${part}</div>`);
-await p.evaluate(async () => { await document.fonts.load('800 90px "Baloo 2"', 'माँ'); await document.fonts.ready; for (const i of ['a', 'b']) { const e = document.getElementById(i); let n = 138; e.style.whiteSpace = 'nowrap'; do e.style.fontSize = (n -= 2) + 'px'; while (e.scrollWidth > 1000); } });
+const [out, pic, small, big, part] = process.argv.slice(2), b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
+await p.setContent(`<!doctype html><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@600&display=swap"><style>*{margin:0}body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:'Rozha One'}
+img{position:absolute;width:1080px;height:1920px;filter:contrast(1.08) saturate(1.05)}.d{position:absolute;inset:0;background:radial-gradient(ellipse 75% 55% at 50% 40%,#0000 45%,#0d0308b0 100%),linear-gradient(#0000 56%,#0d0308e8 77%,#0d0308 100%)}
+.w{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap;text-shadow:0 4px 26px #000c}</style>
+<img src="data:image/jpeg;base64,${readFileSync(pic).toString('base64')}"><div class="d"></div>
+<div class="w" style="top:1330px;font-size:84px;line-height:1.25;color:#fbeeda">${small}</div><div class="w" style="top:1428px;line-height:1.3;color:#ffcf5c"><span id="b">${big}</span></div>
+<div class="w" style="top:1612px;font:600 40px Mukta;letter-spacing:.06em;color:#fbeedacc">${part}</div>`);
+await p.evaluate(async () => { await document.fonts.load('90px "Rozha One"', 'माँ'); await document.fonts.load('600 40px Mukta', 'भाग'); await document.fonts.ready; const e = document.getElementById('b'); let n = 170; do e.style.fontSize = (n -= 2) + 'px'; while (e.offsetWidth > 960); });
 await p.screenshot({ path: out }); await b.close();
