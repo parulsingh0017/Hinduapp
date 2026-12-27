@@ -161,5 +161,6 @@ m = subprocess.run(['ffmpeg', '-hide_banner', '-f', 'f32le', '-ar', str(SR), '-a
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'volume={-14.5 - I}dB,alimiter=limit=0.84:attack=3:release=60:level=0', '-ar', str(SR), '-b:a', '192k', f], input=mix.astype(np.float32).tobytes(), check=True)  # one fixed gain: nothing lifts the pauses
 out = {'id': S['id'], 'lang': S.get('lang', 'hi'), 'follow': S.get('follow'), 'title': S['title'], 'open': S.get('open'), 'fiction': S.get('fiction', False), 'next': S.get('next'), 'parts': [{'id': 1, 'title': p['title'], 'audio': f'audio/{key}-1.mp3', 'dur': round(dur, 2), 'lines': L}]}
 if 'art' in S: out['art'] = S['art']
+if S.get('roman'): out['roman'] = True  # captions in English letters
 open(f'{D}/story.{key}.js', 'w').write(f'// Written by make/build_reel.py. Do not edit.\n(window.STORIES ||= {{}})["{key}"] = {json.dumps(out, ensure_ascii=False)};\n'); print(key, round(dur, 1), 's', 'loudness before', I)
 for l in L: print(l['s'], l['t'], l['e'], [b['t'] for b in l['b']])
