@@ -8,11 +8,12 @@ DAD = "a gentle 58 year old Indian father as a high-end animated film character,
 LOOK = ", handcrafted look, matte sculpted skin, layered paper and real fabric textures, appealing natural proportions, subtle realistic expressions, detailed miniature Indian set, warm cinematic light, rich colours, shallow depth of field, vertical frame"
 SHOTS = {
  'left': f"Medium close-up of {GROOM}, sitting alone in a miniature wedding mandap at night with marigold garlands, looking up in shock, mouth slightly open. The seat beside him holds only a fallen red bridal dupatta. Clay guests out of focus behind" + LOOK,
- 'stir': "A group of adult Indian wedding guests as high-end animated film characters in colourful sarees, kurtas and turbans, gasping with hands near their mouths, under string lights and marigolds at night" + LOOK,
+ 'stir': "Four adult Indian wedding guests of different ages as high-end animated film characters, in sarees, kurtas and turbans, standing close together facing the camera in shock, eyes wide, mouths open, eyebrows raised, one hand on a cheek, nobody smiling, marigolds and dim string lights at night" + LOOK,
+ 'paper': "Close-up of a wooden dressing table in a dim miniature bedroom at night, one folded plain cream paper lying on it beside a red lipstick and red glass bangles, a man's hand with a cream embroidered sleeve reaching towards the paper, warm lamp" + LOOK,
  'calm': f"Close-up of {MA}, standing perfectly calm among blurred shocked clay wedding guests, eyes lowered, lips pressed together, hiding something, marigold garlands behind" + LOOK,
  'call': f"Medium close-up of {HER}, in a yellow kurta with red mehndi on her hands, lying on her bed at night, talking on a phone and smiling shyly, bedside lamp and string lights" + LOOK,
  'hisphone': f"Medium close-up of {HIM}, in a grey t-shirt, leaning on a terrace railing at night, talking on a phone and laughing, a miniature Indian town with tiny lit windows behind him" + LOOK,
- 'gossip': "Close-up of two middle-aged Indian aunties as high-end animated film characters in bright silk sarees and gold jewellery, one whispering in the other's ear behind her hand, both looking sideways, string lights behind" + LOOK,
+ 'gossip': "Close-up of two worried 55 year old Indian aunties as high-end animated film characters, older lined faces, grey streaked hair in buns, dark silk sarees and gold jewellery, at a wedding that has gone wrong. One leans in and speaks urgently to the other, her mouth open and fully visible, eyebrows drawn together. The other stares at her with shocked wide eyes, hand on her own chest, mouth turned down. Tense, scandalised, distressed, nobody smiling, dim string lights behind" + LOOK,
  'doubt': f"Close-up of {GROOM}, heartbroken, looking down, eyebrows pinched up in the middle, eyes wet and red, the corners of his mouth pulled down, trembling lower lip, not smiling, dark background with blurred orange lights" + LOOK,
  'enter': f"{GROOM}, pushing open a wooden door and looking into a bride's empty miniature bedroom at night, bed with a red lehenga and rose petals, window open with white curtains in moonlight" + LOOK,
  'mirror': f"Over the shoulder of {GROOM}, facing a large plain wooden mirror in a dim miniature bedroom, his stunned face reflected in it, a red lipstick lying on the table, warm lamp" + LOOK,
@@ -29,16 +30,17 @@ SHOTS = {
 }
 STILL = " Stop-motion clay animation. The camera moves very slowly. Clothes, colours and faces stay the same."
 MOVES = {
- 'left': "The clay groom breathes heavily, slowly turns his head to the empty seat beside him, then looks up in shock. He blinks. Marigold petals fall.",
- 'stir': "The clay wedding guests gasp and raise their hands to their mouths, turn to each other and whisper, heads shaking.",
- 'calm': "The clay mother stands still, slowly lifts her eyes to the camera and then looks away to the side. The guests behind her keep whispering and moving.",
- 'call': "The clay woman talks on the phone, smiles shyly, tilts her head and plays with her hair. She blinks.",
+ 'left': "The clay groom looks into the camera and talks, his lips and jaw moving clearly with every word, his eyebrows drawn together in hurt. He speaks the whole time. His body stays still.",
+ 'stir': "The clay wedding guests gasp in shock, eyes wide, mouths falling open. One covers her mouth with her hand, another shakes his head. Nobody smiles.",
+ 'calm': "The clay mother stands almost still with a cold blank face and closed lips. She slowly lifts her eyes to the camera and holds the stare. The guests behind her look shocked.",
+ 'call': "The clay woman talks on the phone, her lips and jaw moving clearly with every word, speaking softly and lovingly the whole time. She blinks. Her hands stay still.",
  'hisphone': "The clay man talks on the phone and laughs, nodding his head, shoulders moving. The town lights twinkle behind him.",
- 'gossip': "One clay auntie whispers in the other's ear, her hand moving. The other widens her eyes, turns her head and looks sideways.",
- 'doubt': "The clay groom slowly lowers his head, closes his eyes and shakes his head slightly.",
+ 'gossip': "The clay auntie talks urgently, her lips and jaw moving clearly with every word, frowning. The other listens in shock and slowly shakes her head. Nobody smiles.",
+ 'doubt': "The clay groom looks into the camera and talks quietly, his lips and jaw moving clearly with every word, his face full of hurt. He speaks the whole time, then lowers his eyes.",
  'enter': "The clay groom pushes the wooden door open, takes one step in and looks around the empty room. White curtains blow in the wind.",
  'mirror': "The clay groom steps closer to the mirror and leans in, his reflection moving with him, his face falling.",
  'open': "The clay groom reads the letter, his hands trembling, the paper shaking. He slowly raises his face in disbelief.",
+ 'paper': "The man's hand slowly reaches in, takes the folded paper from the table and lifts it. The lamp flickers.",
  'mother': "The clay mother stands in the doorway, slowly steps forward out of the shadow and stares into the camera. Her earrings swing.",
  # Part 2
  'shout': "The clay groom shouts in anger and pain, thrusts the paper forward and shakes it. His eyebrows are drawn down in rage.",
