@@ -113,7 +113,7 @@ export default function Bhakti() {
             {hi ? 'भक्ति' : 'Bhakti'}
           </Txt>
           <Txt size={14} color="#FFE7B0" center>
-            {hi ? 'अपने तरीके से पूजा करें — घर पर या मंदिर में' : 'Worship your way, at home or at a temple'}
+            {hi ? 'जहाँ भी हों, भगवान के पास' : 'Close to God, wherever you are'}
           </Txt>
 
           {/* the two hero cards */}
@@ -126,7 +126,7 @@ export default function Bhakti() {
               }}>
               <View style={styles.tag}>
                 <Txt size={12} color="#fff">
-                  {hi ? 'दैनिक प्रार्थना' : 'Daily prayer'}
+                  {hi ? 'आज का पाठ' : "Today's path"}
                 </Txt>
               </View>
               <Txt size={16} weight="bold" color="#fff" style={{ marginTop: 6 }} numberOfLines={2}>
@@ -140,11 +140,11 @@ export default function Bhakti() {
             <Pressable style={styles.heroCard} onPress={() => router.push(`/epuja/${deity.id}`)}>
               <View style={styles.tag}>
                 <Txt size={12} color="#fff">
-                  {hi ? 'आज की ई-पूजा' : "Today's e-puja"}
+                  {hi ? 'आज के भगवान' : "Today's God"}
                 </Txt>
               </View>
               <Txt size={16} weight="bold" color="#fff" style={{ marginTop: 6 }}>
-                {hi ? 'आज की ई-पूजा करें' : "Do today's e-puja"}
+                {hi ? `${deity.name.hi} जी की पूजा` : `Puja for ${deity.name.en}`}
               </Txt>
               <Txt size={12} color="rgba(255,255,255,0.8)">
                 {deity.name[lang]} · {hi ? 'अर्चना' : 'archana'}

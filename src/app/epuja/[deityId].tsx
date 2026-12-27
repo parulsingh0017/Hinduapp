@@ -77,15 +77,15 @@ export default function EPuja() {
   const stage =
     progress < 34
       ? hi
-        ? 'गर्भगृह तैयार हो रहा है'
-        : 'Preparing the sanctum'
+        ? 'मंदिर के कपाट खुल रहे हैं'
+        : 'The temple doors are opening'
       : progress < 67
         ? hi
           ? `${d.name.hi} की मूर्ति विराजमान हो रही है`
           : `Installing ${d.name.en}`
         : hi
-          ? `दीप प्रज्वलित हो रहे हैं · ${progress}%`
-          : `Lighting the lamps · ${progress}%`;
+          ? `आरती की थाली सज रही है · ${progress}%`
+          : `Setting the aarti thali · ${progress}%`;
 
   const onAction = (act: string) => {
     if (act === 'diya') {
@@ -166,7 +166,7 @@ export default function EPuja() {
         <View style={[styles.bottom, { paddingBottom: insets.bottom + 18 }]}>
           <Pressable onPress={start} style={styles.cta} accessibilityRole="button">
             <Txt size={18} weight="bold" color="#fff">
-              {hi ? 'पूजा शुरू करें' : 'Begin puja'}
+              {hi ? 'मंदिर में प्रवेश करें' : 'Step inside'}
             </Txt>
           </Pressable>
         </View>
@@ -209,7 +209,7 @@ export default function EPuja() {
         <View style={[styles.toast, { top: insets.top + 64 }]}>
           <View style={styles.toastHead}>
             <Txt size={12} weight="bold" color="#FFE7B0">
-              {hi ? 'साधना स्ट्रीक' : 'Sadhana streak'}
+              {hi ? 'पूजा के दिन' : 'Days of puja'}
             </Txt>
             <View style={styles.dayBadge}>
               <Txt size={10} color={C.inkSoft}>
@@ -221,7 +221,7 @@ export default function EPuja() {
             </View>
           </View>
           <Txt size={16} weight="bold" color={C.ink} center style={{ paddingVertical: 10 }}>
-            {toast <= 1 ? (hi ? 'शुभ आरंभ! आपकी साधना शुरू हो गई है' : 'A good start! Your sadhana has begun') : hi ? `लगातार ${toast} दिन। साधना जारी है` : `${toast} days in a row`}
+            {toast <= 1 ? (hi ? 'पहला दीया जल गया। कल फिर आइए।' : 'The first lamp is lit. Come again tomorrow.') : hi ? `${toast} दिन से दीया जल रहा है` : `${toast} days in a row`}
           </Txt>
         </View>
       ) : null}
@@ -245,7 +245,7 @@ export default function EPuja() {
   );
 }
 
-/** Gold Om over deep red, a line of scripture, and staged progress. */
+/** A lit diya glowing in the dark, a line from the Gita, and staged progress. */
 function OmLoader({ stage, progress, hi, top, onClose }: { stage: string; progress: number; hi: boolean; top: number; onClose: () => void }) {
   const [pulse] = useState(() => new Animated.Value(0));
   useEffect(() => {
@@ -259,11 +259,11 @@ function OmLoader({ stage, progress, hi, top, onClose }: { stage: string; progre
     return () => loop.stop();
   }, [pulse]);
   return (
-    <LinearGradient colors={['#2A0606', '#6E0E10', '#2A0606']} style={[StyleSheet.absoluteFill, { alignItems: 'center', justifyContent: 'center' }]}>
+    <LinearGradient colors={['#0E0703', '#3A1C08', '#0E0703']} style={[StyleSheet.absoluteFill, { alignItems: 'center', justifyContent: 'center' }]}>
       <Txt size={15} color="rgba(255,240,220,0.85)" center style={{ position: 'absolute', top: top + 90, left: 32, right: 32, fontStyle: 'italic' }}>
         {hi
-          ? '“ईशावास्यमिदं सर्वं” — यह सब कुछ ईश्वर से व्याप्त है। उसी एक स्रोत से हम सब जुड़े हैं।'
-          : '“Ishavasyam idam sarvam”: all this is pervaded by the Divine. We are all joined to that one source.'}
+          ? '“पत्रं पुष्पं फलं तोयं यो मे भक्त्या प्रयच्छति” — प्रेम से चढ़ाया एक पत्ता, एक फूल, थोड़ा जल भी मैं स्वीकार करता हूँ। (गीता 9.26)'
+          : '“Patram pushpam phalam toyam”: a leaf, a flower, a little water, offered with love, I accept. (Gita 9.26)'}
       </Txt>
       <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel={hi ? 'बंद करें' : 'Close'} hitSlop={8} style={[styles.omClose, { top: top + 8 }]}>
         <Icon name="close" size={26} color="#FFF3DC" />
@@ -273,7 +273,7 @@ function OmLoader({ stage, progress, hi, top, onClose }: { stage: string; progre
       </Pressable>
       <Animated.View
         style={{ opacity: pulse.interpolate({ inputRange: [0, 1], outputRange: [0.75, 1] }), transform: [{ scale: pulse.interpolate({ inputRange: [0, 1], outputRange: [0.96, 1.04] }) }] }}>
-        <Txt style={styles.om}>ॐ</Txt>
+        <Image source={require('../../../assets/icons3d/diya-lit.png')} style={{ width: 200, height: 200 }} contentFit="contain" />
       </Animated.View>
       <View style={{ position: 'absolute', bottom: 90, alignItems: 'center', gap: 10 }}>
         <Txt size={15} color="#F6E6CF">
@@ -324,15 +324,15 @@ function ReminderSheet({ hi, streak, onClose, onSet }: { hi: boolean; streak: { 
       <View style={styles.leaveSheet}>
         <Image source={require('../../../assets/icons3d/diya-lit.png')} style={{ width: 64, height: 64, alignSelf: 'center', marginTop: -48 }} />
         <Txt size={18} weight="bold" center>
-          {hi ? 'अपनी साधना के लिए रोज़ाना रिमाइंडर चाहते हैं?' : 'Want a daily reminder for your sadhana?'}
+          {hi ? 'कल सुबह भगवान याद दिलाएँ?' : 'Shall we remind you tomorrow morning?'}
         </Txt>
         <Txt size={13} color={C.inkSoft} center>
           {hi ? 'हर सुबह एक याद, ताकि आपका अभ्यास बना रहे।' : 'A nudge each morning so the practice holds.'}
         </Txt>
         <Row style={{ justifyContent: 'space-around', marginTop: 14 }}>
           {[
-            [hi ? 'वर्तमान स्ट्रीक' : 'Current', streak.count],
-            [hi ? 'सबसे लंबी' : 'Longest', streak.best],
+            [hi ? 'इस बार' : 'This run', streak.count],
+            [hi ? 'अब तक सबसे ज़्यादा' : 'Best so far', streak.best],
           ].map(([l, v]) => (
             <View key={String(l)} style={{ alignItems: 'center' }}>
               <Txt size={22} weight="bold" color={C.primary}>
@@ -352,7 +352,7 @@ function ReminderSheet({ hi, streak, onClose, onSet }: { hi: boolean; streak: { 
         <Pressable onPress={press} disabled={busy} style={[styles.cta, { marginTop: 16 }, busy && { opacity: 0.6 }]}>
           <Row gap={6} style={{ alignItems: 'center' }}>
             <Txt size={16} weight="bold" color="#fff">
-              {result !== null ? (hi ? 'ठीक है' : 'OK') : busy ? '…' : hi ? 'रिमाइंडर सेट करें' : 'Set reminder'}
+              {result !== null ? (hi ? 'ठीक है' : 'OK') : busy ? '…' : hi ? 'हाँ, याद दिलाएँ' : 'Yes, remind me'}
             </Txt>
             {result === null ? <Icon name="arrow-forward" size={16} color="#fff" /> : null}
           </Row>
@@ -403,7 +403,6 @@ const styles = StyleSheet.create({
   actDisc: { width: 62, height: 62, borderRadius: 31, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(60,26,10,0.85)', borderWidth: 1.5, borderColor: 'rgba(243,199,118,0.3)' },
   actNext: { borderColor: '#F3C776', borderWidth: 2.5 },
   actDone: { backgroundColor: 'rgba(120,70,20,0.9)' },
-  om: { fontFamily: F.display, fontSize: 170, lineHeight: 220, color: '#F3C776', textShadowColor: 'rgba(255,190,90,0.8)', textShadowRadius: 30 },
   omClose: {
     position: 'absolute',
     left: 16,

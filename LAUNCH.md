@@ -83,11 +83,6 @@ To test on your own phone first: run `npx eas-cli@latest build -p android --prof
 - [ ] Tap "परिवार को भेजें" on home: does the image go to WhatsApp?
 - [ ] In Supabase → SQL Editor, run `select * from analytics.daily;`. Your phone should show up as one active user.
 
-## Before public release: recording permissions
-These recordings are in the app for user testing, with permission the founder obtained. Before production, keep the written permission for each (an email is enough) and put the singer's name in its `credit` in `content/tracks/<id>.json`:
-- `vakratunda` (Aishwarya Anand), `mahamrityunjaya`, `sarva-mangala`, `om-hanumate-namah`, `om-namo-bhagavate-vasudevaya`, `om-mahalakshmi-namo`, `om-aim-saraswatyai`, `shri-hari-stotram`, `sai-namo-namah`.
-- If a permission doesn't come through, delete that track's `.json` and `.mp3` and run `npm run content`; the prayer goes back to chant-along.
-
 ## Known limits of v1
 - **Prayers without recordings:** Gayatri, Hanuman Chalisa, the aartis and the rest are chant-along (text plus tanpura) until recorded.
 - **AI voices:** the stories' narrator and the meditation guidance are AI-made from your team's voices, and the app says so.

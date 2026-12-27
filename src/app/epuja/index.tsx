@@ -81,7 +81,7 @@ export default function EPujaChooser() {
         <Row gap={10} style={{ paddingHorizontal: 16, marginTop: 12 }}>
           <Pressable style={styles.ghost} onPress={() => router.push('/wallpapers')}>
             <Txt size={14} color="#fff">
-              {hi ? 'वॉलपेपर सेट करें' : 'Set wallpaper'}
+              {hi ? 'फ़ोन पर लगाएँ' : 'Use on phone'}
             </Txt>
             <Icon name="phone-portrait-outline" size={16} color="#fff" />
           </Pressable>

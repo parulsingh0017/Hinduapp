@@ -23,7 +23,7 @@ export default function Deities() {
         <LinearGradient colors={['rgba(20,8,6,0)', 'rgba(20,8,6,0.55)', 'rgba(20,8,6,0.95)']} locations={[0.3, 0.6, 1]} style={StyleSheet.absoluteFill} />
         <View style={styles.heroTag}>
           <Txt size={12} weight="bold" color={D.bg}>
-            {lang === 'hi' ? 'आज के देवता' : "Today's deity"}
+            {lang === 'hi' ? 'आज का दिन इनका' : 'Today belongs to'}
           </Txt>
         </View>
         <View style={styles.heroText}>
@@ -38,7 +38,7 @@ export default function Deities() {
       <Row gap={10} style={{ marginTop: 22, marginBottom: 12, justifyContent: 'center' }}>
         <View style={styles.rule} />
         <Txt size={18} weight="bold" color={D.gold}>
-          {lang === 'hi' ? 'सभी देवता' : 'All deities'}
+          {lang === 'hi' ? 'सब भगवान' : 'All Gods'}
         </Txt>
         <View style={styles.rule} />
       </Row>

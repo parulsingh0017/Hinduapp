@@ -44,7 +44,7 @@ export default function Wallpapers() {
           <View style={styles.heroText}>
             <View style={styles.tag}>
               <Txt size={12} color="#140806" weight="bold">
-                {hi ? 'आज के देवता' : "Today's deity"}
+                {hi ? 'आज का दिन इनका' : 'Today belongs to'}
               </Txt>
             </View>
             <Txt size={28} weight="bold" color="#fff" style={{ marginTop: 6 }}>
