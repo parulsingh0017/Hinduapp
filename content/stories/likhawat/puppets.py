@@ -25,8 +25,8 @@ SHOTS = {
  'father': f"Medium close-up of {DAD}, hands folded in front of his chest begging forgiveness, head slightly bowed, eyes full of tears, eyebrows raised in the middle, mouth turned down, not smiling, blurred wedding guests and marigolds behind" + LOOK,
  'shop': f"{DAD}, standing alone at night outside his small old neighbourhood cloth shop, one hand on its half closed metal shutter, head lowered in grief, shelves of folded cloth glowing inside, empty lane, no signboard" + LOOK,
  'sold': f"Medium close-up of {GROOM}, both hands on his turban about to take it off, crying, eyes red and wet, eyebrows raised together in pain, mouth open and turned down, not smiling, dark mandap behind, firelight on his face" + LOOK,
- 'station': f"Medium close-up of {HER}, sitting on a bench of an Indian railway platform at night in a red bridal lehenga under a plain brown shawl, phone at her ear, mehndi on her hands, eyes wet, not smiling, a blue train with lit windows behind her" + LOOK,
- 'train': f"{HER}, standing at the open door of a blue Indian train at night in a red bridal lehenga under a plain brown shawl, holding the handrail, looking back with hope and sadness, lit platform, steam" + LOOK,
+ 'station': f"Medium close-up of {HER}, sitting on a bench of an Indian railway platform at night in a red bridal lehenga under a plain brown shawl, no sindoor, phone at her ear, mehndi on her hands, deeply sad, eyebrows raised together in the middle, eyes wet and red, the corners of her mouth pulled down, not smiling, a blue train with lit windows behind her" + LOOK,
+ 'train': f"{HER}, standing at the open door of a blue Indian train at night in a red bridal lehenga under a plain brown shawl, holding the handrail, framed from the waist up, looking back heartbroken, eyebrows raised together in the middle, eyes wet, the corners of her mouth pulled down, not smiling, no sindoor, lit platform, steam" + LOOK,
 }
 STILL = " Stop-motion clay animation. The camera moves very slowly. Clothes, colours and faces stay the same."
 MOVES = {
@@ -48,6 +48,6 @@ MOVES = {
  'father': "The clay father folds his hands, bows his head and speaks softly, his folded hands trembling. His face is full of shame.",
  'shop': "The clay father slowly pulls down the metal shutter of his small shop at night, then rests his hand on it and lowers his head.",
  'sold': "The clay groom takes off his pink turban with both hands, lowers it to his chest and speaks, heartbroken, his voice breaking. His hair is short and black.",
- 'station': "The clay bride sits on the platform bench, holds the phone to her ear, listens, lowers her eyes and then looks up. The train stands still behind her.",
- 'train': "The clay bride stands at the open train door holding the handrail and looks back. The train slowly starts to move and her shawl blows in the wind.",
+ 'station': "The clay bride sits on the platform bench, holds the phone to her ear, talks in a broken voice, her lips moving with every word, then lowers her eyes in grief. She never smiles. The train stands still behind her.",
+ 'train': "The clay bride stands at the open train door holding the handrail and looks back, heartbroken, searching for someone. She never smiles. The train slowly starts to move and her shawl blows in the wind.",
 }

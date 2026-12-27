@@ -7,18 +7,26 @@ js, clips, esr, out = sys.argv[1:5]; FPS = 30; os.makedirs(out, exist_ok=True); 
 P = json.loads(re.search(r'\] = (.*);', open(js).read()).group(1))['parts'][0]; L = {l['s']: l for l in P['lines']}
 at = lambda s, k=0: 0 if s == P['lines'][0]['s'] and not k else L[s]['b'][k]['t'] - (.2 if not k else .1)
 # start, clip, first and last frame of it, zoom from-to, the point it zooms on, and whether it plays there and back
-CUT = [] if 'left' not in L else [(at('left'), 'left', 5, 60, 1.0, 1.1, (.5, .3), 0), (at('stir'), 'calm', 5, 20, 1.0, 1.03, (.5, .4), 0), (at('stir', 1), 'calm', 21, 60, 1.22, 1.36, (.45, .3), 0),
+A = [l for l in P['lines'] if l['s'] == 'father']; second = lambda k: A[1]['b'][k]['t'] - .15
+CUT = [(0, 'shout', 33, 54, 1.0, 1.12, (.5, .3), 0), (at('hush'), 'stir', 20, 60, 1.0, 1.08, (.5, .35), 0), (at('answer'), 'answer', 8, 44, 1.0, 1.08, (.5, .3), 0),
+       (at('father'), 'father', 5, 18, 1.0, 1.05, (.5, .3), 0), (second(0), 'father', 20, 60, 1.12, 1.25, (.5, .25), 0), (at('again'), 'shout', 5, 11, 1.0, 1.15, (.5, .5), 1), (at('list', 2), 'shop', 5, 50, 1.05, 1.25, (.4, .35), 0),
+       (at('sold'), 'sold', 9, 60, 1.0, 1.14, (.5, .25), 0), (at('phone'), 'station', 5, 42, 1.0, 1.1, (.45, .3), 0), (at('train'), 'train', 5, 46, 1.0, 1.08, (.45, .3), 0), (at('next'), 'sold', 30, 60, 1.3, 1.45, (.5, .22), 0)] if 'shout' in L else [(at('left'), 'left', 5, 60, 1.0, 1.1, (.5, .3), 0), (at('stir'), 'calm', 5, 20, 1.0, 1.03, (.5, .4), 0), (at('stir', 1), 'calm', 21, 60, 1.22, 1.36, (.45, .3), 0),
        (at('call'), 'call', 5, 26, 1.0, 1.05, (.5, .35), 0), (at('call', 2), 'call', 26, 48, 1.28, 1.36, (.45, .25), 0), (at('gossip'), 'gossip', 5, 50, 1.0, 1.06, (.5, .35), 0),
        (at('doubt'), 'doubt', 5, 23, 1.0, 1.12, (.5, .4), 0), (at('enter'), 'enter', 5, 33, 1.0, 1.08, (.6, .35), 0), (at('mehndi'), 'enter', 56, 60, 1.12, 1.45, (.45, .62), 1),
        (at('mirror'), 'mirror', 5, 14, 1.0, 1.08, (.6, .35), 1), (at('paper'), 'mirror', 14, 42, 1.08, 1.12, (.6, .5), 0), (at('open'), 'open', 5, 40, 1.0, 1.1, (.5, .35), 0),
        (at('mother'), 'open', 30, 46, 1.4, 1.5, (.45, .25), 0), (at('mother', 1), 'mother', 5, 60, 1.0, 1.0, (.5, .3), 0)]
 net = ModelLoader(device='cpu').load_from_file(esr).model.eval(); cache = {}
 BLUE = {'call': 1, 'calm': .4, 'mother': .4, 'gossip': .55, 'doubt': .6, 'left': .4}  # how far down the picture to look
+EYES = {'answer': (300, 830, 400, 640, 38), 'train': (420, 700, 240, 480, 80), 'station': (330, 760, 300, 560, 80)}  # a small box where the clothes or the train share the colour
 def brown(im, name):  # the movement sometimes turns brown eyes blue: turn them back
     n = int(1920 * BLUE.get(name, 0))
+    if name in EYES:
+        x0, x1, y0, y1, lo = EYES[name]; im[y0:y1, x0:x1] = tint(im[y0:y1, x0:x1], lo); return im
     if not n: return im
-    a = im[:n]; h, s, v = [c.astype(np.float32) for c in cv2.split(cv2.cvtColor(a, cv2.COLOR_BGR2HSV))]; m = np.clip((s - 40) / 40, 0, 1) * np.clip((h - 80) / 6, 0, 1) * np.clip((119 - h) / 5, 0, 1)
-    m = cv2.GaussianBlur(m, (0, 0), 1.5)[..., None]; im[:n] = (a * (1 - m) + (v * .55)[..., None] * np.float32([.38, .58, .95]) * m).clip(0, 255).astype(np.uint8); return im
+    im[:n] = tint(im[:n], 80); return im
+def tint(a, lo):
+    h, s, v = [c.astype(np.float32) for c in cv2.split(cv2.cvtColor(a, cv2.COLOR_BGR2HSV))]; m = np.clip((s - 40) / 40, 0, 1) * np.clip((h - lo) / 6, 0, 1) * np.clip((119 - h) / 5, 0, 1)
+    m = cv2.GaussianBlur(m, (0, 0), 1.5)[..., None]; return (a * (1 - m) + (v * .55)[..., None] * np.float32([.38, .58, .95]) * m).clip(0, 255).astype(np.uint8)
 def big(name, k):  # one frame of a clip, sharpened
     if (name, k) not in cache:
         im = cv2.imread(f'{clips}/{name}/{k:03d}.png'); f = f'{clips}/{name}/big{k:03d}.jpg'
@@ -52,7 +60,8 @@ for n in only:
     T = n / FPS; i = max(j for j, c in enumerate(CUT) if T >= c[0] - 1e-6); st, name, a, b, z0, z1, c, back = CUT[i]; en = CUT[i + 1][0] if i + 1 < len(CUT) else P['dur']; u = min(1, (T - st) / (en - st))
     if name == 'mother': u = min(1, (T - st) / (en - st - .3)) ** .8   # she keeps coming, right up to the last word
     if name in TALK and not back: x = talk(name, a, b, st, en, T)
-    else: x = a + (b - a) * ((1 - np.cos(u * 4 * np.pi)) / 2 if back else u); im = between(name, x); z = z0 + (z1 - z0) * (u * u * (3 - 2 * u))
+    else: x = a + (b - a) * ((1 - np.cos(u * 4 * np.pi)) / 2 if back else u)
+    im = between(name, x); z = z0 + (z1 - z0) * (u * u * (3 - 2 * u))
     M = np.float32([[z, 0, c[0] * 1080 * (1 - z)], [0, z, c[1] * 1920 * (1 - z)]]); im = cv2.warpAffine(im, M, (1080, 1920), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
     jobs.append(pool.submit(cv2.imwrite, f'{out}/{n:05d}.jpg', im, [cv2.IMWRITE_JPEG_QUALITY, 92])); jobs = jobs[-1:] if len(jobs) > 40 and not [j.result() for j in jobs[:-1]].count(False) else jobs
 pool.shutdown(); print('cut', len(list(only)), 'frames')
