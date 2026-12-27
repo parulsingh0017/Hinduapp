@@ -17,5 +17,5 @@ SHOTS = {
  'degree': f"A photograph of two men side by side in a sunny college garden: an adult man of 22 in a black graduation gown and cap holding a rolled certificate, and next to him {PAPA}, his arm around the younger man's shoulders, smiling with great pride" + LOOK,
  'other': TOON + f"Close-up of {SON}, eyes wet and red, jaw tight, calm and heartbroken, looking straight at the camera, dark blurred room behind{HALL}" + LOOK,
  'turn': f"A group of adult Indian engagement guests in sarees and kurtas all turning their heads to look at the same person off to the right, stunned, hands on mouths, and {PAPA} among them, pale and afraid{HALL}" + LOOK,
- 'knew': TOON + f"Close-up of {MAA}, wrinkles around her eyes and mouth, silver grey hair, looking straight at the camera with cold hard tired eyes, eyebrows low and level, the corners of her mouth pulled down, bitter and hurt, everyone behind her blurred{HALL}" + LOOK,
+ 'knew': f"Medium close-up of {MAA}, deep lines around her eyes and mouth, silver grey hair pulled back, standing very still and dignified, looking straight at the camera with a cold steady gaze, eyebrows level, lips firmly closed, a single tear track on one cheek, dark blurred guests behind{HALL}" + LOOK,
 }

@@ -14,7 +14,7 @@ def printed(photo, table):  # the photograph itself, lying on the table
     c = np.full((ph + 2 * b, pw + 2 * b, 3), (228, 238, 244), np.uint8); c[b:-b, b:-b] = q; M = cv2.getRotationMatrix2D((c.shape[1] / 2, c.shape[0] / 2), 3, 1); M[:, 2] += [w / 2 - c.shape[1] / 2, h * .42 - c.shape[0] / 2]
     k = cv2.warpAffine(c, M, (w, h), flags=cv2.INTER_CUBIC); m = cv2.warpAffine(np.ones(c.shape[:2], np.float32), M, (w, h)); s = cv2.GaussianBlur(np.roll(m, 26, 0), (0, 0), 26)[..., None]; m = m[..., None]; return (t * (1 - .7 * s) * (1 - m) + k * m).clip(0, 255).astype(np.uint8)
 CAM = {'shout': [(0, 1.0, 1.1, .5, .34), (1, 1.22, 1.36, .5, .32)], 'party': [(0, 1.0, 1.08, .5, .45), (1, 1.3, 1.42, .5, .42)], 'ask': [(0, 1.0, 1.06, .5, .35), (1, 1.12, 1.24, .5, .32)], 'hush': [(0, 1.05, 1.1, .5, .55), (1, 1.2, 1.3, .5, .32)],
-       'out': [(0, 1.0, 1.05, .5, .4), (1, 1.2, 1.32, .5, .32)], 'photo': [(0, 1.0, 1.24, .5, .5)], 'degree': [(0, 1.0, 1.06, .5, .42), (1, 1.18, 1.34, .62, .36)], 'other': [(0, 1.0, 1.06, .5, .35), (1, 1.2, 1.4, .5, .32)], 'turn': [(0, 1.0, 1.12, .5, .4)], 'knew': [(0, 1.0, 1.08, .5, .35), (1, 1.18, 1.42, .5, .32)]}  # beat, zoom from-to, the point it pushes towards
+       'out': [(0, 1.0, 1.05, .5, .4), (1, 1.2, 1.32, .5, .32)], 'photo': [(0, 1.02, 1.3, .56, .6)], 'degree': [(0, 1.0, 1.06, .5, .42), (1, 1.18, 1.34, .62, .36)], 'other': [(0, 1.0, 1.06, .5, .35), (1, 1.2, 1.4, .5, .32)], 'turn': [(0, 1.0, 1.12, .5, .4)], 'knew': [(0, 1.0, 1.08, .5, .35), (1, 1.18, 1.42, .5, .32)]}  # beat, zoom from-to, the point it pushes towards
 shots = []
 for i, l in enumerate(P['lines']):
     for b, z0, z1, x, y in CAM[l['s']]: shots.append((0 if not shots else l['b'][min(b, len(l['b']) - 1)]['t'] - (.1 if b else .18), l['s'], z0, z1, x, y))
