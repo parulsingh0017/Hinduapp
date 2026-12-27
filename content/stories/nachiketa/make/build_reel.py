@@ -46,6 +46,7 @@ def cuts(x, chunks):  # where each caption starts: the pause nearest to where it
         g = f * T; c = [r for r in runs if abs(r[0] - g) < max(.6, T * .13) and r[2] > out[-1] + .35]; out.append(max(c, key=lambda r: min(r[1], .5) - abs(r[0] - g) * .5)[2] - .05 if c else g)
     return out
 GAP = {'left': .75, 'mother': .7, 'shout': .9, 'hush': .5, 'answer': .6, 'father': .45, 'again': .45, 'list': .9, 'sold': 1.0, 'phone': .5, 'train': .6, 'stir': .6, 'call': .6, 'gossip': .4, 'doubt': .75, 'enter': .35, 'mehndi': .5, 'mirror': .7, 'paper': .55, 'open': .7, 'window': .45, 'meet': .4, 'find': .55, 'page': .55, 'face': .7, 'rain': .45, 'call': .4, 'bike': .45, 'house': .6, 'ring': .9, 'odd': .55, 'teach': .7, 'boons': .4, 'boon1': .4, 'third': .8, 'fade': .8, 'refuse': .5, 'reject': .7, 'curse': .75, 'walk': .4, 'ask': .35, 'door': .5, 'wait1': .8, 'bow': .55, 'happy': .35, 'house': .45, 'shop': .45, 'lake': .5, 'diary': .55, 'tie': .5, 'father': .8, 'last': .8, 'rhouse': .4, 'rshop': .4, 'rlake': .6, 'truth': .7, 'read': .8, 'empty': .45}  # seconds of air after a line
+if S['id'].startswith('kk-'): GAP |= dict(zip('locked locked2 ex noise caught ask1 ask2 knock outside msg photo groom door dad room hand knew why warn laugh three voice hers beside peep there notme empty'.split(), [.35, .5, .4, .5, .6, .35, .5, .9, .7, .5, .6, .4, .5, .7, .4, .45, .8, .5, .5, .7, 1.2, .5, .6, .8, .5, .45, .9, .5]))
 if S['id'] == 'doosra-beta': GAP |= {'shout': .7, 'party': .4, 'ask': .7, 'hush': .45, 'out': .7, 'photo': .45, 'degree': .8, 'other': .9, 'turn': .6}  # after the line
 if key == 'reel-likhawat-2b': GAP |= {'recap': .3, 'shout': .75, 'hush': .3, 'answer': .55, 'father': .4, 'again': .35, 'list': .5, 'wrong': .6, 'sold': .8, 'phone': .4, 'deal': .75, 'train': .45}
 t, L, V = .06, [], []
@@ -139,7 +140,22 @@ def doosra():
     bed('wind', at('party'), at('out') - .1, -29, .2, .3); hit('bowl', end('ask') + .02, -7, 4, 3); hit('impact', end('out') - .05, 3, 2.2, 1.6); hit('door', end('out') + .05, -9, 2, .8, .6)
     hit('page', at('photo', 1) - .1, -8, 1.6, .5); bed('night-kerala', at('photo') - .2, at('other') - .1, -29, .3, .2); hit('swarmandal-run', at('degree') + .1, -20, 2.4, 1.6)
     hit('impact', at('other', 1) + .02, 6, 2.8, 2.2); bed('wind', at('turn') - .1, dur, -28, .2, .8); hit('bowl', at('knew', 1) - .1, -4, 4.5, 3); hit('impact', at('knew', 1), 2, 2.6, 2)
-doosra() if S['id'] == 'doosra-beta' else likhawat1() if key == 'reel-likhawat-1' else likhawat2() if key == 'reel-likhawat-2' else likhawat2b() if key == 'reel-likhawat-2b' else diary1() if key == 'reel-diary-1' else diary2() if key == 'reel-diary-2' else story() if 'story' in key else part2() if key.endswith('-2') else part1()
+def store():  # muffled wedding outside, a dead room inside
+    bed('dhol', 0, at('caught') - .1, -29, .05, .1, THROUGH); hit('impact', at('locked', 2), 3, 2.4, 1.8); bed('crickets', at('locked2') - .1, at('ex') - .1, -31, .2, .2); hit('bowl', at('locked2', 2), -9, 3, 2)
+    hit('door', at('noise') + .35, -7, 1.6, .6, .5); hit('door', at('caught') - .15, -4, 2, .8, .6); hit('impact', at('caught', 2), 5, 2.4, 1.8); bed('wind', at('caught'), at('knock') - .1, -29, .2, .1)
+    for k in range(3): hit('door', at('knock') + .1 + k * .42, -4, .4, .15, .5)
+    bed('parade', at('outside'), at('you') - .1, -25, .05, .2); bed('fire', at('outside'), at('you') - .1, -29, .05, .2); hit('impact', at('outside', 2), 6, 2.8, 2.2); bed('wind', at('you') - .1, dur, -27, .2, .8); hit('bowl', at('you', 1), -5, 4.5, 3)
+def raat():
+    hit('swarmandal-run', 0, -19, 2, 1.2); bed('crickets', 0, at('door') - .1, -31, .1, .2); hit('impact', at('msg', 2) + .25, 5, 2.6, 2); hit('page', at('photo') - .15, -9, 1.4, .5); hit('impact', at('photo', 2), 3, 2.2, 1.6)
+    hit('steps', at('door') - .1, -11, 1.9, .4); hit('door', at('door', 1) + .65, -2, 2.2, .9, .6); bed('wind', at('dad') - .1, at('room') - .2, -27, .2, .4); hit('impact', at('dad', 2), 1, 2.2, 1.6)
+    bed('swarmandal', at('room') - .1, at('hand', 2) - .05, -27, .4, .05); hit('payal', at('room') + .3, -14, 1.2, .6); hit('bowl', at('hand', 2), -6, 4, 3); bed('wind', at('knew') - .1, dur, -27, .2, .8); hit('impact', at('knew', 1), 6, 2.8, 2.2); hit('bowl', at('why', 2), -5, 4, 3)
+def teen():  # almost nothing, so every knock is loud
+    bed('crickets', 0, at('three') - .1, -29, .05, .1); hit('impact', at('warn', 2), 3, 2.4, 1.8); hit('bowl', at('laugh', 1) - .1, -9, 3.5, 2.5)
+    for k in range(3): hit('pencil', at('three') - .1 + k * .5, -9, .12, .08)
+    for k in range(3): hit('door', at('three', 1) + .05 + k * .5, -1, .45, .2, .5)
+    bed('wind', at('voice') - .1, at('empty') - .1, -27, .3, .3); hit('impact', at('hers', 1), 4, 2.4, 1.8); hit('impact', at('beside', 1) + .3, 6, 2.8, 2.2); hit('steps', at('peep') + .1, -15, 1.4, .5); hit('bowl', at('peep', 1), -6, 3.5, 2.5)
+    hit('impact', at('there') + .1, 2, 2.4, 1.8); hit('impact', at('notme', 2), 6, 2.8, 2.2); hit('bowl', at('empty', 1) - .15, -3, 5, 3.5); hit('impact', at('empty', 1), 6, 3, 2.4); bed('night-kerala', at('empty', 1), dur, -27, .2, .8)
+{'kk-store': store, 'kk-raat': raat, 'kk-teen': teen}[S['id']]() if S['id'].startswith('kk-') else doosra() if S['id'] == 'doosra-beta' else likhawat1() if key == 'reel-likhawat-1' else likhawat2() if key == 'reel-likhawat-2' else likhawat2b() if key == 'reel-likhawat-2b' else diary1() if key == 'reel-diary-1' else diary2() if key == 'reel-diary-2' else story() if 'story' in key else part2() if key.endswith('-2') else part1()
 mix[-int(.3 * SR):] *= np.linspace(1, 0, int(.3 * SR)); f = f'{D}/audio/{key}-1.mp3'
 m = subprocess.run(['ffmpeg', '-hide_banner', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', 'ebur128', '-f', 'null', '-'], input=mix.astype(np.float32).tobytes(), capture_output=True).stderr.decode(); I = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', m)[-1])
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'volume={-14.5 - I}dB,alimiter=limit=0.84:attack=3:release=60:level=0', '-ar', str(SR), '-b:a', '192k', f], input=mix.astype(np.float32).tobytes(), check=True)  # one fixed gain: nothing lifts the pauses
