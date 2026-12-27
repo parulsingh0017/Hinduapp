@@ -9,7 +9,7 @@ at = lambda s, k=0: 0 if s == P['lines'][0]['s'] and not k else L[s]['b'][k]['t'
 # start, clip, first and last frame of it, zoom from-to, the point it zooms on, and whether it plays there and back
 A = [l for l in P['lines'] if l['s'] == 'father']; second = lambda k: A[1]['b'][k]['t'] - .15
 CUT = [(0, 'shout', 33, 54, 1.0, 1.12, (.5, .3), 0), (at('hush'), 'stir', 20, 60, 1.0, 1.08, (.5, .35), 0), (at('answer'), 'answer', 8, 44, 1.0, 1.08, (.5, .3), 0),
-       (at('father'), 'father', 5, 18, 1.0, 1.05, (.5, .3), 0), (second(0), 'father', 20, 60, 1.12, 1.25, (.5, .25), 0), (at('again'), 'shout', 5, 11, 1.0, 1.15, (.5, .5), 1), (at('list', 2), 'shop', 5, 50, 1.05, 1.25, (.4, .35), 0),
+       (A[0]['b'][0]['t'] - .2 if A else 0, 'father', 5, 12, 1.0, 1.08, (.5, .3), 1), (second(0), 'father', 20, 60, 1.12, 1.25, (.5, .25), 0), (at('again'), 'shout', 5, 11, 1.0, 1.15, (.5, .5), 1), (at('list', 2), 'shop', 5, 50, 1.05, 1.25, (.4, .35), 0),
        (at('sold'), 'sold', 9, 60, 1.0, 1.14, (.5, .25), 0), (at('phone'), 'station', 5, 55, 1.1, 1.24, (.5, .25), 0), (at('train'), 'train', 5, 60, 1.25, 1.45, (.55, .25), 0), (at('next'), 'sold', 30, 60, 1.3, 1.45, (.5, .22), 0)] if 'shout' in L else [(at('left'), 'left', 5, 60, 1.0, 1.1, (.5, .3), 0), (at('stir'), 'stir', 5, 40, 1.0, 1.06, (.5, .4), 0), (at('stir', 1), 'calm', 5, 17, 1.2, 1.34, (.45, .28), 1),
        (at('call'), 'call', 5, 20, 1.0, 1.05, (.5, .35), 0), (at('call', 2), 'call', 20, 60, 1.28, 1.36, (.45, .25), 0), (at('gossip'), 'gossip', 6, 34, 1.0, 1.06, (.5, .35), 0),
        (at('doubt'), 'doubt', 5, 60, 1.0, 1.12, (.5, .4), 0), (at('enter'), 'enter', 5, 33, 1.0, 1.08, (.6, .35), 0), (at('mehndi'), 'enter', 56, 60, 1.12, 1.45, (.45, .62), 1),
