@@ -13,11 +13,19 @@ SHOTS = {
  'call': f"Medium close-up of {HER}, in a yellow kurta with red mehndi on her hands, lying on her bed at night, talking on a phone and smiling shyly, bedside lamp and string lights" + LOOK,
  'hisphone': f"Medium close-up of {HIM}, in a grey t-shirt, leaning on a terrace railing at night, talking on a phone and laughing, a miniature Indian town with tiny lit windows behind him" + LOOK,
  'gossip': "Close-up of two middle-aged Indian aunties as high-end animated film characters in bright silk sarees and gold jewellery, one whispering in the other's ear behind her hand, both looking sideways, string lights behind" + LOOK,
- 'doubt': f"Close-up of {GROOM}, heartbroken, looking down, eyebrows pinched up in the middle, eyes wet and red, the corners of his mouth pulled down, trembling lower lip, not smiling, one tear on his cheek, dark background with blurred orange lights" + LOOK,
+ 'doubt': f"Close-up of {GROOM}, heartbroken, looking down, eyebrows pinched up in the middle, eyes wet and red, the corners of his mouth pulled down, trembling lower lip, not smiling, dark background with blurred orange lights" + LOOK,
  'enter': f"{GROOM}, pushing open a wooden door and looking into a bride's empty miniature bedroom at night, bed with a red lehenga and rose petals, window open with white curtains in moonlight" + LOOK,
  'mirror': f"Over the shoulder of {GROOM}, facing a large plain wooden mirror in a dim miniature bedroom, his stunned face reflected in it, a red lipstick lying on the table, warm lamp" + LOOK,
  'open': f"Medium close-up of {GROOM}, sitting on the edge of a bed at night, holding a plain cream letter in both hands and reading it with horror, face frozen, eyebrows raised together in pain, eyes wide and wet, mouth open and turned down, not smiling, lamp beside him" + LOOK,
  'mother': f"Medium close-up from the waist up of {MA}, standing in the doorway of a dark miniature bedroom at night, looking straight at the camera with cold guilty eyes, warm light behind her" + LOOK,
+ # Part 2
+ 'shout': f"Medium close-up of {GROOM}, shouting in anger and pain, eyebrows drawn down hard, eyes wet, mouth wide open, one fist raised holding a crumpled cream paper, wedding mandap with marigolds and blurred guests behind, low firelight" + LOOK,
+ 'answer': f"Close-up of {MA}, chin raised proudly, cold stubborn eyes, mouth slightly open as she speaks, arms folded, wedding mandap with marigolds and firelight behind" + LOOK,
+ 'father': f"Medium close-up of {DAD}, hands folded in front of his chest begging forgiveness, head slightly bowed, eyes full of tears, eyebrows raised in the middle, mouth turned down, not smiling, blurred wedding guests and marigolds behind" + LOOK,
+ 'shop': f"{DAD}, standing alone at night outside his small old neighbourhood cloth shop, one hand on its half closed metal shutter, head lowered in grief, shelves of folded cloth glowing inside, empty lane, no signboard" + LOOK,
+ 'sold': f"Medium close-up of {GROOM}, both hands on his turban about to take it off, crying, eyes red and wet, eyebrows raised together in pain, mouth open and turned down, not smiling, dark mandap behind, firelight on his face" + LOOK,
+ 'station': f"Medium close-up of {HER}, sitting on a bench of an Indian railway platform at night in a red bridal lehenga under a plain brown shawl, phone at her ear, mehndi on her hands, eyes wet, not smiling, a blue train with lit windows behind her" + LOOK,
+ 'train': f"{HER}, standing at the open door of a blue Indian train at night in a red bridal lehenga under a plain brown shawl, holding the handrail, looking back with hope and sadness, lit platform, steam" + LOOK,
 }
 STILL = " Stop-motion clay animation. The camera moves very slowly. Clothes, colours and faces stay the same."
 MOVES = {
@@ -27,7 +35,7 @@ MOVES = {
  'call': "The clay woman talks on the phone, smiles shyly, tilts her head and plays with her hair. She blinks.",
  'hisphone': "The clay man talks on the phone and laughs, nodding his head, shoulders moving. The town lights twinkle behind him.",
  'gossip': "One clay auntie whispers in the other's ear, her hand moving. The other widens her eyes, turns her head and looks sideways.",
- 'doubt': "The clay groom slowly lowers his head, closes his eyes and shakes his head slightly. A tear rolls down his cheek.",
+ 'doubt': "The clay groom slowly lowers his head, closes his eyes and shakes his head slightly.",
  'enter': "The clay groom pushes the wooden door open, takes one step in and looks around the empty room. White curtains blow in the wind.",
  'mirror': "The clay groom steps closer to the mirror and leans in, his reflection moving with him, his face falling.",
  'open': "The clay groom reads the letter, his hands trembling, the paper shaking. He slowly raises his face in disbelief.",
