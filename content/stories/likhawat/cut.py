@@ -8,7 +8,7 @@ P = json.loads(re.search(r'\] = (.*);', open(js).read()).group(1))['parts'][0]; 
 at = lambda s, k=0: 0 if s == P['lines'][0]['s'] and not k else L[s]['b'][k]['t'] - (.2 if not k else .1)
 # start, clip, first and last frame of it, zoom from-to, the point it zooms on, and whether it plays there and back
 A = [l for l in P['lines'] if l['s'] == 'father']; second = lambda k: A[1]['b'][k]['t'] - .15
-AGAIN = [(0, 'run', 2, 45, 1.0, 1.06, (.5, .3), 0), (at('recap', 1), 'calm', 5, 17, 1.15, 1.25, (.45, .28), 1), (at('recap', 2), 'calm', 5, 17, 1.0, 1.0, (.5, .5), 1), (at('shout'), 'shout', 18, 52, 1.0, 1.12, (.5, .3), 0), (at('hush'), 'stir', 20, 60, 1.0, 1.08, (.5, .35), 0),
+AGAIN = [(0, 'run', 14, 59, 1.08, 1.12, (.5, .3), 0), (at('recap', 1), 'calm', 5, 17, 1.15, 1.25, (.45, .28), 1), (at('recap', 2), 'calm', 5, 17, 1.0, 1.0, (.5, .5), 1), (at('shout'), 'shout', 30, 54, 1.0, 1.12, (.5, .3), 0), (at('hush'), 'stir', 20, 60, 1.0, 1.08, (.5, .35), 0),
          (at('answer'), 'answer', 8, 22, 1.0, 1.05, (.5, .3), 0), (at('answer', 1), 'answer', 29, 44, 1.18, 1.3, (.47, .28), 0), (A[0]['b'][0]['t'] - .2, 'father', 5, 12, 1.0, 1.08, (.5, .3), 1), (second(0), 'father', 20, 60, 1.12, 1.25, (.5, .25), 0), (at('again'), 'shout', 5, 11, 1.0, 1.15, (.5, .5), 1), (at('list'), 'shout', 5, 11, 1.0, 1.0, (.5, .5), 1), (at('list', 2), 'shop', 5, 50, 1.05, 1.25, (.4, .35), 0),
          (at('wrong'), 'wrong', 3, 45, 1.0, 1.1, (.5, .3), 0), (at('sold'), 'sold', 9, 60, 1.0, 1.14, (.5, .25), 0), (at('phone'), 'sold', 48, 60, 1.3, 1.36, (.5, .22), 0), (at('phone', 1), 'station', 5, 18, 1.0, 1.05, (.5, .3), 0), (at('deal'), 'station', 18, 58, 1.3, 1.42, (.5, .22), 0),
          (at('train'), 'train', 5, 60, 1.25, 1.45, (.55, .25), 0), (at('next'), 'sold', 20, 46, 1.3, 1.42, (.5, .22), 0)] if 'recap' in L else None  # Part 2 with four voices and a one-line recap
@@ -21,7 +21,7 @@ CUT = AGAIN or [(0, 'shout', 33, 54, 1.0, 1.12, (.5, .3), 0), (at('hush'), 'stir
        (at('mother'), 'open', 30, 46, 1.4, 1.5, (.45, .25), 0), (at('mother', 1), 'mother', 5, 60, 1.0, 1.0, (.5, .3), 0)]
 net = ModelLoader(device='cpu').load_from_file(esr).model.eval(); cache = {}
 BLUE = {'call': 1, 'calm': .4, 'mother': .4, 'gossip': .55, 'doubt': .6, 'left': .4}  # how far down the picture to look
-EYES = {'answer': (300, 830, 400, 640, 38)}  # a small box where the clothes or the train share the colour
+EYES = {'answer': (300, 830, 400, 640, 38), 'wrong': (330, 850, 350, 680, 66)}  # a small box where the clothes or the train share the colour
 def brown(im, name):  # the movement sometimes turns brown eyes blue: turn them back
     n = int(1920 * BLUE.get(name, 0))
     if name in EYES:
