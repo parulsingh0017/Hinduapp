@@ -99,7 +99,7 @@ def synth(voice_dir, lines_path, out_dir):
 
     def take(who, text, speed):
         """Generate, check with Whisper, retry on missing words; keep the best take."""
-        key = hashlib.sha1(json.dumps([open(ref[who][0], "rb").read().hex()[:4096], ref[who][1], text, speed, "v3-calm", os.environ.get("CLONE_EXPRESSIVE", ""), os.environ.get("CLONE_NFE", "32")]).encode()).hexdigest()[:16]
+        key = hashlib.sha1(json.dumps([open(ref[who][0], "rb").read().hex()[:4096], ref[who][1], text, speed, "v4-faithful" if os.environ.get("CLONE_FAITHFUL") == "1" else "v3-calm", os.environ.get("CLONE_EXPRESSIVE", ""), os.environ.get("CLONE_NFE", "32")]).encode()).hexdigest()[:16]
         hit = os.path.join(cache_dir, f"{key}.npz")
         # A cached take that scored below CLONE_RETAKE (default 0.6) is done again, with fresh seeds.
         retake = False
@@ -112,12 +112,19 @@ def synth(voice_dir, lines_path, out_dir):
             retake = True
         best, best_score, takes = None, -1, []
         expressive = os.environ.get("CLONE_EXPRESSIVE") == "1"
+        faithful = os.environ.get("CLONE_FAITHFUL") == "1"
         # CLONE_NFE (default 32) and CLONE_TRIES (default 3) trade quality for speed on a CPU; CLONE_GOOD is the
         # Whisper match that ends the retries early (default 0.88).
         for attempt in range(int(os.environ.get("CLONE_TRIES", "3"))):
-            wav, sr, _ = tts.infer(ref_file=ref[who][0], ref_text=ref[who][1], gen_text=" , , " + spoken(text),  # a lead-in pause: the model swallows the first half-second, so it swallows silence, not "पिंकी!"
+            # CLONE_FAITHFUL=1 feeds the model exactly what the Nachiketa reel did: the line with its own
+            # punctuation ("!", "?", "…" and commas are the cues for rise and fall), a single-space lead-in,
+            # and the same pace on every take. The calm mode (stops for "!" and "?", slower retries) flattens
+            # a storyteller; it exists only for the banter characters, who sounded over-acted.
+            gen = (" " + re.sub(r"\s+", " ", text.replace("|", " ")).strip()) if faithful else (" , , " + spoken(text))
+            wav, sr, _ = tts.infer(ref_file=ref[who][0], ref_text=ref[who][1], gen_text=gen,  # a lead-in pause: the model swallows the first half-second, so it swallows silence, not "पिंकी!"
                                   
-                                   nfe_step=int(os.environ.get("CLONE_NFE", "32")), speed=max(0.6, speed - 0.08 * attempt), remove_silence=False, seed=(2000 if retake else 1000) + attempt)
+                                   nfe_step=int(os.environ.get("CLONE_NFE", "32")), speed=speed if faithful else max(0.6, speed - 0.08 * attempt), remove_silence=False,
+                                   seed=(2000 if retake else (100 if faithful else 1000)) + attempt)
             heard = asr({"raw": np.asarray(wav, dtype=np.float32), "sampling_rate": sr},
                         generate_kwargs={"language": "hindi", "task": "transcribe"})["text"]
             score = difflib.SequenceMatcher(None, norm(text), norm(heard)).ratio()
