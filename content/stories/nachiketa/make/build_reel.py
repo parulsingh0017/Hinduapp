@@ -43,7 +43,7 @@ def cuts(x, chunks):  # where each caption starts: the pause nearest to where it
     for f in w[:-1]:
         g = f * T; c = [r for r in runs if abs(r[0] - g) < max(.6, T * .13) and r[2] > out[-1] + .35]; out.append(max(c, key=lambda r: min(r[1], .5) - abs(r[0] - g) * .5)[2] - .05 if c else g)
     return out
-GAP = {'left': .75, 'mother': .7, 'stir': .6, 'call': .6, 'gossip': .4, 'doubt': .75, 'enter': .35, 'mehndi': .5, 'mirror': .7, 'paper': .55, 'open': .7, 'window': .45, 'meet': .4, 'find': .55, 'page': .55, 'face': .7, 'rain': .45, 'call': .4, 'bike': .45, 'house': .6, 'ring': .9, 'odd': .55, 'teach': .7, 'boons': .4, 'boon1': .4, 'third': .8, 'fade': .8, 'refuse': .5, 'reject': .7, 'curse': .75, 'walk': .4, 'ask': .35, 'door': .5, 'wait1': .8, 'bow': .55, 'happy': .35, 'house': .45, 'shop': .45, 'lake': .5, 'diary': .55, 'tie': .5, 'father': .8, 'last': .8, 'rhouse': .4, 'rshop': .4, 'rlake': .6, 'truth': .7, 'read': .8, 'empty': .45}  # seconds of air after a line
+GAP = {'left': .75, 'mother': .7, 'shout': .9, 'hush': .5, 'answer': .6, 'father': .45, 'again': .45, 'list': .9, 'sold': 1.0, 'phone': .5, 'train': .6, 'stir': .6, 'call': .6, 'gossip': .4, 'doubt': .75, 'enter': .35, 'mehndi': .5, 'mirror': .7, 'paper': .55, 'open': .7, 'window': .45, 'meet': .4, 'find': .55, 'page': .55, 'face': .7, 'rain': .45, 'call': .4, 'bike': .45, 'house': .6, 'ring': .9, 'odd': .55, 'teach': .7, 'boons': .4, 'boon1': .4, 'third': .8, 'fade': .8, 'refuse': .5, 'reject': .7, 'curse': .75, 'walk': .4, 'ask': .35, 'door': .5, 'wait1': .8, 'bow': .55, 'happy': .35, 'house': .45, 'shop': .45, 'lake': .5, 'diary': .55, 'tie': .5, 'father': .8, 'last': .8, 'rhouse': .4, 'rshop': .4, 'rlake': .6, 'truth': .7, 'read': .8, 'empty': .45}  # seconds of air after a line
 t, L, V = .06, [], []
 for i, l in enumerate(p['lines']):
     x = voice(i); ch = l['t'].split('|'); en = l.get('en', l['t']).split('|'); L.append({'s': l['s'], 't': round(t, 2), 'e': round(t + len(x) / SR, 2), 'b': [{'t': round(t + c, 2), 'x': a, 'y': en[k]} for k, (c, a) in enumerate(zip(l.get('at') or cuts(x, ch), ch))], **{k: l[k] for k in ('k', 'n') if k in l}}); V.append((t, x)); t += len(x) / SR + GAP.get(l['s'], .3)
@@ -114,7 +114,14 @@ def likhawat1():
     e = at('enter'); hit('door', e - .45, -8, 2.2, .8, .6); hit('steps', at('mehndi') - .5, -14, 1.8, .6); bed('dhol', e, at('mirror') - .1, -29, .4, .8, THROUGH); bed('night-kerala', e, at('open') - .1, -29, .4, .3)
     hit('bowl', at('mirror') - .1, -9, 4, 3); hit('swarmandal-run', end('mirror') - .2, -18, 2.4, 1.6)
     hit('page', at('open') - .05, -9, 1.6, .5); bed('wind', at('open'), dur, -27, .3, .8); hit('impact', at('open', 1), -4, 1.6, 1.2); hit('impact', at('mother', 1) + .05, 6, 2.8, 2.2); bed('dhol', end('mother') + .1, dur, -27, .3, .8, THROUGH); hit('bowl', at('next', 1) - .1, -8, 3, 2)
-likhawat1() if key == 'reel-likhawat-1' else diary1() if key == 'reel-diary-1' else diary2() if key == 'reel-diary-2' else story() if 'story' in key else part2() if key.endswith('-2') else part1()
+def likhawat2():
+    hit('impact', 0, 2, 1.6, 1.2); hit('impact', end('shout') - .05, 6, 2.6, 2); bed('fire', 0, at('hush') - .1, -22, .02, .1)                     # he shouts, and the whole wedding goes silent
+    bed('wind', at('hush'), at('father') - .1, -28, .3, .3); hit('bowl', end('answer') + .02, -7, 4, 3); bed('fire', at('answer') - .1, at('again') - .1, -28, .3, .3)
+    hit('page', at('again') - .1, -9, 1.6, .5); bed('night-kerala', at('again'), at('sold') - .1, -28, .4, .1)
+    for k in range(3): hit('pencil', at('list', k) - .1, -14, 1.0, .4); hit('impact', at('list', k), -5 + 3 * k, 1.4, 1.1)                          # each thing on the list lands harder
+    hit('impact', end('sold') - .05, 7, 3, 2.4)
+    p = at('phone'); bed('crickets', p - .2, dur, -30, .4, .6); bed('wind', at('train') - .1, dur, -26, .4, .8); hit('impact', at('train', 1), 3, 2.6, 2)
+likhawat1() if key == 'reel-likhawat-1' else likhawat2() if key == 'reel-likhawat-2' else diary1() if key == 'reel-diary-1' else diary2() if key == 'reel-diary-2' else story() if 'story' in key else part2() if key.endswith('-2') else part1()
 mix[-int(.3 * SR):] *= np.linspace(1, 0, int(.3 * SR)); f = f'{D}/audio/{key}-1.mp3'
 m = subprocess.run(['ffmpeg', '-hide_banner', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', 'ebur128', '-f', 'null', '-'], input=mix.astype(np.float32).tobytes(), capture_output=True).stderr.decode(); I = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', m)[-1])
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'volume={-14.5 - I}dB,alimiter=limit=0.84:attack=3:release=60:level=0', '-ar', str(SR), '-b:a', '192k', f], input=mix.astype(np.float32).tobytes(), check=True)  # one fixed gain: nothing lifts the pauses

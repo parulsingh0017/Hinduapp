@@ -41,11 +41,11 @@ MOVES = {
  'open': "The clay groom reads the letter, his hands trembling, the paper shaking. He slowly raises his face in disbelief.",
  'mother': "The clay mother stands in the doorway, slowly steps forward out of the shadow and stares into the camera. Her earrings swing.",
  # Part 2
- 'shout': "The clay groom shouts in anger and pain, raises the crumpled letter in his fist and shakes it.",
+ 'shout': "The clay groom shouts in anger and pain, thrusts the paper forward and shakes it. His eyebrows are drawn down in rage.",
  'answer': "The clay mother lifts her chin proudly and speaks coldly, then looks away.",
- 'father': "The clay father folds his hands, bows his head and speaks with tears in his eyes, his hands trembling.",
+ 'father': "The clay father folds his hands, bows his head and speaks softly, his folded hands trembling. His face is full of shame.",
  'shop': "The clay father slowly pulls down the metal shutter of his small shop at night, then rests his hand on it and lowers his head.",
- 'sold': "The clay groom takes off his pink turban with both hands, holds it to his chest and cries as he speaks.",
- 'station': "The clay bride sits on the platform bench, holds the phone to her ear and wipes a tear. The train behind her blows steam.",
+ 'sold': "The clay groom takes off his pink turban with both hands, lowers it to his chest and speaks, heartbroken, his voice breaking. His hair is short and black.",
+ 'station': "The clay bride sits on the platform bench, holds the phone to her ear, listens, lowers her eyes and then looks up. The train stands still behind her.",
  'train': "The clay bride stands at the open train door holding the handrail and looks back. The train slowly starts to move and her shawl blows in the wind.",
 }
