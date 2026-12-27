@@ -52,6 +52,7 @@ def put(x, at, g=1.0):
     a = int(max(0, at) * SR); n = min(len(x), N - a)
     if n > 0: mix[a:a + n] += g * x[:n]
 for a, x in V: put(x, a)
+if os.environ.get('VOICE'): np.save(os.environ['VOICE'], env(mix))  # the voice alone, for the mouths
 snd = lambda f: ff(['-i', f'{H}/sounds/{f}.mp3'])
 def bed(f, a, b, db, fi=.25, fo=.5, af=None):  # one recording under one stretch of the story, faded at both ends
     x = snd(f) if not af else ff(['-i', f'{H}/sounds/{f}.mp3', '-af', af]); n = int((b - a) * SR)

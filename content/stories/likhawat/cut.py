@@ -41,11 +41,18 @@ def between(name, x):  # the picture at a fractional frame number
     a, b = big(name, k), big(name, k + 1); f, r = flow(name, k)
     p = cv2.remap(a, GX - u * f[..., 0], GY - u * f[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); q = cv2.remap(b, GX - (1 - u) * r[..., 0], GY - (1 - u) * r[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     return cv2.addWeighted(p, 1 - u, q, u, 0)
+# Mouths: a speaking shot moves on while the voice is speaking and almost stops when it pauses, so nobody talks through a silence
+TALK = {'left', 'doubt', 'call', 'gossip', 'shout', 'father', 'sold', 'answer'}; VOICE = os.environ.get('VOICE'); heard = np.load(VOICE) if VOICE else None  # how loud the voice alone is, 100 times a second
+def talk(name, a, b, st, en, T):
+    if heard is None: return a + (b - a) * min(1, (T - st) / (en - st))
+    seg = heard[int(st * 100):int(en * 100) + 1]; w = np.convolve(np.pad((seg > heard.max() * .06).astype(float), 5, mode='edge'), np.ones(11) / 11, 'valid') * .92 + .08; c = np.cumsum(w); rate = min((b - a) / c[-1], 24 / 100)  # never faster than it was acted
+    return a + rate * c[min(len(c) - 1, int((T - st) * 100))]
 N = round(P['dur'] * FPS); only = [round(float(t) * FPS) for t in sys.argv[5].split(',')] if len(sys.argv) > 5 else range(N); pool = ThreadPoolExecutor(3); jobs = []
 for n in only:
     T = n / FPS; i = max(j for j, c in enumerate(CUT) if T >= c[0] - 1e-6); st, name, a, b, z0, z1, c, back = CUT[i]; en = CUT[i + 1][0] if i + 1 < len(CUT) else P['dur']; u = min(1, (T - st) / (en - st))
     if name == 'mother': u = min(1, (T - st) / (en - st - .3)) ** .8   # she keeps coming, right up to the last word
-    x = a + (b - a) * ((1 - np.cos(u * 4 * np.pi)) / 2 if back else u); im = between(name, x); z = z0 + (z1 - z0) * (u * u * (3 - 2 * u))
+    if name in TALK and not back: x = talk(name, a, b, st, en, T)
+    else: x = a + (b - a) * ((1 - np.cos(u * 4 * np.pi)) / 2 if back else u); im = between(name, x); z = z0 + (z1 - z0) * (u * u * (3 - 2 * u))
     M = np.float32([[z, 0, c[0] * 1080 * (1 - z)], [0, z, c[1] * 1920 * (1 - z)]]); im = cv2.warpAffine(im, M, (1080, 1920), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
     jobs.append(pool.submit(cv2.imwrite, f'{out}/{n:05d}.jpg', im, [cv2.IMWRITE_JPEG_QUALITY, 92])); jobs = jobs[-1:] if len(jobs) > 40 and not [j.result() for j in jobs[:-1]].count(False) else jobs
 pool.shutdown(); print('cut', len(list(only)), 'frames')
