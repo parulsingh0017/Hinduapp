@@ -17,6 +17,8 @@ EQ = {'groom': 'highpass=f=70,equalizer=f=220:t=q:w=1:g=1,equalizer=f=3200:t=q:w
       'woman': 'highpass=f=95,equalizer=f=320:t=q:w=1:g=-1.5,equalizer=f=3000:t=q:w=0.9:g=2,highshelf=f=6000:g=3,acompressor=threshold=0.09:ratio=2:attack=8:release=130',
       'note': 'highpass=f=75,equalizer=f=280:t=q:w=1:g=-2,equalizer=f=2200:t=q:w=0.7:g=6,highshelf=f=4000:g=6,aexciter=amount=1.6:drive=6:freq=5500,acompressor=threshold=0.09:ratio=2.2:attack=8:release=120',  # a dull phone voice note
       'studio': 'highpass=f=70,equalizer=f=180:t=q:w=1:g=2,equalizer=f=3200:t=q:w=1:g=-2,highshelf=f=5500:g=-4,acompressor=threshold=0.09:ratio=2:attack=8:release=140'}  # an already bright one
+WHO = {'groom': 'groom', 'mother': 'mother', 'father': 'note', 'bride': 'call'}  # a script whose lines name a speaker gets each voice its own tone
+EQ |= {'mother': 'highpass=f=100,equalizer=f=3000:t=q:w=1:g=1.5,acompressor=threshold=0.09:ratio=1.8:attack=10:release=160', 'call': 'highpass=f=180,equalizer=f=3000:t=q:w=1:g=2,lowpass=f=8500'}
 VOICE = .1  # every line sits at this level; everything else is set in dB below it
 def tighten(x, most):  # shorten long silences inside a line, never the words
     e = env(x); q = e < e.max() * .05; keep = np.ones(len(x), bool); i = 0
@@ -29,7 +31,7 @@ def tighten(x, most):  # shorten long silences inside a line, never the words
     return x[keep]
 def voice(i):
     raw = np.load(f'{takes}/1-{i:02d}.npy').astype(np.float32)
-    x = trim(ff(['-f', 'f32le', '-ar', '24000', '-ac', '1', '-i', '-', '-af', EQ[S.get('voice', 'note')] + (f",atempo={S['pace']}" if 'pace' in S else '')], raw))
+    x = trim(ff(['-f', 'f32le', '-ar', '24000', '-ac', '1', '-i', '-', '-af', EQ[WHO[p['lines'][i]['who']] if 'who' in p['lines'][i] else S.get('voice', 'note')] + (f",atempo={S['pace']}" if 'pace' in S else '')], raw))
     if 'breath' in S: x = tighten(x, S['breath'])
     x *= VOICE / loud(x); k = 220; x[:k] *= np.linspace(0, 1, k); x[-1800:] *= np.linspace(1, 0, 1800); return x
 def cuts(x, chunks):  # where each caption starts: the pause nearest to where its share of the letters says
@@ -45,6 +47,7 @@ def cuts(x, chunks):  # where each caption starts: the pause nearest to where it
     return out
 GAP = {'left': .75, 'mother': .7, 'shout': .9, 'hush': .5, 'answer': .6, 'father': .45, 'again': .45, 'list': .9, 'sold': 1.0, 'phone': .5, 'train': .6, 'stir': .6, 'call': .6, 'gossip': .4, 'doubt': .75, 'enter': .35, 'mehndi': .5, 'mirror': .7, 'paper': .55, 'open': .7, 'window': .45, 'meet': .4, 'find': .55, 'page': .55, 'face': .7, 'rain': .45, 'call': .4, 'bike': .45, 'house': .6, 'ring': .9, 'odd': .55, 'teach': .7, 'boons': .4, 'boon1': .4, 'third': .8, 'fade': .8, 'refuse': .5, 'reject': .7, 'curse': .75, 'walk': .4, 'ask': .35, 'door': .5, 'wait1': .8, 'bow': .55, 'happy': .35, 'house': .45, 'shop': .45, 'lake': .5, 'diary': .55, 'tie': .5, 'father': .8, 'last': .8, 'rhouse': .4, 'rshop': .4, 'rlake': .6, 'truth': .7, 'read': .8, 'empty': .45}  # seconds of air after a line
 if S['id'] == 'doosra-beta': GAP |= {'shout': .7, 'party': .4, 'ask': .7, 'hush': .45, 'out': .7, 'photo': .45, 'degree': .8, 'other': .9, 'turn': .6}  # after the line
+if key == 'reel-likhawat-2b': GAP |= {'recap': .3, 'shout': .75, 'hush': .3, 'answer': .55, 'father': .4, 'again': .35, 'list': .5, 'wrong': .6, 'sold': .8, 'phone': .4, 'deal': .75, 'train': .45}
 t, L, V = .06, [], []
 for i, l in enumerate(p['lines']):
     x = voice(i); ch = l['t'].split('|'); en = l.get('en', l['t']).split('|'); L.append({'s': l['s'], 't': round(t, 2), 'e': round(t + len(x) / SR, 2), 'b': [{'t': round(t + c, 2), 'x': a, 'y': en[k]} for k, (c, a) in enumerate(zip(l.get('at') or cuts(x, ch), ch))], **{k: l[k] for k in ('k', 'n') if k in l}}); V.append((t, x)); t += len(x) / SR + GAP.get(l['s'], .3)
@@ -123,12 +126,20 @@ def likhawat2():
     for k in range(3): hit('pencil', at('list', k) - .1, -14, 1.0, .4); hit('impact', at('list', k), -5 + 3 * k, 1.4, 1.1)                          # each thing on the list lands harder
     hit('impact', end('sold') - .05, 7, 3, 2.4)
     p = at('phone'); bed('crickets', p - .2, dur, -30, .4, .6); bed('wind', at('train') - .1, dur, -26, .4, .8); hit('impact', at('train', 1), 3, 2.6, 2)
+def likhawat2b():  # four voices, and one line for anyone who missed Part 1
+    bed('wind', 0, at('shout') - .02, -27, .05, .05); hit('bowl', at('recap', 1) - .1, -9, 3, 2); hit('page', at('recap', 2) - .15, -9, 1.4, .5)
+    hit('impact', at('shout') - .03, 2, 1.6, 1.2); hit('impact', end('shout') - .05, 6, 2.6, 2)                                                    # he shouts, and the whole wedding goes silent
+    bed('fire', at('hush') - .1, at('again') - .1, -29, .3, .3); hit('bowl', end('answer') + .02, -7, 4, 3); hit('steps', at('father') - .4, -15, 1.8, .6)
+    hit('page', at('again') - .1, -9, 1.6, .5); bed('night-kerala', at('again'), at('sold') - .1, -29, .4, .1)
+    for k in range(3): hit('pencil', at('list', k) - .1, -14, 1.0, .4); hit('impact', at('list', k), -5 + 3 * k, 1.4, 1.1)                          # each thing on the list lands harder
+    hit('bowl', end('wrong') + .02, -9, 3, 2.4); hit('impact', end('sold') - .05, 7, 3, 2.4)
+    q = at('phone'); bed('crickets', q - .2, dur, -30, .4, .6); hit('bowl', end('deal') + .02, -5, 4, 3); bed('wind', at('train') - .1, dur, -26, .4, .8); hit('impact', at('train', 1), 3, 2.6, 2)
 def doosra():
     q = end('shout') + .02; bed('swarmandal', 0, q, -24, .01, .03); hit('impact', q, 5, 2.6, 2)                                  # the party music, and then nothing
     bed('wind', at('party'), at('out') - .1, -29, .2, .3); hit('bowl', end('ask') + .02, -7, 4, 3); hit('impact', end('out') - .05, 3, 2.2, 1.6); hit('door', end('out') + .05, -9, 2, .8, .6)
     hit('page', at('photo', 1) - .1, -8, 1.6, .5); bed('night-kerala', at('photo') - .2, at('other') - .1, -29, .3, .2); hit('swarmandal-run', at('degree') + .1, -20, 2.4, 1.6)
     hit('impact', at('other', 1) + .02, 6, 2.8, 2.2); bed('wind', at('turn') - .1, dur, -28, .2, .8); hit('bowl', at('knew', 1) - .1, -4, 4.5, 3); hit('impact', at('knew', 1), 2, 2.6, 2)
-doosra() if S['id'] == 'doosra-beta' else likhawat1() if key == 'reel-likhawat-1' else likhawat2() if key == 'reel-likhawat-2' else diary1() if key == 'reel-diary-1' else diary2() if key == 'reel-diary-2' else story() if 'story' in key else part2() if key.endswith('-2') else part1()
+doosra() if S['id'] == 'doosra-beta' else likhawat1() if key == 'reel-likhawat-1' else likhawat2() if key == 'reel-likhawat-2' else likhawat2b() if key == 'reel-likhawat-2b' else diary1() if key == 'reel-diary-1' else diary2() if key == 'reel-diary-2' else story() if 'story' in key else part2() if key.endswith('-2') else part1()
 mix[-int(.3 * SR):] *= np.linspace(1, 0, int(.3 * SR)); f = f'{D}/audio/{key}-1.mp3'
 m = subprocess.run(['ffmpeg', '-hide_banner', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', 'ebur128', '-f', 'null', '-'], input=mix.astype(np.float32).tobytes(), capture_output=True).stderr.decode(); I = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', m)[-1])
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'volume={-14.5 - I}dB,alimiter=limit=0.84:attack=3:release=60:level=0', '-ar', str(SR), '-b:a', '192k', f], input=mix.astype(np.float32).tobytes(), check=True)  # one fixed gain: nothing lifts the pauses
