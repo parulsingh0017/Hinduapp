@@ -8,8 +8,8 @@ P = json.loads(re.search(r'\] = (.*);', open(js).read()).group(1))['parts'][0]; 
 at = lambda s, k=0: 0 if s == P['lines'][0]['s'] and not k else L[s]['b'][k]['t'] - (.2 if not k else .1)
 # start, clip, first and last frame of it, zoom from-to, the point it zooms on, and whether it plays there and back
 CUT = [(at('left'), 'left', 5, 60, 1.0, 1.1, (.5, .3), 0), (at('stir'), 'calm', 5, 20, 1.0, 1.03, (.5, .4), 0), (at('stir', 1), 'calm', 21, 60, 1.22, 1.36, (.45, .3), 0),
-       (at('call'), 'call', 5, 32, 1.0, 1.05, (.5, .35), 0), (at('call', 2), 'call', 32, 60, 1.28, 1.36, (.45, .25), 0), (at('gossip'), 'gossip', 5, 50, 1.0, 1.06, (.5, .35), 0),
-       (at('doubt'), 'doubt', 5, 60, 1.0, 1.12, (.5, .4), 0), (at('enter'), 'enter', 5, 33, 1.0, 1.08, (.6, .35), 0), (at('mehndi'), 'enter', 56, 60, 1.12, 1.45, (.45, .62), 1),
+       (at('call'), 'call', 5, 26, 1.0, 1.05, (.5, .35), 0), (at('call', 2), 'call', 26, 48, 1.28, 1.36, (.45, .25), 0), (at('gossip'), 'gossip', 5, 50, 1.0, 1.06, (.5, .35), 0),
+       (at('doubt'), 'doubt', 5, 23, 1.0, 1.12, (.5, .4), 0), (at('enter'), 'enter', 5, 33, 1.0, 1.08, (.6, .35), 0), (at('mehndi'), 'enter', 56, 60, 1.12, 1.45, (.45, .62), 1),
        (at('mirror'), 'mirror', 5, 14, 1.0, 1.08, (.6, .35), 1), (at('paper'), 'mirror', 14, 42, 1.08, 1.12, (.6, .5), 0), (at('open'), 'open', 5, 40, 1.0, 1.1, (.5, .35), 0),
        (at('mother'), 'open', 30, 46, 1.4, 1.5, (.45, .25), 0), (at('mother', 1), 'mother', 5, 60, 1.0, 1.0, (.5, .3), 0)]
 net = ModelLoader(device='cpu').load_from_file(esr).model.eval(); cache = {}
