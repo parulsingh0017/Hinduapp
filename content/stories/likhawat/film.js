@@ -73,7 +73,7 @@
     g.restore();
   }
   function clip(g, o) {
-    if ((o.key === 'list' && o.b < 2) || (o.key === 'mother' && o.b < 1)) letter(g, o); // Part 1 shows only that it is a letter to the bride's father, in her hand
+    if ((o.key === 'list' && o.b < 2) || (o.key === 'mother' && o.b < 1) || (o.key === 'recap' && o.b > 1)) letter(g, o); // Part 1 shows only that it is a letter to the bride's father, in her hand
     else g.drawImage(now, 0, 0, W, H); if (o.key === 'mirror' && o.beats[1]) { const a = (o.t - o.beats[1]) / 2.1; if (a > 0) { const z = 1 + .08 * ease(clamp(o.t / o.d)); g.save(); g.translate(.6 * W, .35 * H); g.scale(z, z); g.translate(-.6 * W, -.35 * H); lipstick(g, clamp(a), BOX); g.restore(); } }
     if (AIR[o.key]) floats(g, AIR[o.key], o.T); grain(g, o.T); const lo = g.createLinearGradient(0, 1240, 0, 1680); lo.addColorStop(0, 'rgba(12,4,8,0)'); lo.addColorStop(1, 'rgba(12,4,8,.6)'); g.fillStyle = lo; g.fillRect(0, 1240, W, 680);
   }

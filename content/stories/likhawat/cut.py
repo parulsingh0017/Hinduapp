@@ -8,7 +8,11 @@ P = json.loads(re.search(r'\] = (.*);', open(js).read()).group(1))['parts'][0]; 
 at = lambda s, k=0: 0 if s == P['lines'][0]['s'] and not k else L[s]['b'][k]['t'] - (.2 if not k else .1)
 # start, clip, first and last frame of it, zoom from-to, the point it zooms on, and whether it plays there and back
 A = [l for l in P['lines'] if l['s'] == 'father']; second = lambda k: A[1]['b'][k]['t'] - .15
-CUT = [(0, 'shout', 33, 54, 1.0, 1.12, (.5, .3), 0), (at('hush'), 'stir', 20, 60, 1.0, 1.08, (.5, .35), 0), (at('answer'), 'answer', 8, 44, 1.0, 1.08, (.5, .3), 0),
+AGAIN = [(0, 'run', 2, 45, 1.0, 1.06, (.5, .3), 0), (at('recap', 1), 'calm', 5, 17, 1.15, 1.25, (.45, .28), 1), (at('recap', 2), 'calm', 5, 17, 1.0, 1.0, (.5, .5), 1), (at('shout'), 'shout', 18, 52, 1.0, 1.12, (.5, .3), 0), (at('hush'), 'stir', 20, 60, 1.0, 1.08, (.5, .35), 0),
+         (at('answer'), 'answer', 8, 22, 1.0, 1.05, (.5, .3), 0), (at('answer', 1), 'answer', 29, 44, 1.18, 1.3, (.47, .28), 0), (A[0]['b'][0]['t'] - .2, 'father', 5, 12, 1.0, 1.08, (.5, .3), 1), (second(0), 'father', 20, 60, 1.12, 1.25, (.5, .25), 0), (at('again'), 'shout', 5, 11, 1.0, 1.15, (.5, .5), 1), (at('list'), 'shout', 5, 11, 1.0, 1.0, (.5, .5), 1), (at('list', 2), 'shop', 5, 50, 1.05, 1.25, (.4, .35), 0),
+         (at('wrong'), 'wrong', 3, 45, 1.0, 1.1, (.5, .3), 0), (at('sold'), 'sold', 9, 60, 1.0, 1.14, (.5, .25), 0), (at('phone'), 'sold', 48, 60, 1.3, 1.36, (.5, .22), 0), (at('phone', 1), 'station', 5, 18, 1.0, 1.05, (.5, .3), 0), (at('deal'), 'station', 18, 58, 1.3, 1.42, (.5, .22), 0),
+         (at('train'), 'train', 5, 60, 1.25, 1.45, (.55, .25), 0), (at('next'), 'sold', 20, 46, 1.3, 1.42, (.5, .22), 0)] if 'recap' in L else None  # Part 2 with four voices and a one-line recap
+CUT = AGAIN or [(0, 'shout', 33, 54, 1.0, 1.12, (.5, .3), 0), (at('hush'), 'stir', 20, 60, 1.0, 1.08, (.5, .35), 0), (at('answer'), 'answer', 8, 44, 1.0, 1.08, (.5, .3), 0),
        (A[0]['b'][0]['t'] - .2 if A else 0, 'father', 5, 12, 1.0, 1.08, (.5, .3), 1), (second(0), 'father', 20, 60, 1.12, 1.25, (.5, .25), 0), (at('again'), 'shout', 5, 11, 1.0, 1.15, (.5, .5), 1), (at('list', 2), 'shop', 5, 50, 1.05, 1.25, (.4, .35), 0),
        (at('sold'), 'sold', 9, 60, 1.0, 1.14, (.5, .25), 0), (at('phone'), 'station', 5, 55, 1.1, 1.24, (.5, .25), 0), (at('train'), 'train', 5, 60, 1.25, 1.45, (.55, .25), 0), (at('next'), 'sold', 30, 60, 1.3, 1.45, (.5, .22), 0)] if 'shout' in L else [(at('left'), 'left', 5, 60, 1.0, 1.1, (.5, .3), 0), (at('stir'), 'stir', 5, 40, 1.0, 1.06, (.5, .4), 0), (at('stir', 1), 'calm', 5, 17, 1.2, 1.34, (.45, .28), 1),
        (at('call'), 'call', 5, 20, 1.0, 1.05, (.5, .35), 0), (at('call', 2), 'call', 20, 60, 1.28, 1.36, (.45, .25), 0), (at('gossip'), 'gossip', 6, 34, 1.0, 1.06, (.5, .35), 0),
@@ -50,7 +54,7 @@ def between(name, x):  # the picture at a fractional frame number
     p = cv2.remap(a, GX - u * f[..., 0], GY - u * f[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); q = cv2.remap(b, GX - (1 - u) * r[..., 0], GY - (1 - u) * r[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     return cv2.addWeighted(p, 1 - u, q, u, 0)
 # Mouths: a speaking shot moves on while the voice is speaking and almost stops when it pauses, so nobody talks through a silence
-TALK = {'left', 'doubt', 'call', 'gossip', 'shout', 'father', 'sold', 'answer', 'station'}; VOICE = os.environ.get('VOICE'); heard = np.load(VOICE) if VOICE else None  # how loud the voice alone is, 100 times a second
+TALK = {'left', 'doubt', 'call', 'gossip', 'shout', 'father', 'sold', 'answer', 'station', 'wrong'}; VOICE = os.environ.get('VOICE'); heard = np.load(VOICE) if VOICE else None  # how loud the voice alone is, 100 times a second
 def talk(name, a, b, st, en, T):
     if heard is None: return a + (b - a) * min(1, (T - st) / (en - st))
     seg = heard[int(st * 100):int(en * 100) + 1]; w = np.convolve(np.pad((seg > heard.max() * .06).astype(float), 5, mode='edge'), np.ones(11) / 11, 'valid') * .92 + .08; c = np.cumsum(w); rate = min((b - a) / c[-1], 24 / 100)  # never faster than it was acted

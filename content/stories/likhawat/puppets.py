@@ -27,6 +27,9 @@ SHOTS = {
  'sold': f"Medium close-up of {GROOM}, both hands on his turban about to take it off, crying, eyes red and wet, eyebrows raised together in pain, mouth open and turned down, not smiling, dark mandap behind, firelight on his face" + LOOK,
  'station': f"Medium close-up of {HER}, sitting on a bench of an Indian railway platform at night in a red bridal lehenga under a plain brown shawl, no sindoor, phone at her ear, mehndi on her hands, deeply sad, eyebrows raised together in the middle, eyes wet and red, the corners of her mouth pulled down, not smiling, a blue train with lit windows behind her" + LOOK,
  'train': f"{HER}, standing at the open door of a blue Indian train at night in a red bridal lehenga under a plain brown shawl, holding the handrail, framed from the waist up, looking back heartbroken, eyebrows raised together in the middle, eyes wet, the corners of her mouth pulled down, not smiling, no sindoor, lit platform, steam" + LOOK,
+ # Part 2, second version
+ 'run': f"{HER}, running away from her own wedding at night straight towards the camera, framed from the knees up, wearing a red bridal lehenga with gold border and a red dupatta flying behind her, both hands lifting her skirt, deeply heartbroken, eyebrows raised together in the middle, eyes wet with tears, mouth open for breath, no sindoor, an empty lane, a glowing marigold wedding gate with string lights far behind her" + LOOK,
+ 'wrong': f"Medium close-up of {MA}, turned slightly to the left, honestly puzzled, both eyebrows raised, forehead creased, mouth open as she asks a question, one open palm held out in front of her, wedding mandap pillar with marigolds and worried blurred guests behind" + LOOK,
 }
 # Never write what must not happen: "nobody smiles" makes them smile. Say the feeling that should be there.
 STILL = " Stop-motion clay animation. The camera moves very slowly. Clothes, colours and faces stay the same."
@@ -51,4 +54,6 @@ MOVES = {
  'sold': "The clay groom takes off his pink turban with both hands, lowers it to his chest and speaks, heartbroken, his voice breaking. His hair is short and black.",
  'station': "The clay bride grieves. She talks on the phone in a broken voice, her lips trembling and moving with every word, eyebrows raised in pain, then lowers her eyes in sorrow. The train stands still behind her.",
  'train': "The clay bride holds the handrail of the open train door and grieves, her lips pressed together, eyebrows raised in pain. She looks to the side, searching for someone. Her shawl moves in the wind.",
+ 'run': "The clay bride runs towards the camera in grief, holding up her red skirt, breathing hard, tears in her eyes, eyebrows raised in pain. Her dupatta and hair fly behind her.",
+ 'wrong': "The clay mother asks a question, her lips and jaw moving clearly with every word, eyebrows raised, puzzled, her open palm moving as she speaks, then she waits for an answer with a worried frown.",
 }
