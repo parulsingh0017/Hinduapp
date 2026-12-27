@@ -22,12 +22,12 @@ if (film) { // whole frames per piece, so picture and sound add up to the same l
   }); add('end', 4, 4); dur = at;
 }
 const open = async () => { const b = await chromium.launch({ args: ['--allow-file-access-from-files', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await b.newPage({ viewport: { width: 1080, height: 1920 } }); p.on('pageerror', (e) => { throw e; }); await p.goto('file://' + join(HERE, 'make/reel.html')); await p.evaluate(([s, w, l, t]) => (w ? window.startFilm(s, w, l, t) : window.start(s)), [story, words, pieces, TITLE[key]]); return [b, p]; };
-const grab = async (p, t) => Buffer.from((await p.evaluate((x) => { window.at(x); return document.getElementById('c').toDataURL('image/jpeg', 0.93); }, t)).split(',')[1], 'base64');
+const grab = async (p, t) => Buffer.from((await p.evaluate(async (x) => { await window.at(x); return document.getElementById('c').toDataURL('image/jpeg', 0.93); }, t)).split(',')[1], 'base64');
 if (flag === '--still') { const [b, p] = await open(); for (const t of list.split(',')) writeFileSync(join(out, `${key}-${t}.jpg`), await grab(p, +t)); await b.close(); process.exit(); }
 const run = (args) => { const f = spawn('ffmpeg', ['-v', 'error', '-y', ...args], { stdio: ['pipe', 'inherit', 'inherit'] }); f.done = new Promise((ok, no) => f.on('close', (c) => (c ? no(new Error('ffmpeg ' + c)) : ok()))); return f; };
 const total = Math.round(dur * FPS), size = Math.ceil(total / N), bits = [];
 await Promise.all(Array.from({ length: N }, async (_, k) => {
-  const file = join(out, `${key}.${k}.mp4`); bits[k] = file; const [b, p] = await open(), f = run(['-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-preset', story.art === 'film' ? 'medium' : 'veryfast', '-crf', story.art === 'film' ? '24' : '19', '-pix_fmt', 'yuv420p', '-threads', '1', file]);
+  const file = join(out, `${key}.${k}.mp4`); bits[k] = file; const [b, p] = await open(), f = run(['-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-preset', ['film', 'clips'].includes(story.art) ? 'medium' : 'veryfast', '-crf', { film: '24', clips: '22' }[story.art] ?? '19', '-pix_fmt', 'yuv420p', '-threads', '1', file]);
   for (let i = k * size; i < Math.min(total, (k + 1) * size); i++) if (!f.stdin.write(await grab(p, i / FPS))) await new Promise((r) => f.stdin.once('drain', r));
   f.stdin.end(); await f.done; await b.close();
 }));
