@@ -10,14 +10,14 @@ at = lambda s, k=0: 0 if s == P['lines'][0]['s'] and not k else L[s]['b'][k]['t'
 A = [l for l in P['lines'] if l['s'] == 'father']; second = lambda k: A[1]['b'][k]['t'] - .15
 CUT = [(0, 'shout', 33, 54, 1.0, 1.12, (.5, .3), 0), (at('hush'), 'stir', 20, 60, 1.0, 1.08, (.5, .35), 0), (at('answer'), 'answer', 8, 44, 1.0, 1.08, (.5, .3), 0),
        (at('father'), 'father', 5, 18, 1.0, 1.05, (.5, .3), 0), (second(0), 'father', 20, 60, 1.12, 1.25, (.5, .25), 0), (at('again'), 'shout', 5, 11, 1.0, 1.15, (.5, .5), 1), (at('list', 2), 'shop', 5, 50, 1.05, 1.25, (.4, .35), 0),
-       (at('sold'), 'sold', 9, 60, 1.0, 1.14, (.5, .25), 0), (at('phone'), 'station', 5, 42, 1.0, 1.1, (.45, .3), 0), (at('train'), 'train', 5, 46, 1.0, 1.08, (.45, .3), 0), (at('next'), 'sold', 30, 60, 1.3, 1.45, (.5, .22), 0)] if 'shout' in L else [(at('left'), 'left', 5, 60, 1.0, 1.1, (.5, .3), 0), (at('stir'), 'stir', 5, 40, 1.0, 1.06, (.5, .4), 0), (at('stir', 1), 'calm', 5, 17, 1.2, 1.34, (.45, .28), 1),
+       (at('sold'), 'sold', 9, 60, 1.0, 1.14, (.5, .25), 0), (at('phone'), 'station', 5, 55, 1.1, 1.24, (.5, .25), 0), (at('train'), 'train', 5, 60, 1.25, 1.45, (.55, .25), 0), (at('next'), 'sold', 30, 60, 1.3, 1.45, (.5, .22), 0)] if 'shout' in L else [(at('left'), 'left', 5, 60, 1.0, 1.1, (.5, .3), 0), (at('stir'), 'stir', 5, 40, 1.0, 1.06, (.5, .4), 0), (at('stir', 1), 'calm', 5, 17, 1.2, 1.34, (.45, .28), 1),
        (at('call'), 'call', 5, 20, 1.0, 1.05, (.5, .35), 0), (at('call', 2), 'call', 20, 60, 1.28, 1.36, (.45, .25), 0), (at('gossip'), 'gossip', 6, 34, 1.0, 1.06, (.5, .35), 0),
        (at('doubt'), 'doubt', 5, 60, 1.0, 1.12, (.5, .4), 0), (at('enter'), 'enter', 5, 33, 1.0, 1.08, (.6, .35), 0), (at('mehndi'), 'enter', 56, 60, 1.12, 1.45, (.45, .62), 1),
        (at('mirror'), 'mirror', 5, 14, 1.0, 1.08, (.6, .35), 1), (at('paper'), 'paper', 5, 60, 1.0, 1.08, (.5, .5), 0), (at('open'), 'open', 5, 40, 1.0, 1.1, (.5, .35), 0),
        (at('mother'), 'open', 30, 46, 1.4, 1.5, (.45, .25), 0), (at('mother', 1), 'mother', 5, 60, 1.0, 1.0, (.5, .3), 0)]
 net = ModelLoader(device='cpu').load_from_file(esr).model.eval(); cache = {}
 BLUE = {'call': 1, 'calm': .4, 'mother': .4, 'gossip': .55, 'doubt': .6, 'left': .4}  # how far down the picture to look
-EYES = {'answer': (300, 830, 400, 640, 38), 'train': (420, 700, 240, 480, 80), 'station': (330, 760, 300, 560, 80)}  # a small box where the clothes or the train share the colour
+EYES = {'answer': (300, 830, 400, 640, 38)}  # a small box where the clothes or the train share the colour
 def brown(im, name):  # the movement sometimes turns brown eyes blue: turn them back
     n = int(1920 * BLUE.get(name, 0))
     if name in EYES:
@@ -50,7 +50,7 @@ def between(name, x):  # the picture at a fractional frame number
     p = cv2.remap(a, GX - u * f[..., 0], GY - u * f[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); q = cv2.remap(b, GX - (1 - u) * r[..., 0], GY - (1 - u) * r[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     return cv2.addWeighted(p, 1 - u, q, u, 0)
 # Mouths: a speaking shot moves on while the voice is speaking and almost stops when it pauses, so nobody talks through a silence
-TALK = {'left', 'doubt', 'call', 'gossip', 'shout', 'father', 'sold', 'answer'}; VOICE = os.environ.get('VOICE'); heard = np.load(VOICE) if VOICE else None  # how loud the voice alone is, 100 times a second
+TALK = {'left', 'doubt', 'call', 'gossip', 'shout', 'father', 'sold', 'answer', 'station'}; VOICE = os.environ.get('VOICE'); heard = np.load(VOICE) if VOICE else None  # how loud the voice alone is, 100 times a second
 def talk(name, a, b, st, en, T):
     if heard is None: return a + (b - a) * min(1, (T - st) / (en - st))
     seg = heard[int(st * 100):int(en * 100) + 1]; w = np.convolve(np.pad((seg > heard.max() * .06).astype(float), 5, mode='edge'), np.ones(11) / 11, 'valid') * .92 + .08; c = np.cumsum(w); rate = min((b - a) / c[-1], 24 / 100)  # never faster than it was acted
