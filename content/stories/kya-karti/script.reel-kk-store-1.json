@@ -1,0 +1,84 @@
+{
+ "id": "kk-store",
+ "lang": "hi",
+ "title": "स्टोर रूम: भाग 1",
+ "voice": "soft",
+ "breath": 0.45,
+ "tail": 2.2,
+ "open": "",
+ "art": "toon",
+ "roman": true,
+ "follow": [
+  "Part 2 ke liye ",
+  "Follow karo",
+  ""
+ ],
+ "fiction": true,
+ "parts": [
+  {
+   "title": "स्टोर रूम: भाग 1",
+   "lines": [
+    {
+     "s": "locked",
+     "t": "मेरी शादी की रात,|स्टोर रूम में|चार लोग बंद थे।",
+     "en": "Meri shaadi ki raat,|store room mein|chaar log band the.",
+     "k": "chaar log"
+    },
+    {
+     "s": "locked2",
+     "t": "और हर कोई|किसी न किसी से|छुप रहा था।",
+     "en": "Aur har koi|kisi na kisi se|chhup raha tha.",
+     "k": "chhup raha"
+    },
+    {
+     "s": "ex",
+     "t": "मैं अपने एक्स के साथ थी।|बस उसकी चिट्ठियाँ|लौटाने गई थी।",
+     "en": "Main apne ex ke saath thi.|Bas uski chitthiyan|lautane gayi thi.",
+     "k": "apne ex"
+    },
+    {
+     "s": "noise",
+     "t": "तभी अलमारी के पीछे से|आवाज़ आई।",
+     "en": "Tabhi almaari ke peechhe se|aawaaz aayi.",
+     "k": "aawaaz"
+    },
+    {
+     "s": "caught",
+     "t": "वहाँ फूफाजी थे।|और उनके साथ,|मेरी मौसी।",
+     "en": "Wahan Phoophaji the.|Aur unke saath,|meri Mausi.",
+     "k": "meri Mausi"
+    },
+    {
+     "s": "ask1",
+     "t": "फूफाजी बोले,|तू यहाँ क्या कर रही है?",
+     "en": "Phoophaji bole,|tu yahan kya kar rahi hai?",
+     "k": "tu yahan"
+    },
+    {
+     "s": "ask2",
+     "t": "मैंने कहा,|आप यहाँ क्या कर रहे हैं?",
+     "en": "Maine kaha,|AAP yahan kya kar rahe hain?",
+     "k": "AAP yahan"
+    },
+    {
+     "s": "knock",
+     "t": "तभी दरवाज़े पर|दस्तक हुई।",
+     "en": "Tabhi darwaze par|dastak hui.",
+     "k": "dastak"
+    },
+    {
+     "s": "outside",
+     "t": "बाहर बुआ खड़ी थीं।|और उनके साथ,|मेरा दूल्हा।",
+     "en": "Bahar Bua khadi thin.|Aur unke saath,|mera dulha.",
+     "k": "mera dulha"
+    },
+    {
+     "s": "you",
+     "t": "आप होतीं,|तो क्या करतीं?",
+     "en": "Aap hoti,|toh kya karti?",
+     "k": "kya karti"
+    }
+   ]
+  }
+ ]
+}

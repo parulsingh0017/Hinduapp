@@ -1,0 +1,78 @@
+{
+ "id": "kk-raat",
+ "lang": "hi",
+ "title": "एक रात पहले: भाग 1",
+ "voice": "soft",
+ "breath": 0.45,
+ "tail": 2.2,
+ "open": "",
+ "art": "toon",
+ "roman": true,
+ "follow": [
+  "Part 2 ke liye ",
+  "Follow karo",
+  ""
+ ],
+ "fiction": true,
+ "parts": [
+  {
+   "title": "एक रात पहले: भाग 1",
+   "lines": [
+    {
+     "s": "msg",
+     "t": "कल मेरी बेस्ट फ्रेंड की शादी है।|और अभी मुझे|दूल्हे की बीवी का मैसेज आया।",
+     "en": "Kal meri best friend ki shaadi hai.|Aur abhi mujhe|dulhe ki biwi ka message aaya.",
+     "k": "dulhe ki biwi"
+    },
+    {
+     "s": "photo",
+     "t": "साथ में एक फ़ोटो थी।|दूल्हा, उसकी बीवी,|और एक बच्चा।",
+     "en": "Saath mein ek photo thi.|Dulha, uski biwi,|aur ek bachcha.",
+     "k": "ek bachcha"
+    },
+    {
+     "s": "groom",
+     "t": "मैंने दूल्हे को पकड़ा।|वो बोला,|उसके पापा से पूछ लो।",
+     "en": "Maine dulhe ko pakda.|Woh bola,|uske papa se poochh lo.",
+     "k": "uske papa"
+    },
+    {
+     "s": "door",
+     "t": "मैं अंकल के पास भागी।|उन्होंने दरवाज़ा बंद कर दिया।",
+     "en": "Main uncle ke paas bhaagi.|Unhone darwaza band kar diya.",
+     "k": "band kar diya"
+    },
+    {
+     "s": "dad",
+     "t": "बोले, सारा पैसा लग चुका है।|अब बारात दरवाज़े से|लौट नहीं सकती।",
+     "en": "Bole, saara paisa lag chuka hai.|Ab baraat darwaze se|laut nahi sakti.",
+     "k": "laut nahi sakti"
+    },
+    {
+     "s": "room",
+     "t": "मैं दुल्हन के कमरे में गई।|वो अपनी मेहंदी देख रही थी।",
+     "en": "Main dulhan ke kamre mein gayi.|Woh apni mehndi dekh rahi thi.",
+     "k": "mehndi"
+    },
+    {
+     "s": "hand",
+     "t": "मैं कुछ बोलती,|उससे पहले उसने|मेरा हाथ पकड़ लिया।",
+     "en": "Main kuch bolti,|usse pehle usne|mera haath pakad liya.",
+     "k": "haath pakad"
+    },
+    {
+     "s": "knew",
+     "t": "बोली, तुझे भी|पता चल गया ना?",
+     "en": "Boli, tujhe bhi|pata chal gaya na?",
+     "k": "tujhe bhi"
+    },
+    {
+     "s": "why",
+     "t": "अगर उसे सब पता था,|तो वो शादी|क्यों कर रही थी?",
+     "en": "Agar use sab pata tha,|toh woh shaadi|kyun kar rahi thi?",
+     "k": "kyun"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "id": "kk-teen",
+ "lang": "hi",
+ "title": "रात के तीन बजे: भाग 1",
+ "voice": "groom",
+ "breath": 0.45,
+ "tail": 2.2,
+ "open": "",
+ "art": "toon",
+ "roman": true,
+ "follow": [
+  "Part 2 ke liye ",
+  "Follow karo",
+  ""
+ ],
+ "fiction": true,
+ "parts": [
+  {
+   "title": "रात के तीन बजे: भाग 1",
+   "lines": [
+    {
+     "s": "warn",
+     "t": "शादी की पहली रात,|मेरी पत्नी ने कहा,|तीन बजे दरवाज़ा मत खोलना।",
+     "en": "Shaadi ki pehli raat,|meri patni ne kaha,|3 baje darwaza mat kholna.",
+     "k": "mat kholna"
+    },
+    {
+     "s": "laugh",
+     "t": "मैंने हँसकर पूछा, क्यों?|वो नहीं हँसी।",
+     "en": "Maine hanskar poochha, kyun?|Woh nahi hansi.",
+     "k": "nahi hansi"
+    },
+    {
+     "s": "three",
+     "t": "ठीक तीन बजे,|दरवाज़े पर दस्तक हुई।",
+     "en": "Theek 3 baje,|darwaze par dastak hui.",
+     "k": "dastak"
+    },
+    {
+     "s": "voice",
+     "t": "बाहर से आवाज़ आई।|सुनो, दरवाज़ा खोलो।",
+     "en": "Bahar se aawaaz aayi.|Suno, darwaza kholo.",
+     "k": "darwaza kholo"
+    },
+    {
+     "s": "hers",
+     "t": "वो आवाज़|मेरी पत्नी की थी।",
+     "en": "Woh aawaaz|meri patni ki thi.",
+     "k": "meri patni"
+    },
+    {
+     "s": "beside",
+     "t": "पर मेरी पत्नी तो|मेरे बग़ल में सो रही थी।",
+     "en": "Par meri patni toh|mere bagal mein so rahi thi.",
+     "k": "mere bagal mein"
+    },
+    {
+     "s": "peep",
+     "t": "मैंने दरवाज़े के छेद से|बाहर देखा।",
+     "en": "Maine darwaze ke chhed se|bahar dekha.",
+     "k": "bahar dekha"
+    },
+    {
+     "s": "there",
+     "t": "बाहर मेरी पत्नी खड़ी थी।|शादी के जोड़े में।",
+     "en": "Bahar meri patni khadi thi.|Shaadi ke jode mein.",
+     "k": "khadi thi"
+    },
+    {
+     "s": "notme",
+     "t": "वो रोते हुए बोली,|जो अंदर है,|वो मैं नहीं हूँ।",
+     "en": "Woh rote hue boli,|jo andar hai,|woh main nahi hoon.",
+     "k": "main nahi hoon"
+    },
+    {
+     "s": "empty",
+     "t": "मैंने पीछे मुड़कर देखा।|बिस्तर ख़ाली था।",
+     "en": "Maine peechhe mudkar dekha.|Bistar khaali tha.",
+     "k": "khaali"
+    }
+   ]
+  }
+ ]
+}
