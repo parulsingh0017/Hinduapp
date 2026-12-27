@@ -44,6 +44,7 @@ def cuts(x, chunks):  # where each caption starts: the pause nearest to where it
         g = f * T; c = [r for r in runs if abs(r[0] - g) < max(.6, T * .13) and r[2] > out[-1] + .35]; out.append(max(c, key=lambda r: min(r[1], .5) - abs(r[0] - g) * .5)[2] - .05 if c else g)
     return out
 GAP = {'left': .75, 'mother': .7, 'shout': .9, 'hush': .5, 'answer': .6, 'father': .45, 'again': .45, 'list': .9, 'sold': 1.0, 'phone': .5, 'train': .6, 'stir': .6, 'call': .6, 'gossip': .4, 'doubt': .75, 'enter': .35, 'mehndi': .5, 'mirror': .7, 'paper': .55, 'open': .7, 'window': .45, 'meet': .4, 'find': .55, 'page': .55, 'face': .7, 'rain': .45, 'call': .4, 'bike': .45, 'house': .6, 'ring': .9, 'odd': .55, 'teach': .7, 'boons': .4, 'boon1': .4, 'third': .8, 'fade': .8, 'refuse': .5, 'reject': .7, 'curse': .75, 'walk': .4, 'ask': .35, 'door': .5, 'wait1': .8, 'bow': .55, 'happy': .35, 'house': .45, 'shop': .45, 'lake': .5, 'diary': .55, 'tie': .5, 'father': .8, 'last': .8, 'rhouse': .4, 'rshop': .4, 'rlake': .6, 'truth': .7, 'read': .8, 'empty': .45}  # seconds of air after a line
+if S['id'] == 'doosra-beta': GAP |= {'shout': .7, 'party': .4, 'ask': .7, 'hush': .45, 'out': .7, 'photo': .45, 'degree': .8, 'other': .9, 'turn': .6}  # after the line
 t, L, V = .06, [], []
 for i, l in enumerate(p['lines']):
     x = voice(i); ch = l['t'].split('|'); en = l.get('en', l['t']).split('|'); L.append({'s': l['s'], 't': round(t, 2), 'e': round(t + len(x) / SR, 2), 'b': [{'t': round(t + c, 2), 'x': a, 'y': en[k]} for k, (c, a) in enumerate(zip(l.get('at') or cuts(x, ch), ch))], **{k: l[k] for k in ('k', 'n') if k in l}}); V.append((t, x)); t += len(x) / SR + GAP.get(l['s'], .3)
@@ -122,7 +123,12 @@ def likhawat2():
     for k in range(3): hit('pencil', at('list', k) - .1, -14, 1.0, .4); hit('impact', at('list', k), -5 + 3 * k, 1.4, 1.1)                          # each thing on the list lands harder
     hit('impact', end('sold') - .05, 7, 3, 2.4)
     p = at('phone'); bed('crickets', p - .2, dur, -30, .4, .6); bed('wind', at('train') - .1, dur, -26, .4, .8); hit('impact', at('train', 1), 3, 2.6, 2)
-likhawat1() if key == 'reel-likhawat-1' else likhawat2() if key == 'reel-likhawat-2' else diary1() if key == 'reel-diary-1' else diary2() if key == 'reel-diary-2' else story() if 'story' in key else part2() if key.endswith('-2') else part1()
+def doosra():
+    q = end('shout') + .02; bed('swarmandal', 0, q, -24, .01, .03); hit('impact', q, 5, 2.6, 2)                                  # the party music, and then nothing
+    bed('wind', at('party'), at('out') - .1, -29, .2, .3); hit('bowl', end('ask') + .02, -7, 4, 3); hit('impact', end('out') - .05, 3, 2.2, 1.6); hit('door', end('out') + .05, -9, 2, .8, .6)
+    hit('page', at('photo', 1) - .1, -8, 1.6, .5); bed('night-kerala', at('photo') - .2, at('other') - .1, -29, .3, .2); hit('swarmandal-run', at('degree') + .1, -20, 2.4, 1.6)
+    hit('impact', at('other', 1) + .02, 6, 2.8, 2.2); bed('wind', at('turn') - .1, dur, -28, .2, .8); hit('bowl', at('knew', 1) - .1, -4, 4.5, 3); hit('impact', at('knew', 1), 2, 2.6, 2)
+doosra() if S['id'] == 'doosra-beta' else likhawat1() if key == 'reel-likhawat-1' else likhawat2() if key == 'reel-likhawat-2' else diary1() if key == 'reel-diary-1' else diary2() if key == 'reel-diary-2' else story() if 'story' in key else part2() if key.endswith('-2') else part1()
 mix[-int(.3 * SR):] *= np.linspace(1, 0, int(.3 * SR)); f = f'{D}/audio/{key}-1.mp3'
 m = subprocess.run(['ffmpeg', '-hide_banner', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', 'ebur128', '-f', 'null', '-'], input=mix.astype(np.float32).tobytes(), capture_output=True).stderr.decode(); I = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', m)[-1])
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'volume={-14.5 - I}dB,alimiter=limit=0.84:attack=3:release=60:level=0', '-ar', str(SR), '-b:a', '192k', f], input=mix.astype(np.float32).tobytes(), check=True)  # one fixed gain: nothing lifts the pauses
