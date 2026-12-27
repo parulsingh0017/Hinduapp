@@ -28,14 +28,15 @@ SHOTS = {
  'station': f"Medium close-up of {HER}, sitting on a bench of an Indian railway platform at night in a red bridal lehenga under a plain brown shawl, no sindoor, phone at her ear, mehndi on her hands, deeply sad, eyebrows raised together in the middle, eyes wet and red, the corners of her mouth pulled down, not smiling, a blue train with lit windows behind her" + LOOK,
  'train': f"{HER}, standing at the open door of a blue Indian train at night in a red bridal lehenga under a plain brown shawl, holding the handrail, framed from the waist up, looking back heartbroken, eyebrows raised together in the middle, eyes wet, the corners of her mouth pulled down, not smiling, no sindoor, lit platform, steam" + LOOK,
 }
+# Never write what must not happen: "nobody smiles" makes them smile. Say the feeling that should be there.
 STILL = " Stop-motion clay animation. The camera moves very slowly. Clothes, colours and faces stay the same."
 MOVES = {
  'left': "The clay groom looks into the camera and talks, his lips and jaw moving clearly with every word, his eyebrows drawn together in hurt. He speaks the whole time. His body stays still.",
- 'stir': "The clay wedding guests gasp in shock, eyes wide, mouths falling open. One covers her mouth with her hand, another shakes his head. Nobody smiles.",
+ 'stir': "The clay wedding guests are horrified. They gasp, eyes wide, mouths hanging open in shock, and slowly shake their heads. One woman covers her mouth with her hand.",
  'calm': "The clay mother stands almost still with a cold blank face and closed lips. She slowly lifts her eyes to the camera and holds the stare. The guests behind her look shocked.",
  'call': "The clay woman talks on the phone, her lips and jaw moving clearly with every word, speaking softly and lovingly the whole time. She blinks. Her hands stay still.",
  'hisphone': "The clay man talks on the phone and laughs, nodding his head, shoulders moving. The town lights twinkle behind him.",
- 'gossip': "The clay auntie talks urgently, her lips and jaw moving clearly with every word, frowning. The other listens in shock and slowly shakes her head. Nobody smiles.",
+ 'gossip': "The clay auntie on the left scolds in an angry hushed voice, her jaw moving quickly with every word, eyebrows pulled down in a frown. The auntie on the right presses her lips tightly shut, frowns with worry and slowly shakes her head.",
  'doubt': "The clay groom looks into the camera and talks quietly, his lips and jaw moving clearly with every word, his face full of hurt. He speaks the whole time, then lowers his eyes.",
  'enter': "The clay groom pushes the wooden door open, takes one step in and looks around the empty room. White curtains blow in the wind.",
  'mirror': "The clay groom steps closer to the mirror and leans in, his reflection moving with him, his face falling.",
@@ -48,6 +49,6 @@ MOVES = {
  'father': "The clay father folds his hands, bows his head and speaks softly, his folded hands trembling. His face is full of shame.",
  'shop': "The clay father slowly pulls down the metal shutter of his small shop at night, then rests his hand on it and lowers his head.",
  'sold': "The clay groom takes off his pink turban with both hands, lowers it to his chest and speaks, heartbroken, his voice breaking. His hair is short and black.",
- 'station': "The clay bride sits on the platform bench, holds the phone to her ear, talks in a broken voice, her lips moving with every word, then lowers her eyes in grief. She never smiles. The train stands still behind her.",
- 'train': "The clay bride stands at the open train door holding the handrail and looks back, heartbroken, searching for someone. She never smiles. The train slowly starts to move and her shawl blows in the wind.",
+ 'station': "The clay bride grieves. She talks on the phone in a broken voice, her lips trembling and moving with every word, eyebrows raised in pain, then lowers her eyes in sorrow. The train stands still behind her.",
+ 'train': "The clay bride holds the handrail of the open train door and grieves, her lips pressed together, eyebrows raised in pain. She looks to the side, searching for someone. Her shawl moves in the wind.",
 }
