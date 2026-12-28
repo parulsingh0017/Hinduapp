@@ -1,7 +1,7 @@
 """A livelier clone than voice_reel.py, for speaking parts: Chatterbox Multilingual v3 (MIT licence), which copies how a voice rises and falls, not only its sound.
     python voice_cb.py <script.json> <refs.json> <out folder> <folder with t3_mtl23ls_v3 and s3gen_v3 .safetensors> [line numbers ...]
 refs.json = {name: wav}, 5-12 seconds of the same person in the right mood; a line picks one with "ref". Writes 1-NN.<take>.wav for each line; it sometimes adds a word or drops one, so listen or transcribe before choosing.
-Real voices stay out of git. TAKES, SEED, EX (acting, .5 is natural) and THREADS can be set."""
+Real voices stay out of git. LANG_ID (hi, en), TAKES, SEED, EX (acting, .5 is natural) and THREADS can be set."""
 import glob, json, os, sys, time
 from pathlib import Path
 import numpy as np, soundfile as sf, torch
@@ -16,5 +16,5 @@ for i, l in enumerate(json.load(open(script))['parts'][0]['lines']):
     if only and i not in only: continue
     for k in range(int(os.environ.get('TAKES', 4))):
         torch.manual_seed(int(os.environ.get('SEED', 40)) + k); t = time.time()
-        w = tts.generate(l.get('say', l['t'].replace('|', ' ')), 'hi', audio_prompt_path=R[l['ref']], exaggeration=float(os.environ.get('EX', .5)) + .1 * (k % 3), cfg_weight=.5).squeeze().numpy()
+        w = tts.generate(l.get('say', l['t'].replace('|', ' ')), os.environ.get('LANG_ID', 'hi'), audio_prompt_path=R[l['ref']], exaggeration=float(os.environ.get('EX', .5)) + .1 * (k % 3), cfg_weight=.5).squeeze().numpy()
         sf.write(f'{out}/1-{i:02d}.{k}.wav', w, tts.sr); print(i, k, round(len(w) / tts.sr, 1), 's', round(time.time() - t), flush=True)
