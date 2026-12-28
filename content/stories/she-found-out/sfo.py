@@ -45,10 +45,13 @@ SHOTS = {
  'nine': f"Close-up of {GIRL}, lit by the screen of a phone she holds, in {HOUSE}, eyes wide, holding her breath" + LOOK,
  'ask': f"{POP}, washing a cup at a kitchen sink in {HOUSE}, looking down and away, guilty and sad; behind him {GIRL}, watching him" + LOOK,
  'stairs': f"{GIRL}, sitting on dark wooden stairs in {HOUSE}, peeking between the banister rails, worried" + LOOK,
- 'dial': f"{POP}, alone on the edge of an armchair in {HOUSE}, one warm lamp, holding a phone to his ear with both hands, eyes closed, a small trembling smile" + LOOK,
+ 'dial': f"{POP}, alone on the edge of an armchair in {HOUSE}, one warm lamp, holding one phone to his ear, his other hand pressed flat on his chest, eyes closed, a small trembling smile" + LOOK,
  'mom': f"A warm sunny memory: a laughing adult American woman of 58, light brown and grey hair, freckles, yellow dress, in a garden, holding a phone to her ear, mouth open as she speaks" + LOOK,
  'hear': f"Close-up of {POP}, in {HOUSE}, phone at his ear, a tear running down his cheek, smiling" + LOOK,
  'cry': f"Close-up of {GIRL}, on dark stairs in {HOUSE}, one hand over her mouth, tears in her eyes, understanding" + LOOK,
  'sit': f"{GIRL}, and {POP}, sitting close together on a sofa in {HOUSE}, her head on his shoulder, a phone in his hands between them, both faces clearly visible, he looks at her softly" + LOOK,
  'both': f"{GIRL}, and {POP}, on a sofa under one blanket in {HOUSE}, laughing through tears at the phone between them, warm lamp light" + LOOK,
 }
+# These opening words hold the style for every face. Without them the same description gives a photo one time and a cartoon the next.
+START = "In-game cutscene from a story driven adventure game, a computer generated 3D character: "
+SHOTS = {k: START + v for k, v in SHOTS.items()}
