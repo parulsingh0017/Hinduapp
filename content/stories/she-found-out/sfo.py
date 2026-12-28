@@ -57,3 +57,6 @@ SHOTS = {
 # These opening words hold the style for every face. Without them the same description gives a photo one time and a cartoon the next.
 START = "In-game cutscene from a story driven adventure game, a computer generated 3D character: "
 SHOTS = {k: START + v for k, v in SHOTS.items()}
+# A woman's face in close-up still drifts to a cartoon with those words; these keep the bride the same person as in the wider shots.
+CLOSE = "Realistic Unreal Engine 5 cinematic, MetaHuman character: "
+for k in ('shock', 'cant', 'veil', 'object'): SHOTS[k] = CLOSE + SHOTS[k].replace(START, '')
