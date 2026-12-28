@@ -50,7 +50,7 @@ GAP = {'left': .75, 'mother': .7, 'shout': .9, 'hush': .5, 'answer': .6, 'father
 if S['id'].startswith('kk-'): GAP |= dict(zip('locked locked2 ex noise caught ask1 ask2 knock outside msg photo groom door dad room hand knew why warn laugh three voice hers beside peep there notme empty'.split(), [.35, .5, .4, .5, .6, .35, .5, .9, .7, .5, .6, .4, .5, .7, .4, .45, .8, .5, .5, .7, 1.2, .5, .6, .8, .5, .45, .9, .5]))
 if S['id'] == 'doosra-beta': GAP |= {'shout': .7, 'party': .4, 'ask': .7, 'hush': .45, 'out': .7, 'photo': .45, 'degree': .8, 'other': .9, 'turn': .6}  # after the line
 if key == 'reel-likhawat-2b': GAP |= {'recap': .3, 'shout': .75, 'hush': .3, 'answer': .55, 'father': .4, 'again': .35, 'list': .5, 'wrong': .6, 'sold': .8, 'phone': .4, 'deal': 1.15, 'train': .45}
-if key == 'reel-likhawat-3': GAP |= {'ten': .3, 'stop': .45, 'no': .6, 'gone': .9, 'month': .7, 'where': .55, 'iam': .9, 'behind': .5, 'too': .9, 'write': .5, 'deal': .8}
+if key == 'reel-likhawat-3': GAP |= {'leave': .3, 'stop': .45, 'know': .75, 'slip': 1.0, 'month': .7, 'dhol': .9, 'where': .6, 'iam': 1.3, 'smile': .7, 'behind': .4, 'mine': .5, 'sorry': .8, 'cond': .9}
 if S['id'] == 'kk-teen2': GAP |= {'warn': .15, 'warn2': .8, 'laugh': .6, 'knock': 1.5, 'voice': .7, 'hears': .4, 'beside': .8, 'peep': .45, 'there': .5, 'notme': .9}
 if S['id'] == 'kk-raat2': GAP |= {'msg': .7, 'photo': .6, 'ask': .3, 'groom': .6, 'shut': .8, 'dad': .8, 'room': .45, 'hand': .7, 'knew': 1.0}
 t, L, V = .06, [], []
@@ -148,12 +148,13 @@ def teen2():
     for j in range(3): hit('pencil', k - .1 + j * .4, -9, .12, .08); hit('door', end('knock') + .1 + j * .4, -1, .38, .2, .5)
     bed('wind', at('voice') - .1, at('empty') - .1, -27, .3, .3); hit('impact', at('hears', 1), 4, 2.4, 1.8); hit('impact', at('beside', 1) + .3, 6, 2.8, 2.2); hit('steps', at('peep') + .1, -15, 1.4, .5)
     hit('impact', at('there') + .1, 3, 2.4, 1.8); hit('impact', end('notme') - .05, 6, 2.8, 2.2); hit('bowl', at('empty', 1) - .15, -3, 5, 3.5); hit('impact', at('empty', 1), 6, 3, 2.4); bed('night-kerala', at('empty', 1), dur, -27, .2, .8)
-def likhawat3():  # a loud platform, a silence, and a quiet morning a month later
-    g = end('gone'); bed('wind', 0, g + .5, -25, .03, .6); hit('impact', at('ten', 1), 2, 2, 1.5); hit('steps', at('stop') - .5, -11, 2, .6); hit('impact', end('stop') - .05, 4, 2.4, 1.8); hit('bowl', end('no') + .02, -7, 4, 3); hit('impact', g - .1, 5, 2.8, 2.2)
-    m = at('month'); bed('birds', m - .1, at('behind') - .1, -28, .5, .4)
-    for k in range(3): hit('door', end('month') + .02 + k * .2, -8, .19, .1, .5)
-    hit('bowl', end('iam') + .02, -6, 4.5, 3); bed('wind', at('behind') - .1, at('write') - .1, -29, .3, .4); hit('page', at('behind', 1), -11, 1.4, .5); hit('bowl', end('too') + .02, -5, 4.5, 3)
-    hit('pencil', at('write', 1) + .1, -9, 1.6, .4); bed('birds', at('write'), dur, -30, .5, .8); hit('impact', at('deal', 1) - .05, 0, 2.4, 1.8); hit('swarmandal-run', end('deal') + .02, -17, 2.4, 1.6)
+def likhawat3():  # a loud platform, a lonely month, and a bridegroom who is his own band
+    g = end('slip'); hit('steps', .1, -13, 3, .8); bed('wind', 0, g + .6, -24, .03, .7); hit('impact', at('leave', 1), 1, 2, 1.5); hit('impact', end('stop') - .05, 4, 2.4, 1.8); hit('bowl', end('know') + .02, -7, 4, 3); hit('impact', g - .1, 5, 2.8, 2.2)
+    m, d = at('month'), at('dhol'); bed('rain', m - .2, d - .15, -27, .5, .3); bed('swarmandal', m, d - .15, -30, .8, .2); hit('chimes', at('month', 1) - .1, -20, 1, .6)
+    q = at('dhol', 1); bed('birds', d - .1, at('behind'), -29, .3, .5); bed('dhol', q - .05, at('where') - .15, -14, .02, .1); hit('bowl', end('where') + .02, -12, 2, 1.5)      # the drum, and then her father's question
+    e = end('iam'); bed('dhol', e + .05, at('smile') + .1, -11, .01, .3); bed('dhol', at('smile'), end('smile') + .4, -25, .1, .5); hit('chimes', at('smile', 1), -14, 3, 1.5)
+    bed('swarmandal', at('behind') - .1, at('cond') - .2, -27, .4, .3); hit('bowl', end('mine') + .02, -9, 4, 3)
+    b = at('barat', 1); hit('bowl', end('cond') + .02, -9, 2.5, 2); bed('dhol', b - .05, dur, -13, .02, .9); bed('parade', b - .05, dur, -18, .02, .9); hit('horse', end('barat') - .1, -9, 1.6, .5); hit('cheer', end('barat') + .05, -8, 2.4, 1); hit('fireworks', end('barat'), -12, 2.6, 1, 5.2)
 def doosra():
     q = end('shout') + .02; bed('swarmandal', 0, q, -24, .01, .03); hit('impact', q, 5, 2.6, 2)                                  # the party music, and then nothing
     bed('wind', at('party'), at('out') - .1, -29, .2, .3); hit('bowl', end('ask') + .02, -7, 4, 3); hit('impact', end('out') - .05, 3, 2.2, 1.6); hit('door', end('out') + .05, -9, 2, .8, .6)
