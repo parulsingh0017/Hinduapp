@@ -18,7 +18,7 @@ EQ = {'groom': 'highpass=f=70,equalizer=f=220:t=q:w=1:g=1,equalizer=f=3200:t=q:w
       'note': 'highpass=f=75,equalizer=f=280:t=q:w=1:g=-2,equalizer=f=2200:t=q:w=0.7:g=6,highshelf=f=4000:g=6,aexciter=amount=1.6:drive=6:freq=5500,acompressor=threshold=0.09:ratio=2.2:attack=8:release=120',  # a dull phone voice note
       'studio': 'highpass=f=70,equalizer=f=180:t=q:w=1:g=2,equalizer=f=3200:t=q:w=1:g=-2,highshelf=f=5500:g=-4,acompressor=threshold=0.09:ratio=2:attack=8:release=140'}  # an already bright one
 WHO = {'groom': 'groom', 'mother': 'mother', 'father': 'note', 'bride': 'call'}  # a script whose lines name a speaker gets each voice its own tone
-EQ |= {'mother': 'highpass=f=100,equalizer=f=3000:t=q:w=1:g=1.5,acompressor=threshold=0.09:ratio=1.8:attack=10:release=160', 'call': 'highpass=f=180,equalizer=f=3000:t=q:w=1:g=2,lowpass=f=8500'}
+EQ |= {'mother': 'highpass=f=100,equalizer=f=3000:t=q:w=1:g=1.5,acompressor=threshold=0.09:ratio=1.8:attack=10:release=160', 'call': 'highpass=f=260,equalizer=f=1700:t=q:w=1:g=2.5,lowpass=f=4600,acompressor=threshold=0.08:ratio=2.5:attack=6:release=120'}
 VOICE = .1  # every line sits at this level; everything else is set in dB below it
 def tighten(x, most):  # shorten long silences inside a line, never the words
     e = env(x); q = e < e.max() * .05; keep = np.ones(len(x), bool); i = 0
@@ -32,7 +32,7 @@ def tighten(x, most):  # shorten long silences inside a line, never the words
 def voice(i):
     raw = np.load(f'{takes}/1-{i:02d}.npy').astype(np.float32)
     x = trim(ff(['-f', 'f32le', '-ar', '24000', '-ac', '1', '-i', '-', '-af', EQ[WHO[p['lines'][i]['who']] if 'who' in p['lines'][i] else S.get('voice', 'note')] + (f",atempo={S['pace']}" if 'pace' in S else '')], raw))
-    if 'breath' in S: x = tighten(x, S['breath'])
+    if 'breath' in S: x = tighten(x, p['lines'][i].get('breath', S['breath']))
     x *= VOICE / loud(x); k = 220; x[:k] *= np.linspace(0, 1, k); x[-1800:] *= np.linspace(1, 0, 1800); return x
 def cuts(x, chunks):  # where each caption starts: the pause nearest to where its share of the letters says
     w = np.cumsum([len(c) for c in chunks]) / sum(map(len, chunks)); e = env(x); q = e < e.max() * .08; runs = []; i = 0
@@ -48,7 +48,7 @@ def cuts(x, chunks):  # where each caption starts: the pause nearest to where it
 GAP = {'left': .75, 'mother': .7, 'shout': .9, 'hush': .5, 'answer': .6, 'father': .45, 'again': .45, 'list': .9, 'sold': 1.0, 'phone': .5, 'train': .6, 'stir': .6, 'call': .6, 'gossip': .4, 'doubt': .75, 'enter': .35, 'mehndi': .5, 'mirror': .7, 'paper': .55, 'open': .7, 'window': .45, 'meet': .4, 'find': .55, 'page': .55, 'face': .7, 'rain': .45, 'call': .4, 'bike': .45, 'house': .6, 'ring': .9, 'odd': .55, 'teach': .7, 'boons': .4, 'boon1': .4, 'third': .8, 'fade': .8, 'refuse': .5, 'reject': .7, 'curse': .75, 'walk': .4, 'ask': .35, 'door': .5, 'wait1': .8, 'bow': .55, 'happy': .35, 'house': .45, 'shop': .45, 'lake': .5, 'diary': .55, 'tie': .5, 'father': .8, 'last': .8, 'rhouse': .4, 'rshop': .4, 'rlake': .6, 'truth': .7, 'read': .8, 'empty': .45}  # seconds of air after a line
 if S['id'].startswith('kk-'): GAP |= dict(zip('locked locked2 ex noise caught ask1 ask2 knock outside msg photo groom door dad room hand knew why warn laugh three voice hers beside peep there notme empty'.split(), [.35, .5, .4, .5, .6, .35, .5, .9, .7, .5, .6, .4, .5, .7, .4, .45, .8, .5, .5, .7, 1.2, .5, .6, .8, .5, .45, .9, .5]))
 if S['id'] == 'doosra-beta': GAP |= {'shout': .7, 'party': .4, 'ask': .7, 'hush': .45, 'out': .7, 'photo': .45, 'degree': .8, 'other': .9, 'turn': .6}  # after the line
-if key == 'reel-likhawat-2b': GAP |= {'recap': .3, 'shout': .75, 'hush': .3, 'answer': .55, 'father': .4, 'again': .35, 'list': .5, 'wrong': .6, 'sold': .8, 'phone': .4, 'deal': .75, 'train': .45}
+if key == 'reel-likhawat-2b': GAP |= {'recap': .3, 'shout': .75, 'hush': .3, 'answer': .55, 'father': .4, 'again': .35, 'list': .5, 'wrong': .6, 'sold': .8, 'phone': .4, 'deal': 1.13, 'train': .45}
 t, L, V = .06, [], []
 for i, l in enumerate(p['lines']):
     x = voice(i); ch = l['t'].split('|'); en = l.get('en', l['t']).split('|'); L.append({'s': l['s'], 't': round(t, 2), 'e': round(t + len(x) / SR, 2), 'b': [{'t': round(t + c, 2), 'x': a, 'y': en[k]} for k, (c, a) in enumerate(zip(l.get('at') or cuts(x, ch), ch))], **{k: l[k] for k in ('k', 'n') if k in l}}); V.append((t, x)); t += len(x) / SR + GAP.get(l['s'], .3)
