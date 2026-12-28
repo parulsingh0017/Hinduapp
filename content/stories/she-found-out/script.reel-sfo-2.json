@@ -6,7 +6,11 @@
  "tail": 2.4,
  "open": "",
  "art": "clips",
- "follow": "Send this to a woman who deserves a raise",
+ "follow": [
+  "Send this to a woman who ",
+  "deserves a raise",
+  ""
+ ],
  "fiction": true,
  "parts": [
   {

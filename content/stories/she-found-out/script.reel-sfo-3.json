@@ -6,7 +6,11 @@
  "tail": 2.4,
  "open": "",
  "art": "clips",
- "follow": "Save your mom's voicemail tonight",
+ "follow": [
+  "Save your mom's ",
+  "voicemail",
+  " tonight"
+ ],
  "fiction": true,
  "parts": [
   {

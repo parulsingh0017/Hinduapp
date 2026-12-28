@@ -6,7 +6,11 @@
  "tail": 2.4,
  "open": "",
  "art": "clips",
- "follow": "Send this to the friend who'd object",
+ "follow": [
+  "Send this to the friend ",
+  "who'd object",
+  ""
+ ],
  "fiction": true,
  "parts": [
   {
