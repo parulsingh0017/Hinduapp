@@ -63,6 +63,7 @@ def put(x, at, g=1.0):
     a = int(max(0, at) * SR); n = min(len(x), N - a)
     if n > 0: mix[a:a + n] += g * x[:n]
 for a, x in V: put(x, a)
+speech = mix.copy()
 if os.environ.get('VOICE'): np.save(os.environ['VOICE'], env(mix))  # the voice alone, for the mouths
 snd = lambda f: ff(['-i', f'{H}/sounds/{f}.mp3'])
 def bed(f, a, b, db, fi=.25, fo=.5, af=None):  # one recording under one stretch of the story, faded at both ends
@@ -186,6 +187,7 @@ def teen():  # almost nothing, so every knock is loud
 mix[-int(.3 * SR):] *= np.linspace(1, 0, int(.3 * SR)); f = f'{D}/audio/{key}-1.mp3'
 m = subprocess.run(['ffmpeg', '-hide_banner', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', 'ebur128', '-f', 'null', '-'], input=mix.astype(np.float32).tobytes(), capture_output=True).stderr.decode(); I = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', m)[-1])
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'volume={-14.5 - I}dB,alimiter=limit=0.84:attack=3:release=60:level=0', '-ar', str(SR), '-b:a', '192k', f], input=mix.astype(np.float32).tobytes(), check=True)  # one fixed gain: nothing lifts the pauses
+if os.environ.get('QUIET'): subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'volume={-14.5 - I}dB,alimiter=limit=0.84:level=0', '-b:a', '192k', os.environ['QUIET']], input=(mix - speech).astype(np.float32).tobytes(), check=True)  # the same sound without anyone speaking, to put a voice on later
 out = {'id': S['id'], 'lang': S.get('lang', 'hi'), 'follow': S.get('follow'), 'title': S['title'], 'open': S.get('open'), 'fiction': S.get('fiction', False), 'next': S.get('next'), 'parts': [{'id': 1, 'title': p['title'], 'audio': f'audio/{key}-1.mp3', 'dur': round(dur, 2), 'lines': L}]}
 if 'art' in S: out['art'] = S['art']
 if S.get('roman'): out['roman'] = True  # captions in English letters
