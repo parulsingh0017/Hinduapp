@@ -37,6 +37,16 @@ SHOTS = {
  'too': f"Close-up of {MA}, in morning light, eyes full of tears, looking straight at the camera, forehead creased with an old pain, mouth open as she speaks quietly" + LOOK,
  'pen': f"Medium close-up of {HER}, wearing a simple mustard yellow cotton kurta, sitting at a wooden table by a window in morning light, writing on a plain cream paper with a pen, calm and firm, eyes on the paper" + LOOK,
  'deal': f"Close-up of {HER}, wearing a simple mustard yellow cotton kurta, in warm morning light, looking up at the camera, strong and proud, wet shining eyes, chin raised, mouth slightly open as she speaks" + LOOK,
+ # Part 3, rewritten: the goodbye, the month apart, and a bridegroom who is his own band
+ 'slip': "Close-up of two hands letting go of each other at the open door of a blue Indian train at night: a woman's hand with dark red mehndi and gold bangles and a man's hand with a cream embroidered sleeve, only the fingertips still touching, steam and platform lights blurred behind" + LOOK,
+ 'reads': f"Medium close-up of {HER}, wearing a simple mustard yellow cotton kurta, sitting by a rainy window at night, reading her phone, its light on her face, missing someone, eyes full of tears, eyebrows raised together in the middle, lips pressed together" + LOOK,
+ 'types': f"Medium close-up of {HIM}, wearing a grey t-shirt, lying awake alone on his bed in the dark, holding a phone above his face, its light on him, lonely, tired wet eyes, lips closed" + LOOK,
+ 'dhol': f"{HIM}, wearing a plain white cotton kurta with a big wooden dhol drum hanging from a strap around his neck, walking alone down a quiet narrow lane of small Indian houses in golden morning light, drumsticks in both hands, nervous and brave, neighbours peeping from windows behind him, framed from the knees up" + LOOK,
+ 'plays': f"Medium close-up of {HIM}, wearing a plain white cotton kurta with a big wooden dhol drum hanging from a strap around his neck, beating it with drumsticks in both hands in golden morning light, looking at the camera with a shy hopeful grin and wet eyes, a quiet lane behind him" + LOOK,
+ 'smile': f"Close-up of {HER}, wearing a simple mustard yellow cotton kurta, standing in a doorway in golden morning light, bursting into laughter while tears run down her cheeks, one hand near her mouth, eyes shining with joy" + LOOK,
+ 'sorry': f"Two women in golden morning light at the door of a small Indian house: on the left {MA}, crying, both hands folded in front of her chest asking forgiveness, on the right {HER}, in a mustard yellow cotton kurta, gently holding the older woman's folded hands, moved to tears" + LOOK,
+ 'cond': f"Close-up of {HER}, wearing a simple mustard yellow cotton kurta, in golden morning light, one finger raised, a playful bossy look, one eyebrow up, a small mischievous smile, wet shining eyes" + LOOK,
+ 'barat': f"{HER}, as a joyful bride in a red lehenga with a gold border, a pink safa turban on her head and black sunglasses, riding a white wedding horse decorated with red velvet and marigolds, one arm raised in triumph, {MA} dancing happily with both arms up in front of the horse, a brass band and flower petals in the air, evening string lights" + LOOK,
  # Part 2, second version
  'run': f"{HER}, running away from her own wedding at night straight towards the camera, framed from the knees up, wearing a red bridal lehenga with gold border and a red dupatta flying behind her, both hands lifting her skirt, deeply heartbroken, eyebrows raised together in the middle, eyes wet with tears, mouth open for breath, no sindoor, an empty lane, a glowing marigold wedding gate with string lights far behind her" + LOOK,
  'wrong': f"Medium close-up of {MA}, turned slightly to the left, honestly puzzled, both eyebrows raised, forehead creased, mouth open as she asks a question, one open palm held out in front of her, wedding mandap pillar with marigolds and worried blurred guests behind" + LOOK,
@@ -76,4 +86,14 @@ MOVES = {
  'too': "The clay mother speaks quietly into the camera, her lips and jaw moving clearly with every word, her eyes full of old pain. She speaks the whole time.",
  'pen': "The clay woman writes on the paper with a pen, her hand moving across the page, then she stops and slowly raises her head.",
  'deal': "The clay woman looks into the camera and speaks firmly, her lips and jaw moving clearly with every word, chin raised, proud, eyes shining.",
+ # Part 3, rewritten
+ 'slip': "The two hands slide apart slowly, the fingertips part, and the hand with bangles moves away with the train. Steam drifts past.",
+ 'reads': "The clay woman reads her phone, a tear rolls down her cheek, she lowers the phone to her chest and closes her eyes. Rain runs down the window.",
+ 'types': "The clay man types on his phone with his thumbs, waits, his face slowly falling, the light of the screen on him.",
+ 'dhol': "The clay man walks towards the camera down the lane beating the dhol drum with both sticks. Neighbours lean out of windows to look.",
+ 'plays': "The clay man beats the dhol drum with both sticks, bouncing on his feet, then speaks to the camera, his lips and jaw moving clearly, hopeful.",
+ 'smile': "The clay woman bursts out laughing with tears on her cheeks, her shoulders shaking, and wipes her eyes.",
+ 'sorry': "The clay mother cries and speaks, her lips and jaw moving clearly, her folded hands trembling. The younger woman holds her hands and nods.",
+ 'cond': "The clay woman raises one finger and speaks playfully, her lips and jaw moving clearly with every word, one eyebrow going up.",
+ 'barat': "The white horse steps forward proudly, the clay bride on it pumps one arm in the air, the clay mother dances with both arms up, petals fall.",
 }
