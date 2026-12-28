@@ -32,3 +32,24 @@ SHOTS = {
  'knew': f"Close-up of {BRIDE}, looking straight at the camera with wet red eyes and a broken look, eyebrows raised together in the middle, mouth slightly open as she asks a quiet question, warm lamp on one side of her face, dark behind" + LOOK,
  'why': f"Over the shoulder of {BRIDE}, looking at herself in a large wooden mirror in a dim bedroom at night, her reflection cold and determined, holding a red bridal dupatta in both hands, warm lamp" + LOOK,
 }
+# What happens in each shot; ../likhawat/move.py acts it out. Say the feeling, or the faces drift into a smile.
+T = "his lips and jaw moving clearly with every word"; U = T.replace('his', 'her')
+MOVES = {
+ 'there': f"Seen through a door peephole, the clay bride outside cries and begs in fear, {U}, eyebrows raised in pain, one hand trembling. The bulb above her flickers.",
+ 'warn': f"The clay woman stares into the camera without blinking and gives a warning, {U}, deadly serious.",
+ 'laugh': f"The clay man looks amused and asks a question, {T}. Then his amusement slowly fades and he looks uneasy.",
+ 'knock': "The closed wooden door shakes three times from hard knocks, the brass latch rattles, dust falls. The shadow under the door stays still.",
+ 'hears': "The clay man sits frozen with fear, slowly turns his eyes towards the sound, breathing hard.",
+ 'beside': "The clay man in bed slowly turns his head and looks at the sleeping woman beside him in terror. She sleeps, her eyes closed, her chest rising gently.",
+ 'peep': "The clay man slowly leans in and presses his eye to the peephole of the door. He flinches in fear.",
+ 'empty': "The empty bed is still. The curtains blow in the wind, a few rose petals roll across the sheet, the lamp flickers.",
+ 'msg': f"The clay woman stares at the phone in horror and speaks in a shocked whisper, {U}, her hand rising towards her mouth.",
+ 'room': "The clay bride sits very still, looking at the mehndi on her palms, sad. She slowly closes her fingers.",
+ 'photo': "A still photograph. The light glides slowly across it. The family holds perfectly still.",
+ 'groom': f"The clay man speaks nervously in a low voice, {T}, looking away to the side, sweating with guilt.",
+ 'dad': f"The clay father speaks in a hard low voice, {T}, his heavy eyebrows drawn down, stern and desperate.",
+ 'shut': "The clay father pushes the tall wooden doors closed with both hands. The strip of light gets thinner.",
+ 'hand': "The clay bride on the right takes hold of her friend's wrist and holds it tightly. The friend on the left stops, frightened. Both look into each other's eyes.",
+ 'knew': f"The clay bride looks into the camera with wet eyes and asks a quiet broken question, {U}.",
+ 'why': "The clay bride looks at her own reflection, cold and determined, and slowly lifts the red dupatta over her head.",
+}
