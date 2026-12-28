@@ -19,6 +19,8 @@ SHOTS = {
  'caught': f"Over the shoulder of {SHE}, seen from behind and out of focus at the edge of the frame, peeking through a half open door; inside a small church side room, in sharp focus, {STEP}, and {FIL}, sharing a brief secret kiss, his hand on her cheek" + LOOK,
  'shock': f"Close-up of {SHE}, hiding beside a half open wooden door, one hand over her mouth, eyes wide and wet with shock" + LOOK,
  'suspect': f"Medium close-up of {STEP}, in a small church side room, straightening the bow tie of {FIL}, a cold confident smile, lips parted as she whispers" + LOOK,
+ 'tie': f"Medium close-up of {DAD}, straightening his tie, turned towards the camera with a warm happy hopeful smile, eyes shining, lips slightly parted, in a sunlit church side room" + LOOK,
+ 'cant': f"Close-up of {SHE}, in a sunlit church side room, forcing a small brave smile while her eyes fill with tears, lips pressed together" + LOOK,
  'tell': f"{SHE}, desperate, eyebrows raised together, mouth open mid sentence, holding both arms of {HE}, in a church corridor, both faces clearly visible in profile" + LOOK,
  'groom': f"Close-up of {HE}, in a church corridor, looking away from the camera, not surprised, guilty and calm, jaw tight, lips slightly parted" + LOOK,
  'veil': f"Close-up of {SHE}, facing the camera as if it were a mirror, both hands lowering the veil over her face, a tear on her cheek, eyebrows low, hard determined stare, lips pressed together" + LOOK,
