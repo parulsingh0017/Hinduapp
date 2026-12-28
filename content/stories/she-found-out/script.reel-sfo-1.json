@@ -1,0 +1,102 @@
+{
+ "id": "sfo1",
+ "lang": "en",
+ "title": "Ten Minutes Before",
+ "voice": "en",
+ "tail": 2.4,
+ "open": "",
+ "art": "clips",
+ "follow": "Send this to the friend who'd object",
+ "fiction": true,
+ "parts": [
+  {
+   "title": "",
+   "lines": [
+    {
+     "who": "bride",
+     "s": "caught",
+     "t": "Ten minutes before my wedding,|I caught my stepmother|kissing my groom's father.",
+     "k": "kissing"
+    },
+    {
+     "who": "bride",
+     "s": "hid",
+     "t": "They didn't see me.|But I heard her say:",
+     "k": "heard"
+    },
+    {
+     "who": "step",
+     "s": "suspect",
+     "t": "After today,|nobody will ever suspect us.",
+     "k": "suspect us"
+    },
+    {
+     "who": "bride",
+     "s": "tell",
+     "t": "So I ran to my groom.|I told him everything.",
+     "k": "everything"
+    },
+    {
+     "who": "bride",
+     "s": "calm",
+     "t": "He didn't even look surprised.",
+     "k": "surprised"
+    },
+    {
+     "who": "groom",
+     "s": "groom",
+     "t": "You weren't supposed|to find out until after.",
+     "k": "until after"
+    },
+    {
+     "who": "bride",
+     "s": "veil",
+     "t": "So I fixed my veil.|And I walked down that aisle.",
+     "k": "walked"
+    },
+    {
+     "who": "priest",
+     "s": "priest",
+     "t": "If anyone here objects,|speak now.",
+     "k": "objects"
+    },
+    {
+     "who": "bride",
+     "s": "object",
+     "t": "I do.",
+     "k": "I do."
+    },
+    {
+     "who": "bride",
+     "s": "guests",
+     "t": "I told the whole church.|Every word.",
+     "k": "Every word"
+    },
+    {
+     "who": "bride",
+     "s": "dad",
+     "t": "Then I looked at my dad.|I thought I'd broken his heart.",
+     "k": "my dad"
+    },
+    {
+     "who": "bride",
+     "s": "arm",
+     "t": "He took off his ring,|walked up to me,|and held out his arm.",
+     "k": "his ring"
+    },
+    {
+     "who": "dad",
+     "s": "leave",
+     "t": "Come on, sweetheart.|The bar's still open.",
+     "k": "still open"
+    },
+    {
+     "who": "dad",
+     "s": "pay",
+     "t": "And his family's paying.",
+     "k": "paying"
+    }
+   ]
+  }
+ ]
+}
