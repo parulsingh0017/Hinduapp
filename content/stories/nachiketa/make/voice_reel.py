@@ -12,7 +12,10 @@ REF = {'story': (42.68, 51.2, 'बहुत पुरानी बात है,
        'loud': (15.8, 25.75, 'आज सुबह एक ज़बरदस्त मैसेज आया है! आठ सौ साल पुराने एक मंदिर के खंभे से सा रे गा मा निकलता है! जल्दी से सबको आगे भेजो!')}
 if os.environ.get('REF'): a, b, w = os.environ['REF'].split('|'); REF = {'story': (float(a), float(b), w), 'loud': (float(a), float(b), w)}  # another speaker: start|end|exact words
 if os.environ.get('REFLOUD'): a, b, w = os.environ['REFLOUD'].split('|'); REF['loud'] = (float(a), float(b), w)  # the same speaker, at full voice
-for k, (a, b, _) in REF.items(): subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(a), '-to', str(b), '-i', note, '-ar', '24000', '-ac', '1', f'{O}/ref_{k}_{os.getpid()}.wav'], check=True)
+# REFS: {name: [recording, start, end, exact words]}; a line picks the acting it needs with "ref". A clone keeps the mood of what it copies, so match the mood, not just the person
+FROM = {}
+if os.environ.get('REFS'): R = json.load(open(os.environ['REFS'])); FROM = {k: v[0] for k, v in R.items()}; REF = {k: tuple(v[1:]) for k, v in R.items()}
+for k, (a, b, _) in REF.items(): subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(a), '-to', str(b), '-i', FROM.get(k, note), '-ar', '24000', '-ac', '1', f'{O}/ref_{k}_{os.getpid()}.wav'], check=True)
 F = lambda f: dl('SPRINGLab/F5-Hindi-24KHz', f)
 dl('charactr/vocos-mel-24khz', 'pytorch_model.bin')
 tts = F5TTS(model='F5TTS_Small', ckpt_file=F('model_2500000.safetensors'), vocab_file=F('vocab.txt'), vocoder_local_path=os.path.dirname(dl('charactr/vocos-mel-24khz', 'config.yaml')), device='cpu')
@@ -26,7 +29,7 @@ def spread(w, sr):
 near = lambda w, ws: any(difflib.SequenceMatcher(None, w, g).ratio() >= .6 for g in ws)
 for i, l in enumerate(json.load(open(script))['parts'][0]['lines']):
     if only and i not in only: continue
-    t = re.sub(r'\s+', ' ', l['t'].replace('|', ' ')); n = len(t.split()); sp = .75 if n <= 6 else .85 if n <= 9 else .95; takes = []; k = 'loud' if l.get('loud') else 'story'
+    t = re.sub(r'\s+', ' ', l['t'].replace('|', ' ')); n = len(t.split()); sp = .75 if n <= 6 else .85 if n <= 9 else .95; takes = []; k = l.get('ref') or ('loud' if l.get('loud') else 'story')
     for a in range(int(os.environ.get('TAKES', '3'))):
         t0 = time.time(); w, sr, _ = tts.infer(ref_file=f'{O}/ref_{k}_{os.getpid()}.wav', ref_text=REF[k][2], gen_text=' ' + t, nfe_step=24, speed=sp, seed=int(os.environ.get('SEED', '100')) + a, remove_silence=False, show_info=lambda *x: None)
         w = np.asarray(w, np.float32); h = asr({'raw': w.copy(), 'sampling_rate': sr}, generate_kwargs={'language': 'hindi', 'task': 'transcribe'})['text']
