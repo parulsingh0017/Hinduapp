@@ -7,6 +7,14 @@ STEP = "an elegant American woman of 48, sharp cheekbones, sleek black bob, emer
 FIL = "a silver haired American man of 62, tanned, burgundy bow tie, black dinner jacket"
 PRIEST = "a gentle adult Black American minister of 55, bald, round glasses, cream robe"
 CHURCH = "a white wooden church filled with cream roses and candles"
+HER = "an adult Black American woman of 34, short natural curly hair, warm brown skin, small gold hoops, mustard yellow blouse"  # The New Guy
+SUIT = "the same woman, an adult Black American woman of 35, short natural curly hair, warm brown skin, small gold hoops, sharp cream blazer"
+BOSS = "an American man of 55, thinning grey hair, soft chin, light blue shirt and loosened red tie"
+NEW = "an American man of 26, neat brown hair, white shirt, friendly clueless smile"
+OFFICE = "a modern glass office"
+GIRL = "an adult American woman of 27, light brown hair in a messy braid, blue eyes, freckles, oversized grey knitted sweater"  # Mom's Number
+POP = "her father, an adult American man of 62, thin, grey stubble, tired eyes, reading glasses, brown cardigan"
+HOUSE = "a dim cosy suburban house at night"
 SHOTS = {
  'caught': f"Over the shoulder of {SHE}, seen from behind and out of focus at the edge of the frame, peeking through a half open door; inside a small church side room, in sharp focus, {STEP}, and {FIL}, sharing a brief secret kiss, his hand on her cheek" + LOOK,
  'shock': f"Close-up of {SHE}, hiding beside a half open wooden door, one hand over her mouth, eyes wide and wet with shock" + LOOK,
@@ -21,4 +29,26 @@ SHOTS = {
  'dad': f"Close-up of {DAD}, in {CHURCH}, hurt but gentle, eyes wet, looking at someone he loves with a small proud smile, lips slightly parted" + LOOK,
  'arm': f"{DAD}, offering his bent arm to {SHE}, at the altar of {CHURCH}, she laughs through her tears and takes it, both faces clearly visible" + LOOK,
  'leave': f"{SHE}, and {DAD}, arm in arm, walking out of the open doors of {CHURCH}, towards the camera into bright golden sunlight, both laughing, her veil flying, guests staring behind them" + LOOK,
+ # The New Guy
+ 'trained': f"Medium close-up of {HER}, standing beside an office printer in {OFFICE}, holding one sheet of blank paper, staring at it in disbelief, lips parted; far behind her, out of focus, {NEW}, at a desk" + LOOK,
+ 'more': f"{HER}, and {NEW}, side by side at one desk in {OFFICE}, he grins happily at his screen, she looks sideways at him, hurt and stunned" + LOOK,
+ 'family': f"Medium close-up of {BOSS}, leaning back in a leather chair behind his desk in {OFFICE}, shrugging, a patronising half smile, mouth open as he speaks" + LOOK,
+ 'so': f"Close-up of {HER}, in {OFFICE}, jaw tight, eyes wet but steady, lips slightly parted" + LOOK,
+ 'quit': f"{HER}, walking out of {OFFICE} at night, carrying a cardboard box with a small plant in it, head high, empty desks behind her" + LOOK,
+ 'year': f"{BOSS}, entering a bright meeting room with a big nervous smile, holding a folder, one hand stretched out for a handshake" + LOOK,
+ 'chair': f"{SUIT}, sitting at the head of a long table in a bright skyscraper meeting room, hands folded, calm knowing smile, looking straight into the camera" + LOOK,
+ 'you': f"Close-up of {BOSS}, in a bright meeting room, smile collapsing, eyebrows high, mouth open in shock" + LOOK,
+ 'sign': f"Close-up of {SUIT}, in a bright meeting room, holding a pen up beside her face, one eyebrow raised, confident, lips parted as she speaks" + LOOK,
+ 'women': f"Four adult women of different ages and backgrounds in office clothes, in {OFFICE}, looking up from their desks at something wonderful, laughing and hugging" + LOOK,
+ # Mom's Number
+ 'bill': f"Medium close-up of {GIRL}, at a kitchen table in {HOUSE}, one lamp on, holding a blank letter, confused, eyebrows drawn together" + LOOK,
+ 'nine': f"Close-up of {GIRL}, lit by the screen of a phone she holds, in {HOUSE}, eyes wide, holding her breath" + LOOK,
+ 'ask': f"{POP}, washing a cup at a kitchen sink in {HOUSE}, looking down and away, guilty and sad; behind him {GIRL}, watching him" + LOOK,
+ 'stairs': f"{GIRL}, sitting on dark wooden stairs in {HOUSE}, peeking between the banister rails, worried" + LOOK,
+ 'dial': f"{POP}, alone on the edge of an armchair in {HOUSE}, one warm lamp, holding a phone to his ear with both hands, eyes closed, a small trembling smile" + LOOK,
+ 'mom': f"A warm sunny memory: a laughing adult American woman of 58, light brown and grey hair, freckles, yellow dress, in a garden, holding a phone to her ear, mouth open as she speaks" + LOOK,
+ 'hear': f"Close-up of {POP}, in {HOUSE}, phone at his ear, a tear running down his cheek, smiling" + LOOK,
+ 'cry': f"Close-up of {GIRL}, on dark stairs in {HOUSE}, one hand over her mouth, tears in her eyes, understanding" + LOOK,
+ 'sit': f"{GIRL}, and {POP}, sitting close together on a sofa in {HOUSE}, her head on his shoulder, a phone in his hands between them, both faces clearly visible, he looks at her softly" + LOOK,
+ 'both': f"{GIRL}, and {POP}, on a sofa under one blanket in {HOUSE}, laughing through tears at the phone between them, warm lamp light" + LOOK,
 }

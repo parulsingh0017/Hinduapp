@@ -1,0 +1,84 @@
+{
+ "id": "sfo3",
+ "lang": "en",
+ "title": "Mom's Number",
+ "voice": "en",
+ "tail": 2.4,
+ "open": "",
+ "art": "clips",
+ "follow": "Save your mom's voicemail tonight",
+ "fiction": true,
+ "parts": [
+  {
+   "title": "",
+   "lines": [
+    {
+     "who": "girl",
+     "s": "died",
+     "t": "My mom died in March.|In June, I found out|someone was still paying her phone bill.",
+     "k": "phone bill"
+    },
+    {
+     "who": "girl",
+     "s": "calls",
+     "t": "And every night, at eleven,|someone was calling her.",
+     "k": "every night"
+    },
+    {
+     "who": "girl",
+     "s": "nine",
+     "t": "Every call lasted nine seconds.",
+     "k": "nine seconds"
+    },
+    {
+     "who": "girl",
+     "s": "ask",
+     "t": "I asked my dad.|He said he didn't know anything.|But he couldn't look at me.",
+     "k": "look at me"
+    },
+    {
+     "who": "girl",
+     "s": "stairs",
+     "t": "So that night,|I waited on the stairs.",
+     "k": "waited"
+    },
+    {
+     "who": "girl",
+     "s": "dial",
+     "t": "And right at eleven,|he picked up his phone.",
+     "k": "his phone"
+    },
+    {
+     "who": "mom",
+     "s": "voicemail",
+     "t": "Hi, it's Linda!|I can't come to the phone right now.|But I love you. Bye!",
+     "k": "I love you"
+    },
+    {
+     "who": "girl",
+     "s": "hear",
+     "t": "Nine seconds.|It was the only place|he could still hear her.",
+     "k": "still hear her"
+    },
+    {
+     "who": "girl",
+     "s": "sit",
+     "t": "I didn't say a word.|I just sat down next to him.",
+     "k": "next to him"
+    },
+    {
+     "who": "dad",
+     "s": "again",
+     "t": "One more time?",
+     "k": "One more"
+    },
+    {
+     "who": "girl",
+     "s": "both",
+     "t": "Now, every night at eleven,|we call her together.",
+     "k": "together"
+    }
+   ]
+  }
+ ]
+}

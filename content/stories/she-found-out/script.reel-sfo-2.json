@@ -1,0 +1,93 @@
+{
+ "id": "sfo2",
+ "lang": "en",
+ "title": "The New Guy",
+ "voice": "en",
+ "tail": 2.4,
+ "open": "",
+ "art": "clips",
+ "follow": "Send this to a woman who deserves a raise",
+ "fiction": true,
+ "parts": [
+  {
+   "title": "",
+   "lines": [
+    {
+     "who": "her",
+     "s": "trained",
+     "t": "I trained the new guy|for three months.|Then I saw his salary.",
+     "k": "his salary"
+    },
+    {
+     "who": "her",
+     "s": "more",
+     "t": "He made thirty thousand dollars|more than me.",
+     "k": "thirty thousand",
+     "at": [
+      0,
+      1.1
+     ]
+    },
+    {
+     "who": "her",
+     "s": "why",
+     "t": "So I asked my boss why.",
+     "k": "why"
+    },
+    {
+     "who": "boss",
+     "s": "family",
+     "t": "He has a family to support.",
+     "k": "a family"
+    },
+    {
+     "who": "her",
+     "s": "so",
+     "t": "So did I.|He never asked.",
+     "k": "never asked"
+    },
+    {
+     "who": "her",
+     "s": "quit",
+     "t": "I didn't yell. I didn't cry.|I packed my desk.",
+     "k": "packed"
+    },
+    {
+     "who": "her",
+     "s": "year",
+     "t": "One year later,|he walked into a meeting|to win the biggest deal of his career.",
+     "k": "biggest deal",
+     "at": [
+      0,
+      1.15,
+      2.15
+     ]
+    },
+    {
+     "who": "her",
+     "s": "chair",
+     "t": "And I was in the client's chair.",
+     "k": "client's chair"
+    },
+    {
+     "who": "boss",
+     "s": "you",
+     "t": "Wait. You're the client?",
+     "k": "the client"
+    },
+    {
+     "who": "her",
+     "s": "sign",
+     "t": "I am.|And I'll sign today.|On one condition.",
+     "k": "one condition"
+    },
+    {
+     "who": "her",
+     "s": "pay",
+     "t": "Pay every woman on your team|what you paid the new guy.",
+     "k": "every woman"
+    }
+   ]
+  }
+ ]
+}
