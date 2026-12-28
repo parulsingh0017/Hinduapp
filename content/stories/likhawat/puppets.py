@@ -27,6 +27,16 @@ SHOTS = {
  'sold': f"Medium close-up of {GROOM}, both hands on his turban about to take it off, crying, eyes red and wet, eyebrows raised together in pain, mouth open and turned down, not smiling, dark mandap behind, firelight on his face" + LOOK,
  'station': f"Medium close-up of {HER}, sitting on a bench of an Indian railway platform at night in a red bridal lehenga under a plain brown shawl, no sindoor, phone at her ear, mehndi on her hands, deeply sad, eyebrows raised together in the middle, eyes wet and red, the corners of her mouth pulled down, not smiling, a blue train with lit windows behind her" + LOOK,
  'train': f"{HER}, standing at the open door of a blue Indian train at night in a red bridal lehenga under a plain brown shawl, holding the handrail, framed from the waist up, looking back heartbroken, eyebrows raised together in the middle, eyes wet, the corners of her mouth pulled down, not smiling, no sindoor, lit platform, steam" + LOOK,
+ # Part 3. A month later he comes in plain clothes, so nobody needs telling that this is not a baraat
+ 'chase': f"Medium close-up of {GROOM}, running along an Indian railway platform at night beside a blue train, one arm stretched out in front of him, desperate, eyebrows raised together, eyes wet, mouth wide open as he shouts, steam and lit train windows behind" + LOOK,
+ 'alone': f"{GROOM}, seen from behind, standing alone on an empty Indian railway platform at night, arms hanging, his pink turban lying on the ground beside him, the red tail lamp of a blue train far away in the mist" + LOOK,
+ 'door': f"{HIM}, wearing a plain white cotton kurta, standing in soft morning light at the closed wooden door of a small Indian house, one hand raised to knock, nervous and hopeful, a quiet empty lane behind him" + LOOK,
+ 'where': f"Medium close-up of {DAD}, standing in his open wooden doorway in morning light, surprised, eyebrows raised, looking past the camera into the lane, mouth open as he asks a question" + LOOK,
+ 'iam': f"Close-up of {HIM}, wearing a plain white cotton kurta, in soft morning light, looking straight at the camera with wet honest eyes, eyebrows raised together, mouth slightly open as he speaks, an empty lane blurred behind him" + LOOK,
+ 'papers': f"Medium close-up of {MA}, standing in a quiet lane in morning light, holding a bundle of old folded papers tied with red thread against her chest, ashamed, eyes lowered and wet, lips closed" + LOOK,
+ 'too': f"Close-up of {MA}, in morning light, eyes full of tears, looking straight at the camera, forehead creased with an old pain, mouth open as she speaks quietly" + LOOK,
+ 'pen': f"Medium close-up of {HER}, wearing a simple mustard yellow cotton kurta, sitting at a wooden table by a window in morning light, writing on a plain cream paper with a pen, calm and firm, eyes on the paper" + LOOK,
+ 'deal': f"Close-up of {HER}, wearing a simple mustard yellow cotton kurta, in warm morning light, looking up at the camera, strong and proud, wet shining eyes, chin raised, mouth slightly open as she speaks" + LOOK,
  # Part 2, second version
  'run': f"{HER}, running away from her own wedding at night straight towards the camera, framed from the knees up, wearing a red bridal lehenga with gold border and a red dupatta flying behind her, both hands lifting her skirt, deeply heartbroken, eyebrows raised together in the middle, eyes wet with tears, mouth open for breath, no sindoor, an empty lane, a glowing marigold wedding gate with string lights far behind her" + LOOK,
  'wrong': f"Medium close-up of {MA}, turned slightly to the left, honestly puzzled, both eyebrows raised, forehead creased, mouth open as she asks a question, one open palm held out in front of her, wedding mandap pillar with marigolds and worried blurred guests behind" + LOOK,
@@ -56,4 +66,14 @@ MOVES = {
  'train': "The clay bride holds the handrail of the open train door and grieves, her lips pressed together, eyebrows raised in pain. She looks to the side, searching for someone. Her shawl moves in the wind.",
  'run': "The clay bride runs towards the camera in grief, holding up her red skirt, breathing hard, tears in her eyes, eyebrows raised in pain. Her dupatta and hair fly behind her.",
  'wrong': "The clay mother asks a question, her lips and jaw moving clearly with every word, eyebrows raised, puzzled, her open palm moving as she speaks, then she waits for an answer with a worried frown.",
+ # Part 3
+ 'chase': "The clay groom runs along the platform beside the train, arm stretched out, shouting with his mouth wide open, desperate. Steam blows past him.",
+ 'alone': "The clay groom stands alone on the empty platform. The red tail lamp of the train moves away into the mist. His shoulders slowly sink.",
+ 'door': "The clay man raises his hand, knocks three times on the wooden door, lowers his hand and waits nervously.",
+ 'where': "The clay father stands in the doorway, looks past the camera into the lane, then speaks, asking a question, his lips and jaw moving clearly, eyebrows raised.",
+ 'iam': "The clay man looks into the camera and speaks quietly, his lips and jaw moving clearly with every word, his eyes wet and honest. He speaks the whole time.",
+ 'papers': "The clay mother holds the old papers against her chest, slowly raises her wet eyes, then holds the papers out in front of her.",
+ 'too': "The clay mother speaks quietly into the camera, her lips and jaw moving clearly with every word, her eyes full of old pain. She speaks the whole time.",
+ 'pen': "The clay woman writes on the paper with a pen, her hand moving across the page, then she stops and slowly raises her head.",
+ 'deal': "The clay woman looks into the camera and speaks firmly, her lips and jaw moving clearly with every word, chin raised, proud, eyes shining.",
 }
