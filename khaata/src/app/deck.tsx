@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
-import { useState } from 'react';
-import { Animated, PanResponder, View } from 'react-native';
+import { useRef, useState } from 'react';
+import { View } from 'react-native';
 import { cravingLabel } from '../engine/flavours';
 import { hasVisited, placeKey } from '../engine/learn';
 import { placeCravings, placeFlavour } from '../engine/picks';
@@ -8,11 +8,9 @@ import type { Place } from '../engine/types';
 import { UNDATED } from '../engine/util';
 import { newId, useFood } from '../store/food';
 import { Btn, Card, Screen, T } from '../ui/kit';
+import { SwipeCard, UnderCard, type Direction, type SwipeHandle } from '../ui/SwipeCard';
 import { Thali } from '../ui/Thali';
 import { VerdictFlow } from '../ui/VerdictFlow';
-
-const SWIPE = 90;
-type Answer = 'been' | 'not' | 'want';
 
 export default function Deck() {
   const { places, state, learned, toggleSaved, addEvents, finishOnboarding, onboarded } = useFood();
@@ -24,27 +22,15 @@ export default function Deck() {
   const [i, setI] = useState(0);
   const [been, setBeen] = useState(0);
   const [rating, setRating] = useState(false);
-  const [pos] = useState(() => new Animated.ValueXY());
+  const swiper = useRef<SwipeHandle>(null);
   const card = cards[i];
 
-  const next = () => { setRating(false); pos.setValue({ x: 0, y: 0 }); setI((n) => n + 1); };
-  const answer = (a: Answer) => {
-    if (!card) return;
-    if (a === 'been') { pos.setValue({ x: 0, y: 0 }); return setRating(true); }
-    if (a === 'want') toggleSaved(card);
+  const next = () => { setRating(false); setI((n) => n + 1); };
+  const answer = (d: Direction) => {
+    if (d === 'right') return setRating(true);
+    if (d === 'up') toggleSaved(card);
     next();
   };
-  const release = (dx: number, dy: number) => {
-    const a: Answer | null = dy < -SWIPE && Math.abs(dy) > Math.abs(dx) ? 'want' : dx > SWIPE ? 'been' : dx < -SWIPE ? 'not' : null;
-    if (!a) return Animated.timing(pos, { toValue: { x: 0, y: 0 }, duration: 160, useNativeDriver: true }).start();
-    Animated.timing(pos, { toValue: a === 'want' ? { x: 0, y: -700 } : { x: a === 'been' ? 500 : -500, y: dy }, duration: 160, useNativeDriver: true }).start(() => answer(a));
-  };
-  const pan = PanResponder.create({
-    onMoveShouldSetPanResponder: (_, g) => !rating && (Math.abs(g.dx) > 8 || g.dy < -8),
-    onPanResponderMove: (_, g) => pos.setValue({ x: g.dx, y: Math.min(20, g.dy) }),
-    onPanResponderRelease: (_, g) => release(g.dx, g.dy),
-    onPanResponderTerminate: () => release(0, 0),
-  });
   const done = () => { if (!onboarded) finishOnboarding(); router.replace('/'); };
   const count = (n: number) => { setBeen((b) => b + n); next(); };
 
@@ -55,45 +41,47 @@ export default function Deck() {
         <T c="soft">{been ? 'These will not be suggested as new places again' : 'No places you know in this set. Picks will start as guesses and improve as you log'}</T>
       </Screen>
     );
-  const kinds = placeCravings(card).map(cravingLabel).join(', ');
-  return (
-    <Screen
-      footer={
-        rating ? undefined : (
-          <>
-            <View style={{ flexDirection: 'row', gap: 8 }}>
-              <Btn style={{ flex: 1 }} label="Not been" onPress={() => answer('not')} />
-              <Btn style={{ flex: 1 }} label="Want to" onPress={() => answer('want')} />
-              <Btn style={{ flex: 1 }} label="Been" onPress={() => answer('been')} />
-            </View>
-            <Btn kind="quiet" small label={been >= 5 ? 'That is enough, show my picks' : 'Skip the rest'} onPress={done} />
-          </>
-        )
-      }>
-      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' }}>
-        <T s="title" w="semi">Been here?</T>
-        <T s="small" c="mute" style={{ fontVariant: ['tabular-nums'] }}>{i + 1} of {cards.length}</T>
+  const face = (p: Place, size: number) => (
+    <View style={{ flex: 1, padding: 24, gap: 20, alignItems: 'center', justifyContent: 'center' }}>
+      <Thali flavour={placeFlavour(p)} size={size} />
+      <View style={{ gap: 4, alignItems: 'center' }}>
+        <T s="title" w="semi" numberOfLines={2} style={{ textAlign: 'center' }}>{p.name}</T>
+        <T c="soft" numberOfLines={2} style={{ textAlign: 'center' }}>{[placeCravings(p).slice(0, 3).map(cravingLabel).join(', '), p.area].filter(Boolean).join(' · ') || 'Kind of food not listed'}</T>
       </View>
-      <Animated.View {...pan.panHandlers} style={{ transform: [{ translateX: pos.x }, { translateY: pos.y }, { rotate: pos.x.interpolate({ inputRange: [-300, 300], outputRange: ['-6deg', '6deg'] }) }] }}>
-        <Card style={{ padding: 24, gap: 20, alignItems: 'center' }}>
-          <Thali flavour={placeFlavour(card)} size={rating ? 120 : 208} />
-          <View style={{ gap: 4, alignItems: 'center' }}>
-            <T s="title" w="semi" style={{ textAlign: 'center' }}>{card.name}</T>
-            <T c="soft" style={{ textAlign: 'center' }}>{[kinds, card.area].filter(Boolean).join(' · ') || 'Kind of food not listed'}</T>
-          </View>
-        </Card>
-      </Animated.View>
-      {!rating && i < 2 ? <T s="small" c="mute" style={{ textAlign: 'center' }}>Swipe right if you have been, left if not, up if you want to</T> : null}
-      {rating ? (
-        <View style={{ gap: 12 }}>
-          <T s="head" w="medium">How was it?</T>
-          <VerdictFlow key={card.id} restaurant={card.name} dish={null} mode="dine_in" onDone={() => count(1)} />
-          <Btn kind="quiet" label="Been, can’t remember" onPress={() => {
-            addEvents([{ id: newId('e'), type: 'dine_in', platform: 'manual', restaurant: card.name, area: card.area, city: state.prefs.home?.label ?? null, date: UNDATED, time: null, items: [], total: null, status: 'completed', maybeGroup: false, forMe: null, companions: null, note: null }]);
-            count(1);
-          }} />
-        </View>
-      ) : null}
+    </View>
+  );
+  const top = (
+    <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' }}>
+      <T s="title" w="semi">Been here?</T>
+      <T s="small" c="mute" style={{ fontVariant: ['tabular-nums'] }}>{i + 1} of {cards.length}</T>
+    </View>
+  );
+  if (rating)
+    return (
+      <Screen>
+        {top}
+        <Card style={{ height: 240, padding: 0 }}>{face(card, 112)}</Card>
+        <T s="head" w="medium">How was it?</T>
+        <VerdictFlow key={card.id} restaurant={card.name} dish={null} mode="dine_in" onDone={() => count(1)} />
+        <Btn kind="quiet" label="Been, can’t remember" onPress={() => {
+          addEvents([{ id: newId('e'), type: 'dine_in', platform: 'manual', restaurant: card.name, area: card.area, city: state.prefs.home?.label ?? null, date: UNDATED, time: null, items: [], total: null, status: 'completed', maybeGroup: false, forMe: null, companions: null, note: null }]);
+          count(1);
+        }} />
+      </Screen>
+    );
+  return (
+    <Screen fixed>
+      {top}
+      <View style={{ flex: 1, marginBottom: 12 }}>
+        {cards[i + 1] ? <UnderCard key={`u${i}`}>{face(cards[i + 1], 184)}</UnderCard> : null}
+        <SwipeCard key={card.id} ref={swiper} labels={{ right: 'Been', left: 'Not been', up: 'Want to go' }} onSwipe={answer}>{face(card, 184)}</SwipeCard>
+      </View>
+      <View style={{ flexDirection: 'row', gap: 8 }}>
+        <Btn style={{ flex: 1 }} label="Not been" onPress={() => swiper.current?.swipe('left')} />
+        <Btn style={{ flex: 1 }} label="Want to" onPress={() => swiper.current?.swipe('up')} />
+        <Btn style={{ flex: 1 }} label="Been" onPress={() => swiper.current?.swipe('right')} />
+      </View>
+      <Btn kind="quiet" small label={been >= 5 ? 'That is enough, show my picks' : 'Skip the rest'} onPress={done} />
     </Screen>
   );
 }

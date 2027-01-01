@@ -7,7 +7,7 @@ import { cravingOfDish, dishBreaksDiet } from '../src/engine/flavours';
 import { toExport } from '../src/engine/exportFile';
 import { parseImport } from '../src/engine/importer';
 import { hasVisited, learn } from '../src/engine/learn';
-import { explore, nextBestNearby, picksIn, picksOut, scoreOut } from '../src/engine/picks';
+import { deckIn, deckOut, explore, nextBestNearby, picksIn, picksOut, scoreOut } from '../src/engine/picks';
 import { quizCards } from '../src/engine/quiz';
 import { signals } from '../src/engine/signals';
 import type { FoodState, MealEvent, Pick, Place, Verdict } from '../src/engine/types';
@@ -129,6 +129,20 @@ test('rejections narrow the next picks without teaching a dislike', () => {
   assert.ok(out(s, rej('too_pricey')).every((p) => p.priceForTwo == null || p.priceForTwo < first.priceForTwo!));
   assert.ok(out(s, rej('too_far')).every((p) => p.km == null || p.km < first.km!));
   assert.equal(out(s)[0].key, first.key);
+});
+test('the swipe deck has no repeats or visited places, and keeps mixing in stretches', () => {
+  const s = rich();
+  const l = learn(s, now);
+  const going = deckOut(SAMPLE_PLACES, l, s, now);
+  const ordering = deckIn(SAMPLE_PLACES, l, s, now);
+  assert.deepEqual(going.slice(0, 3).map((p) => p.key), out(s).map((p) => p.key));
+  for (const d of [going, ordering]) {
+    assert.ok(d.length >= 8);
+    assert.equal(new Set(d.map((p) => p.key)).size, d.length);
+  }
+  assert.ok(going.every((p) => !hasVisited(l, p.restaurant)));
+  assert.ok(going.filter((p) => p.slot === 'stretch').length >= 2);
+  assert.equal(going.filter((p) => p.slotLabel === 'Best match').length, 1);
 });
 test('budget and area are respected', () => {
   assert.ok(out(rich(), { maxPriceForTwo: 600 }).every((p) => p.priceForTwo == null || p.priceForTwo <= 600));

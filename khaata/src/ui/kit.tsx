@@ -75,9 +75,15 @@ export function Field(p: TextInputProps & { label: string; hideLabel?: boolean }
   );
 }
 
-export function Screen({ children, tabs, footer }: { children: ReactNode; tabs?: boolean; footer?: ReactNode }) {
+export function Screen({ children, tabs, footer, fixed }: { children: ReactNode; tabs?: boolean; footer?: ReactNode; /** No scrolling, so a card can own every swipe. */ fixed?: boolean }) {
   const t = useTheme();
   const i = useSafeAreaInsets();
+  if (fixed)
+    return (
+      <View style={{ flex: 1, backgroundColor: t.bg }}>
+        <View style={[styles.page, { flex: 1, gap: 12, paddingTop: i.top + 12, paddingBottom: tabs ? 12 : i.bottom + 12 }]}>{children}</View>
+      </View>
+    );
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }}>
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.page, { paddingTop: i.top + 16, paddingBottom: tabs || footer ? 32 : i.bottom + 32 }]}>{children}</ScrollView>

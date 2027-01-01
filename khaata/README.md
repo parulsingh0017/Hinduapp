@@ -22,6 +22,7 @@ npm run preview:web                              # one-file browser version in p
 | Going out | Works. Never suggests a visited place. Who, budget, mood, area and diet filters |
 | Ordering in | Works. The usual, a new kitchen, something different. Hands off to Swiggy or Zomato search |
 | Explore, want to go, taste profile, patterns | Works |
+| Swipe deck | Works. Right to go or order, left to skip for a week, up to save. Every swipe also has a button, and can be undone |
 | "Did you go?" card | Works. Shown about 45 minutes after acting on a pick, so logging takes one tap |
 | Restaurants | OpenStreetMap, tested with fixed sample responses only. **Not yet run against the live service** |
 | Phone storage (SQLite) | Written for iOS and Android. **Only the browser version has been run so far** |

@@ -18,7 +18,16 @@ const WEIGHTS = { taste: 0.45, context: 0.2, distance: 0.15, novelty: 0.1, saved
 const STRICT: Diet[] = ['none', 'veg', 'pure_veg', 'jain'];
 const stricter = (a: Diet, b: Diet) => (STRICT.indexOf(a) > STRICT.indexOf(b) ? a : b);
 
-export const placeCravings = (p: Place) => {
+/** Places never change once loaded, so their food is worked out once. A city can hold hundreds. */
+const once = <T,>(f: (p: Place) => T) => {
+  const seen = new WeakMap<Place, { v: T }>();
+  return (p: Place) => {
+    let hit = seen.get(p);
+    if (!hit) seen.set(p, (hit = { v: f(p) }));
+    return hit.v;
+  };
+};
+export const placeCravings = once((p: Place) => {
   const out = cravingsOfCuisines(p.cuisines);
   for (const d of p.dishes) {
     const c = cravingOfDish(d);
@@ -29,12 +38,12 @@ export const placeCravings = (p: Place) => {
     if (c) out.push(c);
   }
   return out;
-};
-export const placeFlavour = (p: Place): Flavour | null => {
+});
+export const placeFlavour = once((p: Place): Flavour | null => {
   const fromDishes = p.dishes.map(flavourOfDish).filter((v): v is Flavour => !!v);
   const vs = fromDishes.length ? fromDishes : placeCravings(p).slice(0, 2).map(cravingFlavour).filter((v): v is Flavour => !!v);
   return meanFlavour(vs.map((v) => ({ v, w: 1 })));
-};
+});
 
 /** Needs that matter for health or faith are never guessed: unknown fails pure veg and Jain. */
 export const fitsDiet = (p: Place, diet: Diet) =>
@@ -178,6 +187,22 @@ export function picksOut(places: Place[], l: Learned, state: FoodState, now: Now
   if (stretch) picks.push(toPick(stretch.s, 'stretch', 'A stretch', stretch.r!));
   return picks;
 }
+
+const asRejected = (p: Pick): Rejection => ({ key: p.key, restaurant: p.restaurant, craving: null, km: null, price: null, reason: 'other' });
+/** A swipe deck: rounds of three, so every few cards bring a stretch or a change, not fifteen of the same. */
+function deal(round: (rejected: Rejection[]) => Pick[], rejected: Rejection[], size: number): Pick[] {
+  const out: Pick[] = [];
+  while (out.length < size) {
+    const next = round([...rejected, ...out.map(asRejected)]).filter((p) => !out.some((o) => o.key === p.key));
+    if (!next.length) break;
+    out.push(...next.map((p) => (out.length ? { ...p, slotLabel: p.slot === 'match' && p.slotLabel === 'Best match' ? 'Also good' : p.slot === 'usual' ? 'You have had this' : p.slotLabel } : p)));
+  }
+  return out.slice(0, size);
+}
+export const deckOut = (places: Place[], l: Learned, state: FoodState, now: Now, ctx: OutContext = {}, size = 15) =>
+  deal((rejected) => picksOut(places, l, state, now, { ...ctx, rejected }), ctx.rejected ?? [], size);
+export const deckIn = (places: Place[], l: Learned, state: FoodState, now: Now, ctx: InContext = {}, size = 15) =>
+  deal((rejected) => picksIn(places, l, state, now, { ...ctx, rejected }), ctx.rejected ?? [], size);
 
 /** When the first choice is full or closed: the best remaining place within reach of it. */
 export function nextBestNearby(places: Place[], l: Learned, state: FoodState, now: Now, from: Pick, ctx: OutContext = {}): Pick | null {
