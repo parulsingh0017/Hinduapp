@@ -10,13 +10,16 @@ mean, std = [torch.tensor(getattr(vae.config, k)).view(1, -1, 1, 1, 1) for k in 
 with torch.no_grad():
     for name, src in jobs:
         g = torch.Generator().manual_seed(int(os.environ.get('SEED', 1))); im = Image.open(src).convert('RGB').resize((W, H), Image.LANCZOS); x = torch.from_numpy(np.asarray(im).copy()).permute(2, 0, 1)[None, :, None].float() / 127.5 - 1
-        first = (vae.encode(x.to(B)).latent_dist.mode().float() - mean) / std; keep = torch.zeros(1, 1, f, h, w); keep[:, :, 0] = 1; rnd = lambda: torch.randn(1, first.shape[1], f, h, w, generator=g); log(name, 'picture read')
-        z = rnd(); S = [1.0, .757, .522]
-        for i, s in enumerate(S):
-            z = keep * first + (1 - keep) * z; t = ((1 - keep[0, 0]) * s * 1000)[:, ::2, ::2].flatten()[None]
-            v = net(hidden_states=z.to(B), timestep=t, encoder_hidden_states=emb[name].to(B), return_dict=False)[0].float(); clean = z - s * v
-            clean = keep * first + (1 - keep) * clean; z = clean if i == 2 else (1 - S[i + 1]) * clean + S[i + 1] * rnd(); log(name, 'pass', i + 1)
-        torch.save(z, f'{out}/{name}.pt'); y = vae.decode((z * std + mean).to(B)).sample[0].float().clamp(-1, 1); log(name, 'decoded')
+        if os.environ.get('RESUME') and os.path.exists(f'{out}/{name}.pt'): z = torch.load(f'{out}/{name}.pt')  # the movement was saved before the machine stopped: only draw it
+        else:
+            first = (vae.encode(x.to(B)).latent_dist.mode().float() - mean) / std; keep = torch.zeros(1, 1, f, h, w); keep[:, :, 0] = 1; rnd = lambda: torch.randn(1, first.shape[1], f, h, w, generator=g); log(name, 'picture read')
+            z = rnd(); S = [1.0, .757, .522]
+            for i, s in enumerate(S):
+                z = keep * first + (1 - keep) * z; t = ((1 - keep[0, 0]) * s * 1000)[:, ::2, ::2].flatten()[None]
+                v = net(hidden_states=z.to(B), timestep=t, encoder_hidden_states=emb[name].to(B), return_dict=False)[0].float(); clean = z - s * v
+                clean = keep * first + (1 - keep) * clean; z = clean if i == 2 else (1 - S[i + 1]) * clean + S[i + 1] * rnd(); log(name, 'pass', i + 1)
+            torch.save(z, f'{out}/{name}.pt')
+        y = vae.decode((z * std + mean).to(B)).sample[0].float().clamp(-1, 1); log(name, 'decoded')
         y = ((y.permute(1, 2, 3, 0) + 1) * 127.5).round().byte().numpy(); os.makedirs(f'{out}/{name}', exist_ok=True)
         ref = np.asarray(im).astype(np.float32); m0, d0 = ref.mean((0, 1)), ref.std((0, 1)); base = y[4:9].astype(np.float32); m1, d1 = base.mean((0, 1, 2)), base.std((0, 1, 2)); y = ((y - m1) / d1 * d0 + m0).clip(0, 255).astype(np.uint8)  # it likes to over-colour: bring every frame back to the drawn picture
         for k, a in enumerate(y): Image.fromarray(a).save(f'{out}/{name}/{k:03d}.png')
