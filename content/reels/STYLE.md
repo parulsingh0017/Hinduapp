@@ -11,6 +11,14 @@ The page now aims at everyone curious about the stories behind what Hindus do (a
 too), the market channels like toonpuranas and the_bharat_diaries reach. Where this section and the older rules
 below disagree, this section wins.
 
+- **The hook that works (from the Nachiketa reel: 40% skip rate, 99.7% non-followers):** a shocking line from
+  the hero's own family in the first second ("जा! मैंने तुझे मौत को दिया!", "माँ ने नदी में बहा दिया था!"), ideally
+  from a story most people don't know. Queue: Yayati (a father takes his son's youth), Dadhichi (the gods ask a sage
+  for his bones), Barbarik (Krishna asks a devotee for his head), Jarasandha (born in two halves), Gandhari (a mother
+  curses Krishna), Savitri (a wife follows Yama).
+- **Every reel ends with an easy comment** (one word: "दोस्त या परिवार?") **and a share line naming who to send it to**
+  ("उस दोस्त को भेजो जिसके लिए…"). The Nachiketa reel stalled at 1.4K with 0 shares: reach grows on shares.
+- **The audience is 18–34** (85% of the Nachiketa reel's viewers). Write for young adults; the children's frame is optional.
 - **Every reel answers a "…क्यों?" question** people actually have, about something they do or see: why sindoor on
   Hanuman, why a coconut is broken, why Ganesha is worshipped first. The children ask it in the first two seconds; the
   rishi answers with the story. Stories without a "why" get one (Kanha → why dahi handi).

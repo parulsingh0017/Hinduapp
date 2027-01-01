@@ -36,7 +36,7 @@ SENTENCE_END = ("।", "!", "?")
 
 SR = 24000
 # Takes per sentence; the one whose words and sounds both match best is kept.
-TAKES = 4
+TAKES = int(os.environ.get("CLONE_TAKES", "4"))  # CLONE_TAKES=3 for the lean daily format
 # Set CLONE_SEED to draw a fresh set of takes for lines that are still wrong (the cache keeps each set).
 SEED = int(os.environ.get("CLONE_SEED", "0"))
 # Children's lines, recorded by an adult or cloned (the model pulls a child's voice down toward an adult's), are

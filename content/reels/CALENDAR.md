@@ -10,6 +10,7 @@ Rule (see STYLE.md, "Variety"): no deity twice in a row, a new lesson and a new 
 | Tue 29 Dec 2026 | हनुमान अपनी शक्ति कैसे भूले? | Hanuman | believe in yourself | the shore before Lanka | promised in the Hanuman reel |
 | Jan 2027 | बूढ़ी माँ का एक वरदान (old woman's wish) | Ganesha | think of everyone in one wish | a village hut | for a later Sankashti; scenes drafted |
 | Wed 13 Jan 2027 | मकर संक्रांति, गंगा की कहानी (`2027-makar-sankranti`) | Ganga, Shiva | patience and effort | Himalaya, Ganga | built |
+| Jan 2027 | कर्ण: दोस्त या भाई? (`2027-01-karna`) | Karna (Mahabharata) | friendship vs family, a dilemma | the Ganga, the arena | building |
 
 Ideas not yet placed: Dhruv's star (Vishnu; find the Pole Star tonight), Shravan Kumar (parents; sad ending, older kids).
 
