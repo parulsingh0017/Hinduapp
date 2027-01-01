@@ -66,7 +66,7 @@ MOVES = {
  'caught': "The bride in the doorway takes half a step back and her shoulders rise with a sharp breath. The woman in green kisses the older man and slides her hand up his jacket.",
  'shock': "The bride presses her hand over her mouth, her eyes widen and fill with tears, she breathes fast, blinks and looks down.",
  'suspect': "The woman in the green dress straightens the older man's bow tie and speaks to him quietly with a sly smile, her lips and jaw moving clearly with every word. He smiles and nods.",
- 'tie': "The father straightens his tie, then speaks warmly, his lips and jaw moving clearly with every word, he smiles and his eyes grow wet.",
+ 'tie': "The father straightens his tie and speaks warmly with a smile, his lips and jaw moving clearly with every word. Then his smile slowly fades, he looks away and swallows, hiding something.",  # he knows: Part 2 tells why
  'cant': "The bride tries to keep smiling while her lips tremble, she opens her mouth to speak, stops, swallows, and a tear runs down her cheek.",
  'tell': "The bride speaks desperately to the groom, her lips and jaw moving clearly, shaking her head, gripping his arm. He listens without moving, his face cold.",
  'groom': "The groom looks straight ahead and speaks slowly and calmly, his lips and jaw moving clearly with every word, his eyes cold. He does not smile.",
