@@ -71,27 +71,29 @@ svg { position: absolute; inset: 0; width: 1080px; height: 1920px; filter: satur
 // silence: the music drops out. payoff: the loudest moment. Contact sounds are REEL.cues, at the end of the file.
 // Sources: Mahabharata, Udyoga Parva (Kunti and Karna by the Ganga; Karna's promise); Adi Parva (the arena, the crown of Anga).
 const BEATS = [
-  // Cold open: the shock in the story's own family, before you know whose story it is.
-  { scene: 'ganga', flash: true, poster: 'माँ ने नदी में बहा दिया था!', text: 'जिस माँ ने पैदा होते ही उसे नदी में बहा दिया… वो युद्ध से एक रात पहले लौट आई!', key: 'नदी' },
-  { scene: 'ganga', beat: 'kunti', text: 'गंगा किनारे माता कुंती आईं,', key: 'कुंती' },
-  { scene: 'ganga', beat: 'truth', text: 'बोलीं, कर्ण, तुम मेरे बेटे हो!', key: 'बेटे' },
-  { scene: 'split', beat: 'fight', text: 'कल जिनसे तुम लड़ोगे,', key: 'लड़ोगे' },
-  { scene: 'split', beat: 'offer', text: 'वो पांडव तुम्हारे भाई हैं।', key: 'भाई' },
-  { scene: 'split', beat: 'crown', text: 'उनके साथ आओ, राजा बनो!', key: 'राजा', sfx: 'shimmer' },
-  { scene: 'arena', beat: 'past', text: 'पर कर्ण को याद आया…', key: 'याद' },
-  { scene: 'arena', beat: 'mock', text: 'जब सबने सूत-पुत्र कहकर हँसी उड़ाई,', key: 'सूत-पुत्र' },
-  { scene: 'arena', beat: 'duryo', text: 'तब दुर्योधन ने उसे राजा बनाया,', key: 'दुर्योधन' },
-  { scene: 'arena', beat: 'friend', text: 'और गले लगाकर दोस्त कहा।', key: 'दोस्त', sfx: 'bell' },
-  { scene: 'split', beat: 'side1', text: 'एक तरफ़ भाई और राज,', key: 'भाई' },
-  { scene: 'split', beat: 'side2', text: 'दूसरी तरफ़ वो दोस्त, जिसने साथ दिया।', key: 'दोस्त' },
-  { scene: 'split', beat: 'pause', text: 'आप होते, तो क्या चुनते?', key: 'आप', silence: true },
-  { scene: 'split', beat: 'count', text: '', hold: 2.6, silence: true },
-  { scene: 'ganga', beat: 'answer', text: 'कर्ण बोले, माँ, मैं दोस्त को नहीं छोड़ सकता।', key: 'दोस्त' },
-  { scene: 'ganga', beat: 'promise', text: 'पर वचन देता हूँ,', key: 'वचन' },
-  { scene: 'ganga', beat: 'promise2', text: 'अर्जुन के सिवा किसी भाई को नहीं मारूँगा।', key: 'अर्जुन' },
-  { scene: 'ganga', beat: 'five', text: 'तुम्हारे पाँच बेटे हमेशा रहेंगे।', key: 'पाँच', sfx: 'shimmer', payoff: true },
-  { scene: 'ganga', beat: 'ask', text: 'आप किसे चुनते? दोस्त या परिवार?', key: 'दोस्त' },
-  { scene: 'ganga', beat: 'share', text: 'उस दोस्त को भेजो, जिसके लिए आप कर्ण बनोगे।', key: 'कर्ण' },
+  // Cold open: his own words to his mother, the night before the war. A shock in the first two seconds.
+  { scene: 'ganga', flash: true, poster: 'आज माँ कहने आई हो?', text: 'पैदा होते ही नदी में बहा दिया… और आज माँ कहने आई हो?', key: 'माँ' },
+  // Loops: every beat answers the last question and opens the next.
+  { scene: 'ganga', beat: 'kunti', text: 'सामने थीं माता कुंती… पांडवों की माँ!', key: 'पांडवों' },
+  { scene: 'ganga', beat: 'truth', text: 'यानी कल जिनसे कर्ण लड़ेगा, वो उसके सगे भाई हैं!', key: 'भाई' },
+  { scene: 'split', beat: 'fight', text: 'और कुंती ने एक ऐसा ऑफ़र दिया…', key: 'ऑफ़र' },
+  { scene: 'split', beat: 'offer', text: 'भाइयों के साथ आ जाओ,', key: 'भाइयों' },
+  { scene: 'split', beat: 'crown', text: 'और राजा बन जाओ!', key: 'राजा', sfx: 'shimmer' },
+  { scene: 'arena', beat: 'past', text: 'पर कर्ण की आँखों में आँसू थे…', key: 'आँसू' },
+  { scene: 'arena', beat: 'mock', text: 'जब दुनिया ने सूत-पुत्र कहकर ज़लील किया,', key: 'ज़लील' },
+  { scene: 'arena', beat: 'duryo', text: 'तब सिर्फ़ एक आदमी ने हाथ थामा…', key: 'एक' },
+  { scene: 'arena', beat: 'friend', text: 'दुर्योधन!', key: 'दुर्योधन!', sfx: 'bell' },
+  { scene: 'split', beat: 'side1', text: 'एक तरफ़ भाई और ताज,', key: 'ताज' },
+  { scene: 'split', beat: 'side2', text: 'दूसरी तरफ़ वो दोस्त।', key: 'दोस्त' },
+  { scene: 'split', beat: 'pause', text: 'आप होते, तो क्या करते?', key: 'आप', silence: true },
+  { scene: 'split', beat: 'count', text: '', hold: 2.4, silence: true },
+  { scene: 'ganga', beat: 'answer', text: 'कर्ण बोले, माँ, मैं दोस्त को नहीं छोड़ूँगा।', key: 'दोस्त' },
+  { scene: 'ganga', beat: 'promise', text: 'पर जाते-जाते एक ऐसा वादा किया, जिसकी कीमत उसने जान से चुकाई…', key: 'वादा' },
+  { scene: 'ganga', beat: 'promise2', text: 'अर्जुन के सिवा, किसी भाई को नहीं मारूँगा!', key: 'अर्जुन' },
+  { scene: 'ganga', beat: 'spared', text: 'और युद्ध में उसने चारों भाइयों को हराकर भी छोड़ दिया।', key: 'छोड़' },
+  { scene: 'ganga', beat: 'five', text: 'माँ, तुम्हारे पाँच बेटे हमेशा रहेंगे।', key: 'पाँच', sfx: 'shimmer', payoff: true },
+  { scene: 'ganga', beat: 'ask', text: 'दोस्त या परिवार, आप किसे चुनते?', key: 'दोस्त' },
+  { scene: 'ganga', beat: 'share', text: 'उस दोस्त को भेजो, जिसके लिए आप कर्ण बन जाओगे।', key: 'कर्ण' },
 ];
 const CAP_Y = { ganga: 300, split: 300, arena: 300 };
 const FPS = 30, LEAD = BEATS[0].flash ? 0 : 0.5, END_LEN = 5;
@@ -757,6 +759,7 @@ const draw = {
       flashCam = [lerp(1.5, 1.3, kc), lerp(60, 40, kc), lerp(-260, -200, kc)];
       t = at('truth') + 0.8 + t * 0.2;
     }
+    const speaking = !!flashCam;  // in the cold open, Karna says the line
     // Camera: wide on the river as he offers water to the sun; close on his face at the truth; back for the answer;
     // close on Kunti at the promise of five sons; wide again for the question to you.
     const [z, dx, dy] = keyed(t, [[0, [1.0, 0, 0]], [at('kunti'), [1.1, 80, -60], 1.2], [at('truth'), [1.8, -180, -85], 0.8], [at('answer'), [1.5, -120, -60], 1.0], [at('promise'), [1.25, 40, -120], 1.0], [at('five'), [1.7, 357, -233], 1.0], [at('ask'), [1.0, 0, 0], 1.4]]);
@@ -771,7 +774,7 @@ const draw = {
     const arghya = t < at('truth');
     const armsK = keyed(t, [[0, UP.flat()], [at('truth'), DOWN.flat(), 0.6], [at('answer'), [100, 80, 30, -30], 0.6], [at('promise'), FOLD.flat(), 0.8], [at('ask'), DOWN.flat(), 0.8]]);
     const moodK = t >= at('five') ? 'smile' : t >= at('answer') ? 'firm' : t >= at('truth') ? 'shock' : 'calm';
-    GA.karna.pose(t, { x: 640, y: 1520, s: 1, arms: [[armsK[0], armsK[1]], [armsK[2], armsK[3]]], mood: t >= at('truth') + 1.4 && t < at('answer') ? 'sad' : moodK, look: t >= at('kunti') + 0.6 ? -1 : 0, talk: t >= at('answer') && t < at('ask') && !(t >= at('five') && t < at('five') + 0.1), tear: t >= at('answer') && t < at('five') ? 0.9 : 0 });
+    GA.karna.pose(t, { x: 640, y: 1520, s: 1, arms: [[armsK[0], armsK[1]], [armsK[2], armsK[3]]], mood: speaking ? 'angry' : t >= at('truth') + 1.4 && t < at('answer') ? 'sad' : moodK, look: t >= at('kunti') + 0.6 || speaking ? -1 : 0, talk: speaking || (t >= at('answer') && t < at('ask') && !(t >= at('five') && t < at('five') + 0.1)), tear: t >= at('answer') && t < at('five') ? 0.9 : 0 });
     // the lota and the stream of water, while he offers it
     const hx = 640, hy = 1520 - 378 - 118;
     GA.lota.setAttribute('opacity', arghya ? 1 : 0);
@@ -781,7 +784,7 @@ const draw = {
     // Kunti walks in from the left, and stands with her hands folded; at the promise, she cries and smiles.
     const [kx, kb] = walk(t, at('kunti') - 0.2, 1.6, -260, 330);
     const moodQ = t >= at('five') ? 'laugh' : 'calm';
-    GA.kunti.pose(t, { x: kx, y: 1520 - kb, s: 0.95, arms: t >= at('truth') && t < at('answer') ? [[60, 10], [30, -10]] : [[60, -30], [120, 210]], mood: moodQ, tilt: 6, talk: t >= at('truth') && t < at('fight') });
+    GA.kunti.pose(t, { x: kx, y: 1520 - kb, s: 0.95, arms: t >= at('truth') && t < at('answer') ? [[60, 10], [30, -10]] : [[60, -30], [120, 210]], mood: moodQ, tilt: 6, talk: !speaking && t >= at('fight') - 2.5 && t < at('fight') });
     // the memory of the river, in the cold open and while she tells him
     const mem = t >= at('truth') && t < at('fight') ? ease(clamp((t - at('truth')) / 0.5)) : 0;
     GA.mem.setAttribute('opacity', mem.toFixed(2));

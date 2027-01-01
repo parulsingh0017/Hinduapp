@@ -16,6 +16,10 @@ below disagree, this section wins.
   from a story most people don't know. Queue: Yayati (a father takes his son's youth), Dadhichi (the gods ask a sage
   for his bones), Barbarik (Krishna asks a devotee for his head), Jarasandha (born in two halves), Gandhari (a mother
   curses Krishna), Savitri (a wife follows Yama).
+- **Loops, start to end (dopamine):** the first line is dialogue, first person, about seven words, a shock said to
+  someone close ("आज माँ कहने आई हो?", "मुझे तुम्हारा सिर चाहिए!"). Then every 5–7 seconds a beat answers the last
+  question and opens a new one ("…एक ऐसा ऑफ़र दिया", "पर असली खतरा तो…", "एक ऐसा वादा, जिसकी कीमत…"). No
+  backstory until the viewer wants it; save the real detail (the twist, Khatu Shyam) for the end as the last reward.
 - **Every reel ends with an easy comment** (one word: "दोस्त या परिवार?") **and a share line naming who to send it to**
   ("उस दोस्त को भेजो जिसके लिए…"). The Nachiketa reel stalled at 1.4K with 0 shares: reach grows on shares.
 - **The audience is 18–34** (85% of the Nachiketa reel's viewers). Write for young adults; the children's frame is optional.

@@ -70,25 +70,26 @@ svg { position: absolute; inset: 0; width: 1080px; height: 1920px; filter: satur
 // silence: the music drops out. payoff: the loudest moment. Contact sounds are REEL.cues, at the end of the file.
 // Sources: Skanda Purana (Maheshvara Khanda, Kaumarika Khanda) and the Khatu Shyam tradition of Rajasthan.
 const BEATS = [
-  // Cold open: a shock, before you know whose story it is.
-  { scene: 'camp', flash: true, poster: 'कृष्ण ने भक्त से उसका सिर माँग लिया!', text: 'कृष्ण ने अपने ही भक्त से… उसका सिर माँग लिया!', key: 'सिर' },
-  { scene: 'camp', beat: 'intro', text: 'ये थे बर्बरीक, भीम के पोते,', key: 'बर्बरीक' },
-  { scene: 'camp', beat: 'arrows', text: 'जिनके पास थे बस तीन बाण।', key: 'तीन' },
-  { scene: 'camp', beat: 'power', text: 'एक बाण, और पूरी सेना खत्म!', key: 'खत्म' },
-  { scene: 'peepal', beat: 'test', text: 'कृष्ण ने कहा, इस पीपल के सारे पत्ते छेदो।', key: 'पत्ते' },
-  { scene: 'peepal', beat: 'hide', text: 'और एक पत्ता अपने पैर के नीचे छिपा लिया।', key: 'छिपा' },
-  { scene: 'peepal', beat: 'shot', text: 'बाण ने हर पत्ता छेदा,', key: 'हर', sfx: 'whoosh' },
-  { scene: 'peepal', beat: 'hover', text: 'और कृष्ण के पैर पर आकर रुक गया!', key: 'रुक' },
-  { scene: 'camp', beat: 'vow', text: 'पर बर्बरीक का प्रण था,', key: 'प्रण' },
-  { scene: 'camp', beat: 'vow2', text: 'मैं हारने वाले की तरफ़ से लड़ूँगा।', key: 'हारने' },
-  { scene: 'camp', beat: 'problem', text: 'कृष्ण समझ गए, ऐसे तो कोई नहीं बचेगा।', key: 'कोई' },
-  { scene: 'camp', beat: 'ask', text: 'तब कृष्ण ने दान में माँगा, उसका सिर!', key: 'सिर', sfx: 'gong' },
+  // Cold open: Krishna's own words. A shock in the first two seconds.
+  { scene: 'camp', flash: true, poster: 'मुझे तुम्हारा सिर चाहिए!', text: 'कृष्ण बोले, मुझे दान में… तुम्हारा सिर चाहिए!', key: 'सिर' },
+  // Loops: every beat answers the last question and opens the next.
+  { scene: 'camp', beat: 'intro', text: 'और जिससे माँगा, वो महाभारत का सबसे ताक़तवर योद्धा था…', key: 'ताक़तवर' },
+  { scene: 'camp', beat: 'arrows', text: 'बर्बरीक, जिसके पास बस तीन बाण थे।', key: 'तीन' },
+  { scene: 'camp', beat: 'power', text: 'पर उन तीन बाणों से, पूरा युद्ध एक मिनट में खत्म!', key: 'मिनट' },
+  { scene: 'peepal', beat: 'test', text: 'कृष्ण ने परीक्षा ली, इस पीपल के सारे पत्ते छेदो।', key: 'पत्ते' },
+  { scene: 'peepal', beat: 'hide', text: 'और एक पत्ता चुपके से अपने पैर के नीचे दबा लिया…', key: 'चुपके' },
+  { scene: 'peepal', beat: 'shot', text: 'बाण चला, हर पत्ता छिद गया,', key: 'हर', sfx: 'whoosh' },
+  { scene: 'peepal', beat: 'hover', text: 'और आकर कृष्ण के पैर पर रुक गया!', key: 'रुक' },
+  { scene: 'camp', beat: 'vow', text: 'पर असली खतरा तो उसका प्रण था…', key: 'खतरा' },
+  { scene: 'camp', beat: 'vow2', text: 'जो हारेगा, मैं उसकी तरफ़ से लड़ूँगा!', key: 'हारेगा' },
+  { scene: 'camp', beat: 'problem', text: 'यानी वो बार-बार पक्ष बदलता, और अंत में कोई नहीं बचता।', key: 'कोई' },
+  { scene: 'camp', beat: 'ask', text: 'इसीलिए कृष्ण ने उसका सिर माँगा।', key: 'सिर', sfx: 'gong' },
   { scene: 'camp', beat: 'pause', text: 'आप होते, तो क्या करते?', key: 'आप', silence: true },
-  { scene: 'camp', beat: 'count', text: '', hold: 2.6, silence: true },
-  { scene: 'camp', beat: 'give', text: 'बर्बरीक ने हँसकर सिर दे दिया।', key: 'हँसकर', sfx: 'shimmer' },
-  { scene: 'camp', beat: 'wish', text: 'बस एक इच्छा थी, मुझे युद्ध देखना है।', key: 'देखना' },
-  { scene: 'hill', beat: 'hill', text: 'सिर पहाड़ी पर रखा गया, वहाँ से पूरा युद्ध देखा।', key: 'पहाड़ी' },
-  { scene: 'hill', beat: 'khatu', text: 'आज हम उन्हें खाटू श्याम कहते हैं!', key: 'खाटू', sfx: 'bell', payoff: true },
+  { scene: 'camp', beat: 'count', text: '', hold: 2.4, silence: true },
+  { scene: 'camp', beat: 'give', text: 'बर्बरीक मुस्कुराए, और सिर दे दिया।', key: 'मुस्कुराए', sfx: 'shimmer' },
+  { scene: 'camp', beat: 'wish', text: 'बस एक इच्छा रखी, मुझे पूरा युद्ध देखना है।', key: 'देखना' },
+  { scene: 'hill', beat: 'hill', text: 'पहाड़ी पर रखे सिर ने, पूरा महाभारत देखा।', key: 'पहाड़ी' },
+  { scene: 'hill', beat: 'khatu', text: 'और आज करोड़ों लोग उन्हें कहते हैं, खाटू श्याम!', key: 'खाटू', sfx: 'bell', payoff: true },
   { scene: 'hill', beat: 'slogan', text: 'हारे का सहारा, बाबा श्याम हमारा!', key: 'श्याम' },
   { scene: 'hill', beat: 'askc', text: 'आप बर्बरीक होते, तो सिर देते?', key: 'सिर' },
   { scene: 'hill', beat: 'share', text: 'ये उसे भेजो, जो खाटू श्याम जाता है।', key: 'खाटू' },
@@ -798,7 +799,7 @@ const draw = {
     CA.fireGlow.setAttribute('opacity', (0.3 + 0.08 * Math.sin(t * 9)).toFixed(2));
     const giving = t >= at('give');
     const kArms = t >= at('ask') ? ASK : t >= at('problem') ? THINK : DOWN;
-    CA.krishna.pose(t, { x: 330, y: 1520, s: 0.95, arms: kArms, mood: t >= at('give') ? 'sad' : t >= at('problem') ? 'firm' : 'smile', look: 1, talk: (t >= at('ask') && t < at('pause')) });
+    CA.krishna.pose(t, { x: 330, y: 1520, s: 0.95, arms: kArms, mood: t >= at('give') ? 'sad' : t >= at('problem') ? 'firm' : 'smile', look: 1, talk: !!flashCam || (t >= at('ask') && t < at('pause')) });
     const bArms = giving ? FOLD : t >= at('arrows') && t < at('vow') ? [[100, 80], [-100, -140]] : DOWN;
     const bMood = giving ? 'smile' : t >= at('ask') ? 'shock' : t >= at('vow') ? 'firm' : 'calm';
     const kneel = giving ? ease(clamp((t - at('give')) / 0.8)) : 0;
