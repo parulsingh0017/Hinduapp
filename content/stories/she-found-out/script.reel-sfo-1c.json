@@ -1,0 +1,71 @@
+{
+ "id": "sfo1c",
+ "lang": "en",
+ "title": "Ten Minutes Before",
+ "voice": "en",
+ "tail": 0.18,
+ "breath": 0.16,
+ "open": "",
+ "art": "clips",
+ "follow": [
+  "",
+  "",
+  ""
+ ],
+ "fiction": true,
+ "parts": [
+  {
+   "title": "",
+   "lines": [
+    {
+     "who": "groom",
+     "s": "groom",
+     "t": "You weren't supposed|to find out until after.",
+     "k": "until after"
+    },
+    {
+     "who": "bride",
+     "s": "caught",
+     "t": "Ten minutes before my wedding,|I caught my stepmother|kissing my groom's father.",
+     "k": "kissing"
+    },
+    {
+     "who": "step",
+     "s": "suspect",
+     "t": "After today,|nobody will ever suspect us.",
+     "k": "suspect us"
+    },
+    {
+     "who": "bride",
+     "s": "tie",
+     "t": "So I ran to my dad.",
+     "k": "my dad"
+    },
+    {
+     "who": "dad",
+     "s": "happy",
+     "t": "I haven't been this happy|since your mom died.",
+     "k": "this happy"
+    },
+    {
+     "who": "bride",
+     "s": "cant",
+     "t": "Could you tell him?|Because I couldn't.",
+     "k": "Could you"
+    },
+    {
+     "who": "bride",
+     "s": "tell",
+     "t": "So I told my groom. Everything.",
+     "k": "Everything"
+    },
+    {
+     "who": "bride",
+     "s": "calm",
+     "t": "He wasn't even surprised.|He just looked at me and said...",
+     "k": "and said"
+    }
+   ]
+  }
+ ]
+}
