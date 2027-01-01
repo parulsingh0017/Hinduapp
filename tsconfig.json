@@ -11,6 +11,10 @@
       ]
     }
   },
+  "exclude": [
+    "node_modules",
+    "khaata"
+  ],
   "include": [
     "**/*.ts",
     "**/*.tsx",

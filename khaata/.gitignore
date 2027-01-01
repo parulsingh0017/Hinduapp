@@ -1,0 +1,16 @@
+node_modules/
+.expo/
+dist/
+expo-env.d.ts
+*.tsbuildinfo
+/ios
+/android
+.DS_Store
+.env*.local
+
+# Personal eating history. Never commit it.
+food_history*.json
+
+# web preview build
+/preview
+/.preview-build

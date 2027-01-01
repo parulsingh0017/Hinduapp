@@ -1,0 +1,193 @@
+import { createContext, use, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { osmProvider, sampleProvider } from '../data/places';
+import { SAMPLE_HOME, sampleHistory } from '../data/sample';
+import { learn, placeKey, type Learned } from '../engine/learn';
+import type { Comparison, FoodState, MealEvent, Mode, Now, Place, Prefs, Saved, Verdict } from '../engine/types';
+import { nowFrom } from '../engine/util';
+import { storage, type Row } from './storage';
+
+/** A pick the user acted on. Asking about it next time is how meals get logged without effort. */
+export type Pending = { restaurant: string; dish: string | null; mode: Mode; date: string; at: number };
+type Kind = 'event' | 'verdict' | 'comparison' | 'saved' | 'setting' | 'places';
+type Settings = { prefs: Prefs; onboarded: boolean; sample: boolean; pending: Pending | null };
+type PlacesStatus = 'idle' | 'loading' | 'ready' | 'error';
+
+const EMPTY: FoodState = { events: [], verdicts: [], comparisons: [], saved: [], prefs: { diet: 'none', home: null, flavourNudge: {} } };
+const row = (kind: Kind, id: string, data: unknown): Row => ({ kind, id, data: JSON.stringify(data) });
+export const newId = (p: string) => `${p}_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
+
+type Food = {
+  ready: boolean;
+  failed: string | null;
+  state: FoodState;
+  learned: Learned;
+  now: Now;
+  places: Place[];
+  placesStatus: PlacesStatus;
+  credit: string | null;
+  onboarded: boolean;
+  sample: boolean;
+  pending: Pending | null;
+  addEvents: (e: MealEvent[]) => void;
+  updateEvent: (id: string, p: Partial<MealEvent>) => void;
+  addVerdicts: (v: Verdict[]) => void;
+  removeRecords: (ids: { events?: string[]; verdicts?: string[] }) => void;
+  addComparison: (c: Comparison) => void;
+  toggleSaved: (p: Place) => void;
+  setPrefs: (p: Partial<Prefs>) => void;
+  /** True once enough time has passed to have eaten there. */
+  pendingDue: boolean;
+  setPending: (p: Omit<Pending, 'at'> | null) => void;
+  finishOnboarding: () => void;
+  startSample: () => void;
+  loadPlaces: (home: NonNullable<Prefs['home']>) => Promise<Place[]>;
+  reset: () => Promise<void>;
+};
+const Ctx = createContext<Food | null>(null);
+export const useFood = () => {
+  const v = use(Ctx);
+  if (!v) throw new Error('useFood needs FoodProvider');
+  return v;
+};
+
+export function FoodProvider({ children }: { children: ReactNode }) {
+  const [ready, setReady] = useState(false);
+  const [failed, setFailed] = useState<string | null>(null);
+  const [state, setState] = useState<FoodState>(EMPTY);
+  const [flags, setFlags] = useState<Omit<Settings, 'prefs'>>({ onboarded: false, sample: false, pending: null });
+  const [places, setPlaces] = useState<Place[]>([]);
+  const [placesStatus, setPlacesStatus] = useState<PlacesStatus>('idle');
+  const [now, setNow] = useState<Now>(() => nowFrom(new Date()));
+  const [clock, setClock] = useState(() => Date.now());
+
+  const write = useCallback((job: Promise<void>) => void job.catch(() => setFailed('Could not save to this phone. Check free storage.')), []);
+  const put = useCallback((rows: Row[]) => write(storage.put(rows)), [write]);
+
+  useEffect(() => {
+    const t = setInterval(() => {
+      const n = nowFrom(new Date());
+      setClock(Date.now());
+      setNow((o) => (o.date === n.date && o.hour === n.hour ? o : n));
+    }, 60_000);
+    return () => clearInterval(t);
+  }, []);
+
+  useEffect(() => {
+    storage.all().then(
+      (rows) => {
+        const of = <T,>(k: Kind) => rows.filter((r) => r.kind === k).map((r) => JSON.parse(r.data) as T);
+        const setting = (id: string) => {
+          const r = rows.find((x) => x.kind === 'setting' && x.id === id);
+          return r ? JSON.parse(r.data) : undefined;
+        };
+        setState({ events: of('event'), verdicts: of('verdict'), comparisons: of('comparison'), saved: of('saved'), prefs: { ...EMPTY.prefs, ...setting('prefs') } });
+        setFlags({ onboarded: !!setting('onboarded'), sample: !!setting('sample'), pending: setting('pending') ?? null });
+        const cached = of<Place[]>('places')[0];
+        if (cached) {
+          setPlaces(cached);
+          setPlacesStatus('ready');
+        }
+        setReady(true);
+      },
+      () => {
+        setFailed('Could not open your khaata on this phone.');
+        setReady(true);
+      },
+    );
+  }, []);
+
+  const learned = useMemo(() => learn(state, now), [state, now]);
+
+  const value: Food = {
+    ready, failed, state, learned, now, places, placesStatus, ...flags,
+    credit: places.length ? (flags.sample ? sampleProvider.credit : osmProvider.credit) : null,
+    addEvents(e) {
+      setState((s) => ({ ...s, events: [...s.events, ...e] }));
+      put(e.map((x) => row('event', x.id, x)));
+    },
+    updateEvent(id, p) {
+      const old = state.events.find((e) => e.id === id);
+      if (!old) return;
+      const next = { ...old, ...p };
+      setState((s) => ({ ...s, events: s.events.map((e) => (e.id === id ? next : e)) }));
+      put([row('event', id, next)]);
+    },
+    addVerdicts(v) {
+      const ids = new Set(v.map((x) => x.id));
+      setState((s) => ({ ...s, verdicts: [...s.verdicts.filter((x) => !ids.has(x.id)), ...v] }));
+      put(v.map((x) => row('verdict', x.id, x)));
+    },
+    removeRecords({ events = [], verdicts = [] }) {
+      setState((s) => ({ ...s, events: s.events.filter((e) => !events.includes(e.id)), verdicts: s.verdicts.filter((v) => !verdicts.includes(v.id)) }));
+      if (events.length) write(storage.remove('event', events));
+      if (verdicts.length) write(storage.remove('verdict', verdicts));
+    },
+    addComparison(c) {
+      setState((s) => ({ ...s, comparisons: [...s.comparisons, c] }));
+      put([row('comparison', c.id, c)]);
+    },
+    toggleSaved(p) {
+      const key = placeKey(p.name);
+      if (state.saved.some((s) => placeKey(s.place.name) === key)) {
+        setState((s) => ({ ...s, saved: s.saved.filter((x) => placeKey(x.place.name) !== key) }));
+        write(storage.remove('saved', [key]));
+      } else {
+        const s: Saved = { place: p, date: now.date };
+        setState((o) => ({ ...o, saved: [...o.saved, s] }));
+        put([row('saved', key, s)]);
+      }
+    },
+    setPrefs(p) {
+      const next = { ...state.prefs, ...p };
+      setState((s) => ({ ...s, prefs: next }));
+      put([row('setting', 'prefs', next)]);
+    },
+    pendingDue: !!flags.pending && clock - flags.pending.at > 45 * 60_000,
+    setPending(p) {
+      const next = p && { ...p, at: Date.now() };
+      setFlags((f) => ({ ...f, pending: next }));
+      put([row('setting', 'pending', next)]);
+    },
+    finishOnboarding() {
+      setFlags((f) => ({ ...f, onboarded: true }));
+      put([row('setting', 'onboarded', true)]);
+    },
+    startSample() {
+      const events = sampleHistory(now.date);
+      const prefs: Prefs = { ...EMPTY.prefs, home: SAMPLE_HOME };
+      setState({ ...EMPTY, events, prefs });
+      setFlags((f) => ({ ...f, sample: true }));
+      void sampleProvider.near(SAMPLE_HOME, 10).then((ps) => {
+        setPlaces(ps);
+        setPlacesStatus('ready');
+        put([row('places', 'near', ps)]);
+      });
+      put([...events.map((e) => row('event', e.id, e)), row('setting', 'prefs', prefs), row('setting', 'sample', true)]);
+    },
+    async loadPlaces(home) {
+      const prefs = { ...state.prefs, home };
+      setState((s) => ({ ...s, prefs: { ...s.prefs, home } }));
+      put([row('setting', 'prefs', prefs)]);
+      setPlacesStatus('loading');
+      try {
+        const ps = await osmProvider.near(home, 6);
+        setPlaces(ps);
+        setPlacesStatus(ps.length ? 'ready' : 'error');
+        if (ps.length) put([row('places', 'near', ps)]);
+        return ps;
+      } catch {
+        setPlacesStatus('error');
+        return [];
+      }
+    },
+    async reset() {
+      await storage.clear();
+      setState(EMPTY);
+      setFlags({ onboarded: false, sample: false, pending: null });
+      setPlaces([]);
+      setPlacesStatus('idle');
+      setFailed(null);
+    },
+  };
+  return <Ctx value={value}>{children}</Ctx>;
+}
