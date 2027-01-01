@@ -20,7 +20,10 @@ export default function Start() {
     const found = await loadPlaces(city);
     if (!found.length) return setFailed(true);
     if (onboarded) router.back();
-    else router.replace('/deck');
+    else {
+      finishOnboarding();
+      router.replace('/');
+    }
   };
   const manual = () => {
     if (!onboarded) finishOnboarding();

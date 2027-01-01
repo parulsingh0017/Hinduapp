@@ -3,19 +3,21 @@ import { osmProvider, sampleProvider } from '../data/places';
 import { SAMPLE_HOME, sampleHistory } from '../data/sample';
 import { learn, placeKey, type Learned } from '../engine/learn';
 import type { Comparison, FoodState, MealEvent, Mode, Now, Place, Prefs, Saved, Verdict } from '../engine/types';
+import type { GroupSession, PastGroup } from '../engine/group';
 import { daysBetween, nowFrom } from '../engine/util';
 import { storage, type Row } from './storage';
 
 /** A pick the user acted on. Asking about it next time is how meals get logged without effort. */
-export type Pending = { restaurant: string; dish: string | null; mode: Mode; date: string; at: number };
+export type Pending = { restaurant: string; dish: string | null; mode: Mode; date: string; at: number; companions?: string | null };
 type Kind = 'event' | 'verdict' | 'comparison' | 'saved' | 'setting' | 'places';
 /** Places and dishes swiped away, with the day. They come back after a week: a skip is not a dislike. */
 type Skips = Record<string, string>;
 const SKIP_DAYS = 7;
-type Settings = { prefs: Prefs; onboarded: boolean; sample: boolean; pending: Pending | null; skips: Skips };
+type Settings = { prefs: Prefs; onboarded: boolean; sample: boolean; pending: Pending | null; skips: Skips; group: GroupSession | null; pastGroups: PastGroup[] };
 type PlacesStatus = 'idle' | 'loading' | 'ready' | 'error';
 
 const EMPTY: FoodState = { events: [], verdicts: [], comparisons: [], saved: [], prefs: { diet: 'none', home: null, flavourNudge: {} } };
+const NO_FLAGS: Omit<Settings, 'prefs'> = { onboarded: false, sample: false, pending: null, skips: {}, group: null, pastGroups: [] };
 const row = (kind: Kind, id: string, data: unknown): Row => ({ kind, id, data: JSON.stringify(data) });
 export const newId = (p: string) => `${p}_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
 
@@ -43,6 +45,11 @@ type Food = {
   setPending: (p: Omit<Pending, 'at'> | null) => void;
   skips: Skips;
   skip: (keys: string | string[], on: boolean) => void;
+  /** The plan being decided now. Kept on the phone, so replies can come in over hours. */
+  group: GroupSession | null;
+  setGroup: (g: GroupSession | null) => void;
+  pastGroups: PastGroup[];
+  addPastGroup: (g: PastGroup) => void;
   finishOnboarding: () => void;
   startSample: () => void;
   loadPlaces: (home: NonNullable<Prefs['home']>) => Promise<Place[]>;
@@ -59,7 +66,7 @@ export function FoodProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState<string | null>(null);
   const [state, setState] = useState<FoodState>(EMPTY);
-  const [flags, setFlags] = useState<Omit<Settings, 'prefs'>>({ onboarded: false, sample: false, pending: null, skips: {} });
+  const [flags, setFlags] = useState<Omit<Settings, 'prefs'>>(NO_FLAGS);
   const [places, setPlaces] = useState<Place[]>([]);
   const [placesStatus, setPlacesStatus] = useState<PlacesStatus>('idle');
   const [now, setNow] = useState<Now>(() => nowFrom(new Date()));
@@ -86,7 +93,7 @@ export function FoodProvider({ children }: { children: ReactNode }) {
           return r ? JSON.parse(r.data) : undefined;
         };
         setState({ events: of('event'), verdicts: of('verdict'), comparisons: of('comparison'), saved: of('saved'), prefs: { ...EMPTY.prefs, ...setting('prefs') } });
-        setFlags({ onboarded: !!setting('onboarded'), sample: !!setting('sample'), pending: setting('pending') ?? null, skips: setting('skips') ?? {} });
+        setFlags({ onboarded: !!setting('onboarded'), sample: !!setting('sample'), pending: setting('pending') ?? null, skips: setting('skips') ?? {}, group: setting('group') ?? null, pastGroups: setting('pastGroups') ?? [] });
         const cached = of<Place[]>('places')[0];
         if (cached) {
           setPlaces(cached);
@@ -161,6 +168,15 @@ export function FoodProvider({ children }: { children: ReactNode }) {
       setFlags((f) => ({ ...f, skips: next }));
       put([row('setting', 'skips', next)]);
     },
+    setGroup(g) {
+      setFlags((f) => ({ ...f, group: g }));
+      put([row('setting', 'group', g)]);
+    },
+    addPastGroup(g) {
+      const next = [...flags.pastGroups.filter((x) => x.id !== g.id), g].slice(-50);
+      setFlags((f) => ({ ...f, pastGroups: next }));
+      put([row('setting', 'pastGroups', next)]);
+    },
     finishOnboarding() {
       setFlags((f) => ({ ...f, onboarded: true }));
       put([row('setting', 'onboarded', true)]);
@@ -196,7 +212,7 @@ export function FoodProvider({ children }: { children: ReactNode }) {
     async reset() {
       await storage.clear();
       setState(EMPTY);
-      setFlags({ onboarded: false, sample: false, pending: null, skips: {} });
+      setFlags(NO_FLAGS);
       setPlaces([]);
       setPlacesStatus('idle');
       setFailed(null);

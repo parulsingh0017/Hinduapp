@@ -26,7 +26,7 @@ export const parseOsm = (elements: OsmElement[]): Place[] =>
       const place: Place = {
         id: `osm:${e.type}/${e.id}`, name, area: t['addr:suburb'] ?? t['addr:neighbourhood'] ?? null, lat, lng,
         cuisines: (t.cuisine ?? '').split(';').map((c) => c.trim()).filter(Boolean), dishes: [], priceForTwo: null, moods: [],
-        pureVeg: veg === 'only' ? true : veg ? false : null, vegOptions: yes(veg), jain: yes(t['diet:jain']), source: 'osm',
+        pureVeg: veg === 'only' ? true : veg ? false : null, vegOptions: yes(veg), jain: yes(t['diet:jain']), hours: t.opening_hours ?? null, source: 'osm',
       };
       // Well-documented places tend to be the better known ones, which suits the card deck.
       return [{ place, detail: Object.keys(t).length }];

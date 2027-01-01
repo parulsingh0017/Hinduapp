@@ -35,6 +35,7 @@ const rows: Row[] = [
 ];
 export const SAMPLE_PLACES: Place[] = rows.map(([name, area, dy, dx, cuisines, dishes, priceForTwo, moods, pureVeg, jain], i) => ({
   id: `sample:${i}`, name, area, lat: SAMPLE_HOME.lat + dy / 111, lng: SAMPLE_HOME.lng + dx / 108, cuisines, dishes, priceForTwo, moods, pureVeg, vegOptions: true, jain, source: 'sample',
+  hours: moods.includes('quick') ? '08:00-23:30' : i % 3 ? '12:00-15:30,18:30-23:30' : 'Mo-Su 12:00-00:30',
 }));
 
 /** A repeatable made-up year of eating, with real-life mess: habits, a dropped favourite, a party order, a cancellation. */

@@ -1,15 +1,16 @@
 import { router } from 'expo-router';
 import { useRef, useState } from 'react';
-import { View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { photoForPlace, photoNote } from '../data/photos';
 import { cravingLabel } from '../engine/flavours';
 import { hasVisited, placeKey } from '../engine/learn';
-import { placeCravings, placeFlavour } from '../engine/picks';
+import { placeCravings } from '../engine/picks';
 import type { Place } from '../engine/types';
 import { UNDATED } from '../engine/util';
 import { newId, useFood } from '../store/food';
 import { Btn, Card, Screen, T } from '../ui/kit';
+import { ON_PHOTO, Photo, Shade } from '../ui/Photo';
 import { SwipeCard, UnderCard, type Direction, type SwipeHandle } from '../ui/SwipeCard';
-import { Thali } from '../ui/Thali';
 import { VerdictFlow } from '../ui/VerdictFlow';
 
 export default function Deck() {
@@ -41,12 +42,14 @@ export default function Deck() {
         <T c="soft">{been ? 'These will not be suggested as new places again' : 'No places you know in this set. Picks will start as guesses and improve as you log'}</T>
       </Screen>
     );
-  const face = (p: Place, size: number) => (
-    <View style={{ flex: 1, padding: 24, gap: 20, alignItems: 'center', justifyContent: 'center' }}>
-      <Thali flavour={placeFlavour(p)} size={size} />
-      <View style={{ gap: 4, alignItems: 'center' }}>
-        <T s="title" w="semi" numberOfLines={2} style={{ textAlign: 'center' }}>{p.name}</T>
-        <T c="soft" numberOfLines={2} style={{ textAlign: 'center' }}>{[placeCravings(p).slice(0, 3).map(cravingLabel).join(', '), p.area].filter(Boolean).join(' · ') || 'Kind of food not listed'}</T>
+  const face = (p: Place) => (
+    <View style={{ flex: 1, justifyContent: 'flex-end' }}>
+      <Photo src={photoForPlace(p).src} style={StyleSheet.absoluteFill} />
+      <Shade />
+      <View style={{ padding: 20, gap: 4 }}>
+        <T s="display" w="semi" numberOfLines={2} style={{ color: ON_PHOTO.text }}>{p.name}</T>
+        <T numberOfLines={2} style={{ color: ON_PHOTO.text }}>{[placeCravings(p).slice(0, 3).map(cravingLabel).join(', '), p.area].filter(Boolean).join(' · ') || 'Kind of food not listed'}</T>
+        <T s="tiny" style={{ color: ON_PHOTO.soft }}>{photoNote(photoForPlace(p))}</T>
       </View>
     </View>
   );
@@ -60,7 +63,7 @@ export default function Deck() {
     return (
       <Screen>
         {top}
-        <Card style={{ height: 240, padding: 0 }}>{face(card, 112)}</Card>
+        <Card style={{ height: 240, padding: 0, overflow: 'hidden' }}>{face(card)}</Card>
         <T s="head" w="medium">How was it?</T>
         <VerdictFlow key={card.id} restaurant={card.name} dish={null} mode="dine_in" onDone={() => count(1)} />
         <Btn kind="quiet" label="Been, can’t remember" onPress={() => {
@@ -73,8 +76,8 @@ export default function Deck() {
     <Screen fixed>
       {top}
       <View style={{ flex: 1, marginBottom: 12 }}>
-        {cards[i + 1] ? <UnderCard key={`u${i}`}>{face(cards[i + 1], 184)}</UnderCard> : null}
-        <SwipeCard key={card.id} ref={swiper} labels={{ right: 'Been', left: 'Not been', up: 'Want to go' }} onSwipe={answer}>{face(card, 184)}</SwipeCard>
+        {cards[i + 1] ? <UnderCard key={`u${i}`}>{face(cards[i + 1])}</UnderCard> : null}
+        <SwipeCard key={card.id} ref={swiper} labels={{ right: 'Been', left: 'Not been', up: 'Want to go' }} onSwipe={answer}>{face(card)}</SwipeCard>
       </View>
       <View style={{ flexDirection: 'row', gap: 8 }}>
         <Btn style={{ flex: 1 }} label="Not been" onPress={() => swiper.current?.swipe('left')} />

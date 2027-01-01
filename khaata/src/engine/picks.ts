@@ -11,12 +11,23 @@ export type Rejection = { key: string; restaurant: string; craving: string | nul
 export type OutContext = {
   occasion?: Occasion | null; mood?: Mood | null; area?: string | null; maxPriceForTwo?: number | null;
   /** Dietary need of anyone at the table. The stricter of this and the user's own applies. */
-  diet?: Diet; favourites?: boolean; near?: { lat: number; lng: number } | null; rejected?: Rejection[];
+  diet?: Diet; favourites?: boolean;
+  /** Only these kinds of food, or only places saved for later. */
+  only?: string[] | null; savedOnly?: boolean; near?: { lat: number; lng: number } | null; rejected?: Rejection[];
 };
 
 const WEIGHTS = { taste: 0.45, context: 0.2, distance: 0.15, novelty: 0.1, saved: 0.1 } as const;
+/**
+ * What people tend to eat on an occasion. A weak hint, used only where the source says
+ * nothing about a place's mood, and never given as a reason.
+ */
+const SUITS: Partial<Record<Occasion, string[]>> = {
+  date: ['pasta', 'japanese', 'thai', 'korean', 'pizza', 'cafe'], family: ['north', 'thali', 'dosa', 'biryani', 'andhra', 'kerala', 'seafood'],
+  office: ['north', 'biryani', 'thali', 'chinese', 'pizza'], friends: ['pizza', 'kebab', 'chinese', 'burger', 'biryani', 'momo', 'chaat', 'mexican', 'korean'],
+  solo: ['dosa', 'japanese', 'burger', 'cafe', 'roll', 'momo', 'salad'], celebration: ['north', 'seafood', 'kebab', 'pasta', 'japanese'],
+};
 const STRICT: Diet[] = ['none', 'veg', 'pure_veg', 'jain'];
-const stricter = (a: Diet, b: Diet) => (STRICT.indexOf(a) > STRICT.indexOf(b) ? a : b);
+export const stricter = (a: Diet, b: Diet) => (STRICT.indexOf(a) > STRICT.indexOf(b) ? a : b);
 
 /** Places never change once loaded, so their food is worked out once. A city can hold hundreds. */
 const once = <T,>(f: (p: Place) => T) => {
@@ -104,6 +115,8 @@ export function scoreOut(places: Place[], l: Learned, state: FoodState, now: Now
     if (gone.has(key) || visited !== !!ctx.favourites) return [];
     if (isBanned(l, place.name, 'dine_in') || !fitsDiet(place, diet)) return [];
     if (ctx.favourites && ![stat?.verdict.dine_in, ...(stat?.history ?? [])].some((v) => v?.value === 'loved' && v.mode === 'dine_in')) return [];
+    if (ctx.only && !cravings.some((c) => ctx.only!.includes(c))) return [];
+    if (ctx.savedOnly && !state.saved.some((s) => placeKey(s.place.name) === key)) return [];
     if (ctx.area && place.area !== ctx.area) return [];
     if (place.priceForTwo != null && place.priceForTwo > maxPrice) return [];
     if (km != null && km > maxKm) return [];
@@ -115,7 +128,8 @@ export function scoreOut(places: Place[], l: Learned, state: FoodState, now: Now
     const sim = flavour && target ? similarity(flavour, target) : 0.5;
     const taste = 0.75 * best + 0.25 * sim;
     const wants = [ctx.occasion, ctx.mood].filter((x): x is Occasion | Mood => !!x);
-    const context = wants.length && place.moods.length ? wants.filter((w) => place.moods.includes(w)).length / wants.length : 0.5;
+    const context = wants.length && place.moods.length ? wants.filter((w) => place.moods.includes(w)).length / wants.length
+      : ctx.occasion && cravings.length ? (SUITS[ctx.occasion]?.includes(cravings[0]) ? 0.75 : 0.35) : 0.5;
     const distance = km == null ? 0.5 : 1 / (1 + (km / 5) ** 2);
     const gap = cravings[0] && l.lastCraving.get(cravings[0]) ? daysBetween(l.lastCraving.get(cravings[0])!, now.date) : 30;
     const novelty = clamp(gap / 14);
@@ -203,6 +217,14 @@ export const deckOut = (places: Place[], l: Learned, state: FoodState, now: Now,
   deal((rejected) => picksOut(places, l, state, now, { ...ctx, rejected }), ctx.rejected ?? [], size);
 export const deckIn = (places: Place[], l: Learned, state: FoodState, now: Now, ctx: InContext = {}, size = 15) =>
   deal((rejected) => picksIn(places, l, state, now, { ...ctx, rejected }), ctx.rejected ?? [], size);
+
+/** Somewhere sweet within a short walk or drive of where they are eating. */
+export function sweetNearby(places: Place[], l: Learned, state: FoodState, now: Now, from: Place | null, diet: Diet = 'none'): Pick | null {
+  if (from?.lat == null || from.lng == null || placeCravings(from).includes('dessert')) return null;
+  const near = { lat: from.lat, lng: from.lng };
+  const best = [false, true].flatMap((favourites) => scoreOut(places, l, state, now, { near, diet, favourites, only: ['dessert'] })).filter((s) => s.km != null && s.km <= 2 && s.place.name !== from.name).sort((a, b) => a.km! - b.km!)[0];
+  return best ? toPick(best, 'match', 'Dessert') : null;
+}
 
 /** When the first choice is full or closed: the best remaining place within reach of it. */
 export function nextBestNearby(places: Place[], l: Learned, state: FoodState, now: Now, from: Pick, ctx: OutContext = {}): Pick | null {

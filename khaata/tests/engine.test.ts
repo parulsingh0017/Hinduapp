@@ -7,10 +7,13 @@ import { cravingOfDish, dishBreaksDiet } from '../src/engine/flavours';
 import { toExport } from '../src/engine/exportFile';
 import { parseImport } from '../src/engine/importer';
 import { hasVisited, learn } from '../src/engine/learn';
-import { deckIn, deckOut, explore, nextBestNearby, picksIn, picksOut, scoreOut } from '../src/engine/picks';
+import { deckIn, deckOut, explore, nextBestNearby, picksIn, picksOut, scoreOut, sweetNearby } from '../src/engine/picks';
+import { askText, owed, result, tableDiet, tellText, type GroupSession, type PastGroup } from '../src/engine/group';
+import { openState } from '../src/engine/hours';
+import { PLANS } from '../src/engine/plans';
 import { quizCards } from '../src/engine/quiz';
 import { signals } from '../src/engine/signals';
-import type { FoodState, MealEvent, Pick, Place, Verdict } from '../src/engine/types';
+import type { Diet, FoodState, MealEvent, Pick, Place, Verdict } from '../src/engine/types';
 import { addDays, norm, UNDATED } from '../src/engine/util';
 
 const now = { date: '2027-01-01', hour: 20 };
@@ -200,4 +203,76 @@ test('dish names map to the right food', () => {
 test('the offline test refuses to judge too little history', () => {
   assert.equal(backtest(state({ events: [ev('A', 'Pizza', 1)] })).ok, false);
   assert.equal(backtest(state({ events: sampleHistory(now.date) })).ok, true);
+});
+
+const party = (votes: Record<string, string>, diets: Partial<Record<string, Diet>> = {}): GroupSession => {
+  const cards = deckOut(SAMPLE_PLACES, learn(rich(), now), rich(), now, { occasion: 'friends' }, 4);
+  const V = { n: 'no', y: 'yes', l: 'love' } as const;
+  return {
+    id: 'g1', date: now.date, when: 'tonight', budget: null, seen: [], cards, members: Object.keys(votes).map((name) => ({ name, diet: diets[name] ?? 'none' })),
+    votes: Object.fromEntries(Object.entries(votes).filter(([, v]) => v).map(([name, v]) => [name, Object.fromEntries(cards.map((c, i) => [c.key, V[v[i] as 'n']]))])),
+  };
+};
+test('a group match is the place most people said yes to', () => {
+  const s = party({ You: 'lynn', Riya: 'nyyn', Aman: 'nyyn' });
+  const r = result(s);
+  assert.equal(r.ranked[0].pick.key, s.cards[1].key);
+  assert.ok(r.ranked[0].everyone);
+  assert.ok(!r.ranked.some((x) => x.pick.key === s.cards[3].key), 'nobody wanted the last one');
+});
+test('unfinished voters are waited for, not counted as a no', () => {
+  const r = result(party({ You: 'ynnn', Riya: 'ynnn', Aman: '' }));
+  assert.deepEqual(r.waiting, ['Aman']);
+  assert.ok(r.ranked[0].everyone);
+  assert.equal(result(party({ You: 'nnnn', Riya: 'nnnn' })).ranked.length, 0);
+  assert.equal(result(party({ You: 'ynnn', Riya: '' })).ranked[0].everyone, false, 'one person is not a group');
+});
+test('whoever gave way last time settles a tie, but cannot beat a bigger group', () => {
+  const past: PastGroup[] = [{ id: 'p1', date: '2026-12-20', members: ['You', 'Riya'], restaurant: 'X', gaveWay: ['Riya'] }];
+  const tie = party({ You: 'ynnn', Riya: 'nynn' });
+  assert.equal(result(tie).ranked[0].pick.key, tie.cards[0].key);
+  assert.equal(result(tie, past).ranked[0].pick.key, tie.cards[1].key);
+  assert.deepEqual(result(tie, past).tieBreak, ['Riya']);
+  const more = party({ You: 'ynnn', Riya: 'nynn', Aman: 'ynnn' });
+  assert.equal(result(more, past).ranked[0].pick.key, more.cards[0].key);
+  const later = [...past, { id: 'p2', date: '2026-12-27', members: ['You', 'Riya'], restaurant: 'Y', gaveWay: ['You'] }];
+  assert.deepEqual(owed(['You', 'Riya'], later), ['You']);
+});
+test('the strictest diet at the table decides, and never lets an unknown place through', () => {
+  const diet = tableDiet([{ name: 'You', diet: 'none' }, { name: 'A', diet: 'veg' }, { name: 'B', diet: 'jain' }]);
+  assert.equal(diet, 'jain');
+  const d = deckOut([...SAMPLE_PLACES, place('Mystery', { cuisines: ['pizza'] })], learn(rich(), now), rich(), now, { diet }, 8);
+  assert.ok(d.length && d.every((p) => p.place?.jain === true));
+});
+test('the group message numbers every card', () => {
+  const s = party({ You: 'ynnn', Riya: 'ynnn' });
+  const text = askText(s);
+  s.cards.forEach((c, i) => assert.ok(text.includes(`${i + 1}. ${c.title}`)));
+  assert.match(tellText(s, result(s).ranked[0]), /All 2 of us said yes/);
+});
+test('opening hours: common forms are read, past midnight works, and odd ones stay unknown', () => {
+  const at = (h: string, hour: number, date = '2027-01-01') => openState(h, { date, hour });
+  assert.deepEqual(at('Mo-Su 12:00-23:00', 20), { open: true, text: 'Open until 11 pm' });
+  assert.deepEqual(at('12:00-15:30,18:30-23:30', 16), { open: false, text: 'Opens at 6:30 pm' });
+  assert.deepEqual(at('18:00-02:00', 1), { open: true, text: 'Open until 2 am' });
+  assert.equal(at('Mo-Th 10:00-22:00; Fr off', 12)?.open, false);
+  assert.equal(at('24/7', 4)?.text, 'Open all day');
+  for (const odd of ['sunrise-sunset', 'Mo-Fr 10:00+', 'PH off', '', 'by appointment']) assert.equal(at(odd, 12), null, odd);
+});
+test('every plan gives cards on the sample, and plans still differ when a source has no moods', () => {
+  const s = rich();
+  s.saved = [{ place: SAMPLE_PLACES[12], date: now.date }];
+  const l = learn(s, now);
+  for (const p of PLANS.filter((x) => x.id !== 'visitor' || l.places.size)) assert.ok(deckOut(SAMPLE_PLACES, l, s, now, p.ctx, 5).length > 0, p.id);
+  const bare = SAMPLE_PLACES.map((p) => ({ ...p, moods: [] }));
+  const top = (id: string) => deckOut(bare, l, s, now, PLANS.find((p) => p.id === id)!.ctx, 5).map((p) => p.key).join();
+  assert.notEqual(top('date'), top('office'));
+  assert.ok(deckOut(bare, l, s, now, { occasion: 'date' }, 6).every((p) => p.reason.factor !== 'context'), 'a hint is never given as a reason');
+});
+test('dessert after dinner is close by', () => {
+  const s = rich();
+  const from = SAMPLE_PLACES.find((p) => p.name === 'Tin Roof Biryani')!;
+  const d = sweetNearby(SAMPLE_PLACES, learn(s, now), s, now, from);
+  assert.equal(d?.title, 'Kulfi & Co');
+  assert.ok(d!.km! <= 2);
 });

@@ -1,12 +1,12 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
+import { photoFor } from '../data/photos';
 import { quizCards } from '../engine/quiz';
-import { cravingFlavour, flavourOfDish } from '../engine/flavours';
 import { placeKey } from '../engine/learn';
 import { useFood } from '../store/food';
 import { Btn, Card, Screen, T } from '../ui/kit';
-import { Thali } from '../ui/Thali';
+import { Photo } from '../ui/Photo';
 import { VerdictFlow } from '../ui/VerdictFlow';
 
 export default function Quiz() {
@@ -29,8 +29,6 @@ export default function Quiz() {
         <T c="soft">{answered ? 'What you said counts for more than how often you ordered' : 'Questions come from your order history. Rate meals as you go and it will learn from those'}</T>
       </Screen>
     );
-  const top = card.dish ?? card.events.flatMap((e) => e.items)[0]?.name;
-  const flavour = (top && flavourOfDish(top)) || cravingFlavour(learned.places.get(placeKey(card.restaurant))?.cravings[0] ?? null);
   const group = card.kind === 'group';
   return (
     <Screen footer={<Btn kind="quiet" label="Skip the rest" onPress={done} />}>
@@ -38,9 +36,9 @@ export default function Quiz() {
         <T s="small" c="soft" style={{ flex: 1, paddingRight: 12 }}>Orders show what you bought, not what you liked</T>
         <T s="small" c="mute" style={{ fontVariant: ['tabular-nums'] }}>{i + 1} of {cards.length}</T>
       </View>
-      <Card style={{ padding: 24, gap: 20 }}>
-        <View style={{ alignItems: 'center' }}><Thali flavour={flavour} size={168} /></View>
-        <View style={{ gap: 8 }}>
+      <Card style={{ padding: 0, gap: 0, overflow: 'hidden' }}>
+        <Photo src={photoFor({ name: card.restaurant, dish: card.dish, craving: learned.places.get(placeKey(card.restaurant))?.cravings[0] }).src} style={{ height: 240 }} />
+        <View style={{ gap: 8, padding: 20 }}>
           <T s="title" w="semi">{card.question}</T>
           <T c="soft">{card.detail}</T>
         </View>

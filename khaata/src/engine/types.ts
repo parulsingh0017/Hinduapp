@@ -60,6 +60,8 @@ export type Place = {
   pureVeg: boolean | null;
   vegOptions: boolean | null;
   jain: boolean | null;
+  /** As OpenStreetMap writes it, such as "Mo-Su 12:00-23:00". Missing = not listed. */
+  hours?: string | null;
   source: 'sample' | 'osm' | 'user';
 };
 

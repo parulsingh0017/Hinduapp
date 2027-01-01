@@ -14,12 +14,12 @@ const bundles = [...page.matchAll(/<script src="([^"]*_expo[^"]*)"[^>]*><\/scrip
 const all = readdirSync(join(build, '_expo/static/js/web')).filter((f) => f.endsWith('.js'));
 if (!bundles.length || bundles.length !== all.length) throw new Error(`Some code loads later and would be missing: ${all.join(', ')}`);
 let js = bundles.map((f) => readFileSync(join(build, f), 'utf8')).join('\n;');
-js = js.replace(new RegExp(`"${BASE}(/assets/[^"?]+\\.(ttf|png))[^"]*"`, 'g'), (_, path, ext) => `"data:${ext === 'ttf' ? 'font/ttf' : 'image/png'};base64,${readFileSync(join(build, path)).toString('base64')}"`);
+js = js.replace(new RegExp(`"${BASE}(/assets/[^"?]+\\.(ttf|png|webp))[^"]*"`, 'g'), (_, path, ext) => `"data:${{ ttf: 'font/ttf', png: 'image/png', webp: 'image/webp' }[ext]};base64,${readFileSync(join(build, path)).toString('base64')}"`);
 const runtime = '(window.__KB||"")';
 js = js.replaceAll(`\\"${BASE}\\"`, `\\""+${runtime}+"\\"`).replaceAll(`"${BASE}`, `${runtime}+"`);
 if (js.includes(BASE)) throw new Error('Placeholder base path left in the bundle');
 const start = `window.__KB=location.pathname.replace(/\\/[^/]*$/,"");try{history.replaceState(history.state,"",window.__KB+"/"+location.search+location.hash)}catch(e){}`;
-const about = 'Khaata, a working preview of a phone app that remembers every meal out and every food order, and suggests where to eat next. Try it with made-up sample restaurants: answer a short quiz, see three picks for going out or ordering in, explore by flavour, and log a meal. Each suggestion shows a steel plate whose bowls are sized by flavour. Like a personal food diary crossed with a restaurant finder.';
+const about = 'Khaata, a working preview of a phone app for deciding where to eat in an Indian city. Friends swipe the same eight restaurants by passing one phone or replying on WhatsApp, and the place most of them like wins. Also has solo swiping, ordering in, plans like date night or team lunch, explore by flavour, and a food diary. Cards show large food photos. Sample restaurants are made up. Like a dating app for restaurants.';
 const html = page
   .replace(/<link rel="icon"[^>]*>/, '')
   .replace('</title>', `</title><meta name="claude:search" content="${about}">`)

@@ -13,21 +13,28 @@ npm run backtest -- path/to/food_history.json    # does the engine beat "most fr
 npm run preview:web                              # one-file browser version in preview/
 ```
 
-## What is here (Phase 1)
+## What is here
+
+The app opens on one question, "Where are we eating tonight?", with the group first.
 
 | Area | Status |
 |---|---|
+| Group | Works on one phone. Everyone swipes the same cards by passing the phone, or answers a WhatsApp list with numbers that the host enters. Strictest diet decides. Whoever gave way last time wins a tie. **No live link for friends yet: that needs a server** |
+| Plans | Works. Date night, with parents, just me, before payday, team lunch, celebrating, someone is visiting, something sweet, finally go (`src/engine/plans.ts`) |
+| Dessert after | Works. Nearest dessert place within 2 km of the match |
+| Food photos | Stock photos by kind of food, and every card says so. Sources in `assets/food/SOURCES.md`. Real restaurant photos need a paid source |
+| Opening hours | Read from OpenStreetMap where listed. Unusual formats show as not listed rather than guessed |
 | Import, review, duplicate removal | Works. Reads `food_history.json`; export uses the same format |
 | Quiz | Works. Up to 10 questions on the orders that teach the most |
 | Going out | Works. Never suggests a visited place. Who, budget, mood, area and diet filters |
-| Ordering in | Works. The usual, a new kitchen, something different. Hands off to Swiggy or Zomato search |
+| Ordering in | Works. The usual, a new kitchen, something different. In its own tab. Hands off to Swiggy or Zomato search |
 | Explore, want to go, taste profile, patterns | Works |
 | Swipe deck | Works. Right to go or order, left to skip for a week, up to save. Every swipe also has a button, and can be undone |
 | "Did you go?" card | Works. Shown about 45 minutes after acting on a pick, so logging takes one tap |
 | Restaurants | OpenStreetMap, tested with fixed sample responses only. **Not yet run against the live service** |
 | Phone storage (SQLite) | Written for iOS and Android. **Only the browser version has been run so far** |
 | Photos on meals | Not built |
-| Groups, accounts, friends, badges, taste twins | Later phases |
+| Live group link, accounts, badges, taste twins | Later phases |
 
 ## Rules the code keeps
 

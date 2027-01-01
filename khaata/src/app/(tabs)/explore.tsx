@@ -1,13 +1,14 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
+import { photoForPick } from '../../data/photos';
 import { FLAVOURS, FLAVOUR_WORD } from '../../engine/flavours';
 import { placeKey } from '../../engine/learn';
 import { explore, type ExploreLevel } from '../../engine/picks';
 import type { FlavourKey } from '../../engine/types';
 import { useFood } from '../../store/food';
 import { Btn, Card, Chip, Chips, Screen, Segment, T } from '../../ui/kit';
-import { Thali } from '../../ui/Thali';
+import { Photo } from '../../ui/Photo';
 
 const EMPTY: Record<ExploreLevel, string> = {
   close: 'Rate a few meals first. This list grows from what you say you liked',
@@ -35,7 +36,7 @@ export default function Explore() {
                 <T s="head" w="semi">{p.title}</T>
                 <T s="small" c="soft">{[p.slotLabel && p.slotLabel[0].toUpperCase() + p.slotLabel.slice(1), p.subtitle].filter(Boolean).join(' · ')}</T>
               </View>
-              <Thali flavour={p.flavour} size={64} />
+              <Photo src={photoForPick(p).src} style={{ width: 88, height: 88, borderRadius: 12 }} />
             </View>
             <T>{p.reason.text}</T>
           </Pressable>
@@ -48,7 +49,7 @@ export default function Explore() {
           {places.length ? null : <Btn label="Choose my city" icon="map-pin" onPress={() => router.push('/start')} />}
         </Card>
       ) : null}
-      {credit ? <T s="small" c="mute">{credit}. Flavours are estimates from the kind of food</T> : null}
+      {credit ? <T s="small" c="mute">{credit}. Flavours are estimates, and photos show the kind of food, not the restaurant</T> : null}
     </Screen>
   );
 }

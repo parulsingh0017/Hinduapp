@@ -41,8 +41,8 @@ export function SwipeCard({ children, labels, onSwipe, ref }: { children: ReactN
   });
   const stamp = (d: Direction, style: ViewStyle, opacity: Animated.AnimatedInterpolation<number>) =>
     labels[d] ? (
-      <Animated.View pointerEvents="none" style={[styles.stamp, { backgroundColor: d === 'right' ? t.accent : t.text, opacity }, style]}>
-        <T s="head" w="semi" style={{ color: d === 'right' ? t.onAccent : t.bg }}>{labels[d]}</T>
+      <Animated.View pointerEvents="none" style={[styles.stamp, { backgroundColor: d === 'right' ? '#1B6540' : '#FFFFFF', opacity }, style]}>
+        <T s="head" w="semi" style={{ color: d === 'right' ? '#FFFFFF' : '#181C1A' }}>{labels[d]}</T>
       </Animated.View>
     ) : null;
   return (

@@ -1,4 +1,5 @@
 import Feather from '@expo/vector-icons/Feather';
+import { router } from 'expo-router';
 import type { ComponentProps, ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View, type TextInputProps, type TextProps, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -6,9 +7,9 @@ import type { NeverReason, VerdictValue } from '../engine/types';
 import { font, radius, useTheme } from './theme';
 
 export type IconName = ComponentProps<typeof Feather>['name'];
-export const Icon = ({ name, color, size = 18 }: { name: IconName; color: string; size?: number }) => <Feather name={name} size={size} color={color} />;
+export const Icon = ({ name, color, size = 18 }: { name: IconName; color: string; size?: number }) => <Feather aria-hidden importantForAccessibility="no" name={name} size={size} color={color} />;
 
-const SIZES = { display: [30, 34], title: [22, 28], head: [18, 24], body: [16, 23], small: [14, 20] } as const;
+const SIZES = { display: [30, 34], title: [22, 28], head: [18, 24], body: [16, 23], small: [14, 20], tiny: [12, 16] } as const;
 type TProps = TextProps & { s?: keyof typeof SIZES; w?: keyof typeof font; c?: 'text' | 'soft' | 'mute' | 'accent' | 'onAccent' | 'bad' };
 export function T({ s = 'body', w = 'regular', c = 'text', style, ...p }: TProps) {
   const t = useTheme();
@@ -39,6 +40,17 @@ export function Chip({ label, on, onPress, icon }: { label: string; on?: boolean
     </Pressable>
   );
 }
+export function RoundBtn({ icon, label, onPress, big, accent, on, disabled }: { icon: IconName; label: string; onPress: () => void; big?: boolean; accent?: boolean; on?: boolean; disabled?: boolean }) {
+  const t = useTheme();
+  const d = big ? 64 : 48;
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled: !!disabled }} disabled={disabled} onPress={onPress}
+      style={({ pressed }) => ({ width: d, height: d, borderRadius: d / 2, alignItems: 'center', justifyContent: 'center', backgroundColor: accent ? t.accent : on ? t.text : big ? t.card : t.raised, borderWidth: big && !accent ? 1 : 0, borderColor: t.line, opacity: disabled ? 0.35 : pressed ? 0.75 : 1 })}>
+      <Icon name={icon} size={big ? 26 : 20} color={accent ? t.onAccent : on ? t.bg : t.text} />
+    </Pressable>
+  );
+}
+export const BackBtn = ({ to = '/' }: { to?: '/' | '/khaata' }) => <RoundBtn icon="arrow-left" label="Back" onPress={() => (router.canGoBack() ? router.back() : router.replace(to))} />;
 export const Chips = ({ children }: { children: ReactNode }) => <View style={styles.chips}>{children}</View>;
 
 export function Segment<V extends string>({ options, value, onChange, big }: { options: { v: V; label: string }[]; value: V; onChange: (v: V) => void; big?: boolean }) {
@@ -75,12 +87,12 @@ export function Field(p: TextInputProps & { label: string; hideLabel?: boolean }
   );
 }
 
-export function Screen({ children, tabs, footer, fixed }: { children: ReactNode; tabs?: boolean; footer?: ReactNode; /** No scrolling, so a card can own every swipe. */ fixed?: boolean }) {
+export function Screen({ children, tabs, footer, fixed, over }: { children: ReactNode; tabs?: boolean; footer?: ReactNode; /** No scrolling, so a card can own every swipe. */ fixed?: boolean; /** Sits on a photo, so it has no background of its own. */ over?: boolean }) {
   const t = useTheme();
   const i = useSafeAreaInsets();
-  if (fixed)
+  if (fixed || over)
     return (
-      <View style={{ flex: 1, backgroundColor: t.bg }}>
+      <View style={{ flex: 1, backgroundColor: over ? 'transparent' : t.bg }}>
         <View style={[styles.page, { flex: 1, gap: 12, paddingTop: i.top + 12, paddingBottom: tabs ? 12 : i.bottom + 12 }]}>{children}</View>
       </View>
     );

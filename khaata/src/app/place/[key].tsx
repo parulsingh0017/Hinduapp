@@ -1,7 +1,9 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
+import { photoFor, photoForPlace, photoNote } from '../../data/photos';
 import { cravingFlavour, cravingLabel, flavourOfDish, meanFlavour } from '../../engine/flavours';
+import { openState } from '../../engine/hours';
 import { placeKey } from '../../engine/learn';
 import { placeCravings, placeFlavour } from '../../engine/picks';
 import type { Flavour, Mode } from '../../engine/types';
@@ -9,6 +11,7 @@ import { ago, daysBetween, rupees, UNDATED } from '../../engine/util';
 import { useFood } from '../../store/food';
 import { Btn, Card, Line, Screen, T, verdictWord } from '../../ui/kit';
 import { openMaps, openSwiggy, openZomato } from '../../ui/links';
+import { Photo } from '../../ui/Photo';
 import { Thali } from '../../ui/Thali';
 import { VerdictFlow } from '../../ui/VerdictFlow';
 
@@ -25,17 +28,23 @@ export default function PlaceScreen() {
   const events = state.events.filter((e) => placeKey(e.restaurant) === key && e.date !== UNDATED).sort((a, b) => (a.date < b.date ? 1 : -1));
   const flavour = (info && placeFlavour(info)) || meanFlavour(dishes.map((d) => flavourOfDish(d.dish)).filter((v): v is Flavour => !!v).map((v) => ({ v, w: 1 }))) || cravingFlavour(stat?.cravings[0] ?? null);
   const kinds = [...new Set([...(info ? placeCravings(info) : []), ...(stat?.cravings ?? [])])].map(cravingLabel).join(', ');
+  const photo = info ? photoForPlace(info) : photoFor({ name, dish: dishes[0]?.dish, craving: stat?.cravings[0] });
   const go = (mode: Mode) => setPending({ restaurant: name, dish: null, mode, date: now.date });
 
   return (
     <Screen>
       <Btn kind="quiet" small label="Back" icon="arrow-left" style={{ alignSelf: 'flex-start' }} onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} />
+      <View style={{ gap: 4 }}>
+        <Photo src={photo.src} style={{ height: 200, borderRadius: 16 }} />
+        <T s="tiny" c="mute">{photoNote(photo)}</T>
+      </View>
       <View style={{ flexDirection: 'row', gap: 16, alignItems: 'center' }}>
         <View style={{ flex: 1, gap: 4 }}>
           <T s="title" w="semi">{name}</T>
           <T c="soft">{[kinds, info?.area ?? stat?.area, info?.priceForTwo != null ? `${rupees(info.priceForTwo)} for two` : null].filter(Boolean).join(' · ')}</T>
+          {info && info.source !== 'user' ? <T s="small" c="soft">{openState(info.hours, now)?.text ?? 'Opening hours not listed'}</T> : null}
         </View>
-        <Thali flavour={flavour} size={104} />
+        <Thali flavour={flavour} size={72} />
       </View>
       <View style={{ flexDirection: 'row', gap: 8 }}>
         <Btn style={{ flex: 1 }} small label="Maps" icon="navigation" onPress={() => { go('dine_in'); openMaps(info ?? { name, area: stat?.area ?? null, lat: null, lng: null }, city); }} />
