@@ -31,11 +31,30 @@ def water(a, box, n, amp=7):
     return cv2.remap(a.astype(np.float32), X * W + g * amp * np.sin(Y * 70 - t), Y * H + g * amp * 1.5 * np.sin(Y * 45 + X * 30 - t * 1.3), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
 
 
+
+def bird():
+    """The clay bird cut out of its white background: body and wings apart, so that the wings can beat."""
+    a = pic('flap'); m = ((a.max(2).astype(int) - a.min(2) > 24) | (a.max(2) < 75)).astype(np.uint8); _, lab, st, _ = cv2.connectedComponentsWithStats(cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8)))
+    m = cv2.GaussianBlur(cv2.erode((lab == 1 + st[1:, 4].argmax()).astype(np.float32), np.ones((5, 5))), (0, 0), 1.2); w = np.zeros((H, W), np.float32)
+    for poly in ([(.1, .22), (.25, .22), (.62, .505), (.5, .54), (.27, .475), (.1, .36)], [(.53, .47), (.62, .3), (.75, .24), (.9, .22), (.9, .36), (.77, .487), (.6, .495)]): cv2.fillPoly(w, [np.int32(np.float32(poly) * (W, H))], 1)
+    w = cv2.GaussianBlur(w, (0, 0), 2); return np.dstack([a, m * (1 - w * (Y < .48))]).astype(np.float32), np.dstack([a, m * w]).astype(np.float32)
+
+
+def fly(a, k, n):
+    """Up from her palm, past us and out of the picture."""
+    u = min(1, k * 1.9); x, y, z = .69 + .2 * u * u + .28 * u ** 4, .53 - .62 * u ** 1.3, .1 + .32 * u; a = a.copy(); beat = (1, .45, -.55, -.1)[n % 4]
+    if u >= 1: return a
+    for layer, f in ((BODY, 1), (WINGS, beat)):
+        M = np.float32([[z, 0, x * W - z * .56 * W], [0, z * f, y * H - z * f * .5 * H]]); q = cv2.warpAffine(layer, M, (W, H), flags=cv2.INTER_AREA); o = q[..., 3:]; a = a * (1 - o) + q[..., :3] * o
+    return a
+
+
+BODY, WINGS = bird()
 first, climb = pic('first').astype(np.float32), pic('climb').astype(np.float32)
 first0 = lift(first.astype(np.uint8), [(.44, .69, .59, .79)]); climb0 = lift(climb.astype(np.uint8), [(.12, .35, .21, .405), (.14, .446, .215, .5), (.81, .328, .915, .386), (.842, .424, .908, .492)])
 petals = np.minimum(np.floor(spin(.533, .741) * 8) / 8, 1) * .8 + .1
 vines = np.where(Y < .415, np.hypot(X - np.where(X < .5, .167, .862), (Y - np.where(X < .5, .378, .357)) * 1.78) / .06 * .45, .5 + (Y - .42) / .08 * .45)
-S = {k: pic(k).astype(np.float32) for k in ('whisper', 'cuffs', 'three', 'wash', 'draw', 'bird')}
+S = {k: pic(k).astype(np.float32) for k in ('whisper', 'cuffs', 'three', 'wash', 'draw', 'sky')}
 SCENES = [(3.6, lambda k, n: cam(reveal(first0, first, petals, k * 1.5 - .15), 1 + .5 * ease(k * 1.1), (.53, .72))),
           (2.6, lambda k, n: cam(sway(S['whisper'], [(.36, .40, .12, .012), (.55, .40, .11, .012), (.72, .40, .11, .012)], n), 1 + .55 * k, (.53, .36))),
           (3.8, lambda k, n: cam(reveal(climb0, climb, vines, k * 1.35 - .1), 1 + .12 * ease(k), (.52, .3), *(rng.uniform(-3, 3, 2) * (k > .5)))),
@@ -43,7 +62,7 @@ SCENES = [(3.6, lambda k, n: cam(reveal(first0, first, petals, k * 1.5 - .15), 1
           (4.6, lambda k, n: cam(S['three'], 2.0 - .95 * ease((k - .62) / .3), (.02 + .96 * ease(k / .55), .62))),
           (4.0, lambda k, n: cam(water(S['wash'], WATER, n), 1 + .3 * ease(k), (.5, .62))),
           (3.6, lambda k, n: cam(reveal(DRAW0, S['draw'], DRAWN, k * 1.4 - .12), 1 + .6 * ease(k * 1.2), DRAWC)),
-          (4.8, lambda k, n: cam(S['bird'], 1.3 - .3 * ease(k * 1.2), (.5, .2)))]
+          (4.8, lambda k, n: cam(fly(S['sky'], k, n), 1.35 - .35 * ease(k * 2.2), (.6, .55)))]
 WATER = (.5, .1, .74, .5)
 DRAWC, DRAWBOX = (.58, .76), (.52, .727, .68, .78)
 if __name__ == '__main__':
@@ -54,6 +73,6 @@ if __name__ == '__main__':
         N = round(d * FPS)
         for n in range(N):
             a = f(n / (N - 1), n) * (1 + rng.uniform(-.012, .012))
-            if f is SCENES[-1][1]: o = A * ease((n / FPS - 1.2) / .6); a = a * (1 - o) + words[..., :3] * o
+            if f is SCENES[-1][1]: o = A * ease((n / FPS - 2) / .6); a = a * (1 - o) + words[..., :3] * o
             p.stdin.write(np.clip(a, 0, 255).astype(np.uint8).tobytes())
     p.stdin.close(); sys.exit(p.wait())
