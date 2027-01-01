@@ -792,7 +792,7 @@ const draw = {
     // Camera: on Barbarik as we meet him; on his quiver; wide for the arrow's power; on him for the vow; on Krishna as he
     // understands; the two of them for the ask; Barbarik's face for the countdown; into the light as he gives.
     const [z, dx, dy] = keyed(t, [[0, [1.0, 0, 0]], [at('intro'), [1.45, -320, -200], 0.9], [at('power'), [1.0, 0, 0], 0.8], [at('vow'), [1.5, -330, -220], 0.8], [at('problem'), [1.55, 280, -230], 0.8], [at('ask'), [1.25, 0, -200], 0.8], [at('count'), [1.8, -400, -330], 0.9], [at('give'), [1.35, -200, -200], 0.9]]);
-    if (flashCam) shoot(CA.cam, ...flashCam); else shoot(CA.cam, z, dx, dy);
+    if (flashCam) shoot(CA.cam, ...flashCam); else shoot(CA.cam, z + 0.03 * Math.sin(t * 1.2), dx, dy);
     for (let i = 0; i < 9; i++) { const x = -380 + i * 230, y = 970, w = Math.sin(t * 3 + i) * 8; CA['flag' + i].setAttribute('d', `M${x},${y - 60} q30,${w} 60,${w * 0.5} l0,26 q-30,${-w * 0.5} -60,0Z`); }
     const fl2 = 1 + Math.sin(t * 13) * 0.1;
     CA.flames.forEach((f, i) => { const h = [80, 60, 36][i] * fl2; f.setAttribute('d', `M${510 + i * 10},1530 Q${540},${1530 - h * 1.4} ${570 - i * 10},1530Z`); });
@@ -806,7 +806,7 @@ const draw = {
     CA.barbarik.pose(t, { x: 760, y: 1520 + 60 * kneel, s: 0.95, arms: bArms, mood: bMood, look: -1, talk: (t >= at('vow') && t < at('problem')) || (t >= at('wish') && t < at('wish') + 2.4), tilt: -12 * kneel });
     // the light: grows round Barbarik as he gives, until it fills the frame
     const L = giving ? ease(clamp((t - at('give') - 0.8) / 1.6)) : 0;
-    CA.light.setAttribute('r', (30 + 1500 * L).toFixed(0)); CA.light.setAttribute('opacity', (0.78 * L).toFixed(2));  // his silhouette stays
+    CA.light.setAttribute('r', (30 + 1500 * L + 80 * L * Math.sin(t * 2.6)).toFixed(0));  // the light breathes CA.light.setAttribute('opacity', (0.78 * L).toFixed(2));  // his silhouette stays
     // one arrow crossing the whole field, on "एक बाण"
     const pk = clamp((t - at('power') - 0.2) / 1.0);
     CA.streak.setAttribute('opacity', pk > 0 && pk < 1 ? 1 : 0);
@@ -820,7 +820,7 @@ const draw = {
   peepal(lt, len, t) {
     // Camera: wide on the tree; down to Krishna's foot as he hides the leaf; up with the arrow round the tree; down to the foot.
     const [z, dx, dy] = keyed(t, [[0, [1.0, 0, 0]], [at('hide'), [1.7, -370, -620], 0.8], [at('shot'), [1.05, 0, 80], 0.6], [at('hover'), [1.8, -390, -680], 0.6]]);
-    shoot(PE.cam, z, dx, dy);
+    shoot(PE.cam, z + 0.04 * Math.sin(t * 1.3), dx, dy + 10 * Math.sin(t * 0.9));  // never quite still
     PE.krishna.pose(t, { x: 760, y: 1500, s: 0.85, arms: t >= at('hover') ? [[100, 80], [-30, -60]] : DOWN, mood: t >= at('hover') ? 'smile' : 'calm', look: -1 });
     PE.barbarik.pose(t, { x: 250, y: 1520, s: 0.85, arms: t >= at('test') ? AIM : DOWN, mood: t >= at('hover') ? 'shock' : 'firm', look: 1 });
     // the arrow spirals in through the canopy, then drops to Krishna's foot and circles it
@@ -867,7 +867,9 @@ const CUES = [];
 const cue = (t, s, db = 0, why = '') => isFinite(t) && CUES.push({ t: +Math.max(0, t).toFixed(3), s, db, why });
 {
   cue(0.05, 'drum', 0, 'the cold open hits on a drum');
+  cue(at('intro'), 'whoosh', -10, 'we meet the warrior');
   cue(at('arrows') + 0.3, 'shimmer', -8, 'the three arrows glow');
+  cue(at('wish') + 0.2, 'shimmer', -10, 'inside the light');
   cue(at('power'), 'whoosh', -2, 'one arrow, a whole army');
   cue(at('hide') + 0.4, 'pat', -6, 'Krishna hides the leaf under his foot');
   const sb = beatOf('shot'); for (let i = 0; i < 6; i++) cue(sb.start + i * (sb.end - sb.start) / 6, 'tap', -10, 'leaves pierced');
