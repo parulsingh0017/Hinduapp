@@ -59,4 +59,23 @@ START = "In-game cutscene from a story driven adventure game, a computer generat
 SHOTS = {k: START + v for k, v in SHOTS.items()}
 # Some shots still drift to a cartoon with those words; these keep everyone the same person from shot to shot.
 CLOSE = "Realistic Unreal Engine 5 cinematic, MetaHuman character: "
-for k in ('shock', 'cant', 'veil', 'object', 'aisle', 'guests', 'leave'): SHOTS[k] = CLOSE + SHOTS[k].replace(START, '')
+for k in ('shock', 'cant', 'veil', 'object', 'aisle', 'guests', 'leave', 'tie', 'tell', 'suspect'): SHOTS[k] = CLOSE + SHOTS[k].replace(START, '')
+# How each picture acts, for ../likhawat/move.py
+STILL = " Natural, realistic human movement. The camera moves very slowly. Faces, hair, clothes and colours stay the same."
+MOVES = {
+ 'caught': "The bride in the doorway takes half a step back and her shoulders rise with a sharp breath. The woman in green kisses the older man and slides her hand up his jacket.",
+ 'shock': "The bride presses her hand over her mouth, her eyes widen and fill with tears, she breathes fast, blinks and looks down.",
+ 'suspect': "The woman in the green dress straightens the older man's bow tie and speaks to him quietly with a sly smile, her lips and jaw moving clearly with every word. He smiles and nods.",
+ 'tie': "The father straightens his tie, then speaks warmly, his lips and jaw moving clearly with every word, he smiles and his eyes grow wet.",
+ 'cant': "The bride tries to keep smiling while her lips tremble, she opens her mouth to speak, stops, swallows, and a tear runs down her cheek.",
+ 'tell': "The bride speaks desperately to the groom, her lips and jaw moving clearly, shaking her head, gripping his arm. He listens without moving, his face cold.",
+ 'groom': "The groom looks straight ahead and speaks slowly and calmly, his lips and jaw moving clearly with every word, his eyes cold. He does not smile.",
+ 'veil': "The bride lifts the veil with both hands, takes a deep breath, and her face turns from tears to determination.",
+ 'aisle': "The bride walks slowly towards the camera holding the bouquet, staring straight ahead, her veil swaying. The guests turn their heads to watch her.",
+ 'priest': "The priest speaks, his lips and jaw moving clearly with every word, then looks up from the book at the people.",
+ 'object': "The bride raises her hand higher and speaks firmly, her lips and jaw moving clearly. Behind her the groom stares in horror.",
+ 'guests': "The woman in the green dress gasps and covers her mouth, looking around in panic. The guests behind her gasp and whisper.",
+ 'dad': "The father lowers his hand from his beard, breathes in, and speaks, his lips and jaw moving clearly, his eyes wet.",
+ 'arm': "The father holds his daughter's arm and nods to her, she laughs through her tears.",
+ 'leave': "The bride and her father walk arm in arm towards the camera, she laughs, he looks proud, her veil blowing in the wind.",
+}
