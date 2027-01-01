@@ -826,7 +826,7 @@ const draw = {
     const cx = lerp(from[0], to[0], ease(place)), cy = lerp(from[1], to[1], ease(place)) - Math.sin(place * Math.PI) * 80;
     AR.crown.setAttribute('opacity', t >= at('duryo') + 0.6 ? 1 : 0);
     AR.crown.setAttribute('transform', `translate(${cx},${cy})`);
-    const [sx, sy, sr] = keyed(t, [[0, [540, 1100, 420]], [at('mock'), [540, 800, 600], 0.6], [at('duryo'), [660, 1060, 420], 0.8]]);
+    const [sx, sy, sr] = keyed(t, [[0, [540, 1320, 380]], [at('mock'), [540, 1250, 520], 0.6], [at('duryo'), [640, 1280, 420], 0.8]]);  // on him, not the dark stands
     return scr(AR.cam, sx, sy, sr);
   },
   end(lt, len, t) {
