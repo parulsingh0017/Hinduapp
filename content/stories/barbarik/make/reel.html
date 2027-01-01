@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="hi"><meta charset="utf-8"><title>Reel frame</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Gloock&family=Baloo+2:wght@700&family=Kalam:wght@700&display=swap">
+<body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../art.js"></script><script src="../scenes.js"></script>
+<script>
+/* One 1080x1920 frame of a reel at any second: draws the page's own scenes, with captions placed clear of Instagram's
+   buttons (nothing that matters above y 240 or below y 1540). make/render_reel.mjs steps through it. */
+const g = document.getElementById('c').getContext('2d'), F = (n) => `${face === 'Baloo 2' ? 700 : 400} ${n}px "${face}"`, INK = '#1b0608', CREAM = '#fff3d6', GOLD = '#ffc94a';
+let P, shots, face = 'Yatra One', film = null, segs = [];
+const fonts = () => Promise.all([document.fonts.load(F(90), 'मौत'), document.fonts.load(F(90), 'Aä1')]);
+const REEL = { hi: ['नचिकेता की कहानी: भाग 1', 'भाग 2 के लिए ', 'फ़ॉलो कीजिए', ''], en: ['The boy who asked Death: Part 1', '', 'Follow', ' for part 2'], de: ['Der Junge, der den Tod fragte: Teil 1', '', 'Folgen', ' für Teil 2'] }; let say = REEL.hi, lead = null, made = false, flat = false, movie = false, acted = false, toon = false, roman = false, english = false;
+window.start = async (story) => { say = REEL[story.lang]; lead = story.open; made = story.fiction; if (story.next) say = [say[0], say[1].replace(/\d/, story.next), say[2], say[3].replace(/\d/, story.next)]; if (story.follow) say = ['', ...story.follow]; if (story.lang !== 'hi') face = 'Gloock'; flat = story.art === 'flat'; movie = story.art === 'film'; acted = story.art === 'clips'; toon = story.art === 'toon'; roman = !!story.roman; english = story.lang === 'en'; if (flat || movie || acted || toon) face = 'Baloo 2'; if (acted) await window.Film.clips(`../out/frames-${story.id}/`); if (movie) await window.Film.ready(); await fonts(); return cut(story.parts[0]); };
+function cut(p) {
+  P = p; shots = [];
+  P.lines.forEach((l, i) => { const s = shots[shots.length - 1]; if (s && s.key === l.s) s.lines.push(l); else shots.push({ key: l.s, t: i ? l.t - .2 : 0, lines: [l] }); });
+  shots.forEach((s, i) => { s.end = i + 1 < shots.length ? shots[i + 1].t : P.dur; }); return P.dur;
+}
+function row(parts, x, y, size) { // parts = [[text, colour]], centred on x, or starting at x when size is negative
+  const n = Math.abs(size); g.font = F(n); g.textAlign = 'left'; g.lineJoin = 'round'; const w = parts.reduce((a, p) => a + g.measureText(p[0]).width, 0); let q = size < 0 ? x : x - w / 2;
+  for (const pass of [0, 1]) { let k = q; for (const [t, col] of parts) { if (pass) { g.fillStyle = col; g.fillText(t, k, y); } else { g.strokeStyle = INK; g.lineWidth = n * .17; g.strokeText(t, k, y); } k += g.measureText(t).width; } }
+}
+function caption(text, key, ink = CREAM) { // one or two balanced lines, key word in gold
+  let size = 84; const width = (s) => { g.font = F(size); return g.measureText(s).width; }; const ws = text.split(' '); let lines = [text];
+  if (width(text) > 940) { let best = 1e9; for (let i = 1; i < ws.length; i++) { const a = ws.slice(0, i).join(' '), b = ws.slice(i).join(' '), m = Math.max(width(a), width(b)); if (m < best) { best = m; lines = [a, b]; } } while (Math.max(...lines.map(width)) > 960) size -= 2; }
+  const y0 = lines.length > 1 ? 1428 : 1474;
+  lines.forEach((s, i) => { const at = key ? s.indexOf(key) : -1; row(at < 0 ? [[s, ink]] : [[s.slice(0, at), ink], [key, GOLD], [s.slice(at + key.length), ink]], 540, y0 + i * size * 1.16, size); });
+}
+window.at = async (T) => { if (acted) await window.Film.roll(T); if (film) filmAt(T); else reelAt(T); };
+function picture(T, extra = 0) {
+  const i = Math.max(0, shots.findLastIndex((s) => T >= s.t)), s = shots[i], n = Math.max(0, s.lines.findLastIndex((l) => T >= l.t - .05));
+  // the first shot starts already sharp, so the cover frame is a finished picture
+  (acted ? window.Film.clip : (movie ? window.Film : toon ? window.Toon : flat ? window.Flat : Art).frame)(g, { beats: s.lines[0].b.map((x) => x.t - s.t),  key: s.key, prev: i ? shots[i - 1].key : null, t: T - s.t + extra + (i ? 0 : 1) + (lead && s.key === 'bow' ? 1 : 0), d: s.end - s.t, n: s.lines[n].n ?? n, b: Math.max(0, s.lines[n].b.findLastIndex((x) => T >= x.t - .1)), u: Math.max(0, T - s.lines[n].t) + extra, T: T + extra }, 0, 1080);
+}
+function reelAt(T) {
+  picture(T);
+  const first = P.lines[0];
+  if (first.poster && T < P.lines[1].t - .2) { title({ rows: first.poster, gold: first.gold }); let n = 58; g.font = F(n); n = Math.min(n, n * 940 / g.measureText(say[0]).width); row([[say[0], CREAM]], 540, 1462, n); return; }
+  if (lead != null) { // an empty opening text means plain captions from the first word.
+    // the newer reels: who is speaking, then the shout itself; and the follow card only once the last question has landed
+    if (lead && T < P.lines[1].t - .15) { row([[lead, CREAM]], 540, 1420, 62); let n = 104; let bits = first.b.map((b) => b.x); const tail = bits.join(' ').length > 26 ? bits.pop() : null; const s = bits.join(' '); g.font = F(n); n = Math.min(n, n * 960 / g.measureText(s).width); const punch = P.lines[0].k && tail?.includes(P.lines[0].k); row([[s, punch ? CREAM : GOLD]], 540, 1536, n); if (tail) row([[tail, punch ? GOLD : CREAM]], 540, 1650, punch ? 104 : 76); return; }
+    if (T > P.lines[P.lines.length - 1].e + .35) { g.font = F(84); const wide = g.measureText(say[1] + say[2] + say[3]).width > 1000; if (wide) { row([[say[1].trim(), CREAM]], 540, 1384, 78); row([[say[2], GOLD], [say[3], CREAM]], 540, 1474, 78); } else row([[say[1], CREAM], [say[2], GOLD], [say[3], CREAM]], 540, 1474, 84); if (made) row([[roman || english ? 'Fictional story' : 'काल्पनिक कहानी', CREAM]], 540, 1560, 44); return; }
+  }
+  let line, beat; for (const l of P.lines) for (const b of l.b) if (T >= b.t - .07) { line = l; beat = b; }
+  if (lead == null && line === P.lines[P.lines.length - 1] && beat === line.b[line.b.length - 1]) { row([[say[1], CREAM], [say[2], GOLD], [say[3], CREAM]], 540, 1474, 84); return; }
+  const next = P.lines[P.lines.indexOf(line) + 1]; // a caption leaves with its own picture
+  if (beat && T < Math.min(line.e + .5, next ? next.t - .2 : 1e9)) caption(roman ? beat.y : beat.x, line.k);
+}
+
+/* The whole story as one film: the five parts with their title cards, the choice held on screen, and the flame at the end.
+   make/render_reel.mjs builds the sound from the same list of pieces, so the two cannot drift apart. */
+window.startFilm = async (story, words, pieces, title) => { film = { story, words, title }; segs = pieces; face = title.face; await fonts(); };
+function title(t = film.title) { let n = 100; g.font = F(n); const w = Math.max(...t.rows.map((r) => g.measureText(r).width)); n = Math.min(n, n * 600 / w); t.rows.forEach((r, k) => row([[r, k === t.gold ? GOLD : CREAM]], 60, 322 + k * n * 1.04, -n)); }
+function filmAt(T) {
+  const s = segs.findLast((x) => T >= x.at - 1e-6), u = T - s.at, w = film.words, p = film.story.parts[s.part];
+  if (s.kind === 'card') { Art.lone(g, T, 0, 1080); row([[s.label, CREAM]], 540, 560, 46); let n = 118; g.font = F(n); n = Math.min(n, n * 940 / g.measureText(p.title).width); row([[p.title, CREAM]], 540, 700, n); return; }
+  if (P !== p) cut(p);
+  if (s.kind === 'end') { Art.frame(g, { key: 'you', t: 6 + u, d: 9, n: 0, u: 6 + u, T }, 0, 1080); caption(w.clue); return; }
+  const t = s.from + (s.kind === 'hold' ? 0 : u); picture(t, s.kind === 'hold' ? u : 0);
+  if (s.kind === 'hold') {
+    row([[w.question, CREAM]], 540, 1424, Math.min(68, 1500 / w.question.length * 1.5));
+    w.offers.forEach((o, i) => { const x = i % 2 ? 550 : 90, y = 1464 + (i > 1 ? 118 : 0); g.fillStyle = '#7d1420'; g.beginPath(); g.roundRect(x, y, 440, 102, 22); g.fill(); g.font = F(48); g.fillStyle = CREAM; g.textAlign = 'center'; g.fillText(o, x + 220, y + 68, 410); });
+    return;
+  }
+  if (s.part === 0 && t < p.lines[1].t - .2) title();
+  let line, beat; for (const l of p.lines) for (const b of l.b) if (t >= b.t - .04) { line = l; beat = b; }
+  if (beat && t < line.e + .9) caption(beat.x, line.k, line.w ? '#a9dcbf' : CREAM);
+}
+</script>
