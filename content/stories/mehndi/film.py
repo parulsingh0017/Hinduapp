@@ -1,6 +1,6 @@
-"""python film.py <pictures> <out.mp4> <soundtrack.wav> <line.png>     The film without words: clay pictures moved on twos (12 a second), like real stop motion. The mehndi is lifted off the skin and put back a little at a time."""
-import subprocess, sys, numpy as np, cv2
-src, out, wav, line = sys.argv[1:]; W, H, FPS = 1080, 1920, 12; rng = np.random.default_rng(3)
+"""python film.py <pictures> <out.mp4> <soundtrack.wav> <folder of words>     The film without voices: clay pictures moved on twos (12 a second), like real stop motion. The mehndi is lifted off the skin and put back a little at a time."""
+import json, os, subprocess, sys, numpy as np, cv2
+src, out, wav, text = sys.argv[1:]; W, H, FPS = 1080, 1920, 12; rng = np.random.default_rng(3)
 ease = lambda x: (lambda c: c * c * (3 - 2 * c))(min(1, max(0, x)))
 pic = lambda n: cv2.resize(cv2.imread(f'{src}/{n}.png'), (W, H), interpolation=cv2.INTER_LANCZOS4)
 Y, X = np.mgrid[0:H, 0:W].astype(np.float32); X /= W; Y /= H
@@ -68,11 +68,13 @@ DRAWC, DRAWBOX = (.58, .76), (.52, .727, .68, .78)
 if __name__ == '__main__':
     DRAW0 = lift(S['draw'].astype(np.uint8), [DRAWBOX]); DRAWN = (X - DRAWBOX[0]) / (DRAWBOX[2] - DRAWBOX[0]) * .9
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', wav, '-r', '30', '-c:v', 'libx264', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-crf', '20', '-maxrate', '5M', '-bufsize', '10M', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
-    words = cv2.resize(cv2.imread(line, cv2.IMREAD_UNCHANGED), (W, H)).astype(np.float32); A = words[..., 3:] / 255
+    WORDS = [(w['a'], w['b'], cv2.imread(f'{text}/{i}.png', cv2.IMREAD_UNCHANGED).astype(np.float32)) for i, w in enumerate(json.load(open(os.path.dirname(os.path.abspath(__file__)) + '/words.json')))]; T = 0
     for d, f in SCENES:
         N = round(d * FPS)
         for n in range(N):
             a = f(n / (N - 1), n) * (1 + rng.uniform(-.012, .012))
-            if f is SCENES[-1][1]: o = A * ease((n / FPS - 2) / .6); a = a * (1 - o) + words[..., :3] * o
+            for t0, t1, w in WORDS:
+                if t0 <= T < t1: o = w[..., 3:] / 255 * ease((T - t0 + .1) / .25) * ease((t1 - T) / .15); a = a * (1 - o) + w[..., :3] * o
+            T += 1 / FPS
             p.stdin.write(np.clip(a, 0, 255).astype(np.uint8).tobytes())
     p.stdin.close(); sys.exit(p.wait())

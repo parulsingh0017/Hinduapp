@@ -1,0 +1,72 @@
+[
+ {
+  "a": 0.2,
+  "b": 3.5,
+  "y": 210,
+  "hi": "मेरी शादी में, सबने मेरे हाथ पर|<b>कुछ न कुछ लिखा।</b>",
+  "en": "Before my wedding, everyone had|<b>something to write on my hands.</b>"
+ },
+ {
+  "a": 3.7,
+  "b": 6.1,
+  "y": 1400,
+  "hi": "“रंग थोड़ा <b>साँवला</b> है।”",
+  "en": "“She’s a little <b>dark</b>.”"
+ },
+ {
+  "a": 6.3,
+  "b": 8.1,
+  "y": 210,
+  "hi": "“शादी के बाद|<b>नौकरी छोड़</b> देना।”",
+  "en": "“You’ll <b>quit your job</b>|after the wedding.”"
+ },
+ {
+  "a": 8.2,
+  "b": 9.95,
+  "y": 210,
+  "hi": "“इतना ज़ोर से <b>मत हँसो</b>।”",
+  "en": "“<b>Don’t laugh</b> so loud.”"
+ },
+ {
+  "a": 10.3,
+  "b": 12.95,
+  "y": 210,
+  "hi": "और धीरे-धीरे,|<b>मेरे हाथ बँध गए।</b>",
+  "en": "And slowly,|<b>my hands were tied.</b>"
+ },
+ {
+  "a": 13.8,
+  "b": 15.4,
+  "y": 1400,
+  "hi": "मेरी <b>माँ</b> के भी बँधे थे।",
+  "en": "My <b>mother’s</b> were too."
+ },
+ {
+  "a": 15.5,
+  "b": 17.55,
+  "y": 1400,
+  "hi": "और मेरी <b>नानी</b> के भी।",
+  "en": "And my <b>grandmother’s</b>."
+ },
+ {
+  "a": 17.9,
+  "b": 21.5,
+  "y": 1440,
+  "hi": "फिर नानी ने कहा,|<b>“बस। अब और नहीं।”</b>",
+  "en": "Then Grandma said,|<b>“Enough. It ends with her.”</b>"
+ },
+ {
+  "a": 21.8,
+  "b": 25.1,
+  "y": 210,
+  "hi": "इस बार, मेहंदी|<b>मैंने ख़ुद</b> लगाई।",
+  "en": "This time,|<b>I drew it myself.</b>"
+ },
+ {
+  "a": 26.9,
+  "b": 30.1,
+  "y": 300,
+  "hi": "उसे भेजो,|<b>जिसने तुम्हें उड़ने दिया।</b>",
+  "en": "Send this to the woman|<b>who let you fly.</b>"
+ }
+]
