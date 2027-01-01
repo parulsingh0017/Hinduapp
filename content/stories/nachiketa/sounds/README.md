@@ -32,3 +32,8 @@ Real recordings from Freesound (through the FSD50K dataset), all CC0 1.0: free f
 - `phone.mp3`: "Mobile vibration.wav" by jonkalgor, freesound.org/s/369720
 - `crickets.mp3`: "crickets ambient background.wav" by Agonda, freesound.org/s/210585
 - `pencil.mp3`: "Underlining Stroke on Paper" by zembacraftworks, freesound.org/s/428338
+- `whisper.mp3`: "Four_Voices_Whispering_2.wav" by geoneo0, freesound.org/s/193811
+- `whisper-2.mp3`: "Four_Voices_Whispering_4.wav" by geoneo0, freesound.org/s/193809
+- `chain.mp3`: "Rattling_chain_necklace_01.wav" by _Stregone_, freesound.org/s/431156
+- `pour.mp3`: "pouring water long.wav" by mrbriandesign, freesound.org/s/163732
+- `wings.mp3`: "Bird Wings.aif" by TOC1, freesound.org/s/120107
