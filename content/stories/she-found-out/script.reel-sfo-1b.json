@@ -1,0 +1,103 @@
+{
+ "id": "sfo1b",
+ "lang": "en",
+ "title": "Ten Minutes Before: Part 2",
+ "voice": "en",
+ "tail": 2.4,
+ "open": "",
+ "art": "clips",
+ "follow": [
+  "Should he have ",
+  "told her sooner?",
+  ""
+ ],
+ "fiction": true,
+ "parts": [
+  {
+   "title": "",
+   "lines": [
+    {
+     "who": "bride",
+     "s": "veil",
+     "t": "My groom knew his father was|sleeping with my stepmother.|I walked down that aisle anyway.",
+     "k": "anyway",
+     "ref": "you1",
+     "say": "My groom knew... his father was sleeping with my stepmother. I walked down that aisle anyway."
+    },
+    {
+     "who": "priest",
+     "s": "priest",
+     "t": "If anyone here objects,|speak now.",
+     "k": "objects",
+     "ref": "priest"
+    },
+    {
+     "who": "bride",
+     "s": "object",
+     "t": "I do.",
+     "k": "I do",
+     "ref": "you2",
+     "say": "I... do."
+    },
+    {
+     "who": "bride",
+     "s": "told",
+     "t": "I told the whole church.|Every word.",
+     "k": "Every word",
+     "ref": "you2"
+    },
+    {
+     "who": "step",
+     "s": "guests",
+     "t": "She's lying!",
+     "k": "lying",
+     "ref": "step"
+    },
+    {
+     "who": "bride",
+     "s": "stood",
+     "t": "Then my dad stood up.",
+     "k": "my dad",
+     "ref": "you2"
+    },
+    {
+     "who": "dad",
+     "s": "dad",
+     "t": "She's not.|I've known for six months.",
+     "k": "six months",
+     "ref": "dad",
+     "say": "She's not... I've known... for six months."
+    },
+    {
+     "who": "dad",
+     "s": "perfect",
+     "t": "I just wanted you to have|one perfect day.",
+     "k": "one perfect day",
+     "ref": "dad"
+    },
+    {
+     "who": "bride",
+     "s": "too",
+     "t": "Dad... he knew too.",
+     "k": "he knew too",
+     "ref": "you2"
+    },
+    {
+     "who": "bride",
+     "s": "ring",
+     "t": "He looked at my groom.|Then he took off his ring.",
+     "k": "his ring",
+     "ref": "you2"
+    },
+    {
+     "who": "dad",
+     "s": "arm",
+     "t": "Come on, sweetheart.|The bar's still open.|And his family's paying.",
+     "k": "his family",
+     "ref": "dad",
+     "say": "Come on, sweetheart. The bar's still open... And his family's paying."
+    }
+   ]
+  }
+ ]
+}
