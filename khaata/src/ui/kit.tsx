@@ -40,13 +40,13 @@ export function Chip({ label, on, onPress, icon }: { label: string; on?: boolean
     </Pressable>
   );
 }
-export function RoundBtn({ icon, label, onPress, big, accent, on, disabled }: { icon: IconName; label: string; onPress: () => void; big?: boolean; accent?: boolean; on?: boolean; disabled?: boolean }) {
+export function RoundBtn({ icon, label, onPress, big, accent, on, disabled, tone, size }: { icon: IconName; label: string; onPress: () => void; big?: boolean; accent?: boolean; on?: boolean; disabled?: boolean; /** Colours the icon only. */ tone?: 'bad' | 'star' | 'accent'; size?: number }) {
   const t = useTheme();
-  const d = big ? 64 : 48;
+  const d = size ?? (big ? 64 : 48);
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled: !!disabled }} disabled={disabled} onPress={onPress}
       style={({ pressed }) => ({ width: d, height: d, borderRadius: d / 2, alignItems: 'center', justifyContent: 'center', backgroundColor: accent ? t.accent : on ? t.text : big ? t.card : t.raised, borderWidth: big && !accent ? 1 : 0, borderColor: t.line, opacity: disabled ? 0.35 : pressed ? 0.75 : 1 })}>
-      <Icon name={icon} size={big ? 26 : 20} color={accent ? t.onAccent : on ? t.bg : t.text} />
+      <Icon name={icon} size={big ? 26 : 20} color={accent ? t.onAccent : on ? t.bg : tone ? t[tone] : t.text} />
     </Pressable>
   );
 }

@@ -7,7 +7,7 @@ const root = join(import.meta.dirname, '..');
 const build = join(root, '.preview-build');
 const BASE = '/__KBASE__';
 rmSync(build, { recursive: true, force: true });
-execSync(`npx expo export -p web --output-dir ${JSON.stringify(build)}`, { cwd: root, stdio: 'inherit', env: { ...process.env, KHAATA_PREVIEW: '1', CI: '1' } });
+execSync(`npx expo export -p web --output-dir ${JSON.stringify(build)}`, { cwd: root, stdio: 'inherit', env: { ...process.env, KHAATA_PREVIEW: '1', EXPO_PUBLIC_EXAMPLES: '1', CI: '1' } });
 const page = readFileSync(join(build, 'index.html'), 'utf8');
 // Expo may still split out a runtime chunk: join them in the order the page loads them.
 const bundles = [...page.matchAll(/<script src="([^"]*_expo[^"]*)"[^>]*><\/script>/g)].map((m) => m[1].replace(BASE, ''));
@@ -19,7 +19,7 @@ const runtime = '(window.__KB||"")';
 js = js.replaceAll(`\\"${BASE}\\"`, `\\""+${runtime}+"\\"`).replaceAll(`"${BASE}`, `${runtime}+"`);
 if (js.includes(BASE)) throw new Error('Placeholder base path left in the bundle');
 const start = `window.__KB=location.pathname.replace(/\\/[^/]*$/,"");try{history.replaceState(history.state,"",window.__KB+"/"+location.search+location.hash)}catch(e){}`;
-const about = 'Khaata, a working preview of a phone app for deciding where to eat in an Indian city. Friends swipe the same eight restaurants by passing one phone or replying on WhatsApp, and the place most of them like wins. Also has solo swiping, ordering in, plans like date night or team lunch, explore by flavour, and a food diary. Cards show large food photos. Sample restaurants are made up. Like a dating app for restaurants.';
+const about = 'Khaata, a working preview of a phone app for finding where to eat in Bengaluru (Bangalore). Works like Tinder for restaurants: nope, like or super like about nine thousand real places, grouped by neighbourhood and food. People recommend places and dishes to each other, as on LinkedIn, and a shared like is a match. Also has group deciding, ordering in, date night and team lunch plans, and a food diary. The people shown are made-up examples.';
 const html = page
   .replace(/<link rel="icon"[^>]*>/, '')
   .replace('</title>', `</title><meta name="claude:search" content="${about}">`)

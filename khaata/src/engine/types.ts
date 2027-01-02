@@ -62,17 +62,33 @@ export type Place = {
   jain: boolean | null;
   /** As OpenStreetMap writes it, such as "Mo-Su 12:00-23:00". Missing = not listed. */
   hours?: string | null;
-  source: 'sample' | 'osm' | 'user';
+  source: 'sample' | 'osm' | 'city' | 'user';
+  /** Kinds of food the source already worked out, as craving ids. Missing = read from cuisines, dishes and name. */
+  kinds?: string[];
+  /** 0 to 1: how well documented the listing is. Not a rating of the food. */
+  listed?: number;
+  /** How many places in the city share this name. */
+  branches?: number;
+  /** On the short list of places most of the city knows. */
+  classic?: boolean;
 };
 
-export type Saved = { place: Place; date: string };
+/** A like. `top` is a super like: the user means to go soon. */
+export type Saved = { place: Place; date: string; top?: boolean };
+/** One swipe. Recent ones lean the deck for two weeks, then fade. */
+export type Swipe = { key: string; craving: string | null; how: 'nope' | 'like' | 'super'; date: string };
+/** Someone vouching for a place. `by` is a person's name, or YOU for the user's own. */
+export type Rec = { id: string; by: string; restaurant: string; area: string | null; dish: string | null; why: string; goodFor: Occasion | null; date: string; /** Made up, to show how it works. */ example?: boolean };
 
 export type FlavourKey = 'spice' | 'tang' | 'sweet' | 'rich' | 'smoky' | 'crunch';
 export type Flavour = Record<FlavourKey, number>;
 
 export type Prefs = {
   diet: Diet;
-  home: { label: string; lat: number; lng: number } | null;
+  /** `label` may be a neighbourhood; then `city` is the city and `reach` how far out to look, in km. */
+  home: { label: string; lat: number; lng: number; city?: string; reach?: number } | null;
+  /** Signs the user's own recommendations. */
+  name?: string;
   /** The user's own corrections to the learned flavour profile, -1 to 1. */
   flavourNudge: Partial<Flavour>;
 };
@@ -83,6 +99,8 @@ export type FoodState = {
   comparisons: Comparison[];
   saved: Saved[];
   prefs: Prefs;
+  swipes?: Swipe[];
+  recs?: Rec[];
 };
 
 /** The moment a pick is made for. Passed in so the engine is testable. */
@@ -107,5 +125,7 @@ export type Pick = {
   score: number;
   factors: Record<string, number>;
   reason: Reason;
+  /** Someone the user follows vouches for this place. */
+  rec?: Rec | null;
   confidence: Confidence;
 };

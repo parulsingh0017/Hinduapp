@@ -1,23 +1,28 @@
 import { createContext, use, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { osmProvider, sampleProvider } from '../data/places';
+import { cityExamples, sampleExamples } from '../data/examples';
+import { BANGALORE, cityProvider, osmProvider, sampleProvider } from '../data/places';
 import { SAMPLE_HOME, sampleHistory } from '../data/sample';
 import { learn, placeKey, type Learned } from '../engine/learn';
-import type { Comparison, FoodState, MealEvent, Mode, Now, Place, Prefs, Saved, Verdict } from '../engine/types';
+import type { Comparison, FoodState, MealEvent, Mode, Now, Place, Prefs, Rec, Saved, Swipe, Verdict } from '../engine/types';
 import type { GroupSession, PastGroup } from '../engine/group';
-import { daysBetween, nowFrom } from '../engine/util';
+import { YOU } from '../engine/people';
+import { addDays, daysBetween, nowFrom } from '../engine/util';
 import { storage, type Row } from './storage';
 
 /** A pick the user acted on. Asking about it next time is how meals get logged without effort. */
 export type Pending = { restaurant: string; dish: string | null; mode: Mode; date: string; at: number; companions?: string | null };
-type Kind = 'event' | 'verdict' | 'comparison' | 'saved' | 'setting' | 'places';
+type Kind = 'event' | 'verdict' | 'comparison' | 'saved' | 'setting' | 'places' | 'rec';
 /** Places and dishes swiped away, with the day. They come back after a week: a skip is not a dislike. */
 type Skips = Record<string, string>;
 const SKIP_DAYS = 7;
-type Settings = { prefs: Prefs; onboarded: boolean; sample: boolean; pending: Pending | null; skips: Skips; group: GroupSession | null; pastGroups: PastGroup[] };
+const SWIPES_KEPT = 300;
+/** On only in the web preview. A real build never shows made-up people. */
+const EXAMPLES = process.env.EXPO_PUBLIC_EXAMPLES === '1';
+type Settings = { prefs: Prefs; onboarded: boolean; sample: boolean; pending: Pending | null; skips: Skips; group: GroupSession | null; pastGroups: PastGroup[]; swipes: Swipe[]; hideExamples: boolean };
 type PlacesStatus = 'idle' | 'loading' | 'ready' | 'error';
 
 const EMPTY: FoodState = { events: [], verdicts: [], comparisons: [], saved: [], prefs: { diet: 'none', home: null, flavourNudge: {} } };
-const NO_FLAGS: Omit<Settings, 'prefs'> = { onboarded: false, sample: false, pending: null, skips: {}, group: null, pastGroups: [] };
+const NO_FLAGS: Omit<Settings, 'prefs'> = { onboarded: false, sample: false, pending: null, skips: {}, group: null, pastGroups: [], swipes: [], hideExamples: false };
 const row = (kind: Kind, id: string, data: unknown): Row => ({ kind, id, data: JSON.stringify(data) });
 export const newId = (p: string) => `${p}_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
 
@@ -38,7 +43,13 @@ type Food = {
   addVerdicts: (v: Verdict[]) => void;
   removeRecords: (ids: { events?: string[]; verdicts?: string[] }) => void;
   addComparison: (c: Comparison) => void;
-  toggleSaved: (p: Place) => void;
+  toggleSaved: (p: Place, top?: boolean) => void;
+  /** Remembers the swipe, so the next cards follow it. Pass null to take one back. */
+  logSwipe: (key: string, s: Omit<Swipe, 'key' | 'date'> | null) => void;
+  recs: Rec[];
+  addRec: (r: Rec) => void;
+  removeRec: (id: string) => void;
+  hideExamples: () => void;
   setPrefs: (p: Partial<Prefs>) => void;
   /** True once enough time has passed to have eaten there. */
   pendingDue: boolean;
@@ -86,15 +97,16 @@ export function FoodProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     storage.all().then(
-      (rows) => {
+      async (rows) => {
         const of = <T,>(k: Kind) => rows.filter((r) => r.kind === k).map((r) => JSON.parse(r.data) as T);
         const setting = (id: string) => {
           const r = rows.find((x) => x.kind === 'setting' && x.id === id);
           return r ? JSON.parse(r.data) : undefined;
         };
-        setState({ events: of('event'), verdicts: of('verdict'), comparisons: of('comparison'), saved: of('saved'), prefs: { ...EMPTY.prefs, ...setting('prefs') } });
-        setFlags({ onboarded: !!setting('onboarded'), sample: !!setting('sample'), pending: setting('pending') ?? null, skips: setting('skips') ?? {}, group: setting('group') ?? null, pastGroups: setting('pastGroups') ?? [] });
-        const cached = of<Place[]>('places')[0];
+        setState({ events: of('event'), verdicts: of('verdict'), comparisons: of('comparison'), saved: of('saved'), recs: of('rec'), prefs: { ...EMPTY.prefs, ...setting('prefs') } });
+        setFlags({ onboarded: !!setting('onboarded'), sample: !!setting('sample'), pending: setting('pending') ?? null, skips: setting('skips') ?? {}, group: setting('group') ?? null, pastGroups: setting('pastGroups') ?? [], swipes: setting('swipes') ?? [], hideExamples: !!setting('hideExamples') });
+        const home = setting('prefs')?.home as Prefs['home'];
+        const cached = home?.city === BANGALORE ? await cityProvider.near(home, 0) : of<Place[]>('places')[0];
         if (cached) {
           setPlaces(cached);
           setPlacesStatus('ready');
@@ -108,12 +120,17 @@ export function FoodProvider({ children }: { children: ReactNode }) {
     );
   }, []);
 
+  const city = state.prefs.home?.city === BANGALORE;
+  const own = state.recs ?? [];
+  const examples = (flags.sample || (EXAMPLES && city)) && !flags.hideExamples && !own.some((r) => r.by !== YOU) ? (flags.sample ? sampleExamples : cityExamples)((d) => addDays(now.date, -d)) : [];
+  const recs = [...own, ...examples].sort((a, b) => (a.date < b.date ? 1 : -1));
+  const full: FoodState = { ...state, recs, swipes: flags.swipes };
   const learned = useMemo(() => learn(state, now), [state, now]);
 
   const value: Food = {
-    ready, failed, state, learned, now, places, placesStatus, ...flags,
+    ready, failed, state: full, recs, learned, now, places, placesStatus, ...flags,
     skips: Object.fromEntries(Object.entries(flags.skips).filter(([, d]) => daysBetween(d, now.date) < SKIP_DAYS)),
-    credit: places.length ? (flags.sample ? sampleProvider.credit : osmProvider.credit) : null,
+    credit: places.length ? (flags.sample ? sampleProvider : city ? cityProvider : osmProvider).credit : null,
     addEvents(e) {
       setState((s) => ({ ...s, events: [...s.events, ...e] }));
       put(e.map((x) => row('event', x.id, x)));
@@ -139,13 +156,30 @@ export function FoodProvider({ children }: { children: ReactNode }) {
       setState((s) => ({ ...s, comparisons: [...s.comparisons, c] }));
       put([row('comparison', c.id, c)]);
     },
-    toggleSaved(p) {
+    logSwipe(key, s) {
+      const swipes = [...flags.swipes.filter((x) => x.key !== key), ...(s ? [{ ...s, key, date: now.date }] : [])].slice(-SWIPES_KEPT);
+      setFlags((f) => ({ ...f, swipes }));
+      put([row('setting', 'swipes', swipes)]);
+    },
+    addRec(r) {
+      setState((s) => ({ ...s, recs: [...(s.recs ?? []).filter((x) => x.id !== r.id), r] }));
+      put([row('rec', r.id, r)]);
+    },
+    removeRec(id) {
+      setState((s) => ({ ...s, recs: (s.recs ?? []).filter((x) => x.id !== id) }));
+      write(storage.remove('rec', [id]));
+    },
+    hideExamples() {
+      setFlags((f) => ({ ...f, hideExamples: true }));
+      put([row('setting', 'hideExamples', true)]);
+    },
+    toggleSaved(p, top) {
       const key = placeKey(p.name);
       if (state.saved.some((s) => placeKey(s.place.name) === key)) {
         setState((s) => ({ ...s, saved: s.saved.filter((x) => placeKey(x.place.name) !== key) }));
         write(storage.remove('saved', [key]));
       } else {
-        const s: Saved = { place: p, date: now.date };
+        const s: Saved = { place: p, date: now.date, ...(top ? { top } : {}) };
         setState((o) => ({ ...o, saved: [...o.saved, s] }));
         put([row('saved', key, s)]);
       }
@@ -199,10 +233,12 @@ export function FoodProvider({ children }: { children: ReactNode }) {
       put([row('setting', 'prefs', prefs)]);
       setPlacesStatus('loading');
       try {
-        const ps = await osmProvider.near(home, 6);
+        const inCity = home.city === BANGALORE;
+        const ps = await (inCity ? cityProvider : osmProvider).near(home, 6);
         setPlaces(ps);
         setPlacesStatus(ps.length ? 'ready' : 'error');
-        if (ps.length) put([row('places', 'near', ps)]);
+        // The city list ships with the app, so there is nothing to store.
+        if (ps.length && !inCity) put([row('places', 'near', ps)]);
         return ps;
       } catch {
         setPlacesStatus('error');

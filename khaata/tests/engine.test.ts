@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { parseOsm } from '../src/data/places';
+import { ALL_BANGALORE, BANGALORE_AREAS, BANGALORE_COUNT, cityProvider, parseOsm } from '../src/data/places';
+import { areas } from '../src/engine/clusters';
+import { outcome, parseRec, recordOf, recText, YOU } from '../src/engine/people';
 import { SAMPLE_HOME, SAMPLE_PLACES, sampleHistory } from '../src/data/sample';
 import { backtest } from '../src/engine/backtest';
 import { cravingOfDish, dishBreaksDiet } from '../src/engine/flavours';
@@ -13,7 +15,7 @@ import { openState } from '../src/engine/hours';
 import { PLANS } from '../src/engine/plans';
 import { quizCards } from '../src/engine/quiz';
 import { signals } from '../src/engine/signals';
-import type { Diet, FoodState, MealEvent, Pick, Place, Verdict } from '../src/engine/types';
+import type { Diet, FoodState, MealEvent, Pick, Place, Rec, Swipe, Verdict } from '../src/engine/types';
 import { addDays, norm, UNDATED } from '../src/engine/util';
 
 const now = { date: '2027-01-01', hour: 20 };
@@ -263,7 +265,7 @@ test('every plan gives cards on the sample, and plans still differ when a source
   const s = rich();
   s.saved = [{ place: SAMPLE_PLACES[12], date: now.date }];
   const l = learn(s, now);
-  for (const p of PLANS.filter((x) => x.id !== 'visitor' || l.places.size)) assert.ok(deckOut(SAMPLE_PLACES, l, s, now, p.ctx, 5).length > 0, p.id);
+  for (const p of PLANS.filter((x) => !x.city && (x.id !== 'visitor' || l.places.size))) assert.ok(deckOut(SAMPLE_PLACES, l, s, now, p.ctx, 5).length > 0, p.id);
   const bare = SAMPLE_PLACES.map((p) => ({ ...p, moods: [] }));
   const top = (id: string) => deckOut(bare, l, s, now, PLANS.find((p) => p.id === id)!.ctx, 5).map((p) => p.key).join();
   assert.notEqual(top('date'), top('office'));
@@ -275,4 +277,86 @@ test('dessert after dinner is close by', () => {
   const d = sweetNearby(SAMPLE_PLACES, learn(s, now), s, now, from);
   assert.equal(d?.title, 'Kulfi & Co');
   assert.ok(d!.km! <= 2);
+});
+
+const home = BANGALORE_AREAS.find((a) => a.label === 'Koramangala')!;
+const blr = (p: Partial<FoodState> = {}) => state({ prefs: { diet: 'none', home, flavourNudge: {} }, ...p });
+const tip = (p: Partial<Rec> = {}): Rec => ({ id: 'r1', by: 'Meera', restaurant: 'Truffles', area: 'Koramangala', dish: 'Cheese burger', why: 'Go early', goodFor: 'friends', date: '2026-12-20', ...p });
+const ids = (ps: Pick[]) => ps.map((p) => p.key);
+
+test('the city list is real, in Bengaluru, and nearest first', async () => {
+  const ps = await cityProvider.near(home, 0);
+  assert.ok(ps.length === BANGALORE_COUNT && ps.length > 8000);
+  assert.ok(ps.every((p) => p.lat! > 12.7 && p.lat! < 13.2 && p.lng! > 77.3 && p.lng! < 77.9 && p.area && p.priceForTwo === null));
+  assert.equal(new Set(ps.map((p) => p.id)).size, ps.length);
+  for (const n of ['Vidyarthi Bhavan', 'CTR (Shri Sagar)', "Koshy's", 'Toit', 'MTR']) assert.ok(ps.some((p) => p.name === n), n);
+});
+test('a new user in the city gets a varied deck with no repeats', async () => {
+  const ps = await cityProvider.near(home, 0);
+  const s = blr();
+  const deck = deckOut(ps, learn(s, now), s, now, {}, 15);
+  assert.equal(new Set(ids(deck)).size, 15);
+  assert.ok(new Set(deck.map((p) => p.craving)).size >= 9);
+  assert.ok(deck.every((p) => p.km! <= home.reach!));
+});
+test('recent likes pull the deck towards that food, and fade after two weeks', async () => {
+  const ps = await cityProvider.near(home, 0);
+  const likes = (date: string): Swipe[] => ['a', 'b', 'c', 'd'].map((key) => ({ key, craving: 'pub', how: 'like', date }));
+  const rank = (swipes: Swipe[]) => { const s = blr({ swipes }); return scoreOut(ps, learn(s, now), s, now).findIndex((x) => x.cravings[0] === 'pub'); };
+  assert.ok(rank(likes(now.date)) < rank([]));
+  assert.equal(rank(likes('2026-12-01')), rank([]));
+});
+test('a tip lifts a place and names who gave it, and failed tips count for less', async () => {
+  const ps = await cityProvider.near(ALL_BANGALORE, 0);
+  const recs = [tip({ restaurant: 'Gramin', dish: null }), tip({ id: 'r2', restaurant: 'X one' }), tip({ id: 'r3', restaurant: 'X two' })];
+  const score = (p: Partial<FoodState>) => { const s = blr(p); return scoreOut(ps, learn(s, now), s, now).find((x) => x.place.name === 'Gramin')!; };
+  const plain = score({});
+  const tipped = score({ recs });
+  assert.ok(tipped.score > plain.score);
+  assert.match(tipped.reason.text, /^Meera recommends/);
+  const bad = ['X one', 'X two'].map((r) => vd(r, null, 'never_again', { mode: 'dine_in', date: '2026-12-28' }));
+  assert.ok(score({ recs, verdicts: bad }).score < tipped.score);
+});
+test('only ratings after a tip count towards it, and your own tips never match you', () => {
+  const r = tip();
+  assert.equal(outcome(r, [vd('Truffles', null, 'loved', { date: '2026-12-01' })]), null);
+  assert.deepEqual(recordOf('Meera', [r], [vd('Truffles', null, 'loved', { date: '2026-12-25' })]), { given: 1, tried: 1, loved: 1, trust: 2 / 3 });
+  const s = blr({ recs: [tip({ by: YOU, restaurant: 'Nowhere Cafe' })] });
+  assert.ok(scoreOut([], learn(s, now), s, now).every((x) => !x.rec));
+});
+test('a tip survives being shared as a message, even forwarded', () => {
+  const r = tip();
+  const text = recText({ ...r, by: YOU }, 'Meera');
+  assert.deepEqual(parseRec(text, 'r1', r.date), r);
+  assert.equal(parseRec(`[10:32 pm, 02/01/2027] Meera K: ${text}`, 'r1', r.date)?.by, 'Meera');
+  assert.equal(parseRec('Lunch at one?', 'x', r.date), null);
+  assert.equal(parseRec(recText(r, 'You'), 'x', r.date), null);
+});
+test('areas are strong only where they beat the city', async () => {
+  const a = areas(await cityProvider.near(ALL_BANGALORE, 0));
+  assert.ok(a.size > 35);
+  assert.equal(a.get('Frazer Town')!.strong[0].kind, 'kebab');
+  for (const x of a.values()) for (const s of x.strong) assert.ok(s.lift >= 1.4 && s.count >= 6);
+});
+test('asking for an area picks the chain’s branch there', async () => {
+  const ps = await cityProvider.near(home, 0);
+  const s = blr();
+  const x = scoreOut(ps, learn(s, now), s, now, { area: 'Indiranagar' });
+  assert.ok(x.length > 50 && x.every((p) => p.place.area === 'Indiranagar'));
+  assert.ok(x.some((p) => p.place.name === 'Truffles'));
+});
+test('ordering in works in the city with no history, and never offers a bar', async () => {
+  const ps = await cityProvider.near(home, 0);
+  const s = blr();
+  const deck = deckIn(ps, learn(s, now), s, now, {}, 10);
+  assert.equal(deck.length, 10);
+  assert.ok(deck.every((p) => p.craving !== 'pub' && p.km! <= 7));
+});
+
+test('tips are spaced out, so a match is never the first card or back to back', async () => {
+  const ps = await cityProvider.near(ALL_BANGALORE, 0);
+  const recs = ['Truffles', 'Toit', 'MTR', "Koshy's"].map((restaurant, i) => tip({ id: `t${i}`, restaurant }));
+  const s = blr({ recs });
+  const at = deckOut(ps, learn(s, now), s, now, {}, 12).map((p, i) => (p.rec ? i : -1)).filter((i) => i >= 0);
+  assert.deepEqual(at, [2, 5, 8, 11]);
 });

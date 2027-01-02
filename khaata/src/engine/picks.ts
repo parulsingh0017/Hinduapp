@@ -1,13 +1,15 @@
 import {
-  cravingFlavour, cravingLabel, cravingOfDish, cravingsOfCuisines, dishBreaksDiet, flavourOfDish, FLAVOUR_WORD, meanFlavour, similarity, topFlavours,
+  cravingFlavour, cravingLabel, cravingOfDish, cravingsOfCuisines, dishBreaksDiet, flavourOfDish, FLAVOUR_WORD, meanFlavour, relatives, similarity, topFlavours,
 } from './flavours';
+import { specialityOf } from './clusters';
 import { hasVisited, isBanned, type DishStat, type Learned, placeKey } from './learn';
-import type { Confidence, Diet, Flavour, FoodState, Mood, Now, Occasion, Pick, Place, Reason, Saved } from './types';
+import { recsByPlace } from './people';
+import type { Confidence, Diet, Flavour, FoodState, Mood, Now, Occasion, Pick, Place, Prefs, Reason, Rec, Saved, Swipe } from './types';
 import { ago, clamp, daypart, daysBetween, hourOf, kmBetween, rupees, weekday } from './util';
 
 export type RejectReason = 'too_far' | 'too_pricey' | 'not_in_mood' | 'been_there' | 'other';
 /** Lives for one sitting only. "Not in the mood" is never stored as a dislike. */
-export type Rejection = { key: string; restaurant: string; craving: string | null; km: number | null; price: number | null; reason: RejectReason };
+export type Rejection = { key: string; restaurant: string; craving: string | null; km: number | null; price: number | null; reason: RejectReason; /** Only set while dealing: the food of a card already in this deck. */ dealt?: string | null };
 export type OutContext = {
   occasion?: Occasion | null; mood?: Mood | null; area?: string | null; maxPriceForTwo?: number | null;
   /** Dietary need of anyone at the table. The stricter of this and the user's own applies. */
@@ -16,7 +18,10 @@ export type OutContext = {
   only?: string[] | null; savedOnly?: boolean; near?: { lat: number; lng: number } | null; rejected?: Rejection[];
 };
 
-const WEIGHTS = { taste: 0.45, context: 0.2, distance: 0.15, novelty: 0.1, saved: 0.1 } as const;
+const WEIGHTS = { taste: 0.4, context: 0.15, distance: 0.12, novelty: 0.08, saved: 0.1, standing: 0.15 } as const;
+/** Added on top: a tip from someone whose tips work is worth about as much as a rating of your own. */
+const TIP = 0.24;
+const RECENT_DAYS = 14;
 /**
  * What people tend to eat on an occasion. A weak hint, used only where the source says
  * nothing about a place's mood, and never given as a reason.
@@ -39,6 +44,7 @@ const once = <T,>(f: (p: Place) => T) => {
   };
 };
 export const placeCravings = once((p: Place) => {
+  if (p.kinds) return p.kinds;
   const out = cravingsOfCuisines(p.cuisines);
   for (const d of p.dishes) {
     const c = cravingOfDish(d);
@@ -78,15 +84,39 @@ function tasteReason(l: Learned, cravings: string[], exclude: string): Reason | 
   return null;
 }
 
-type Scored = { place: Place; cravings: string[]; flavour: Flavour | null; km: number | null; saved: Saved | null; taste: number; known: number; score: number; factors: Record<string, number>; reason: Reason };
+/** What the last two weeks of swipes say about each kind of food. A skip counts a third of a like: it may only mean "not today". */
+export function recentLean(swipes: Swipe[], now: Now) {
+  const out = new Map<string, { lean: number; likes: number }>();
+  for (const s of swipes) {
+    const days = daysBetween(s.date, now.date);
+    if (!s.craving || days < 0 || days > RECENT_DAYS) continue;
+    const had = out.get(s.craving) ?? { lean: 0, likes: 0 };
+    out.set(s.craving, { lean: had.lean + (s.how === 'super' ? 2 : s.how === 'like' ? 1 : -0.35) * (1 - days / (RECENT_DAYS + 1)), likes: had.likes + (s.how === 'nope' ? 0 : 1) });
+  }
+  return out;
+}
+/** How sure it is that this is a real, settled place. The sample and OpenStreetMap do not say, so they sit in the middle. */
+const standingOf = once((p: Place) => (p.source !== 'city' ? 0.5 : clamp(0.1 + 0.5 * (p.listed ?? 0) + (p.classic ? 0.4 : 0) - Math.min(0.35, ((p.branches ?? 1) - 1) / 60) - (placeCravings(p).length ? 0 : 0.2))));
+/** Shuffles near-equals once a day, so the city does not always start at the letter A. */
+const shuffle = (s: string) => {
+  let h = 7;
+  for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) % 9973;
+  return h / 9973;
+};
+
+type Scored = { rec: Rec | null; home: Prefs['home']; place: Place; cravings: string[]; flavour: Flavour | null; km: number | null; saved: Saved | null; taste: number; known: number; score: number; factors: Record<string, number>; reason: Reason };
 
 /** Everything going out could suggest: nearby places, saved ones, and kitchens only ever ordered from. */
-export function candidates(places: Place[], l: Learned, saved: Saved[]): Place[] {
+export function candidates(places: Place[], l: Learned, saved: Saved[], recs: Rec[] = []): Place[] {
   const out = new Map<string, Place>();
   for (const s of saved) out.set(placeKey(s.place.name), s.place);
   for (const p of places) {
     const k = placeKey(p.name);
     if (k && !out.has(k)) out.set(k, p);
+  }
+  for (const r of recs) {
+    const k = placeKey(r.restaurant);
+    if (k && !out.has(k)) out.set(k, { id: `tip:${k}`, name: r.restaurant, area: r.area, lat: null, lng: null, cuisines: [], moods: [], dishes: r.dish ? [r.dish] : [], priceForTwo: null, pureVeg: null, vegOptions: null, jain: null, source: 'user' });
   }
   for (const s of l.places.values())
     if (!out.has(s.key)) out.set(s.key, {
@@ -106,43 +136,61 @@ export function scoreOut(places: Place[], l: Learned, state: FoodState, now: Now
   const offMood = new Set(rejected.filter((r) => r.reason === 'not_in_mood').map((r) => r.craving));
   const gone = new Set(rejected.map((r) => placeKey(r.restaurant)));
 
-  return candidates(places, l, state.saved).flatMap((place): Scored[] => {
+  const tips = recsByPlace(state.recs ?? [], state.verdicts);
+  const recent = recentLean(state.swipes ?? [], now);
+  // A chain counts as one place, so pick its branch in the area asked for, not just the nearest.
+  const pool = ctx.area ? places.filter((p) => p.area === ctx.area) : places;
+  const reach = ctx.area || ctx.near ? Infinity : (state.prefs.home?.reach ?? Infinity);
+  const savedKeys = new Set(state.saved.map((s) => placeKey(s.place.name)));
+
+  return candidates(pool, l, state.saved, state.recs).flatMap((place): Scored[] => {
     const key = placeKey(place.name);
+    if (gone.has(key) || (ctx.savedOnly && !savedKeys.has(key)) || (ctx.area && place.area !== ctx.area)) return [];
+    const tip = tips.get(key) ?? null;
     const visited = hasVisited(l, place.name);
     const stat = l.places.get(key);
     const cravings = placeCravings(place);
     const km = from && place.lat != null && place.lng != null ? kmBetween(from, { lat: place.lat, lng: place.lng }) : null;
-    if (gone.has(key) || visited !== !!ctx.favourites) return [];
+    if (visited !== !!ctx.favourites) return [];
+    if (km != null && km > reach && !tip && !savedKeys.has(key)) return [];
     if (isBanned(l, place.name, 'dine_in') || !fitsDiet(place, diet)) return [];
     if (ctx.favourites && ![stat?.verdict.dine_in, ...(stat?.history ?? [])].some((v) => v?.value === 'loved' && v.mode === 'dine_in')) return [];
     if (ctx.only && !cravings.some((c) => ctx.only!.includes(c))) return [];
-    if (ctx.savedOnly && !state.saved.some((s) => placeKey(s.place.name) === key)) return [];
-    if (ctx.area && place.area !== ctx.area) return [];
     if (place.priceForTwo != null && place.priceForTwo > maxPrice) return [];
     if (km != null && km > maxKm) return [];
     if (cravings[0] && offMood.has(cravings[0])) return [];
 
     const flavour = placeFlavour(place);
-    const best = Math.max(...cravings.map((c) => l.affinity.get(c)?.score ?? 0.5), cravings.length ? 0 : 0.5);
+    // Nothing known about a food? Lean half-way towards how its relatives went down.
+    const feel = (c: string) => {
+      const own = l.affinity.get(c)?.score;
+      if (own != null) return own;
+      const near = relatives(c).flatMap((r) => l.affinity.get(r)?.score ?? []);
+      return near.length ? 0.5 + 0.5 * (near.reduce((a, b) => a + b, 0) / near.length - 0.5) : 0.5;
+    };
+    const best = Math.max(...cravings.map(feel), cravings.length ? 0 : 0.5);
     const target = (cravings[0] && l.flavourByCraving.get(cravings[0])) || l.flavour;
     const sim = flavour && target ? similarity(flavour, target) : 0.5;
-    const taste = 0.75 * best + 0.25 * sim;
+    const mood = cravings[0] ? recent.get(cravings[0]) : undefined;
+    const taste = clamp(0.75 * best + 0.25 * sim + clamp((mood?.lean ?? 0) * 0.06, -0.15, 0.2));
     const wants = [ctx.occasion, ctx.mood].filter((x): x is Occasion | Mood => !!x);
     const context = wants.length && place.moods.length ? wants.filter((w) => place.moods.includes(w)).length / wants.length
       : ctx.occasion && cravings.length ? (SUITS[ctx.occasion]?.includes(cravings[0]) ? 0.75 : 0.35) : 0.5;
-    const distance = km == null ? 0.5 : 1 / (1 + (km / 5) ** 2);
+    const distance = km == null || (!ctx.near && (state.prefs.home?.reach ?? 0) >= 15) ? 0.5 : 1 / (1 + (km / 5) ** 2);
     const gap = cravings[0] && l.lastCraving.get(cravings[0]) ? daysBetween(l.lastCraving.get(cravings[0])!, now.date) : 30;
     const novelty = clamp(gap / 14);
     const saved = state.saved.find((s) => placeKey(s.place.name) === key) ?? null;
-    const factors = { taste, context, distance, novelty, saved: saved ? 1 : 0 };
-    const score = (Object.keys(WEIGHTS) as (keyof typeof WEIGHTS)[]).reduce((s, k) => s + WEIGHTS[k] * factors[k], 0);
+    const factors = { taste, context, distance, novelty, saved: saved ? 1 : 0, standing: standingOf(place) };
+    const score = (Object.keys(WEIGHTS) as (keyof typeof WEIGHTS)[]).reduce((s, k) => s + WEIGHTS[k] * factors[k], 0) + (tip ? TIP * tip.trust : 0) + (place.source === 'city' ? 0.03 * shuffle(key + now.date) : 0);
     const known = new Set(cravings.flatMap((c) => l.affinity.get(c)?.verdicts.map((v) => v.id) ?? [])).size;
 
     // The reason is whichever fact pushed this place up the most.
     const t = tasteReason(l, cravings, place.name);
     const options: { lift: number; reason: Reason }[] = [];
     if (t) options.push({ lift: WEIGHTS.taste * (taste - 0.5), reason: t });
-    if (saved) options.push({ lift: WEIGHTS.saved, reason: { factor: 'saved', evidence: [`saved:${key}`], text: `You saved this ${ago(daysBetween(saved.date, now.date))} and haven't gone yet` } });
+    if (tip) options.push({ lift: TIP * tip.trust, reason: { factor: 'tip', evidence: [tip.rec.id], text: `${tip.rec.by}${tip.others ? ` and ${tip.others} more` : ''} ${tip.others ? 'recommend' : 'recommends'} ${tip.rec.dish ? `the ${tip.rec.dish} here` : 'this place'}` } });
+    if (mood && mood.likes >= 2) options.push({ lift: 0.05 + 0.01 * mood.likes, reason: { factor: 'recent', evidence: (state.swipes ?? []).filter((s) => s.craving === cravings[0] && s.how !== 'nope').map((s) => `swipe:${s.key}`), text: `You have liked ${mood.likes} places for ${cravingLabel(cravings[0])} lately` } });
+    if (saved) options.push({ lift: WEIGHTS.saved, reason: { factor: 'saved', evidence: [`saved:${key}`], text: `You liked this ${ago(daysBetween(saved.date, now.date))} and haven't gone yet` } });
     if (!visited && (stat?.deliveries.length ?? 0) >= 3) options.push({ lift: 0.12, reason: { factor: 'order_to_visit', evidence: stat!.deliveries.map((e) => e.id), text: `You've ordered from here ${stat!.deliveries.length} times but never been` } });
     if (ctx.favourites && stat) {
       const v = stat.history.find((x) => x.value === 'loved' && x.mode === 'dine_in');
@@ -150,20 +198,23 @@ export function scoreOut(places: Place[], l: Learned, state: FoodState, now: Now
     }
     if (wants.length && context === 1) options.push({ lift: WEIGHTS.context * 0.5, reason: { factor: 'context', evidence: [], text: `Fits what you asked for: ${wants.join(' and ')}` } });
     options.sort((a, b) => b.lift - a.lift);
-    const reason = options[0]?.reason ?? {
+    const strong = place.source === 'city' ? specialityOf(places, place.area, cravings[0]) : null;
+    const reason = options[0]?.reason ?? (place.classic ? { factor: 'classic', evidence: [], text: `A city favourite${place.dishes[0] ? `, known for ${place.dishes.slice(0, 2).join(' and ')}` : ''}` }
+      : strong ? { factor: 'area', evidence: [`area:${place.area}`], text: `${place.area} is strong on ${cravingLabel(cravings[0])}: ${strong.count} places, ${strong.lift.toFixed(1)} times the city average` } : null) ?? {
       factor: 'guess', evidence: [],
-      text: cravings[0] && !l.affinity.has(cravings[0]) ? `You have no ${cravingLabel(cravings[0])} logged yet, so this is a guess` : 'A guess: nothing you have rated is close to this yet',
+      text: place.source === 'city' && !l.affinity.size ? 'A guess. Like or skip a few and the cards start following you' : cravings[0] && !l.affinity.has(cravings[0]) ? `You have no ${cravingLabel(cravings[0])} logged yet, so this is a guess` : 'A guess: nothing you have rated is close to this yet',
     };
-    return [{ place, cravings, flavour, km, saved, taste, known, score, factors, reason }];
+    return [{ rec: tip?.rec ?? null, home: ctx.near ? null : state.prefs.home, place, cravings, flavour, km, saved, taste, known, score, factors, reason }];
   }).sort((a, b) => b.score - a.score || (a.place.name < b.place.name ? -1 : 1));
 }
 
-const line = (p: Place, km: number | null) =>
-  [p.area, km != null ? `${km < 10 ? km.toFixed(1) : Math.round(km)} km` : null, p.priceForTwo != null ? `${rupees(p.priceForTwo)} for two` : null].filter(Boolean).join(' · ');
+/** Distance is from the home point, so it is left out when that is the whole city or the place's own area. */
+const line = (p: Place, km: number | null, home?: Prefs['home']) =>
+  [p.area, km != null && !((home?.reach ?? 0) >= 15) && p.area !== home?.label ? `${km < 10 ? km.toFixed(1) : Math.round(km)} km` : null, p.priceForTwo != null ? `${rupees(p.priceForTwo)} for two` : null].filter(Boolean).join(' · ');
 
 const toPick = (s: Scored, slot: Pick['slot'], slotLabel: string, reason = s.reason): Pick => ({
-  key: placeKey(s.place.name), slot, slotLabel, title: s.place.name, subtitle: line(s.place, s.km), place: s.place, restaurant: s.place.name, dish: null,
-  craving: s.cravings[0] ?? null, flavour: s.flavour, km: s.km, priceForTwo: s.place.priceForTwo, score: s.score, factors: s.factors, reason,
+  key: placeKey(s.place.name), slot, slotLabel, title: s.place.name, subtitle: line(s.place, s.km, s.home), place: s.place, restaurant: s.place.name, dish: null,
+  craving: s.cravings[0] ?? null, flavour: s.flavour, km: s.km, priceForTwo: s.place.priceForTwo, score: s.score, factors: s.factors, reason, rec: s.rec,
   confidence: confidenceFor(s.known),
 });
 
@@ -189,7 +240,9 @@ const isUnfamiliar = (l: Learned, cravings: string[]) => !!cravings[0] && cravin
 
 /** Two best matches that differ from each other, plus one deliberate stretch. */
 export function picksOut(places: Place[], l: Learned, state: FoodState, now: Now, ctx: OutContext = {}): Pick[] {
-  const ranked = scoreOut(places, l, state, now, ctx);
+  return threeOf(scoreOut(places, l, state, now, ctx), l, ctx);
+}
+function threeOf(ranked: Scored[], l: Learned, ctx: OutContext): Pick[] {
   const picks: Pick[] = [];
   const stretch = ctx.favourites ? undefined : ranked.map((s) => ({ s, r: isUnfamiliar(l, s.cravings) ? bridgeReason(l, s) : null })).find((x) => x.r);
   for (const s of ranked) {
@@ -202,7 +255,7 @@ export function picksOut(places: Place[], l: Learned, state: FoodState, now: Now
   return picks;
 }
 
-const asRejected = (p: Pick): Rejection => ({ key: p.key, restaurant: p.restaurant, craving: null, km: null, price: null, reason: 'other' });
+const asRejected = (p: Pick): Rejection => ({ key: p.key, restaurant: p.restaurant, craving: null, km: null, price: null, reason: 'other', dealt: p.craving });
 /** A swipe deck: rounds of three, so every few cards bring a stretch or a change, not fifteen of the same. */
 function deal(round: (rejected: Rejection[]) => Pick[], rejected: Rejection[], size: number): Pick[] {
   const out: Pick[] = [];
@@ -213,10 +266,31 @@ function deal(round: (rejected: Rejection[]) => Pick[], rejected: Rejection[], s
   }
   return out.slice(0, size);
 }
-export const deckOut = (places: Place[], l: Learned, state: FoodState, now: Now, ctx: OutContext = {}, size = 15) =>
-  deal((rejected) => picksOut(places, l, state, now, { ...ctx, rejected }), ctx.rejected ?? [], size);
-export const deckIn = (places: Place[], l: Learned, state: FoodState, now: Now, ctx: InContext = {}, size = 15) =>
-  deal((rejected) => picksIn(places, l, state, now, { ...ctx, rejected }), ctx.rejected ?? [], size);
+export const deckOut = (places: Place[], l: Learned, state: FoodState, now: Now, ctx: OutContext = {}, size = 15): Pick[] => {
+  // Scored once, since a city has thousands of places. Repeats of a food then sink a little each time it is dealt.
+  const all = scoreOut(places, l, state, now, ctx);
+  return deal((rejected) => {
+    const gone = new Set(rejected.map((r) => r.key));
+    const dealt = new Map<string | null, number>();
+    for (const r of rejected) if (r.dealt) dealt.set(r.dealt, (dealt.get(r.dealt) ?? 0) + 1);
+    const cost = (s: Scored) => s.score - 0.04 * (dealt.get(s.cravings[0] ?? null) ?? 0);
+    const left = all.slice(0, 400).filter((s) => !gone.has(placeKey(s.place.name))).sort((a, b) => cost(b) - cost(a));
+    const three = threeOf(ctx.savedOnly ? left : left.filter((s) => !s.rec), l, ctx);
+    // At most one tip in each three cards, and never first, so a match stays worth something.
+    const tip = ctx.savedOnly ? undefined : left.find((s) => s.rec);
+    if (!tip) return three;
+    return [...three.slice(0, 2), toPick(tip, 'match', 'Also good')];
+  }, ctx.rejected ?? [], size);
+};
+const DELIVERS = ['biryani', 'north', 'indian', 'dosa', 'chinese', 'pizza', 'burger', 'roll', 'kebab', 'momo', 'andhra', 'kerala', 'thali', 'fried_chicken', 'chaat', 'salad', 'pasta', 'thai', 'mexican', 'dessert'];
+export const deckIn = (places: Place[], l: Learned, state: FoodState, now: Now, ctx: InContext = {}, size = 15): Pick[] => {
+  const own = deal((rejected) => picksIn(places, l, state, now, { ...ctx, rejected }), ctx.rejected ?? [], size);
+  if (own.length >= 6) return own;
+  // With little or no order history, fall back to kitchens near enough to deliver.
+  const gone = new Set([...(ctx.rejected ?? []), ...own].map((r) => r.key));
+  const near = deckOut(places, l, state, now, { diet: ctx.diet, only: DELIVERS }, size * 2).filter((p) => p.place?.source !== 'user' && DELIVERS.includes(p.craving ?? '') && (p.km == null || p.km <= 7) && !isBanned(l, p.restaurant, 'delivery'));
+  return [...own, ...near.map((p): Pick => ({ ...p, key: `${p.key}|${p.craving}`, slot: 'new_kitchen', slotLabel: 'Kitchen near you' })).filter((p) => !gone.has(p.key))].slice(0, size);
+};
 
 /** Somewhere sweet within a short walk or drive of where they are eating. */
 export function sweetNearby(places: Place[], l: Learned, state: FoodState, now: Now, from: Place | null, diet: Diet = 'none'): Pick | null {
@@ -323,7 +397,7 @@ export function picksIn(places: Place[], l: Learned, state: FoodState, now: Now,
     const r = reason ?? tasteReason(l, [c], k.p.name);
     if (!r) return null;
     return {
-      key: k.key, slot, slotLabel: label, title: k.dish ?? `${cravingLabel(c)[0].toUpperCase()}${cravingLabel(c).slice(1)}`, subtitle: [k.p.name, line(k.p, k.km)].filter(Boolean).join(' · '),
+      key: k.key, slot, slotLabel: label, title: k.dish ?? `${cravingLabel(c)[0].toUpperCase()}${cravingLabel(c).slice(1)}`, subtitle: [k.p.name, line(k.p, k.km, state.prefs.home)].filter(Boolean).join(' · '),
       place: k.p, restaurant: k.p.name, dish: k.dish, craving: c, flavour: k.v, km: k.km, priceForTwo: k.p.priceForTwo, score: k.score, factors: k.factors, reason: r, confidence: confidenceFor(verdictsFor(c)),
     };
   };

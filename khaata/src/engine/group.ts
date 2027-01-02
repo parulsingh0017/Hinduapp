@@ -1,4 +1,5 @@
 import { cravingLabel } from './flavours';
+import { YOU } from './people';
 import { stricter } from './picks';
 import type { Diet, Pick } from './types';
 
@@ -11,7 +12,7 @@ export type Member = { name: string; diet: Diet };
 export type GroupSession = { id: string; date: string; when: string; members: Member[]; budget: number | null; cards: Pick[]; votes: Record<string, Record<string, Vote>>; seen: string[] };
 /** What a past plan decided, and who had wanted something else. */
 export type PastGroup = { id: string; date: string; members: string[]; restaurant: string; gaveWay: string[] };
-export const YOU = 'You';
+export { YOU };
 export const CARDS = 8;
 
 /** The strictest need decides for the whole table. */

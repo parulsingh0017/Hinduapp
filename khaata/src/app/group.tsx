@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useRef, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { photoForPick } from '../data/photos';
@@ -36,10 +36,12 @@ export default function Group() {
 }
 
 function useDeal() {
+  /** Opened from Likes: the group decides between places you already like. */
+  const { from } = useLocalSearchParams<{ from?: string }>();
   const { places, learned, state, now, skips } = useFood();
   return (members: Member[], budget: number | null, seen: string[]) => {
     const rejected: Rejection[] = [...seen, ...Object.keys(skips).filter((k) => !k.includes('|'))].map((k) => ({ key: k, restaurant: k, craving: null, km: null, price: null, reason: 'other' }));
-    return deckOut(places, learned, state, now, { occasion: 'friends', diet: tableDiet(members), maxPriceForTwo: budget, rejected }, CARDS);
+    return deckOut(places, learned, state, now, { occasion: 'friends', diet: tableDiet(members), maxPriceForTwo: budget, savedOnly: from === 'likes', rejected }, CARDS);
   };
 }
 
@@ -251,13 +253,13 @@ function Swiping({ session, name, onDone }: { session: GroupSession; name: strin
       </View>
       <View style={{ flex: 1, marginBottom: 12 }}>
         {session.cards[i + 1] ? <UnderCard key={`u${i}`}><PickFace plain pick={session.cards[i + 1]} /></UnderCard> : null}
-        {top ? <SwipeCard key={top.key} ref={card} labels={{ right: 'I’d go', left: 'No', up: 'Really want' }} onSwipe={answer}><PickFace plain pick={top} /></SwipeCard> : null}
+        {top ? <SwipeCard key={top.key} ref={card} labels={{ right: 'Like', left: 'Nope', up: 'Super like' }} onSwipe={answer}><PickFace plain pick={top} /></SwipeCard> : null}
       </View>
       <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 16 }}>
         <RoundBtn icon="rotate-ccw" label="Undo last swipe" disabled={!i} onPress={() => setVotes((v) => v.slice(0, -1))} />
-        <RoundBtn big icon="x" label="No" onPress={() => card.current?.swipe('left')} />
-        <RoundBtn big accent icon="heart" label="I’d go" onPress={() => card.current?.swipe('right')} />
-        <RoundBtn icon="star" label="Really want" onPress={() => card.current?.swipe('up')} />
+        <RoundBtn big tone="bad" icon="x" label="Nope" onPress={() => card.current?.swipe('left')} />
+        <RoundBtn big accent icon="heart" label="Like" onPress={() => card.current?.swipe('right')} />
+        <RoundBtn tone="star" icon="star" label="Super like" onPress={() => card.current?.swipe('up')} />
       </View>
     </Screen>
   );

@@ -57,7 +57,7 @@ export default function Log() {
     );
   }
   const event: MealEvent = {
-    id: newId('e'), type: mode, platform: 'manual', restaurant: name.trim(), area: places.find((p) => placeKey(p.name) === placeKey(name))?.area ?? null, city: state.prefs.home?.label ?? null, date: now.date,
+    id: newId('e'), type: mode, platform: 'manual', restaurant: name.trim(), area: places.find((p) => placeKey(p.name) === placeKey(name))?.area ?? null, city: state.prefs.home?.city ?? state.prefs.home?.label ?? null, date: now.date,
     time: `${String(now.hour).padStart(2, '0')}:00`, items: dish.trim() ? [{ name: dish.trim(), quantity: 1, price: null }] : [], total: null, status: 'completed', maybeGroup: false, forMe: true, companions: null, note: null,
   };
   return (

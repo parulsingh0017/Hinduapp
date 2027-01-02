@@ -15,7 +15,7 @@ export function PendingCard() {
   return (
     <Card>
       <T w="medium">{mode === 'dine_in' ? `Did you go to ${restaurant}?` : `Did you order ${dish ? `${dish} from ` : 'from '}${restaurant}?`}</T>
-      <VerdictFlow restaurant={restaurant} dish={dish} mode={mode} event={mealEvent(restaurant, dish, mode, date, state.prefs.home?.label ?? null, pending.companions ?? null)} onDone={() => setPending(null)} />
+      <VerdictFlow restaurant={restaurant} dish={dish} mode={mode} event={mealEvent(restaurant, dish, mode, date, state.prefs.home?.city ?? state.prefs.home?.label ?? null, pending.companions ?? null)} onDone={() => setPending(null)} />
       <Btn kind="quiet" small label={mode === 'dine_in' ? "Didn't go" : "Didn't order"} onPress={() => setPending(null)} />
     </Card>
   );

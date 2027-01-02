@@ -14,9 +14,10 @@ export default function TabLayout() {
   if (!onboarded) return <Redirect href="/welcome" />;
   return (
     <Tabs screenOptions={{ headerShown: false, tabBarActiveTintColor: t.accent, tabBarInactiveTintColor: t.mute, tabBarStyle: { backgroundColor: t.card, borderTopColor: t.line, height: 60 + bottom, paddingTop: 4 }, tabBarLabelStyle: { fontFamily: font.medium, fontSize: 12, lineHeight: 18 } }}>
-      <Tabs.Screen name="index" options={{ title: 'Tonight', tabBarIcon: icon('map-pin') }} />
-      <Tabs.Screen name="order" options={{ title: 'Order in', tabBarIcon: icon('shopping-bag') }} />
+      <Tabs.Screen name="index" options={{ title: 'Swipe', tabBarIcon: icon('layers') }} />
       <Tabs.Screen name="explore" options={{ title: 'Explore', tabBarIcon: icon('compass') }} />
+      <Tabs.Screen name="people" options={{ title: 'People', tabBarIcon: icon('users') }} />
+      <Tabs.Screen name="likes" options={{ title: 'Likes', tabBarIcon: icon('heart') }} />
       <Tabs.Screen name="khaata" options={{ title: 'My food', tabBarIcon: icon('book-open') }} />
     </Tabs>
   );

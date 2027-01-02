@@ -37,11 +37,23 @@ export const CRAVINGS: Craving[] = [
   { id: 'andhra', label: 'Andhra meals', words: ['andhra', 'gongura', 'guntur', 'natukodi'], cuisines: ['andhra', 'telangana', 'chettinad', 'tamil'], flavour: f(0.95, 0.55, 0.05, 0.45, 0.2, 0.25) },
   { id: 'north', label: 'North Indian', words: ['butter chicken', 'paneer', 'dal makhani', 'naan', 'korma', 'rogan', 'kadhai', 'kadai', 'chole', 'bhature', 'paratha', 'rajma', 'curry', 'kulcha', 'masala'], cuisines: ['north indian', 'punjabi', 'indian', 'curry', 'awadhi', 'kashmiri', 'rajasthani'], flavour: f(0.5, 0.3, 0.2, 0.85, 0.4, 0.2) },
   { id: 'thali', label: 'thalis', words: ['thali', 'meals'], cuisines: ['thali', 'gujarati', 'maharashtrian', 'vegetarian'], flavour: f(0.45, 0.45, 0.4, 0.5, 0.1, 0.4) },
-  { id: 'dessert', label: 'dessert', words: ['ice cream', 'kulfi', 'cake', 'brownie', 'gulab jamun', 'waffle', 'dessert', 'jalebi', 'halwa', 'pastry', 'kunafa', 'cheesecake'], cuisines: ['dessert', 'ice cream', 'sweets', 'bakery', 'confectionery', 'pastry', 'cake'], flavour: f(0, 0.1, 0.95, 0.7, 0.05, 0.25) },
+  { id: 'dessert', label: 'dessert', words: ['ice cream', 'kulfi', 'cake', 'brownie', 'gulab jamun', 'waffle', 'dessert', 'jalebi', 'halwa', 'pastry', 'kunafa', 'cheesecake'], cuisines: ['dessert', 'ice cream', 'sweets', 'confectionery', 'pastry', 'cake'], flavour: f(0, 0.1, 0.95, 0.7, 0.05, 0.25) },
   { id: 'cafe', label: 'cafe food', words: ['coffee', 'sandwich', 'croissant', 'latte', 'cappuccino', 'bagel', 'omelette', 'pancake'], cuisines: ['cafe', 'coffee', 'coffee shop', 'sandwich', 'breakfast', 'continental', 'european', 'french'], flavour: f(0.05, 0.2, 0.3, 0.5, 0.15, 0.4) },
+  { id: 'bakery', label: 'bakes', words: ['puff', 'bun', 'bread', 'cookie'], cuisines: ['bakery'], flavour: f(0.1, 0.1, 0.65, 0.7, 0.1, 0.5) },
+  { id: 'pub', label: 'drinks and bar food', words: ['beer', 'cocktail', 'cocktails'], cuisines: ['pub', 'bar', 'brewery', 'lounge'], flavour: f(0.4, 0.4, 0.15, 0.5, 0.35, 0.6) },
+  { id: 'indian', label: 'Indian food', words: [], cuisines: [], flavour: f(0.5, 0.35, 0.2, 0.6, 0.35, 0.3) },
   { id: 'salad', label: 'salads and bowls', words: ['salad', 'bowl', 'poke', 'hummus'], cuisines: ['salad', 'healthy', 'mediterranean'], flavour: f(0.15, 0.55, 0.15, 0.2, 0.1, 0.6) },
 ];
 const byId = new Map(CRAVINGS.map((c) => [c.id, c]));
+
+/** Foods that tend to please the same people. Liking one is a mild hint about the others. */
+const FAMILIES = [
+  ['dosa', 'thali', 'andhra', 'kerala', 'seafood', 'indian'], ['biryani', 'kebab', 'north', 'roll', 'andhra', 'indian'], ['momo', 'chinese', 'thai', 'japanese', 'korean'],
+  ['pizza', 'pasta', 'burger', 'mexican', 'fried_chicken'], ['dessert', 'bakery', 'cafe'], ['chaat', 'momo', 'roll', 'dosa'], ['pub', 'pizza', 'kebab'], ['salad', 'cafe', 'japanese', 'thai'],
+];
+const kin = new Map<string, string[]>();
+for (const f of FAMILIES) for (const c of f) kin.set(c, [...new Set([...(kin.get(c) ?? []), ...f.filter((x) => x !== c)])]);
+export const relatives = (id: string) => kin.get(id) ?? [];
 
 const has = (text: string, word: string) => new RegExp(`(^| )${word}(s|es)?( |$)`).test(text);
 

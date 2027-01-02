@@ -68,7 +68,7 @@ export default function Settings() {
       <View style={{ gap: 12 }}>
         <T s="head" w="medium">Your data</T>
         <T c="soft">{state.events.length} meals and {state.verdicts.length} ratings, kept on this phone only</T>
-        {sample ? null : <Btn label={state.prefs.home ? `City: ${state.prefs.home.label}` : 'Choose my city'} icon="map-pin" onPress={() => router.push('/start')} />}
+        {sample ? null : <Btn label={state.prefs.home ? `Where: ${state.prefs.home.label}` : 'Choose where I eat'} icon="map-pin" onPress={() => router.push('/start')} />}
         {sample ? null : <Btn label="Import more" icon="download" onPress={() => router.push('/import')} />}
         <Btn label="Save a copy" icon="share" onPress={() => void exportJson('food_history_export.json', JSON.stringify(toExport(state, now.date), null, 2)).catch(() => setError('Could not make the file. Nothing was changed.'))} />
         {error ? <T s="small" c="bad">{error}</T> : null}

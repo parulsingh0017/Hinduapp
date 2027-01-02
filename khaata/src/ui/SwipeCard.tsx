@@ -1,5 +1,5 @@
 import { useImperativeHandle, useState, type ReactNode, type Ref } from 'react';
-import { Animated, PanResponder, Platform, StyleSheet, useWindowDimensions, View, type ViewStyle } from 'react-native';
+import { Animated, PanResponder, Platform, Pressable, StyleSheet, useWindowDimensions, View, type ViewStyle } from 'react-native';
 import { T } from './kit';
 import { radius, useTheme } from './theme';
 
@@ -7,12 +7,14 @@ export type Direction = 'left' | 'right' | 'up';
 export type SwipeHandle = { swipe: (d: Direction) => void };
 const THRESHOLD = 90;
 const FAST = 0.6;
+/** Dark enough for white words on any photo. */
+export const STAMP: Record<Direction, string> = { right: '#1B6540', left: '#A3321F', up: '#1F5C9C' };
 
 /**
  * One card that follows the finger. The buttons below a deck call the same
  * swipe(), so everything works without the gesture too.
  */
-export function SwipeCard({ children, labels, onSwipe, ref }: { children: ReactNode; labels: Partial<Record<Direction, string>>; onSwipe: (d: Direction) => void; ref?: Ref<SwipeHandle> }) {
+export function SwipeCard({ children, labels, onSwipe, onTap, ref }: { children: ReactNode; labels: Partial<Record<Direction, string>>; onSwipe: (d: Direction) => void; onTap?: () => void; ref?: Ref<SwipeHandle> }) {
   const t = useTheme();
   const { width, height } = useWindowDimensions();
   const [pos] = useState(() => new Animated.ValueXY());
@@ -30,6 +32,7 @@ export function SwipeCard({ children, labels, onSwipe, ref }: { children: ReactN
   const pan = PanResponder.create({
     onMoveShouldSetPanResponder: (_, g) => !leaving && (Math.abs(g.dx) > 8 || g.dy < -8),
     onPanResponderMove: (_, g) => pos.setValue({ x: g.dx, y: Math.min(24, g.dy) }),
+    onPanResponderTerminationRequest: () => false,
     onPanResponderRelease: (_, g) => {
       const up = g.dy < -THRESHOLD || (g.vy < -FAST && g.dy < -30);
       const side = Math.abs(g.dx) > THRESHOLD || (Math.abs(g.vx) > FAST && Math.abs(g.dx) > 30);
@@ -41,16 +44,16 @@ export function SwipeCard({ children, labels, onSwipe, ref }: { children: ReactN
   });
   const stamp = (d: Direction, style: ViewStyle, opacity: Animated.AnimatedInterpolation<number>) =>
     labels[d] ? (
-      <Animated.View pointerEvents="none" style={[styles.stamp, { backgroundColor: d === 'right' ? '#1B6540' : '#FFFFFF', opacity }, style]}>
-        <T s="head" w="semi" style={{ color: d === 'right' ? '#FFFFFF' : '#181C1A' }}>{labels[d]}</T>
+      <Animated.View pointerEvents="none" style={[styles.stamp, { backgroundColor: STAMP[d], opacity }, style]}>
+        <T s="title" w="semi" style={{ color: '#FFFFFF' }}>{labels[d]}</T>
       </Animated.View>
     ) : null;
   return (
     <Animated.View {...pan.panHandlers} style={[styles.fill, styles.noSelect, { transform: [{ translateX: pos.x }, { translateY: pos.y }, { rotate: pos.x.interpolate({ inputRange: [-300, 300], outputRange: ['-9deg', '9deg'] }) }] }]}>
-      <View style={[styles.card, { backgroundColor: t.card, borderColor: t.line }]}>{children}</View>
-      {stamp('right', { left: 20 }, pos.x.interpolate({ inputRange: [20, THRESHOLD], outputRange: [0, 1], extrapolate: 'clamp' }))}
-      {stamp('left', { right: 20 }, pos.x.interpolate({ inputRange: [-THRESHOLD, -20], outputRange: [1, 0], extrapolate: 'clamp' }))}
-      {stamp('up', { alignSelf: 'center', bottom: 20, top: undefined }, pos.y.interpolate({ inputRange: [-THRESHOLD, -20], outputRange: [1, 0], extrapolate: 'clamp' }))}
+      <View style={[styles.card, { backgroundColor: t.card, borderColor: t.line }]}>{onTap ? <Pressable accessibilityRole="button" accessibilityLabel="Open details" onPress={onTap} style={{ flex: 1 }}>{children}</Pressable> : children}</View>
+      {stamp('right', { left: 20, transform: [{ rotate: '-10deg' }] }, pos.x.interpolate({ inputRange: [20, THRESHOLD], outputRange: [0, 1], extrapolate: 'clamp' }))}
+      {stamp('left', { right: 20, transform: [{ rotate: '10deg' }] }, pos.x.interpolate({ inputRange: [-THRESHOLD, -20], outputRange: [1, 0], extrapolate: 'clamp' }))}
+      {stamp('up', { alignSelf: 'center', bottom: 200, top: undefined }, pos.y.interpolate({ inputRange: [-THRESHOLD, -20], outputRange: [1, 0], extrapolate: 'clamp' }))}
     </Animated.View>
   );
 }
@@ -68,5 +71,5 @@ const styles = StyleSheet.create({
   // The browser would otherwise select text or scroll the page while dragging.
   noSelect: Platform.select({ web: { userSelect: 'none', touchAction: 'none', cursor: 'grab' } as unknown as ViewStyle, default: {} }),
   card: { flex: 1, borderRadius: 20, borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden' },
-  stamp: { position: 'absolute', top: 20, paddingHorizontal: 16, paddingVertical: 8, borderRadius: radius.control },
+  stamp: { position: 'absolute', top: 28, paddingHorizontal: 16, paddingVertical: 8, borderRadius: radius.control },
 });

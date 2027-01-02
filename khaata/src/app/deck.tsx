@@ -18,7 +18,7 @@ export default function Deck() {
   // Fixed when the deck opens, so answering a card never reshuffles the rest.
   const [cards] = useState<Place[]>(() => {
     const seen = new Set(state.saved.map((s) => placeKey(s.place.name)));
-    return places.filter((p) => { const k = placeKey(p.name); if (!k || seen.has(k) || hasVisited(learned, p.name)) return false; seen.add(k); return true; }).slice(0, 40);
+    return places.filter((p) => { const k = placeKey(p.name); if (!k || seen.has(k) || hasVisited(learned, p.name)) return false; seen.add(k); return true; }).sort((a, b) => Number(!!b.classic) - Number(!!a.classic)).slice(0, 40);
   });
   const [i, setI] = useState(0);
   const [been, setBeen] = useState(0);
@@ -67,7 +67,7 @@ export default function Deck() {
         <T s="head" w="medium">How was it?</T>
         <VerdictFlow key={card.id} restaurant={card.name} dish={null} mode="dine_in" onDone={() => count(1)} />
         <Btn kind="quiet" label="Been, can’t remember" onPress={() => {
-          addEvents([{ id: newId('e'), type: 'dine_in', platform: 'manual', restaurant: card.name, area: card.area, city: state.prefs.home?.label ?? null, date: UNDATED, time: null, items: [], total: null, status: 'completed', maybeGroup: false, forMe: null, companions: null, note: null }]);
+          addEvents([{ id: newId('e'), type: 'dine_in', platform: 'manual', restaurant: card.name, area: card.area, city: state.prefs.home?.city ?? state.prefs.home?.label ?? null, date: UNDATED, time: null, items: [], total: null, status: 'completed', maybeGroup: false, forMe: null, companions: null, note: null }]);
           count(1);
         }} />
       </Screen>
@@ -77,11 +77,11 @@ export default function Deck() {
       {top}
       <View style={{ flex: 1, marginBottom: 12 }}>
         {cards[i + 1] ? <UnderCard key={`u${i}`}>{face(cards[i + 1])}</UnderCard> : null}
-        <SwipeCard key={card.id} ref={swiper} labels={{ right: 'Been', left: 'Not been', up: 'Want to go' }} onSwipe={answer}>{face(card)}</SwipeCard>
+        <SwipeCard key={card.id} ref={swiper} labels={{ right: 'Been', left: 'Not been', up: 'Like' }} onSwipe={answer}>{face(card)}</SwipeCard>
       </View>
       <View style={{ flexDirection: 'row', gap: 8 }}>
         <Btn style={{ flex: 1 }} label="Not been" onPress={() => swiper.current?.swipe('left')} />
-        <Btn style={{ flex: 1 }} label="Want to" onPress={() => swiper.current?.swipe('up')} />
+        <Btn style={{ flex: 1 }} label="Like" onPress={() => swiper.current?.swipe('up')} />
         <Btn style={{ flex: 1 }} label="Been" onPress={() => swiper.current?.swipe('right')} />
       </View>
       <Btn kind="quiet" small label={been >= 5 ? 'That is enough, show my picks' : 'Skip the rest'} onPress={done} />

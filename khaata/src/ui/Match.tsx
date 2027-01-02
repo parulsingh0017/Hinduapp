@@ -18,7 +18,7 @@ export function Match({ pick, mode, headline, why, diet, onGo, children, tabs }:
   const { places, learned, state, now } = useFood();
   const t = useTheme();
   const [rise] = useState(() => new Animated.Value(0));
-  const city = state.prefs.home?.label ?? null;
+  const city = state.prefs.home?.city ?? state.prefs.home?.label ?? null;
   const open = openState(pick.place?.hours, now);
   const sweet = mode === 'dine_in' ? sweetNearby(places, learned, state, now, pick.place, diet) : null;
   useEffect(() => {

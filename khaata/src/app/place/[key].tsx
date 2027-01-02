@@ -5,24 +5,27 @@ import { photoFor, photoForPlace, photoNote } from '../../data/photos';
 import { cravingFlavour, cravingLabel, flavourOfDish, meanFlavour } from '../../engine/flavours';
 import { openState } from '../../engine/hours';
 import { placeKey } from '../../engine/learn';
+import { recsByPlace } from '../../engine/people';
 import { placeCravings, placeFlavour } from '../../engine/picks';
 import type { Flavour, Mode } from '../../engine/types';
 import { ago, daysBetween, rupees, UNDATED } from '../../engine/util';
 import { useFood } from '../../store/food';
 import { Btn, Card, Line, Screen, T, verdictWord } from '../../ui/kit';
 import { openMaps, openSwiggy, openZomato } from '../../ui/links';
+import { Avatar, Example } from '../../ui/Person';
 import { Photo } from '../../ui/Photo';
 import { Thali } from '../../ui/Thali';
 import { VerdictFlow } from '../../ui/VerdictFlow';
 
 export default function PlaceScreen() {
   const { key = '' } = useLocalSearchParams<{ key: string }>();
-  const { learned, places, state, now, toggleSaved, updateEvent, setPending, credit } = useFood();
+  const { learned, places, state, now, toggleSaved, updateEvent, setPending, credit, recs } = useFood();
+  const tip = recsByPlace(recs, state.verdicts).get(key)?.rec ?? null;
   const [rating, setRating] = useState<string | null>(null);
   const stat = learned.places.get(key);
   const info = state.saved.find((s) => placeKey(s.place.name) === key)?.place ?? places.find((p) => placeKey(p.name) === key) ?? null;
   const name = stat?.restaurant ?? info?.name ?? 'Unknown place';
-  const city = state.prefs.home?.label ?? null;
+  const city = state.prefs.home?.city ?? state.prefs.home?.label ?? null;
   const saved = state.saved.some((s) => placeKey(s.place.name) === key);
   const dishes = [...learned.dishes.values()].filter((d) => d.placeKey === key).sort((a, b) => b.orders.length - a.orders.length);
   const events = state.events.filter((e) => placeKey(e.restaurant) === key && e.date !== UNDATED).sort((a, b) => (a.date < b.date ? 1 : -1));
@@ -42,12 +45,25 @@ export default function PlaceScreen() {
         <View style={{ flex: 1, gap: 4 }}>
           <T s="title" w="semi">{name}</T>
           <T c="soft">{[kinds, info?.area ?? stat?.area, info?.priceForTwo != null ? `${rupees(info.priceForTwo)} for two` : null].filter(Boolean).join(' · ')}</T>
-          {info && info.source !== 'user' ? <T s="small" c="soft">{openState(info.hours, now)?.text ?? 'Opening hours not listed'}</T> : null}
+          {info && info.source !== 'user' ? <T s="small" c="soft">{openState(info.hours, now)?.text ?? 'Hours and reviews are on Google Maps'}</T> : null}
         </View>
         <Thali flavour={flavour} size={72} />
       </View>
+      {tip ? (
+        <Card>
+          <View style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
+            <Avatar name={tip.by} />
+            <View style={{ flex: 1 }}>
+              <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}><T w="medium">{tip.by} recommends it</T>{tip.example ? <Example /> : null}</View>
+              {tip.dish ? <T s="small" c="soft">Order the {tip.dish}</T> : null}
+            </View>
+          </View>
+          {tip.why ? <T>{tip.why}</T> : null}
+        </Card>
+      ) : null}
+      <Btn kind="primary" label={saved ? 'In your likes' : 'Like'} icon={saved ? 'check' : 'heart'} disabled={!info} onPress={() => info && toggleSaved(info)} />
       <View style={{ flexDirection: 'row', gap: 8 }}>
-        <Btn style={{ flex: 1 }} small label="Maps" icon="navigation" onPress={() => { go('dine_in'); openMaps(info ?? { name, area: stat?.area ?? null, lat: null, lng: null }, city); }} />
+        <Btn style={{ flex: 1 }} small label="Google" icon="map-pin" onPress={() => { go('dine_in'); openMaps(info ?? { name, area: stat?.area ?? null, lat: null, lng: null }, city); }} />
         <Btn style={{ flex: 1 }} small label="Swiggy" onPress={() => { go('delivery'); openSwiggy(name); }} />
         <Btn style={{ flex: 1 }} small label="Zomato" onPress={() => { go('delivery'); openZomato(name, city); }} />
       </View>
@@ -113,7 +129,7 @@ export default function PlaceScreen() {
       ) : null}
       <View style={{ gap: 8 }}>
         <Btn label="Log a meal here" icon="plus" onPress={() => router.push({ pathname: '/log', params: { name } })} />
-        {info ? <Btn label={saved ? 'Remove from want to go' : 'Want to go'} icon="bookmark" onPress={() => toggleSaved(info)} /> : null}
+        <Btn label="Recommend to friends" icon="message-circle" onPress={() => router.push({ pathname: '/recommend', params: { name } })} />
       </View>
       {info && credit ? <T s="small" c="mute">{credit}</T> : null}
     </Screen>

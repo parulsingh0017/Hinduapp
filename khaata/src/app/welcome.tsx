@@ -1,5 +1,6 @@
 import { router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
+import { BANGALORE_COUNT } from '../data/places';
 import { photoById } from '../data/photos';
 import { useFood } from '../store/food';
 import { Btn, Screen, T } from '../ui/kit';
@@ -15,12 +16,12 @@ export default function Welcome() {
       <Screen over>
         <View style={{ flex: 1 }} />
         <View style={{ gap: 12, paddingBottom: 12 }}>
-          <T s="display" w="semi" style={white}>Nobody in the group can decide where to eat. Swipe on it</T>
-          <T style={white}>See places near you, alone or with friends. It remembers where you have been, and no restaurant can pay to show up.</T>
+          <T s="display" w="semi" style={white}>Swipe your way through Bengaluru’s food</T>
+          <T style={white}>{(Math.floor(BANGALORE_COUNT / 100) * 100).toLocaleString('en-IN')} real places. Like, pass or super like. It learns what you want, and nobody can pay to show up first.</T>
         </View>
-        <Btn kind="primary" label="Show places near me" icon="map-pin" onPress={() => router.push('/start')} />
+        <Btn kind="primary" label="Start swiping" onPress={() => router.push('/start')} />
         <View style={{ flexDirection: 'row', gap: 8 }}>
-          <Btn style={{ flex: 1 }} small label="Try a sample" onPress={() => { startSample(); finishOnboarding(); router.replace('/'); }} />
+          <Btn style={{ flex: 1 }} small label="See a sample" onPress={() => { startSample(); finishOnboarding(); router.replace('/'); }} />
           <Btn style={{ flex: 1 }} small label="Import orders" onPress={() => router.push('/import')} />
         </View>
       </Screen>
